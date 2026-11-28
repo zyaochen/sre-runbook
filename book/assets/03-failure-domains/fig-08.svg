@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">shuffle sharding 把一个坏客户的影响从 25% 压到 3.6%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意：8 个 worker，坏客户会打挂分给它的 worker</text>
+<rect x="40" y="137.2" width="548" height="205" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="166.2" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="171.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="177.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">普通分片</text>
+<line x1="60" y1="202.2" x2="568" y2="202.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="236.2" font-size="14" fill="#646A73">8 个 worker</text>
+<text x="568" y="236.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">分成 4 片</text>
+<line x1="60" y1="250.2" x2="568" y2="250.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="274.2" font-size="14" fill="#646A73">坏客户打挂</text>
+<text x="568" y="274.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1 片</text>
+<line x1="60" y1="288.2" x2="568" y2="288.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="312.2" font-size="14" fill="#646A73">受影响客户</text>
+<text x="568" y="312.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">25%</text>
+<rect x="612" y="137.2" width="548" height="205" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="136.2" width="524" height="3" rx="1.5" fill="#BBBFC4" data-role="colorline"/>
+<circle cx="643" cy="166.2" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="643" y="171.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">②</text>
+<text x="662" y="177.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">Shuffle Sharding</text>
+<line x1="632" y1="202.2" x2="1140" y2="202.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="236.2" font-size="14" fill="#646A73">8 个 worker</text>
+<text x="1140" y="236.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">每客户 2 个</text>
+<line x1="632" y1="250.2" x2="1140" y2="250.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="274.2" font-size="14" fill="#646A73">组合数</text>
+<text x="1140" y="274.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">C(8,2) = 28</text>
+<line x1="632" y1="288.2" x2="1140" y2="288.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="312.2" font-size="14" fill="#646A73">与坏客户完全重合</text>
+<text x="1140" y="312.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1/28 ≈ 3.6%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS Builders' Library；本文算例（示意）</text>
+</svg>

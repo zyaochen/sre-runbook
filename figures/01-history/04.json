@@ -1,0 +1,28 @@
+{
+  "type": "bars",
+  "title": "上限 50%，平均 33%，但个体从 0% 到 80%",
+  "subtitle": "Google SRE 的 toil 调查：上限是规则，平均是实测，个体范围说明要按人统计",
+  "source": "来源：Google SRE 书第 5 章",
+  "rows": [
+    {
+      "label": "平均 toil",
+      "value": 33,
+      "tone": "good"
+    },
+    {
+      "label": "目标上限",
+      "value": 50,
+      "tone": "contrast"
+    },
+    {
+      "label": "个体最高",
+      "value": 80,
+      "tone": "risk"
+    }
+  ],
+  "unit": "%",
+  "ref": {
+    "value": 50,
+    "label": "目标上限"
+  }
+}

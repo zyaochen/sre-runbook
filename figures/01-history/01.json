@@ -1,0 +1,48 @@
+{
+  "type": "milestones",
+  "title": "二十年换了几次名字，账的问题一直在",
+  "subtitle": "关键事件标记业界从运维到 SRE 再到平台工程的演进",
+  "source": "来源：本文整理（Google SRE、DevOps、平台工程业界发展路线）",
+  "items": [
+    {
+      "when": "2003",
+      "title": "Treynor 接手七人生产团队",
+      "tone": "base"
+    },
+    {
+      "when": "2009",
+      "title": "Flickr 每天 10 次部署；首届 DevOps Days",
+      "tone": "base"
+    },
+    {
+      "when": "2010",
+      "title": "《Continuous Delivery》出版",
+      "tone": "base"
+    },
+    {
+      "when": "2012",
+      "title": "Knight Capital 45 分钟亏损 4.6 亿美元",
+      "tone": "risk"
+    },
+    {
+      "when": "2016",
+      "title": "《Site Reliability Engineering》出版",
+      "tone": "good"
+    },
+    {
+      "when": "2018",
+      "title": "《SRE Workbook》出版",
+      "tone": "good"
+    },
+    {
+      "when": "2024",
+      "title": "CrowdStrike 78 分钟故障，850 万台受影响",
+      "tone": "risk"
+    },
+    {
+      "when": "2025",
+      "title": "Google Cloud Service Control 策略变更故障",
+      "tone": "risk"
+    }
+  ]
+}

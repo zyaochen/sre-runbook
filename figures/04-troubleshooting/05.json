@@ -1,0 +1,11 @@
+{
+  "type": "table",
+  "title": "USE 看资源，RED 看服务，黄金信号两头都管",
+  "source": "来源：Gregg, USE Method；Wilkie, The RED Method；Google SRE Book Ch.6",
+  "columns": ["方法", "对象", "信号", "回答的问题"],
+  "rows": [
+    ["USE", "资源", "利用率、饱和度、错误", "哪个资源卡了"],
+    ["RED", "服务", "速率、错误、耗时", "服务怎么了"],
+    ["黄金信号", "全系统", "延迟、流量、错误、饱和度", "整体是否健康"]
+  ]
+}

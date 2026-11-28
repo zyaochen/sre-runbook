@@ -1,0 +1,27 @@
+{
+  "type": "compare",
+  "title": "计入相关故障，三副本的 MTTF 低约 198 倍",
+  "subtitle": "约 37% 的故障是相关故障，冗余的乘法要先打折",
+  "cards": [
+    {
+      "title": "不计相关故障",
+      "rows": [
+        [
+          "三副本 MTTF",
+          "1.35E+9 天"
+        ]
+      ]
+    },
+    {
+      "title": "计入相关故障",
+      "tone": "risk",
+      "rows": [
+        [
+          "三副本 MTTF",
+          "6.82E+6 天"
+        ]
+      ]
+    }
+  ],
+  "source": "来源：Ford et al., OSDI 2010"
+}

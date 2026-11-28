@@ -1,0 +1,38 @@
+{
+  "type": "tree",
+  "title": "DORA 五个指标：三个量吞吐，两个量不稳定",
+  "subtitle": "前三个量交付吞吐，后两个量交付不稳定；两组要一起看",
+  "source": "来源：DORA, software delivery performance metrics",
+  "root": {
+    "label": "交付性能指标",
+    "children": [
+      {
+        "label": "吞吐（速度）",
+        "tone": "main",
+        "children": [
+          {
+            "label": "变更前置时间"
+          },
+          {
+            "label": "部署频率"
+          },
+          {
+            "label": "失败部署恢复时间"
+          }
+        ]
+      },
+      {
+        "label": "不稳定性",
+        "tone": "good",
+        "children": [
+          {
+            "label": "变更失败率"
+          },
+          {
+            "label": "部署返工率"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">计入相关故障，三副本的 MTTF 低约 198 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">约 37% 的故障是相关故障，冗余的乘法要先打折</text>
+<rect x="40" y="167.6" width="548" height="129" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="208.1" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">不计相关故障</text>
+<line x1="60" y1="232.6" x2="568" y2="232.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="266.6" font-size="14" fill="#646A73">三副本 MTTF</text>
+<text x="568" y="266.6" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1.35E+9 天</text>
+<rect x="612" y="167.6" width="548" height="129" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="208.1" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">计入相关故障</text>
+<line x1="632" y1="232.6" x2="1140" y2="232.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="266.6" font-size="14" fill="#646A73">三副本 MTTF</text>
+<text x="1140" y="266.6" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">6.82E+6 天</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Ford et al., OSDI 2010</text>
+</svg>

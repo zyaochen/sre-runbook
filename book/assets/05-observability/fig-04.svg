@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">两个 p99 平均成 510 ms，真实 p99 是 1000 ms</text>
+<rect x="40" y="107.2" width="262" height="238" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="147.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">实例 A</text>
+<line x1="60" y1="203.2" x2="282" y2="203.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="237.2" font-size="14" fill="#646A73">p99</text>
+<text x="282" y="237.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1000 ms</text>
+<circle cx="64" cy="268.2" r="3" fill="#646A73"/>
+<text x="84" y="273.1" font-size="14" fill="#1F2329" data-role="card-body">1000 个请求</text>
+<circle cx="64" cy="296.2" r="3" fill="#646A73"/>
+<text x="84" y="301.1" font-size="14" fill="#1F2329" data-role="card-body">985 个 10 ms，15 个</text>
+<text x="84" y="323.1" font-size="14" fill="#1F2329" data-role="card-body">1000 ms</text>
+<rect x="326" y="107.2" width="262" height="238" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="346" y="147.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">实例 B</text>
+<line x1="346" y1="203.2" x2="568" y2="203.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="237.2" font-size="14" fill="#646A73">p99</text>
+<text x="568" y="237.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">20 ms</text>
+<circle cx="350" cy="268.2" r="3" fill="#646A73"/>
+<text x="370" y="273.1" font-size="14" fill="#1F2329" data-role="card-body">100 个请求全是 20 ms</text>
+<rect x="612" y="107.2" width="262" height="238" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="147.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">错误方法：平均</text>
+<line x1="632" y1="203.2" x2="854" y2="203.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="237.2" font-size="14" fill="#646A73">(1000 + 20) ÷ 2</text>
+<text x="854" y="237.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">510 ms</text>
+<circle cx="636" cy="268.2" r="3" fill="#646A73"/>
+<text x="656" y="273.1" font-size="14" fill="#1F2329" data-role="card-body">分位数不能平均</text>
+<rect x="898" y="107.2" width="262" height="238" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="918" y="147.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">正确答案：合并后</text>
+<text x="918" y="178.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">p99</text>
+<line x1="918" y1="203.2" x2="1140" y2="203.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="237.2" font-size="14" fill="#646A73">p99</text>
+<text x="1140" y="237.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1000 ms</text>
+<circle cx="922" cy="268.2" r="3" fill="#646A73"/>
+<text x="942" y="273.1" font-size="14" fill="#1F2329" data-role="card-body">合并 1100 个请求</text>
+<circle cx="922" cy="296.2" r="3" fill="#646A73"/>
+<text x="942" y="301.1" font-size="14" fill="#1F2329" data-role="card-body">最慢 1% 是 11 个，都在</text>
+<text x="942" y="323.1" font-size="14" fill="#1F2329" data-role="card-body">1000 ms</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
+</svg>

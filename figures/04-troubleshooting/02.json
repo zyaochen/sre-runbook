@@ -1,0 +1,22 @@
+{
+  "type": "cycle",
+  "title": "每个假设都要有检验，检验结果写下来",
+  "source": "来源：Google SRE Book Ch.12",
+  "steps": [
+    {
+      "title": "观察"
+    },
+    {
+      "title": "提出假设"
+    },
+    {
+      "title": "设计检验"
+    },
+    {
+      "title": "执行"
+    },
+    {
+      "title": "排除/保留"
+    }
+  ]
+}

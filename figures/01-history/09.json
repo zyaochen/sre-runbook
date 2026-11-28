@@ -1,0 +1,33 @@
+{
+  "type": "table",
+  "title": "四种团队各管一段，平台团队面向内部开发者",
+  "subtitle": "Team Topologies 的四种基本团队；团队之间按协作、X 即服务、促进三种方式交互",
+  "source": "来源：Team Topologies, Key Concepts",
+  "columns": [
+    "团队类型",
+    "职责",
+    "面向"
+  ],
+  "rows": [
+    [
+      "Stream-aligned Team",
+      "从需求到交付",
+      "单一用户流"
+    ],
+    [
+      "Enabling Team",
+      "消除瓶颈",
+      "扫清对方的障碍"
+    ],
+    [
+      "Complicated Subsystem Team",
+      "深度专业领域",
+      "复杂技术问题"
+    ],
+    [
+      "Platform Team",
+      "内部产品平台",
+      "内部开发者"
+    ]
+  ]
+}

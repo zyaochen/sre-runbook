@@ -1,0 +1,21 @@
+{
+  "type": "bars",
+  "title": "扇出越宽，被最慢的那台拖住的概率越高",
+  "subtitle": "每台 1% 的请求超过 1 秒；一次请求扇出到 N 台，至少一台超过 1 秒的概率 = 1 − 0.99^N",
+  "rows": [
+    {
+      "label": "扇出 1 台",
+      "value": 1.0
+    },
+    {
+      "label": "扇出 10 台",
+      "value": 9.6
+    },
+    {
+      "label": "扇出 100 台",
+      "value": 63.4
+    }
+  ],
+  "unit": "%",
+  "source": "来源：Dean & Barroso, The Tail at Scale (2013)；本文算例（示意）"
+}

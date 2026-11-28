@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单机罕见的慢，扇出之后变成常态</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每个场景下用户请求因尾延迟超过 1 秒的比例</text>
+<text x="243.6" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">单机 1% 请求慢</text>
+<rect x="257.6" y="157.6" width="902.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="257.6" y="157.6" width="13.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="278.7" y="176.1" font-size="13" fill="#646A73">1%</text>
+<text x="243.6" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">1% 请求慢、扇出 100 台</text>
+<rect x="257.6" y="199.6" width="902.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="257.6" y="199.6" width="831" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1096.7" y="218.1" font-size="13" fill="#D83931" font-weight="bold">63.4%</text>
+<text x="243.6" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">单机 0.01% 请求慢</text>
+<rect x="257.6" y="241.6" width="902.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="257.6" y="241.6" width="4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="269.6" y="260.1" font-size="13" fill="#646A73">0.01%</text>
+<text x="243.6" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">0.01% 请求慢、扇出 2000 台</text>
+<rect x="257.6" y="283.6" width="902.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="257.6" y="283.6" width="237.3" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="502.9" y="302.1" font-size="13" fill="#D83931" font-weight="bold">18.1%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Dean &amp; Barroso, The Tail at Scale (2013)；本文算例（示意）</text>
+</svg>

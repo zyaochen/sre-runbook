@@ -1,0 +1,45 @@
+{
+  "type": "flow",
+  "title": "目标、现状、差距：SLO、SLI、错误预算各管一栏",
+  "subtitle": "从左到右：现状（SLI，可测量的比例）→ 对标（SLO，期望值）→ 差距（错误预算或燃烧率）→ 决策（冻结策略）",
+  "steps": [
+    {
+      "title": "SLI（现状）",
+      "lines": [
+        "好事件数 ÷ 总事件数"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "SLO（目标）",
+      "lines": [
+        "期望可用性"
+      ],
+      "tone": "main"
+    },
+    {
+      "title": "错误预算",
+      "lines": [
+        "1 − SLO"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "燃烧率",
+      "lines": [
+        "花钱的速度"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "策略",
+      "lines": [
+        "停什么"
+      ],
+      "tone": "risk"
+    }
+  ],
+  "direction": "right",
+  "per_row": 5,
+  "source": "来源：本文整理"
+}

@@ -1,0 +1,45 @@
+{
+  "type": "flow",
+  "title": "SLO 即代码：一份规范，生成记录规则和告警",
+  "subtitle": "从YAML定义 → 解析生成 → Prometheus记录规则与多窗口多燃烧率告警 → 看板查询",
+  "steps": [
+    {
+      "title": "SLO规范",
+      "lines": [
+        "YAML"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "生成器",
+      "lines": [
+        "解析"
+      ]
+    },
+    {
+      "title": "记录规则",
+      "lines": [
+        "Prometheus",
+        "recording rule"
+      ]
+    },
+    {
+      "title": "告警规则",
+      "lines": [
+        "多窗口",
+        "多燃烧率"
+      ]
+    },
+    {
+      "title": "看板",
+      "lines": [
+        "查询",
+        "可视化"
+      ],
+      "tone": "good"
+    }
+  ],
+  "direction": "right",
+  "per_row": 5,
+  "source": "来源：本文整理"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "compare",
+  "title": "头部采样省，尾部采样准，代价是内存和运维",
+  "cards": [
+    {
+      "title": "头部采样",
+      "points": [
+        "入口决定采样率",
+        "成本低、开销小",
+        "决策快、简单易运维",
+        "缺点：可能漏掉错误和慢请求"
+      ]
+    },
+    {
+      "title": "尾部采样",
+      "points": [
+        "看到全链路才决定",
+        "可按规则留下错误和慢请求",
+        "默认决策等待 30 秒",
+        "内存保留 50,000 条链路"
+      ]
+    }
+  ],
+  "source": "来源：OpenTelemetry docs, Sampling；OTel Collector tail sampling processor"
+}

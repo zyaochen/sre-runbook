@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">SLI 菜单：按服务类型选比例</text>
+<rect x="40" y="109.6" width="1120" height="232" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="110.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="141.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="153.6" x2="1160" y2="153.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="215.6" x2="1159" y2="215.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="257.6" x2="1159" y2="257.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="299.6" x2="1159" y2="299.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="136.6" font-size="14" fill="#1F2329" font-weight="bold">服务类型</text>
+<text x="406" y="136.6" font-size="14" fill="#1F2329" font-weight="bold">SLI示例</text>
+<text x="58" y="189.5" font-size="14" fill="#1F2329">请求型</text>
+<text x="406" y="178.5" font-size="14" fill="#1F2329">可用性：成功请求 ÷ 总请求</text>
+<text x="406" y="200.5" font-size="14" fill="#1F2329">延迟：响应快于阈值的请求 ÷ 总请求</text>
+<text x="58" y="241.5" font-size="14" fill="#1F2329">存储系统</text>
+<text x="406" y="241.5" font-size="14" fill="#1F2329">延迟、可用性、耐久性</text>
+<text x="58" y="283.5" font-size="14" fill="#1F2329">数据管道</text>
+<text x="406" y="283.5" font-size="14" fill="#1F2329">吞吐、端到端延迟</text>
+<text x="58" y="325.5" font-size="14" fill="#1F2329">所有系统</text>
+<text x="406" y="325.5" font-size="14" fill="#1F2329">正确性：返回正确答案的请求 ÷ 总请求</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.4；SRE Workbook Ch.2</text>
+</svg>

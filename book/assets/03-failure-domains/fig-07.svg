@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 600" width="1200" height="600">
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">故障域一层套一层，冗余要放在比故障大一层的位置</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每层的典型故障范围与冗余手段；从上到下，故障域逐级扩大</text>
+<rect x="40" y="128" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="170.3" font-size="18" fill="#646A73" font-weight="bold">进程</text>
+<rect x="172" y="144" width="972" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="658" y="169" font-size="14" fill="#1F2329" text-anchor="middle">崩溃、发布</text>
+<rect x="40" y="212" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="254.3" font-size="18" fill="#646A73" font-weight="bold">主机</text>
+<rect x="172" y="228" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="412" y="253" font-size="14" fill="#1F2329" text-anchor="middle">磁盘、内存</text>
+<rect x="664" y="228" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="904" y="253" font-size="14" fill="#1F2329" text-anchor="middle">MTTF 4.3 个月</text>
+<rect x="40" y="296" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="338.3" font-size="18" fill="#646A73" font-weight="bold">机架</text>
+<rect x="172" y="312" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="412" y="337" font-size="14" fill="#1F2329" text-anchor="middle">电源、交换机</text>
+<rect x="664" y="312" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="904" y="337" font-size="14" fill="#1F2329" text-anchor="middle">相关故障根源</text>
+<rect x="40" y="380" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="422.3" font-size="18" fill="#646A73" font-weight="bold">可用区</text>
+<rect x="172" y="396" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="412" y="421" font-size="14" fill="#1F2329" text-anchor="middle">网络中断</text>
+<rect x="664" y="396" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="904" y="421" font-size="14" fill="#1F2329" text-anchor="middle">冷却系统故障</text>
+<rect x="40" y="464" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="506.3" font-size="18" fill="#646A73" font-weight="bold">区域</text>
+<rect x="172" y="480" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="412" y="505" font-size="14" fill="#1F2329" text-anchor="middle">大规模故障</text>
+<rect x="664" y="480" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="904" y="505" font-size="14" fill="#1F2329" text-anchor="middle">多可用区同时故障</text>
+<text x="40" y="576" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Ford et al. (2010)</text>
+</svg>

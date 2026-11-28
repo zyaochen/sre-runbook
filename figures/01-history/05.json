@@ -1,0 +1,29 @@
+{
+  "type": "bars",
+  "title": "轮班人数决定 toil 下限：6 人 33%，8 人 25%",
+  "subtitle": "轮班结构先占掉一块时间，剩下的才是工程时间；算例超过 50% 上限 20.8 个百分点",
+  "source": "来源：Google SRE 书第 5 章；本文算例（示意）",
+  "rows": [
+    {
+      "label": "6 人轮班下限",
+      "value": 33,
+      "tone": "base"
+    },
+    {
+      "label": "8 人轮班下限",
+      "value": 25,
+      "tone": "base"
+    },
+    {
+      "label": "运维工作上限",
+      "value": 50,
+      "tone": "base"
+    },
+    {
+      "label": "算例：6 人团队运维占比",
+      "value": 70.8,
+      "tone": "risk"
+    }
+  ],
+  "unit": "%"
+}

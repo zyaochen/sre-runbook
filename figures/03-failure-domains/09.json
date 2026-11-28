@@ -1,0 +1,13 @@
+{
+  "type": "bars",
+  "title": "可用区越多，为扛住坏一个要多付的容量越少",
+  "subtitle": "N 个可用区时超配比例 = N/(N-1) - 1；每 AZ 利用率上限 = (N-1)/N",
+  "rows": [
+    {"label": "2 AZ", "value": 100},
+    {"label": "3 AZ", "value": 50},
+    {"label": "4 AZ", "value": 33.3},
+    {"label": "5 AZ", "value": 25}
+  ],
+  "unit": "%",
+  "source": "来源：本文算例（示意）；AWS Builders' Library"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "flow",
+  "title": "一个请求的链路：父 Span 套子 Span",
+  "steps": [
+    {
+      "title": "网关",
+      "lines": [
+        "根 Span",
+        "生成 trace_id",
+        "0–420 ms"
+      ]
+    },
+    {
+      "title": "order.create",
+      "lines": [
+        "子 Span",
+        "父 = 网关",
+        "60–410 ms"
+      ]
+    },
+    {
+      "title": "db INSERT",
+      "lines": [
+        "孙 Span",
+        "父 = order.create",
+        "70–400 ms"
+      ]
+    }
+  ],
+  "source": "来源：OpenTelemetry docs, Traces；W3C Trace Context",
+  "subtitle": "示意：一次 POST /checkout，420 ms 里 330 ms 在数据库写入"
+}

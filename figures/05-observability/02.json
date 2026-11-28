@@ -1,0 +1,25 @@
+{
+  "type": "compare",
+  "title": "Counter 看增长率，Gauge 看当前值",
+  "cards": [
+    {
+      "title": "Counter",
+      "points": [
+        "只增不减",
+        "重启归零",
+        "看 rate 而不是原值",
+        "例如：请求总数、错误总数"
+      ]
+    },
+    {
+      "title": "Gauge",
+      "points": [
+        "可升可降",
+        "直接看当前值",
+        "绘成曲线或仪表",
+        "例如：内存使用率、连接数"
+      ]
+    }
+  ],
+  "source": "来源：Prometheus docs, Metric types"
+}
