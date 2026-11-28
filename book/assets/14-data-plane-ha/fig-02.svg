@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多数派提交的延迟由第 N/2 个最快的跟随者决定</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">数值为往返延迟（RTT），单位毫秒</text>
+<text x="244.6" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">一个数据中心内三个可用区</text>
+<rect x="258.6" y="157.6" width="901.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="258.6" y="157.6" width="11.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="278.5" y="176.1" font-size="13" fill="#646A73">1 ms</text>
+<text x="244.6" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">美国东西部，领导者东岸</text>
+<rect x="258.6" y="199.6" width="901.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="258.6" y="199.6" width="534.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="800.8" y="218.1" font-size="13" fill="#646A73">45 ms</text>
+<text x="244.6" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">纽约到伦敦</text>
+<rect x="258.6" y="241.6" width="901.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="258.6" y="241.6" width="831" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1097.6" y="260.1" font-size="13" fill="#646A73">70 ms</text>
+<text x="244.6" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">五副本：2 美东 2 美西 1 伦敦</text>
+<rect x="258.6" y="283.6" width="901.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="258.6" y="283.6" width="534.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="800.8" y="302.1" font-size="13" fill="#646A73">45 ms</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）；Google SRE Book Ch.23（RTT 典型值）</text>
+</svg>

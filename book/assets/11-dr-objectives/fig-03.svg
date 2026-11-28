@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一次区域事故里，告警和决策先用掉近两个小时</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">europe-west9，2023 年 4 月 25 日，美西时间</text>
+<line x1="636.9" y1="195.2" x2="636.9" y2="243.2" stroke="#FF8800" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="636.9" y="189.2" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">60 分钟的 RTO</text>
+<text x="98.5" y="223.2" font-size="14" fill="#1F2329" text-anchor="end">前三段</text>
+<rect x="113.5" y="201.2" width="391.3" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="309.1" y="222.7" font-size="13" fill="#D83931" text-anchor="middle">16:46 漏水 → 17:31 告警</text>
+<rect x="506.8" y="201.2" width="574.8" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="794.2" y="222.7" font-size="13" fill="#D83931" text-anchor="middle">17:31 → 18:37 决定断电</text>
+<polyline points="112.5,253.2 1100.6,253.2" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1100.6,247.2 1110.6,253.2 1100.6,259.2" fill="#8F959E"/>
+<line x1="112.5" y1="249.2" x2="112.5" y2="253.2" stroke="#8F959E" stroke-width="1.5"/>
+<text x="112.5" y="273.2" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="505.8" y1="249.2" x2="505.8" y2="253.2" stroke="#8F959E" stroke-width="1.5"/>
+<text x="505.8" y="273.2" font-size="12" fill="#646A73" text-anchor="middle">45</text>
+<line x1="636.9" y1="249.2" x2="636.9" y2="253.2" stroke="#8F959E" stroke-width="1.5"/>
+<text x="636.9" y="273.2" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<line x1="1082.6" y1="249.2" x2="1082.6" y2="253.2" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1082.6" y="273.2" font-size="12" fill="#646A73" text-anchor="middle">111</text>
+<text x="1118.6" y="257.7" font-size="12" fill="#646A73">分钟</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google Cloud, europe-west9 incident report (2023)</text>
+</svg>

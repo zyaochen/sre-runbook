@@ -1,0 +1,26 @@
+{
+  "type": "bars",
+  "title": "198 个故障：多数在 3 个节点、一个单元测试里就能复现",
+  "rows": [
+    {
+      "label": "灾难性故障源于错误处理不当",
+      "value": 92
+    },
+    {
+      "label": "简单测试可发现",
+      "value": 58,
+      "tone": "good"
+    },
+    {
+      "label": "是确定性的",
+      "value": 74
+    },
+    {
+      "label": "单元测试可复现",
+      "value": 77,
+      "tone": "good"
+    }
+  ],
+  "unit": "%",
+  "source": "来源：Yuan et al. (OSDI 2014)"
+}

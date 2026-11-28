@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 424" width="1200" height="424">
+<rect x="0" y="0" width="1200" height="424" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">硬编码截止时间：A 放弃 18 秒后，C 还在工作</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">若每层都自己编制截止时间而不传播上游的，下游可能白费工作</text>
+<line x1="512.7" y1="144" x2="512.7" y2="324" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="512.7" y="138" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">A 放弃</text>
+<text x="207.4" y="172" font-size="14" fill="#1F2329" text-anchor="end">A（10 秒截止）</text>
+<rect x="222.4" y="150" width="289.3" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="367.1" y="171.5" font-size="13" fill="#646A73" text-anchor="middle">等待</text>
+<text x="207.4" y="216" font-size="14" fill="#1F2329" text-anchor="end">B（处理 8 秒）</text>
+<rect x="222.4" y="194" width="231" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="338" y="215.5" font-size="13" fill="#646A73" text-anchor="middle">处理</text>
+<text x="207.4" y="260" font-size="14" fill="#1F2329" text-anchor="end">C（正确：截止 10 秒）</text>
+<rect x="455.5" y="238" width="56.3" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="483.6" y="259.5" font-size="13" fill="#646A73" text-anchor="middle">工作</text>
+<text x="207.4" y="304" font-size="14" fill="#1F2329" text-anchor="end">C（错误：截止 28 秒）</text>
+<rect x="455.5" y="282" width="580.6" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="745.7" y="303.5" font-size="13" fill="#646A73" text-anchor="middle">白费工作</text>
+<polyline points="221.4,334 1113.3,334" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1113.3,328 1123.3,334 1113.3,340" fill="#8F959E"/>
+<line x1="221.4" y1="330" x2="221.4" y2="334" stroke="#8F959E" stroke-width="1.5"/>
+<text x="221.4" y="354" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="512.7" y1="330" x2="512.7" y2="334" stroke="#8F959E" stroke-width="1.5"/>
+<text x="512.7" y="354" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<line x1="804" y1="330" x2="804" y2="334" stroke="#8F959E" stroke-width="1.5"/>
+<text x="804" y="354" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="1095.3" y1="330" x2="1095.3" y2="334" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1095.3" y="354" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<text x="1131.3" y="338.5" font-size="12" fill="#646A73">秒</text>
+<text x="40" y="400" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.22（示例）；本文复算</text>
+</svg>

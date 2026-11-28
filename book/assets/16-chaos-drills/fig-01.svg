@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">演练把账上的目标变成实测：练什么、用什么方法</text>
+<rect x="40" y="100" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270" x2="1159" y2="270" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312" x2="1159" y2="312" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="354" x2="1159" y2="354" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">要验证的东西</text>
+<text x="294" y="127" font-size="14" fill="#1F2329" font-weight="bold">方法</text>
+<text x="774" y="127" font-size="14" fill="#1F2329" font-weight="bold">产出</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">RTO / RPO</text>
+<text x="294" y="169.9" font-size="14" fill="#1F2329">恢复演练、Chaos Kong 式区域撤离</text>
+<text x="774" y="169.9" font-size="14" fill="#1F2329">实测用时、丢写量</text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">切流路径</text>
+<text x="294" y="211.9" font-size="14" fill="#1F2329">区域撤离、全局负载均衡演练</text>
+<text x="774" y="211.9" font-size="14" fill="#1F2329">每条路径生效时间</text>
+<text x="58" y="253.9" font-size="14" fill="#1F2329">副本与故障域</text>
+<text x="294" y="253.9" font-size="14" fill="#1F2329">混沌实验、故障域级注入</text>
+<text x="774" y="253.9" font-size="14" fill="#1F2329">故障下能否继续读写</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">依赖护栏</text>
+<text x="294" y="295.9" font-size="14" fill="#1F2329">服务间调用的失败与延迟注入</text>
+<text x="774" y="295.9" font-size="14" fill="#1F2329">超时、熔断、降级是否按设计起作用</text>
+<text x="58" y="337.9" font-size="14" fill="#1F2329">值班与流程</text>
+<text x="294" y="337.9" font-size="14" fill="#1F2329">game day、DiRT、Wheel of Misfortune</text>
+<text x="774" y="337.9" font-size="14" fill="#1F2329">按手册处理用时、流程遵循</text>
+<text x="58" y="379.9" font-size="14" fill="#1F2329">正确性</text>
+<text x="294" y="379.9" font-size="14" fill="#1F2329">Jepsen 式故障注入测试、错误处理测试</text>
+<text x="774" y="379.9" font-size="14" fill="#1F2329">有没有丢数据、读到旧值</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.13；Basiri et al. (2016)</text>
+</svg>

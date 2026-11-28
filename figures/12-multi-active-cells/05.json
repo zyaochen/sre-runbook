@@ -1,0 +1,28 @@
+{
+  "type": "flow",
+  "title": "路由层是所有 cell 唯一共享的部分",
+  "steps": [
+    {
+      "title": "客户端"
+    },
+    {
+      "title": "全局入口",
+      "lines": [
+        "健康探测"
+      ]
+    },
+    {
+      "title": "映射服务",
+      "lines": [
+        "租户 → cell"
+      ]
+    },
+    {
+      "title": "cell",
+      "lines": [
+        "处理请求"
+      ]
+    }
+  ],
+  "source": "来源：Azure Architecture Center"
+}

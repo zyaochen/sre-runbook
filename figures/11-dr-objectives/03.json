@@ -1,0 +1,43 @@
+{
+  "type": "timeline",
+  "title": "一次区域事故里，告警和决策先用掉近两个小时",
+  "subtitle": "europe-west9，2023 年 4 月 25 日，美西时间",
+  "lanes": [
+    {
+      "label": "前三段",
+      "spans": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "16:46 漏水 → 17:31 告警",
+          "tone": "risk"
+        },
+        {
+          "start": 45,
+          "end": 111,
+          "text": "17:31 → 18:37 决定断电",
+          "tone": "risk"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 111,
+    "unit": "分钟",
+    "ticks": [
+      0,
+      45,
+      60,
+      111
+    ]
+  },
+  "markers": [
+    {
+      "at": 60,
+      "label": "60 分钟的 RTO",
+      "tone": "contrast"
+    }
+  ],
+  "source": "来源：Google Cloud, europe-west9 incident report (2023)"
+}

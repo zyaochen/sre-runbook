@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三起入口事故：数据面撑得住，依赖控制面的动作做不了</text>
+<rect x="40" y="134.4" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
+<text x="286" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">触发</text>
+<text x="474.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">扩散</text>
+<text x="705.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">持续时间</text>
+<text x="836.5" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">数据面</text>
+<text x="999.8" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">控制面</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">Meta 2021-10</text>
+<text x="286" y="204.3" font-size="14" fill="#1F2329">评估骨干容量命令</text>
+<text x="474.9" y="204.3" font-size="14" fill="#1F2329">全部站点同时撤销 BGP</text>
+<text x="705.4" y="204.3" font-size="14" fill="#1F2329">未明确</text>
+<text x="836.5" y="204.3" font-size="14" fill="#1F2329">全球离线</text>
+<text x="999.8" y="204.3" font-size="14" fill="#1F2329">无</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">Cloudflare 2020-07</text>
+<text x="286" y="246.3" font-size="14" fill="#1F2329">改路由策略</text>
+<text x="474.9" y="246.3" font-size="14" fill="#1F2329">流量全部引到亚特兰大</text>
+<text x="705.4" y="246.3" font-size="14" fill="#1F2329">27 分钟</text>
+<text x="836.5" y="246.3" font-size="14" fill="#1F2329">路由器压垮</text>
+<text x="999.8" y="246.3" font-size="14" fill="#1F2329">正常</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">AWS 2021-12</text>
+<text x="286" y="288.3" font-size="14" fill="#1F2329">自动扩容</text>
+<text x="474.9" y="288.3" font-size="14" fill="#1F2329">内部网络拥塞</text>
+<text x="705.4" y="288.3" font-size="14" fill="#D83931" font-weight="bold">6.87 小时</text>
+<text x="836.5" y="288.3" font-size="14" fill="#1F2329">DNS 查询照常</text>
+<text x="999.8" y="288.3" font-size="14" fill="#D83931" font-weight="bold">API 受损 7 小时</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Meta (2021)、Cloudflare (2020/2021)、AWS (2021) 事故报告</text>
+</svg>

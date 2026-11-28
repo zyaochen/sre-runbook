@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 613" width="1200" height="613">
+<rect x="0" y="0" width="1200" height="613" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">超时后不知道对方做没做：请求 ID 让重试只执行一次</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">调用方生成请求 ID，服务端用同一事务记录 ID 和结果；重试时查到已执行的 ID，直接返回原结果而不再执行</text>
+<line x1="320" y1="168" x2="320" y2="549" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="220" y="128" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="320" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">客户端</text>
+<line x1="880" y1="168" x2="880" y2="549" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="780" y="128" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="880" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">服务端</text>
+<text x="330" y="202.6" font-size="13" fill="#1F2329">请求（ID=7）</text>
+<polyline points="320,211 868,211" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="868,205 878,211 868,217" fill="#8F959E"/>
+<text x="870" y="243.6" font-size="13" fill="#1F2329" text-anchor="end">执行并记录 ID</text>
+<polyline points="880,252 854,252 854,270 866,270" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="866,264 876,270 866,276" fill="#8F959E"/>
+<text x="870" y="310.6" font-size="13" fill="#1F2329" text-anchor="end">响应</text>
+<polyline points="880,319 332,319" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="332,313 322,319 332,325" fill="#8F959E"/>
+<text x="330" y="351.6" font-size="13" fill="#1F2329">响应丢失／超时</text>
+<polyline points="320,360 346,360 346,378 334,378" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="334,372 324,378 334,384" fill="#8F959E"/>
+<text x="330" y="418.6" font-size="13" fill="#1F2329">重试（同一 ID）</text>
+<polyline points="320,427 868,427" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="868,421 878,427 868,433" fill="#8F959E"/>
+<text x="870" y="459.6" font-size="13" fill="#1F2329" text-anchor="end">查到 ID 7 已存在</text>
+<polyline points="880,468 854,468 854,486 866,486" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="866,480 876,486 866,492" fill="#8F959E"/>
+<text x="870" y="526.5" font-size="13" fill="#1F2329" text-anchor="end">返回原结果</text>
+<polyline points="880,535 332,535" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="332,529 322,535 332,541" fill="#8F959E"/>
+<text x="40" y="589" font-size="12" fill="#646A73" data-role="source">来源：AWS Builders' Library</text>
+</svg>

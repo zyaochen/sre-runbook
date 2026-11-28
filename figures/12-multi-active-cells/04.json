@@ -1,0 +1,52 @@
+{
+  "type": "graph",
+  "title": "cell 是一套完整的栈，一次故障只伤一个 cell",
+  "subtitle": "10 个 cell 时，一个故障影响 10% 的用户",
+  "stages": [
+    {
+      "name": "入口",
+      "nodes": [
+        {
+          "id": "router",
+          "title": "路由层",
+          "sub": "映射、负载均衡"
+        }
+      ]
+    },
+    {
+      "name": "cell",
+      "nodes": [
+        {
+          "id": "cell1",
+          "title": "cell-1",
+          "sub": "前端、服务、数据"
+        },
+        {
+          "id": "cell2",
+          "title": "cell-2",
+          "sub": "前端、服务、数据"
+        },
+        {
+          "id": "cell3",
+          "title": "cell-N",
+          "sub": "前端、服务、数据"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "cell1"
+    },
+    {
+      "from": "router",
+      "to": "cell2"
+    },
+    {
+      "from": "router",
+      "to": "cell3"
+    }
+  ],
+  "source": "来源：AWS Builders' Library；SRE-03"
+}

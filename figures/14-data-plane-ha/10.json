@@ -1,0 +1,27 @@
+{
+  "type": "flow",
+  "title": "租约过期后旧主还在写：fencing token 让存储拒绝它",
+  "steps": [
+    {
+      "title": "旧主拿到 token 33",
+      "lines": ["持有租约"]
+    },
+    {
+      "title": "GC 暂停，租约过期",
+      "lines": [""]
+    },
+    {
+      "title": "新主拿到 token 34 并写入",
+      "lines": [""]
+    },
+    {
+      "title": "旧主醒来用 33 写",
+      "lines": [""]
+    },
+    {
+      "title": "存储发现 33 < 34，拒绝",
+      "lines": ["写入被拦截"]
+    }
+  ],
+  "source": "来源：Kleppmann (2016)"
+}

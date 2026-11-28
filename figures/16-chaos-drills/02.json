@@ -1,0 +1,47 @@
+{
+  "type": "flow",
+  "title": "一次没测回滚的演练：几分钟内大量服务受影响",
+  "steps": [
+    {
+      "title": "目标：找隐藏依赖",
+      "lines": [
+        "阻断测试库访问"
+      ]
+    },
+    {
+      "title": "几分钟内",
+      "lines": [
+        "大量依赖服务报告"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "关键系统不可用",
+      "lines": [
+        "影响超出计划"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "执行回滚",
+      "lines": [
+        "回滚流程有缺陷"
+      ]
+    },
+    {
+      "title": "故障延长",
+      "lines": [
+        "从权限问题"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "新规则",
+      "lines": [
+        "大规模演练前测回滚"
+      ],
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.13"
+}

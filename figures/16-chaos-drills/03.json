@@ -1,0 +1,45 @@
+{
+  "type": "flow",
+  "title": "混沌实验四步：没找到差异，信心才增加",
+  "steps": [
+    {
+      "title": "定义稳定状态",
+      "lines": [
+        "SPS 等输出指标"
+      ]
+    },
+    {
+      "title": "假设对照组和实验组都保持",
+      "lines": [
+        "两组无差异"
+      ]
+    },
+    {
+      "title": "引入真实世界的变量",
+      "lines": [
+        "区域故障、服务失败"
+      ]
+    },
+    {
+      "title": "比较两组",
+      "lines": [
+        "找差异"
+      ]
+    },
+    {
+      "title": "有差异：弱点找到",
+      "lines": [
+        "进行动项"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "无差异：信心增加",
+      "lines": [
+        "继续验证"
+      ],
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Principles of Chaos Engineering；Basiri et al. (2016)"
+}

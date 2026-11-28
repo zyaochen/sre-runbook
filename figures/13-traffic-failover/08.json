@@ -1,0 +1,25 @@
+{
+  "type": "bars",
+  "title": "三个可用区各 70% 时，疏散一个会让剩下两个过载到 105%",
+  "rows": [
+    {
+      "label": "初始各 50% → 疏散后",
+      "value": 75
+    },
+    {
+      "label": "初始各 60% → 疏散后",
+      "value": 90
+    },
+    {
+      "label": "初始各 70% → 疏散后",
+      "value": 105,
+      "tone": "risk"
+    }
+  ],
+  "unit": "%",
+  "ref": {
+    "value": 100,
+    "label": "满载"
+  },
+  "source": "来源：本文算例（示意）；AWS Builders' Library, Static stability"
+}

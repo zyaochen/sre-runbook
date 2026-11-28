@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">10 TB 按 500 MB/s 恢复要 5.6 小时，超过 4 小时的 RTO</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">10 TB 数据，恢复带宽不同（示意）</text>
+<text x="127.7" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">500 MB/s</text>
+<rect x="141.7" y="174.4" width="1018.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="141.7" y="174.4" width="842.6" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="992.3" y="192.9" font-size="13" fill="#646A73">5.56小时</text>
+<text x="1053.4" y="192.9" font-size="13" fill="#646A73">· 约 5.6 小时</text>
+<text x="127.7" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">694 MB/s</text>
+<rect x="141.7" y="216.4" width="1018.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="141.7" y="216.4" width="606.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="755.9" y="234.9" font-size="13" fill="#646A73">4小时</text>
+<text x="797.2" y="234.9" font-size="13" fill="#646A73">· 等于 RTO</text>
+<text x="127.7" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">2778 MB/s</text>
+<rect x="141.7" y="258.4" width="1018.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="141.7" y="258.4" width="151.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="301.2" y="276.9" font-size="13" fill="#646A73">1小时</text>
+<text x="342.6" y="276.9" font-size="13" fill="#646A73">· 1 小时 RTO</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
+</svg>

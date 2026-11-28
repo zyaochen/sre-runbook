@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">重试放大：不限是 64 倍，加客户端预算约 1.1 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">前端、后端、JavaScript 三层各自重试相乘会指数放大；加入客户端预算后增长显著缓解</text>
+<text x="237.5" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">三层各 4 次尝试（不限）</text>
+<rect x="251.5" y="174.4" width="908.5" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="251.5" y="174.4" width="847.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1107.3" y="192.9" font-size="13" fill="#D83931" font-weight="bold">64倍</text>
+<text x="237.5" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">每请求最多 3 次尝试</text>
+<rect x="251.5" y="216.4" width="908.5" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="251.5" y="216.4" width="39.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="299.2" y="234.9" font-size="13" fill="#646A73">3倍</text>
+<text x="237.5" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">再加每客户端 10% 重试比例</text>
+<rect x="251.5" y="258.4" width="908.5" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="251.5" y="258.4" width="14.6" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="274" y="276.9" font-size="13" fill="#2EA121" font-weight="bold">1.1倍</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.21–22</text>
+</svg>

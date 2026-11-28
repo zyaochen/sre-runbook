@@ -1,0 +1,24 @@
+{
+  "type": "bars",
+  "title": "依赖变慢时在途请求按延迟线性涨",
+  "subtitle": "每秒 1,000 个请求要调依赖；依赖延迟从 10 ms 变成 100 ms 或 1,000 ms 时，在途请求相应增长",
+  "source": "来源：本文算例（示意）；AWS Builders' Library",
+  "rows": [
+    {
+      "label": "10 ms",
+      "value": 10,
+      "note": "基准"
+    },
+    {
+      "label": "100 ms",
+      "value": 100,
+      "note": "10 倍"
+    },
+    {
+      "label": "1,000 ms",
+      "value": 1000,
+      "note": "100 倍"
+    }
+  ],
+  "unit": "个请求"
+}

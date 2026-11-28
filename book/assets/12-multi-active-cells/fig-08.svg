@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">复制延迟 1 秒时，热点键的冲突概率接近 10%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">两个区域、复制延迟 1 秒；按每区域写入率估算单次冲突概率 P = 1 − e^(−λL)</text>
+<text x="164" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">0.001/s（冷键）</text>
+<rect x="178" y="174.4" width="982" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="178" y="174.4" width="9.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="195.7" y="192.9" font-size="13" fill="#646A73">0.1</text>
+<text x="164" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">0.01/s（温键）</text>
+<rect x="178" y="216.4" width="982" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="178" y="216.4" width="97.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="283.3" y="234.9" font-size="13" fill="#646A73">1</text>
+<text x="164" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">0.1/s（热键）</text>
+<rect x="178" y="258.4" width="982" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="178" y="258.4" width="927" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1113" y="276.9" font-size="13" fill="#D83931" font-weight="bold">9.52</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
+</svg>

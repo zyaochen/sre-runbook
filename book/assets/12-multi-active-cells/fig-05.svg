@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">路由层是所有 cell 唯一共享的部分</text>
+<rect x="40" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">客户端</text>
+<rect x="334" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">全局入口</text>
+<text x="354" y="233.9" font-size="14" fill="#646A73">健康探测</text>
+<rect x="628" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">映射服务</text>
+<text x="648" y="233.9" font-size="14" fill="#646A73">租户 → cell</text>
+<rect x="922" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="942" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">cell</text>
+<text x="942" y="233.9" font-size="14" fill="#646A73">处理请求</text>
+<polyline points="284,212 318,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,206 328,212 318,218" fill="#8F959E"/>
+<polyline points="578,212 612,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,206 622,212 612,218" fill="#8F959E"/>
+<polyline points="872,212 906,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,206 916,212 906,218" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Azure Architecture Center</text>
+</svg>

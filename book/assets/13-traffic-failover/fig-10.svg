@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 445" width="1200" height="445">
+<rect x="0" y="0" width="1200" height="445" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">切流账按路径列：目标、实测、依赖的控制面</text>
+<rect x="40" y="100" width="548" height="281" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="140.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">DNS 健康检查自动转移</text>
+<line x1="60" y1="165" x2="568" y2="165" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="199" font-size="14" fill="#646A73">触发</text>
+<text x="568" y="199" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">自动</text>
+<line x1="60" y1="213" x2="568" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="237" font-size="14" fill="#646A73">依赖</text>
+<text x="568" y="237" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">健康检查（数据面）</text>
+<line x1="60" y1="251" x2="568" y2="251" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="275" font-size="14" fill="#646A73">目标生效时间</text>
+<text x="568" y="275" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">守 TTL 客户端 150 秒</text>
+<line x1="60" y1="289" x2="568" y2="289" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="313" font-size="14" fill="#646A73">上次实测</text>
+<text x="568" y="313" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">50% 流量 120 秒、95% 流量 9 分钟</text>
+<line x1="60" y1="327" x2="568" y2="327" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="351" font-size="14" fill="#646A73">目的地余量</text>
+<text x="568" y="351" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">疏散后 90%</text>
+<rect x="612" y="100" width="548" height="281" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="99" width="524" height="3" rx="1.5" fill="#BBBFC4" data-role="colorline"/>
+<text x="632" y="140.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">L7 权重排流</text>
+<line x1="632" y1="165" x2="1140" y2="165" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="199" font-size="14" fill="#646A73">触发</text>
+<text x="1140" y="199" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">人工</text>
+<line x1="632" y1="213" x2="1140" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="237" font-size="14" fill="#646A73">依赖</text>
+<text x="1140" y="237" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">网关配置下发（控制面）</text>
+<line x1="632" y1="251" x2="1140" y2="251" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="275" font-size="14" fill="#646A73">目标生效时间</text>
+<text x="1140" y="275" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">5 分钟内移走尽可能多流量</text>
+<line x1="632" y1="289" x2="1140" y2="289" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="313" font-size="14" fill="#646A73">上次实测</text>
+<text x="1140" y="313" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">新请求 20 秒、长连接 4 分钟</text>
+<line x1="632" y1="327" x2="1140" y2="327" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="351" font-size="14" fill="#646A73">目的地余量</text>
+<text x="1140" y="351" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">疏散后 90%</text>
+<text x="40" y="421" font-size="12" fill="#646A73" data-role="source">来源：本文整理（示意）</text>
+</svg>

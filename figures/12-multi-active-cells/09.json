@@ -1,0 +1,31 @@
+{
+  "type": "flow",
+  "title": "从主备到 cell：四步，每步都能单独验收",
+  "steps": [
+    {
+      "title": "可用区内闭环",
+      "lines": [
+        "无状态服务隔离"
+      ]
+    },
+    {
+      "title": "工具按 cell",
+      "lines": [
+        "发布、扩缩容分波"
+      ]
+    },
+    {
+      "title": "数据按键切分",
+      "lines": [
+        "分片到各 cell"
+      ]
+    },
+    {
+      "title": "跨区域多活",
+      "lines": [
+        "全球部署、多处写"
+      ]
+    }
+  ],
+  "source": "来源：本文整理；Slack Engineering"
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">混沌实验四步：没找到差异，信心才增加</text>
+<rect x="40" y="103.2" width="336" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">定义稳定状态</text>
+<text x="60" y="173.1" font-size="14" fill="#646A73">SPS 等输出指标</text>
+<rect x="432" y="103.2" width="336" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">假设对照组和实验组都保持</text>
+<text x="452" y="173.1" font-size="14" fill="#646A73">两组无差异</text>
+<rect x="824" y="103.2" width="336" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="844" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">引入真实世界的变量</text>
+<text x="844" y="173.1" font-size="14" fill="#646A73">区域故障、服务失败</text>
+<rect x="40" y="255.2" width="336" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">比较两组</text>
+<text x="60" y="325.1" font-size="14" fill="#646A73">找差异</text>
+<rect x="432" y="255.2" width="336" height="96" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="452" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">有差异：弱点找到</text>
+<text x="452" y="325.1" font-size="14" fill="#646A73">进行动项</text>
+<rect x="824" y="255.2" width="336" height="96" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="844" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">无差异：信心增加</text>
+<text x="844" y="325.1" font-size="14" fill="#646A73">继续验证</text>
+<polyline points="382,151.2 416,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,145.2 426,151.2 416,157.2" fill="#8F959E"/>
+<polyline points="774,151.2 808,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,145.2 818,151.2 808,157.2" fill="#8F959E"/>
+<polyline points="992,203.2 992,227.2 208,227.2 208,241.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="202,241.2 208,251.2 214,241.2" fill="#8F959E"/>
+<polyline points="382,303.2 416,303.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,297.2 426,303.2 416,309.2" fill="#8F959E"/>
+<polyline points="774,303.2 808,303.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,297.2 818,303.2 808,309.2" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Principles of Chaos Engineering；Basiri et al. (2016)</text>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "type": "bars",
+  "title": "DynamoDB 2025：DNS 修好后，客户端缓存又拖了 15 分钟",
+  "subtitle": "时间线：自 23:48 起，单位分钟",
+  "unit": " 分钟",
+  "rows": [
+    {
+      "label": "DNS 恢复",
+      "value": 157
+    },
+    {
+      "label": "全局表副本追平",
+      "value": 164
+    },
+    {
+      "label": "客户端缓存全部过期",
+      "value": 172
+    }
+  ],
+  "source": "来源：AWS (2025)；本文复算"
+}

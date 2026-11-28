@@ -1,0 +1,39 @@
+{
+  "type": "compare",
+  "title": "shuffle sharding 让一个坏客户只拖累 3.6% 的客户",
+  "subtitle": "8 个 worker、每个客户 2 个；一个毒请求的影响范围对比",
+  "cards": [
+    {
+      "title": "普通分片",
+      "id": "①",
+      "rows": [
+        [
+          "影响客户比例",
+          "25%"
+        ],
+        [
+          "方式",
+          "4 片、每片 2 个 worker"
+        ]
+      ],
+      "verdict": "一次伤四分之一"
+    },
+    {
+      "title": "shuffle sharding",
+      "id": "②",
+      "primary": true,
+      "rows": [
+        [
+          "影响客户比例",
+          "3.6%"
+        ],
+        [
+          "方式",
+          "28 种组合、随机分配"
+        ]
+      ],
+      "verdict": "一次伤 3.6%"
+    }
+  ],
+  "source": "来源：AWS Builders' Library；本文算例"
+}

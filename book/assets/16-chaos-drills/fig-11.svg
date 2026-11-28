@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">演练账按被验证的目标列：实测值、发现、复测日期</text>
+<rect x="40" y="117.6" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="118.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="149.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="161.6" x2="1160" y2="161.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="203.6" x2="1159" y2="203.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">被验证的账目</text>
+<text x="201.8" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">目标值</text>
+<text x="446.4" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">方法与环境</text>
+<text x="684.1" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">实测值</text>
+<text x="837" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">发现与行动项</text>
+<text x="1035.8" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">复测</text>
+<text x="58" y="187.5" font-size="14" fill="#1F2329">订单库切主</text>
+<text x="201.8" y="187.5" font-size="14" fill="#1F2329">丢写 0，切换 ≤ 60 秒</text>
+<text x="446.4" y="187.5" font-size="14" fill="#1F2329">生产，单分片，非高峰</text>
+<text x="684.1" y="187.5" font-size="14" fill="#1F2329">95 秒，丢写 0</text>
+<text x="837" y="187.5" font-size="14" fill="#1F2329">选主超时偏长</text>
+<text x="1035.8" y="187.5" font-size="14" fill="#1F2329">修复后 58 秒</text>
+<text x="58" y="229.5" font-size="14" fill="#1F2329">区域 A 撤离</text>
+<text x="201.8" y="229.5" font-size="14" fill="#1F2329">30 分钟内全部到区域 B</text>
+<text x="446.4" y="229.5" font-size="14" fill="#1F2329">生产，月级演练</text>
+<text x="684.1" y="229.5" font-size="14" fill="#1F2329">22 分钟</text>
+<text x="837" y="229.5" font-size="14" fill="#1F2329">DNS 路径 TTL 偏长</text>
+<text x="1035.8" y="229.5" font-size="14" fill="#1F2329">待修复</text>
+<text x="58" y="271.5" font-size="14" fill="#1F2329">推荐服务降级</text>
+<text x="201.8" y="271.5" font-size="14" fill="#1F2329">返回静态列表，成功率不变</text>
+<text x="446.4" y="271.5" font-size="14" fill="#1F2329">生产，1% 用户，30 分钟</text>
+<text x="684.1" y="271.5" font-size="14" fill="#1F2329">两组无差异</text>
+<text x="837" y="271.5" font-size="14" fill="#1F2329">无</text>
+<text x="1035.8" y="271.5" font-size="14" fill="#1F2329">不需要</text>
+<text x="58" y="313.5" font-size="14" fill="#1F2329">缓存雪崩响应</text>
+<text x="201.8" y="313.5" font-size="14" fill="#1F2329">15 分钟内找止损</text>
+<text x="446.4" y="313.5" font-size="14" fill="#1F2329">Wheel of Misfortune</text>
+<text x="684.1" y="313.5" font-size="14" fill="#1F2329">25 分钟</text>
+<text x="837" y="313.5" font-size="14" fill="#1F2329">手册缺一节</text>
+<text x="1035.8" y="313.5" font-size="14" fill="#1F2329">下次复测</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理（示意）</text>
+</svg>

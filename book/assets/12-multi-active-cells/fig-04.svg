@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 457" width="1200" height="457">
+<rect x="0" y="0" width="1200" height="457" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">cell 是一套完整的栈，一次故障只伤一个 cell</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">10 个 cell 时，一个故障影响 10% 的用户</text>
+<text x="390" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">入口</text>
+<text x="810" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">cell</text>
+<polyline points="504,275.5 597,275.5 597,190.5 686,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,184.5 696,190.5 686,196.5" fill="#8F959E"/>
+<polyline points="504,275.5 686,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,269.5 696,275.5 686,281.5" fill="#8F959E"/>
+<polyline points="504,275.5 597,275.5 597,360.5 686,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,354.5 696,360.5 686,366.5" fill="#8F959E"/>
+<rect x="280" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="390" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">路由层</text>
+<text x="390" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">映射、负载均衡</text>
+<rect x="700" y="158" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="810" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">cell-1</text>
+<text x="810" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">前端、服务、数据</text>
+<rect x="700" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="810" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">cell-2</text>
+<text x="810" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">前端、服务、数据</text>
+<rect x="700" y="328" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="810" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">cell-N</text>
+<text x="810" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">前端、服务、数据</text>
+<text x="40" y="433" font-size="12" fill="#646A73" data-role="source">来源：AWS Builders' Library；SRE-03</text>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "type": "bars",
+  "title": "多数派提交的延迟由第 N/2 个最快的跟随者决定",
+  "subtitle": "数值为往返延迟（RTT），单位毫秒",
+  "unit": " ms",
+  "rows": [
+    {
+      "label": "一个数据中心内三个可用区",
+      "value": 1
+    },
+    {
+      "label": "美国东西部，领导者东岸",
+      "value": 45
+    },
+    {
+      "label": "纽约到伦敦",
+      "value": 70
+    },
+    {
+      "label": "五副本：2 美东 2 美西 1 伦敦",
+      "value": 45
+    }
+  ],
+  "source": "来源：本文算例（示意）；Google SRE Book Ch.23（RTT 典型值）"
+}

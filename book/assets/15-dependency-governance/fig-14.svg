@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">依赖账：每层重试相乘，恢复路径依赖要单独标出</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每个「调用方 × 依赖」一行；关键行字段：超时和重试倍数（影响在途请求）、幂等和降级（护栏配置）、恢复路径（服务发现等被排障工具依赖时需特殊处理）</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">调用方 → 依赖</text>
+<text x="362" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">超时 / 重试</text>
+<text x="607.1" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">幂等</text>
+<text x="811.7" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">恢复路径依赖</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">下单 → 订单库</text>
+<text x="362" y="221.1" font-size="14" fill="#1F2329">360 ms / 4</text>
+<text x="607.1" y="221.1" font-size="14" fill="#1F2329">请求 ID</text>
+<text x="811.7" y="221.1" font-size="14" fill="#1F2329">否</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">商品页 → 推荐服务</text>
+<text x="362" y="263.1" font-size="14" fill="#1F2329">240 ms / 2</text>
+<text x="607.1" y="263.1" font-size="14" fill="#1F2329">只读</text>
+<text x="811.7" y="263.1" font-size="14" fill="#1F2329">否</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">全部服务 → 服务发现</text>
+<text x="362" y="305.1" font-size="14" fill="#D83931" font-weight="bold">50 ms / 3</text>
+<text x="607.1" y="305.1" font-size="14" fill="#1F2329">只读</text>
+<text x="811.7" y="305.1" font-size="14" fill="#D83931" font-weight="bold">是（监控、部署、配置依赖）</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理（示意）</text>
+</svg>

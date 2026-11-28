@@ -1,0 +1,38 @@
+{
+  "type": "flow",
+  "title": "依赖护栏按顺序起作用：超时、重试、熔断与舱壁、降级",
+  "subtitle": "调用依赖时，护栏按从左到右的顺序生效；若都失效，系统进入亚稳态",
+  "source": "来源：本文整理；Google SRE Book Ch.22、AWS Builders' Library",
+  "steps": [
+    {
+      "title": "调用依赖",
+      "metric": "发起"
+    },
+    {
+      "title": "超时",
+      "lines": ["截止时间", "传播"],
+      "metric": "保护"
+    },
+    {
+      "title": "重试",
+      "lines": ["预算", "抖动", "幂等"],
+      "metric": "偶尔"
+    },
+    {
+      "title": "熔断／舱壁",
+      "lines": ["隔离", "限制"],
+      "metric": "持续"
+    },
+    {
+      "title": "降级",
+      "lines": ["备用", "路径"],
+      "metric": "回退"
+    },
+    {
+      "title": "若失效",
+      "tone": "risk",
+      "lines": ["亚稳态", "削减负载"],
+      "metric": "恢复"
+    }
+  ]
+}

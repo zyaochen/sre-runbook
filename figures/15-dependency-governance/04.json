@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "重试放大：不限是 64 倍，加客户端预算约 1.1 倍",
+  "subtitle": "前端、后端、JavaScript 三层各自重试相乘会指数放大；加入客户端预算后增长显著缓解",
+  "source": "来源：Google SRE Book Ch.21–22",
+  "rows": [
+    {
+      "label": "三层各 4 次尝试（不限）",
+      "value": 64,
+      "tone": "risk"
+    },
+    {
+      "label": "每请求最多 3 次尝试",
+      "value": 3
+    },
+    {
+      "label": "再加每客户端 10% 重试比例",
+      "value": 1.1,
+      "tone": "good"
+    }
+  ],
+  "unit": "倍"
+}
