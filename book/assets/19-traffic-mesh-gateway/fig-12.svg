@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="25" fill="#1F2329" font-weight="bold" data-role="title">流量层的账：每条路由一行，重试倍数、超时链、熔断参数和数据面开销放在一起</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">虚构集群的四行（示意）；红色是要先处理的地方</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">路由</text>
+<text x="326.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">重试最坏倍数</text>
+<text x="473.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">超时链（应用 / 整体 / 单次）</text>
+<text x="747.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">摘除上限</text>
+<text x="861.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">mTLS</text>
+<text x="1021.3" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">每千 rps CPU</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">/checkout</text>
+<text x="326.4" y="204.3" font-size="14" fill="#1F2329">约 1.2 倍</text>
+<text x="473.4" y="204.3" font-size="14" fill="#1F2329">3 s / 2.5 s / 0.5 s</text>
+<text x="747.9" y="204.3" font-size="14" fill="#1F2329">50%</text>
+<text x="861.4" y="204.3" font-size="14" fill="#1F2329">STRICT</text>
+<text x="1021.3" y="204.3" font-size="14" fill="#1F2329">0.37</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">/search</text>
+<text x="326.4" y="246.3" font-size="14" fill="#D83931" font-weight="bold">16 倍</text>
+<text x="473.4" y="246.3" font-size="14" fill="#1F2329">10 s / 10 s / 2 s</text>
+<text x="747.9" y="246.3" font-size="14" fill="#D83931" font-weight="bold">100%</text>
+<text x="861.4" y="246.3" font-size="14" fill="#D83931" font-weight="bold">PERMISSIVE</text>
+<text x="1021.3" y="246.3" font-size="14" fill="#1F2329">0.40</text>
+<text x="58" y="288.3" font-size="14" fill="#D83931" font-weight="bold">/static（ingress-nginx）</text>
+<text x="326.4" y="288.3" font-size="14" fill="#1F2329">4 倍</text>
+<text x="473.4" y="288.3" font-size="14" fill="#1F2329">无 / 30 s / 无</text>
+<text x="747.9" y="288.3" font-size="14" fill="#1F2329">未配</text>
+<text x="861.4" y="288.3" font-size="14" fill="#1F2329">不在网格</text>
+<text x="1021.3" y="288.3" font-size="14" fill="#1F2329">—</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">/internal/report</text>
+<text x="326.4" y="330.3" font-size="14" fill="#D83931" font-weight="bold">2.2 倍</text>
+<text x="473.4" y="330.3" font-size="14" fill="#1F2329">30 s / 30 s / 10 s</text>
+<text x="747.9" y="330.3" font-size="14" fill="#1F2329">50%</text>
+<text x="861.4" y="330.3" font-size="14" fill="#1F2329">STRICT</text>
+<text x="1021.3" y="330.3" font-size="14" fill="#1F2329">0.12</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文示意</text>
+</svg>

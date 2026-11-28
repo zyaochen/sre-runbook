@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可靠性的账：目标、现状、差距、闭环，每一栏都要写明口径和粒度</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">目标和现状用同一个口径才能相减；差距用错误预算表示，才能跨服务排序</text>
+<rect x="40" y="156" width="238" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">目标</text>
+<text x="60" y="233.1" font-size="26" fill="#646A73" font-weight="bold">写明窗口</text>
+<text x="60" y="265.9" font-size="14" fill="#646A73">SLA、SLO</text>
+<text x="60" y="287.9" font-size="14" fill="#646A73">内部预警线</text>
+<rect x="334" y="156" width="238" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">现状</text>
+<text x="354" y="233.1" font-size="26" fill="#646A73" font-weight="bold">写明粒度</text>
+<text x="354" y="265.9" font-size="14" fill="#646A73">SLI 实测</text>
+<text x="354" y="287.9" font-size="14" fill="#646A73">位置、单位</text>
+<rect x="628" y="156" width="238" height="158" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="648" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">差距</text>
+<text x="648" y="233.1" font-size="26" fill="#D83931" font-weight="bold">可排序</text>
+<text x="648" y="265.9" font-size="14" fill="#646A73">预算消耗</text>
+<text x="648" y="287.9" font-size="14" fill="#646A73">窗口最差值</text>
+<rect x="922" y="156" width="238" height="158" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="942" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">闭环</text>
+<text x="942" y="233.1" font-size="26" fill="#2EA121" font-weight="bold">事前</text>
+<text x="942" y="265.9" font-size="14" fill="#646A73">预算策略</text>
+<text x="942" y="287.9" font-size="14" fill="#646A73">定期评审</text>
+<polyline points="284,235 318,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,229 328,235 318,241" fill="#8F959E"/>
+<polyline points="578,235 612,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,229 622,235 612,241" fill="#8F959E"/>
+<polyline points="872,235 906,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,229 916,235 906,241" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理</text>
+</svg>

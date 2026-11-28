@@ -1,0 +1,45 @@
+{
+  "type": "flow",
+  "title": "全局的控制面和数据绕过区域隔离：二进制逐区发布，数据几秒到全球",
+  "subtitle": "Google Cloud 2025-06-12 Service Control 事故",
+  "steps": [
+    {
+      "title": "二进制逐区发布",
+      "lines": [
+        "新代码路径",
+        "发布时从没执行"
+      ],
+      "tone": "good"
+    },
+    {
+      "title": "策略数据写入",
+      "lines": [
+        "Spanner 表",
+        "含意外的空白字段"
+      ]
+    },
+    {
+      "title": "全局复制",
+      "lines": [
+        "几秒钟到全球"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "各区域同时崩溃",
+      "lines": [
+        "空指针",
+        "没有错误处理"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "恢复时惊群",
+      "lines": [
+        "没有随机指数退避",
+        "us-central1 约 2 小时 40 分钟"
+      ]
+    }
+  ],
+  "source": "来源：Google Cloud Service Health 事故报告 2025-06-12"
+}

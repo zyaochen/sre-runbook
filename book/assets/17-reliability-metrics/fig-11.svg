@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">错误预算策略：三条触发规则把差距变成动作</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Workbook 示例策略；以四周 300 万请求、SLO 99.9%（预算 3,000 个错误）为例</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">条件</text>
+<text x="502.6" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">门槛</text>
+<text x="783.2" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">动作</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">前一个四周窗口超出预算</text>
+<text x="502.6" y="221.1" font-size="14" fill="#1F2329">3,000 个错误</text>
+<text x="783.2" y="221.1" font-size="14" fill="#D83931" font-weight="bold">除 P0 和安全修复外停止发布</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">单次事故消耗四周预算的 20% 以上</text>
+<text x="502.6" y="263.1" font-size="14" fill="#1F2329">600 个错误</text>
+<text x="783.2" y="263.1" font-size="14" fill="#1F2329">必须写复盘</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">同类故障一个季度消耗 20% 以上</text>
+<text x="502.6" y="305.1" font-size="14" fill="#1F2329">—</text>
+<text x="783.2" y="305.1" font-size="14" fill="#1F2329">季度计划里列 P0 项目</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：SRE Workbook, Error Budget Policy；本文复算</text>
+</svg>

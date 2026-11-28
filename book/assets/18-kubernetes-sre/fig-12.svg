@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">控制器放大错误的几种方式：参数错了，循环会忠实地执行到底</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每一行都是第 3–10 章里的一个默认行为遇上错误参数（推论）</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">错误的参数或路径</text>
+<text x="409" y="155" font-size="14" fill="#1F2329" font-weight="bold">控制器怎样执行</text>
+<text x="827" y="155" font-size="14" fill="#1F2329" font-weight="bold">结果</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">存活探针查下游</text>
+<text x="409" y="197.9" font-size="14" fill="#1F2329">kubelet 重启所有副本</text>
+<text x="827" y="197.9" font-size="14" fill="#D83931" font-weight="bold">重试风暴，再叠加退避</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">request 偏低</text>
+<text x="409" y="239.9" font-size="14" fill="#1F2329">kubelet 按 request 排驱逐顺序</text>
+<text x="827" y="239.9" font-size="14" fill="#D83931" font-weight="bold">节点一紧张最先被驱逐</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">PDB 允许中断为 0</text>
+<text x="409" y="281.9" font-size="14" fill="#1F2329">Eviction API 拒绝驱逐</text>
+<text x="827" y="281.9" font-size="14" fill="#D83931" font-weight="bold">节点升级卡住</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">等待型服务用 CPU 扩缩</text>
+<text x="409" y="323.9" font-size="14" fill="#1F2329">HPA 按比例缩容</text>
+<text x="827" y="323.9" font-size="14" fill="#D83931" font-weight="bold">下游一慢，副本反而变少</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">偶数个 etcd 成员</text>
+<text x="409" y="365.9" font-size="14" fill="#1F2329">多数派按成员数算</text>
+<text x="827" y="365.9" font-size="14" fill="#D46B08" font-weight="bold">容错不变，写入更慢</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">不经过控制器的更新通道</text>
+<text x="409" y="407.9" font-size="14" fill="#1F2329">逐级发布管不到</text>
+<text x="827" y="407.9" font-size="14" fill="#D83931" font-weight="bold">多个区域同时坏</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：本文整理</text>
+</svg>

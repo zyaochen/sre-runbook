@@ -1,0 +1,34 @@
+{
+  "type": "table",
+  "title": "便宜的容量用可靠性换价格：Spot 的通知从 30 秒到两分钟，排空要在通知里完成",
+  "subtitle": "示意：一个服务摘流量加处理在途请求要 45 秒",
+  "columns": [
+    "云",
+    "收回前的通知",
+    "45 秒的排空（示意）"
+  ],
+  "rows": [
+    [
+      "AWS",
+      "两分钟的中断通知",
+      {
+        "text": "来得及",
+        "tone": "good"
+      }
+    ],
+    [
+      "Azure",
+      "30 秒",
+      {
+        "text": "来不及",
+        "tone": "risk"
+      }
+    ],
+    [
+      "Google Cloud",
+      "元数据 preempted 改为 TRUE",
+      "按实际间隔算"
+    ]
+  ],
+  "source": "来源：AWS、Azure、Google Cloud Spot 文档；本文推算"
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一切即代码：期望状态进版本库，计划是差距，控制循环负责收敛</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">IaC、GitOps、策略即代码共享同一个结构（推论）</text>
+<rect x="40" y="156" width="238" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">期望状态</text>
+<text x="60" y="233.1" font-size="26" fill="#646A73" font-weight="bold">目标</text>
+<text x="60" y="265.9" font-size="14" fill="#646A73">声明式文件</text>
+<text x="60" y="287.9" font-size="14" fill="#646A73">进版本库、评审</text>
+<rect x="334" y="156" width="238" height="158" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="354" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">计划 / diff</text>
+<text x="354" y="233.1" font-size="26" fill="#D83931" font-weight="bold">差距</text>
+<text x="354" y="265.9" font-size="14" fill="#646A73">刷新后和实际比对</text>
+<text x="354" y="287.9" font-size="14" fill="#646A73">删除数单独看</text>
+<rect x="628" y="156" width="238" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">执行者</text>
+<text x="648" y="233.1" font-size="26" fill="#646A73" font-weight="bold">闭环</text>
+<text x="648" y="265.9" font-size="14" fill="#646A73">apply、GitOps 代理</text>
+<text x="648" y="287.9" font-size="14" fill="#646A73">准入控制器</text>
+<rect x="922" y="156" width="238" height="158" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="942" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">实际状态</text>
+<text x="942" y="233.1" font-size="26" fill="#2EA121" font-weight="bold">现状</text>
+<text x="942" y="265.9" font-size="14" fill="#646A73">云资源、集群对象</text>
+<polyline points="284,235 318,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,229 328,235 318,241" fill="#8F959E"/>
+<polyline points="578,235 612,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,229 622,235 612,241" fill="#8F959E"/>
+<polyline points="872,235 906,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,229 916,235 906,241" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.8；Terraform、OpenGitOps 文档</text>
+</svg>

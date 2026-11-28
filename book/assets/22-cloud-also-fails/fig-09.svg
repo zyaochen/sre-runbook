@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多云挡住的和挡不住的：云厂商的故障挡得住，所有环境共用的组件挡不住</text>
+<rect x="40" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">挡得住</text>
+<line x1="60" y1="197.4" x2="377.3" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="224.4" r="3" fill="#646A73"/>
+<text x="84" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">一家云厂商的区域级、全局故障</text>
+<circle cx="64" cy="252.4" r="3" fill="#646A73"/>
+<text x="84" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">单一厂商锁定</text>
+<circle cx="64" cy="280.4" r="3" fill="#646A73"/>
+<text x="84" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">数据主权要求</text>
+<rect x="421.3" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="441.3" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">挡不住</text>
+<line x1="441.3" y1="197.4" x2="758.7" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="445.3" cy="224.4" r="3" fill="#646A73"/>
+<text x="465.3" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">所有环境共用的代理、镜像、配置</text>
+<circle cx="445.3" cy="252.4" r="3" fill="#646A73"/>
+<text x="465.3" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">CrowdStrike 2024：850 万台设备</text>
+<circle cx="445.3" cy="280.4" r="3" fill="#646A73"/>
+<text x="465.3" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">自己的发布错误</text>
+<rect x="802.7" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="822.7" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">代价</text>
+<line x1="822.7" y1="197.4" x2="1140" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="826.7" cy="224.4" r="3" fill="#646A73"/>
+<text x="846.7" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">只能用两边都有的能力</text>
+<circle cx="826.7" cy="252.4" r="3" fill="#646A73"/>
+<text x="846.7" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">跨厂商复制和出网流量</text>
+<circle cx="826.7" cy="280.4" r="3" fill="#646A73"/>
+<text x="846.7" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">切换和演练要两套</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google Cloud 多云架构文档；Microsoft 2024-07-20；本文推论</text>
+</svg>

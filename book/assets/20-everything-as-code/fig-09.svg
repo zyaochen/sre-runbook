@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">黄金路径：把前七章的要求嵌进模板，例外路径要单独记账</text>
+<rect x="40" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">黄金路径</text>
+<line x1="60" y1="186.2" x2="568" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="213.2" r="3" fill="#646A73"/>
+<text x="84" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">state 远程、加锁、按故障域拆分</text>
+<circle cx="64" cy="241.2" r="3" fill="#646A73"/>
+<text x="84" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">prune 只用于无状态资源</text>
+<circle cx="64" cy="269.2" r="3" fill="#646A73"/>
+<text x="84" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">webhook 已排除系统组件</text>
+<circle cx="64" cy="297.2" r="3" fill="#646A73"/>
+<text x="84" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">探针、PDB、request 有默认值</text>
+<rect x="612" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">例外路径</text>
+<line x1="632" y1="186.2" x2="1140" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="213.2" r="3" fill="#646A73"/>
+<text x="656" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">模板里的保护用不上</text>
+<circle cx="636" cy="241.2" r="3" fill="#646A73"/>
+<text x="656" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">单独记账：批准人、到期日</text>
+<circle cx="636" cy="269.2" r="3" fill="#646A73"/>
+<text x="656" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">定期收回到标准路径</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：CNCF TAG App Delivery Platforms White Paper；本文整理</text>
+</svg>

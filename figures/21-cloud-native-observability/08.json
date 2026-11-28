@@ -1,0 +1,29 @@
+{
+  "type": "bars",
+  "title": "指标的存储是三个数相乘：抓取间隔从 1 分钟缩到 15 秒，磁盘翻 4 倍",
+  "subtitle": "100 万条序列、保留 15 天、每样本 1 到 2 字节，单副本本地磁盘（本文推算）",
+  "unit": "GB",
+  "rows": [
+    {
+      "label": "1 分钟抓取，每样本 1 字节",
+      "value": 21.6,
+      "tone": "good"
+    },
+    {
+      "label": "1 分钟抓取，每样本 2 字节",
+      "value": 43.2,
+      "tone": "good"
+    },
+    {
+      "label": "15 秒抓取，每样本 1 字节",
+      "value": 86.4,
+      "tone": "risk"
+    },
+    {
+      "label": "15 秒抓取，每样本 2 字节",
+      "value": 172.8,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Prometheus 文档 Storage、Configuration；本文推算"
+}

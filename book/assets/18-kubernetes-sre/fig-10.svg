@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="25" fill="#1F2329" font-weight="bold" data-role="title">Datadog 2023-03-08：06:00 更新，06:31 客户可见，次日 08:58 全部恢复</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一个遗留的自动安全更新通道绕过了逐级发布，五个区域同时受影响；从 06:03 到恢复共 26 小时 55 分（本文复算）</text>
+<line x1="40" y1="262" x2="1160" y2="262" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="133.3" y1="254" x2="133.3" y2="234" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="40" y="128" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="133.3" cy="262" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="56" y="156.6" font-size="13" fill="#D83931" font-weight="bold">03-08 06:00</text>
+<text x="56" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">systemd 安全更新自动生效</text>
+<line x1="320" y1="270" x2="320" y2="290" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="170" y="290" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="320" cy="262" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="186" y="318.6" font-size="13" fill="#D83931" font-weight="bold">06:03</text>
+<text x="186" y="346.1" font-size="16" fill="#1F2329" font-weight="bold">US1、EU1、US3、US4、</text>
+<text x="186" y="371.1" font-size="16" fill="#1F2329" font-weight="bold">US5 故障开始</text>
+<line x1="506.7" y1="254" x2="506.7" y2="234" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="356.7" y="128" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="506.7" cy="262" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="372.7" y="156.6" font-size="13" fill="#D83931" font-weight="bold">06:31</text>
+<text x="372.7" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">离线节点多到客户可见</text>
+<line x1="693.3" y1="270" x2="693.3" y2="290" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="543.3" y="290" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="693.3" cy="262" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="559.3" y="318.6" font-size="13" fill="#D83931" font-weight="bold">06:00–07:00</text>
+<text x="559.3" y="346.1" font-size="16" fill="#1F2329" font-weight="bold">数万个节点受影响</text>
+<line x1="880" y1="254" x2="880" y2="234" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="730" y="128" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="milestone"/>
+<circle cx="880" cy="262" r="7" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="746" y="156.6" font-size="13" fill="#D46B08" font-weight="bold">恢复中</text>
+<text x="746" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">内部控制面先于数百个集群</text>
+<text x="746" y="209.1" font-size="16" fill="#1F2329" font-weight="bold">恢复</text>
+<line x1="1066.7" y1="270" x2="1066.7" y2="290" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="860" y="290" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="1066.7" cy="262" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="876" y="318.6" font-size="13" fill="#2EA121" font-weight="bold">03-09 08:58</text>
+<text x="876" y="346.1" font-size="16" fill="#1F2329" font-weight="bold">所有区域所有服务恢复</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：Datadog, 2023-03-08 multi-region infrastructure connectivity issue</text>
+</svg>

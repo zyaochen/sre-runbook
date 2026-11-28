@@ -1,0 +1,28 @@
+{
+  "type": "bars",
+  "title": "MTTR 降 10% 要分辨 14.6 分钟，一千起事故的区间半宽还有 23.2 分钟",
+  "subtitle": "A 的均值 146 分钟、标准差 316 分钟；两组各 N 起事故，均值之差的 90% 区间半宽（正态近似，本文推算）",
+  "unit": "分钟",
+  "rows": [
+    {
+      "label": "N = 100",
+      "value": 73.5,
+      "tone": "risk"
+    },
+    {
+      "label": "N = 173（一年）",
+      "value": 55.9,
+      "tone": "risk"
+    },
+    {
+      "label": "N = 1,000",
+      "value": 23.2,
+      "tone": "risk"
+    }
+  ],
+  "ref": {
+    "value": 14.6,
+    "label": "要分辨的 10%"
+  },
+  "source": "来源：Incident Metrics in SRE (2021) 数据集 A；本文推算"
+}

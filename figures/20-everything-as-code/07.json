@@ -1,0 +1,31 @@
+{
+  "type": "flow",
+  "title": "策略先审计后拒绝：先数清现有违规，再挡住新的",
+  "subtitle": "Gatekeeper 审计默认每 60 秒一次，每个约束默认只报告 20 条违规；有 500 条时报告只显示 4%（示意）",
+  "steps": [
+    {
+      "title": "审计 / warn",
+      "lines": [
+        "不拦请求",
+        "数清违规总数"
+      ],
+      "metric": "总数 500，报告 20"
+    },
+    {
+      "title": "清理",
+      "lines": [
+        "修掉现有违规",
+        "记录豁免"
+      ],
+      "tone": "contrast"
+    },
+    {
+      "title": "deny",
+      "lines": [
+        "准入时拒绝新的违规"
+      ],
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Gatekeeper 文档 Audit；本文建议"
+}

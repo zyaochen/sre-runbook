@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">省钱的四个旋钮：采样、聚合、保留分层、降低精度，各自丢掉的东西不同</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">告警和 SLO 用的数据不采样、不降精度（建议）</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">旋钮</text>
+<text x="266.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">省什么</text>
+<text x="643.2" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">丢什么</text>
+<text x="952.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">适用的信号</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">采样</text>
+<text x="266.6" y="204.3" font-size="14" fill="#1F2329">链路的存储和传输、应用侧开销</text>
+<text x="643.2" y="204.3" font-size="14" fill="#D83931" font-weight="bold">低频事件的个例</text>
+<text x="952.6" y="204.3" font-size="14" fill="#1F2329">链路、剖析</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">聚合</text>
+<text x="266.6" y="246.3" font-size="14" fill="#1F2329">序列数和查询成本</text>
+<text x="643.2" y="246.3" font-size="14" fill="#D83931" font-weight="bold">被聚合掉的维度</text>
+<text x="952.6" y="246.3" font-size="14" fill="#1F2329">指标</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">保留分层</text>
+<text x="266.6" y="288.3" font-size="14" fill="#1F2329">长期存储</text>
+<text x="643.2" y="288.3" font-size="14" fill="#D83931" font-weight="bold">旧数据的精度或可查性</text>
+<text x="952.6" y="288.3" font-size="14" fill="#1F2329">全部</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">降低精度</text>
+<text x="266.6" y="330.3" font-size="14" fill="#1F2329">样本数</text>
+<text x="643.2" y="330.3" font-size="14" fill="#D83931" font-weight="bold">短于间隔的尖峰</text>
+<text x="952.6" y="330.3" font-size="14" fill="#1F2329">指标</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：OpenTelemetry 文档 Sampling；本文整理</text>
+</svg>

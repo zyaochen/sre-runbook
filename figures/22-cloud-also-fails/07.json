@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "多区域的价钱：单区域三可用区 1.5 倍容量，加一个热备区域到 3.0 倍",
+  "subtitle": "相对峰值负载的预留容量；未算存储、流量、许可和人力（本文推算，示意）",
+  "unit": "倍",
+  "rows": [
+    {
+      "label": "单区域三可用区，任意两个扛全部",
+      "value": 1.5,
+      "tone": "contrast"
+    },
+    {
+      "label": "再加一个同样配置的热备区域",
+      "value": 3.0,
+      "tone": "risk"
+    }
+  ],
+  "ref": {
+    "value": 1,
+    "label": "峰值负载"
+  },
+  "source": "来源：AWS multi-Region fundamentals；AWS Static stability；本文推算"
+}

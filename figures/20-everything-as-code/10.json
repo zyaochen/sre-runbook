@@ -1,0 +1,19 @@
+{
+  "type": "bars",
+  "title": "DORA 2024：用平台的团队吞吐量低约 8%，变更稳定性低 14%",
+  "subtitle": "和不用平台的团队相比的下降幅度；调查数据，是相关关系",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "吞吐量下降",
+      "value": 8,
+      "tone": "risk"
+    },
+    {
+      "label": "变更稳定性下降",
+      "value": 14,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：DORA, 2024 Accelerate State of DevOps Report"
+}

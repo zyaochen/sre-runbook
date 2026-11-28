@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="25" fill="#1F2329" font-weight="bold" data-role="title">SLA 赔的是账单：7 小时的区域故障赔 10%，却用掉 99.9% 服务近十个月的预算</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按 30 天的月份、全月只此一次故障；赔付借用 EC2 区域级 SLA 的档位（本文推算，示意）</text>
+<text x="211.7" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">4 小时 17 分钟，赔 10%</text>
+<rect x="225.7" y="174.4" width="934.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.7" y="174.4" width="198.6" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="432.3" y="192.9" font-size="13" fill="#D83931" font-weight="bold">5.9个月的预算</text>
+<text x="211.7" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">6 小时 52 分钟，赔 10%</text>
+<rect x="225.7" y="216.4" width="934.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.7" y="216.4" width="319.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="553.5" y="234.9" font-size="13" fill="#D83931" font-weight="bold">9.5个月的预算</text>
+<text x="211.7" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">17 小时 8 分钟，赔 30%</text>
+<rect x="225.7" y="258.4" width="934.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.7" y="258.4" width="801.3" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1035" y="276.9" font-size="13" fill="#D83931" font-weight="bold">23.8个月的预算</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Compute SLA；本文推算</text>
+</svg>

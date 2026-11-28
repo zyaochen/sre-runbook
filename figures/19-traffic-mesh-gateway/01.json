@@ -1,0 +1,73 @@
+{
+  "type": "graph",
+  "title": "护栏从库搬进代理：入口网关、服务间代理、控制面",
+  "subtitle": "应用只写业务逻辑；路由、重试、熔断、mTLS 由代理执行，代理的配置来自控制面",
+  "stages": [
+    {
+      "nodes": [
+        {
+          "id": "client",
+          "title": "客户端",
+          "sub": "外部请求"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "gw",
+          "title": "入口网关",
+          "sub": "Gateway API：路由、权重、TLS"
+        },
+        {
+          "id": "cp",
+          "title": "控制面",
+          "sub": "xDS 推送配置"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "mesh",
+          "title": "服务间代理",
+          "sub": "重试、超时、熔断、mTLS"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "app",
+          "title": "应用",
+          "sub": "只写业务逻辑"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "gw"
+    },
+    {
+      "from": "gw",
+      "to": "mesh"
+    },
+    {
+      "from": "mesh",
+      "to": "app"
+    },
+    {
+      "from": "cp",
+      "to": "gw",
+      "label": "配置"
+    },
+    {
+      "from": "cp",
+      "to": "mesh",
+      "label": "配置"
+    }
+  ],
+  "source": "来源：本文整理；Envoy、Istio、Gateway API 文档"
+}

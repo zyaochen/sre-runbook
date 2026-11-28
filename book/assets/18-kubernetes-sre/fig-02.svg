@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">从人到控制器：同一件运维动作，触发方式和失败方式都变了</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">控制器按参数执行，参数错了它会忠实地执行到底（推论）</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">动作</text>
+<text x="195.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">以前由人做</text>
+<text x="383.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">现在由谁做</text>
+<text x="872.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">新的失败方式</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">发布</text>
+<text x="195.5" y="197.9" font-size="14" fill="#1F2329">分批发布、观察</text>
+<text x="383.3" y="197.9" font-size="14" fill="#1F2329">Deployment 按 maxSurge / maxUnavailable 滚动</text>
+<text x="872.5" y="197.9" font-size="14" fill="#D83931" font-weight="bold">停滞只报告，不回滚</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">重启</text>
+<text x="195.5" y="239.9" font-size="14" fill="#1F2329">登录机器重启</text>
+<text x="383.3" y="239.9" font-size="14" fill="#1F2329">kubelet 按存活探针重启</text>
+<text x="872.5" y="239.9" font-size="14" fill="#D83931" font-weight="bold">探针查下游时所有副本一起重启</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">摘流量</text>
+<text x="195.5" y="281.9" font-size="14" fill="#1F2329">从负载均衡摘掉</text>
+<text x="383.3" y="281.9" font-size="14" fill="#1F2329">EndpointSlice 控制器按就绪探针摘掉</text>
+<text x="872.5" y="281.9" font-size="14" fill="#D83931" font-weight="bold">端点更新逐跳传播，有延迟</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">维护迁移</text>
+<text x="195.5" y="323.9" font-size="14" fill="#1F2329">手动迁走服务</text>
+<text x="383.3" y="323.9" font-size="14" fill="#1F2329">drain，受 PDB 约束</text>
+<text x="872.5" y="323.9" font-size="14" fill="#D83931" font-weight="bold">预算为 0 时卡住</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">扩容</text>
+<text x="195.5" y="365.9" font-size="14" fill="#1F2329">看监控手动扩</text>
+<text x="383.3" y="365.9" font-size="14" fill="#1F2329">HPA 按算式扩缩</text>
+<text x="872.5" y="365.9" font-size="14" fill="#D83931" font-weight="bold">指标选错时反向扩缩</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：本文整理（第 1、3–8 章）</text>
+</svg>

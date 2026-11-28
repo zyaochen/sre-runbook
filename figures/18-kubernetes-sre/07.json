@@ -1,0 +1,37 @@
+{
+  "type": "table",
+  "title": "PDB 的预算：非自愿中断先扣，剩下的才留给 drain",
+  "subtitle": "10 个副本，PDB 要求至少 8 个可用（示意）",
+  "columns": [
+    "情形",
+    "已不可用",
+    "drain 还能驱逐"
+  ],
+  "rows": [
+    [
+      "全部健康",
+      "0",
+      {
+        "text": "2",
+        "tone": "good"
+      }
+    ],
+    [
+      "1 个节点故障",
+      "1",
+      {
+        "text": "1",
+        "tone": "contrast"
+      }
+    ],
+    [
+      "2 个节点故障",
+      "2",
+      {
+        "text": "0，drain 要等",
+        "tone": "risk"
+      }
+    ]
+  ],
+  "source": "来源：Kubernetes 文档 Disruptions；本文推算"
+}

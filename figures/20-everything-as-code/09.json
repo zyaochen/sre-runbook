@@ -1,0 +1,24 @@
+{
+  "type": "compare",
+  "title": "黄金路径：把前七章的要求嵌进模板，例外路径要单独记账",
+  "cards": [
+    {
+      "title": "黄金路径",
+      "points": [
+        "state 远程、加锁、按故障域拆分",
+        "prune 只用于无状态资源",
+        "webhook 已排除系统组件",
+        "探针、PDB、request 有默认值"
+      ]
+    },
+    {
+      "title": "例外路径",
+      "points": [
+        "模板里的保护用不上",
+        "单独记账：批准人、到期日",
+        "定期收回到标准路径"
+      ]
+    }
+  ],
+  "source": "来源：CNCF TAG App Delivery Platforms White Paper；本文整理"
+}

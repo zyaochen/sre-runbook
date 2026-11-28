@@ -1,0 +1,28 @@
+{
+  "type": "flow",
+  "title": "节点压力驱逐：先看用量是否超过 request，再看优先级",
+  "subtitle": "默认硬驱逐阈值：memory.available < 100Mi（Linux）、nodefs.available < 10%、imagefs.available < 15%；硬驱逐没有宽限期",
+  "steps": [
+    {
+      "title": "用量超过 request？",
+      "lines": [
+        "超过的排在前面",
+        "没设 request 的最先"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "Pod 优先级",
+      "lines": [
+        "低优先级先走"
+      ]
+    },
+    {
+      "title": "超出 request 的比例",
+      "lines": [
+        "超得越多越先走"
+      ]
+    }
+  ],
+  "source": "来源：Kubernetes 文档 Node-pressure Eviction"
+}

@@ -1,0 +1,53 @@
+{
+  "type": "bars",
+  "title": "公开的云事故以小时计：最短 3 小时，最长 17 小时，而最严格的 RTO 是 15 分钟",
+  "subtitle": "按各家报告的起止时间复算，口径是报告的影响期（本文复算）",
+  "unit": "分钟",
+  "rows": [
+    {
+      "label": "AWS S3 2017",
+      "value": 257,
+      "tone": "risk"
+    },
+    {
+      "label": "Google Cloud 网络 2019",
+      "value": 235,
+      "tone": "risk"
+    },
+    {
+      "label": "AWS Kinesis 2020",
+      "value": 1028,
+      "tone": "risk"
+    },
+    {
+      "label": "AWS 内部网络 2021",
+      "value": 412,
+      "tone": "risk"
+    },
+    {
+      "label": "Azure WAN 2023",
+      "value": 335,
+      "tone": "risk"
+    },
+    {
+      "label": "Google Cloud Service Control 2025",
+      "value": 180,
+      "tone": "risk"
+    },
+    {
+      "label": "AWS DynamoDB DNS 2025",
+      "value": 872,
+      "tone": "risk"
+    },
+    {
+      "label": "Cloudflare 2025",
+      "value": 346,
+      "tone": "risk"
+    }
+  ],
+  "ref": {
+    "value": 15,
+    "label": "Platinum RTO 15 分钟"
+  },
+  "source": "来源：AWS、Google Cloud、Azure、Cloudflare 各自的事故报告；AWS multi-Region fundamentals"
+}

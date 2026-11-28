@@ -1,0 +1,63 @@
+{
+  "type": "compare",
+  "title": "sidecar 和 ambient 的取舍：开销、故障域和升级方式",
+  "subtitle": "ambient 省下的主要是不需要 L7 的那部分开销；故障域从 Pod 变成节点",
+  "cards": [
+    {
+      "title": "sidecar",
+      "subtitle": "每个 Pod 一个代理",
+      "verdict": "故障域小，开销跟着 Pod 走",
+      "rows": [
+        [
+          "每千 rps CPU",
+          {
+            "v": "0.40 vCPU",
+            "tone": "risk"
+          }
+        ],
+        [
+          "代理挂了影响",
+          "一个 Pod"
+        ],
+        [
+          "升级代理",
+          "重启每个 Pod"
+        ],
+        [
+          "L7 功能",
+          "每个 sidecar 都有"
+        ]
+      ]
+    },
+    {
+      "title": "ambient",
+      "subtitle": "节点 ztunnel + 按需 waypoint",
+      "verdict": "开销跟着节点走，故障域变大",
+      "rows": [
+        [
+          "每千 rps CPU",
+          {
+            "v": "0.12（L4）/ 0.37（L7）",
+            "tone": "good"
+          }
+        ],
+        [
+          "代理挂了影响",
+          {
+            "v": "一个节点上的网格 Pod",
+            "tone": "risk"
+          }
+        ],
+        [
+          "升级代理",
+          "滚动升级，不重启应用"
+        ],
+        [
+          "L7 功能",
+          "只在有 waypoint 的地方"
+        ]
+      ]
+    }
+  ],
+  "source": "来源：Istio 文档与基准；本文整理（推论）"
+}

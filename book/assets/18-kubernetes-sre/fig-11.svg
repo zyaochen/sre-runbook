@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 530" width="1200" height="530">
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">给控制器记账：参数、允许的中断、控制面余量各占一列</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一个虚构服务（全部为示意数字）</text>
+<rect x="40" y="128" width="1120" height="338" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">列</text>
+<text x="303.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的值</text>
+<text x="760" y="155" font-size="14" fill="#1F2329" font-weight="bold">读法</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">发布参数</text>
+<text x="303.9" y="197.9" font-size="14" fill="#1F2329">8 个副本，25% / 25%，水位 80%</text>
+<text x="760" y="197.9" font-size="14" fill="#D83931" font-weight="bold">滚动时水位 106.7%，先改参数</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">存活探针</text>
+<text x="303.9" y="239.9" font-size="14" fill="#1F2329">只查进程，默认参数</text>
+<text x="760" y="239.9" font-size="14" fill="#1F2329">卡死约 30 秒后重启</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">退出</text>
+<text x="303.9" y="281.9" font-size="14" fill="#1F2329">宽限期 30 秒，preStop 5 秒</text>
+<text x="760" y="281.9" font-size="14" fill="#1F2329">在途请求 20 秒内结束</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">中断预算</text>
+<text x="303.9" y="323.9" font-size="14" fill="#1F2329">PDB 至少 7 个可用</text>
+<text x="760" y="323.9" font-size="14" fill="#D46B08" font-weight="bold">已有 1 个不可用时 drain 会等</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">扩缩</text>
+<text x="303.9" y="365.9" font-size="14" fill="#1F2329">CPU 60%，2 到 24 个</text>
+<text x="760" y="365.9" font-size="14" fill="#1F2329">三轮循环加启动时间</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">控制面</text>
+<text x="303.9" y="407.9" font-size="14" fill="#1F2329">1,200 个节点，36,000 个 Pod</text>
+<text x="760" y="407.9" font-size="14" fill="#1F2329">Pod 数是上限的 24%</text>
+<text x="58" y="449.9" font-size="14" fill="#1F2329">旁路</text>
+<text x="303.9" y="449.9" font-size="14" fill="#1F2329">自动安全更新已关闭</text>
+<text x="760" y="449.9" font-size="14" fill="#2EA121" font-weight="bold">对应 Datadog 的教训</text>
+<text x="40" y="506" font-size="12" fill="#646A73" data-role="source">来源：本文示意</text>
+</svg>

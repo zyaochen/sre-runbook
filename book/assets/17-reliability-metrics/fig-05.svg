@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">测量位置决定看得见什么：越靠近用户，看得越全，噪声也越大</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Workbook 列出的四类 SLI 来源，按请求路径从后往前（推论）</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">测量位置</text>
+<text x="368" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">看得见</text>
+<text x="728.3" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">看不见</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">应用服务器日志</text>
+<text x="368" y="204.3" font-size="14" fill="#1F2329">业务结果、内部错误码</text>
+<text x="728.3" y="204.3" font-size="14" fill="#1F2329">没到达这台服务器的请求</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">负载均衡器</text>
+<text x="368" y="246.3" font-size="14" fill="#1F2329">到达入口的所有请求</text>
+<text x="728.3" y="246.3" font-size="14" fill="#1F2329">入口之前：DNS、CDN、用户网络</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">黑盒探测</text>
+<text x="368" y="288.3" font-size="14" fill="#1F2329">固定路径的结果</text>
+<text x="728.3" y="288.3" font-size="14" fill="#D83931" font-weight="bold">探针没走的路径</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">客户端插桩</text>
+<text x="368" y="330.3" font-size="14" fill="#2EA121" font-weight="bold">用户实际看到的结果</text>
+<text x="728.3" y="330.3" font-size="14" fill="#1F2329">没发出的请求；上报会丢</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：SRE Workbook, Implementing SLOs；本文整理</text>
+</svg>

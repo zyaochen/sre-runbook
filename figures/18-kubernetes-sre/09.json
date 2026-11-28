@@ -1,0 +1,19 @@
+{
+  "type": "bars",
+  "title": "可扩展性阈值要成对读：5,000 个节点、150,000 个 Pod，平均每节点 30 个",
+  "subtitle": "每节点上限 min(110, 10 × 核数)；5,000 个节点都放满 110 个，是集群上限的 3.7 倍（本文推算）",
+  "unit": "个 Pod",
+  "rows": [
+    {
+      "label": "5,000 个节点各放 110 个",
+      "value": 550000,
+      "tone": "risk"
+    },
+    {
+      "label": "集群 Pod 上限",
+      "value": 150000,
+      "tone": "base"
+    }
+  ],
+  "source": "来源：SIG Scalability, Kubernetes scalability thresholds"
+}

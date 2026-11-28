@@ -1,0 +1,38 @@
+{
+  "type": "table",
+  "title": "Gateway API 按角色分资源：谁写 GatewayClass、Gateway 和 Route",
+  "subtitle": "越靠近共享的资源，影响越大，改得越少、评审越严（推论）",
+  "columns": [
+    "资源",
+    "归谁改",
+    "改了影响谁",
+    "改动频率"
+  ],
+  "rows": [
+    [
+      "GatewayClass",
+      "基础设施提供方",
+      {
+        "text": "用这个类的所有 Gateway",
+        "tone": "risk"
+      },
+      "最低"
+    ],
+    [
+      "Gateway（监听器、端口、证书）",
+      "集群运维",
+      "挂在它上面的所有 Route",
+      "中"
+    ],
+    [
+      "HTTPRoute 等 Route",
+      "应用开发者",
+      {
+        "text": "一个应用的路由",
+        "tone": "good"
+      },
+      "最高"
+    ]
+  ],
+  "source": "来源：Gateway API 文档（Roles and Personas、API Overview）；本文整理"
+}

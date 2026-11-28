@@ -78,6 +78,7 @@ extra:
   nav_stages:
     地基: 地基层 · 度量、排障与日常运转
     韧性: 韧性层 · 容灾、多活、切流、数据面、依赖与演练
+    云原生: 云原生层 · 控制循环、流量治理、一切即代码、可观测与云
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen

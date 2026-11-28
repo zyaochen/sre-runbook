@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">两个区域合成一个数：全局 99.941% 达标，区域 B 只有 99.5%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">SLO 99.9%；区域 B 的流量只占 10%，失败被摊薄（示意）</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold"></text>
+<text x="359" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">请求数</text>
+<text x="578.5" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">失败</text>
+<text x="788" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">可用性</text>
+<text x="915.8" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">对 99.9% SLO</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">区域 A</text>
+<text x="359" y="221.1" font-size="14" fill="#1F2329" text-anchor="middle">9,000,000</text>
+<text x="578.5" y="221.1" font-size="14" fill="#1F2329" text-anchor="middle">900</text>
+<text x="788" y="221.1" font-size="14" fill="#1F2329" text-anchor="middle">99.99%</text>
+<text x="915.8" y="221.1" font-size="14" fill="#1F2329">达标</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">区域 B</text>
+<text x="359" y="263.1" font-size="14" fill="#1F2329" text-anchor="middle">1,000,000</text>
+<text x="578.5" y="263.1" font-size="14" fill="#1F2329" text-anchor="middle">5,000</text>
+<text x="788" y="263.1" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">99.5%</text>
+<text x="915.8" y="263.1" font-size="14" fill="#D83931" font-weight="bold">不达标</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">全局</text>
+<text x="359" y="305.1" font-size="14" fill="#1F2329" text-anchor="middle">10,000,000</text>
+<text x="578.5" y="305.1" font-size="14" fill="#1F2329" text-anchor="middle">5,900</text>
+<text x="788" y="305.1" font-size="14" fill="#1F2329" text-anchor="middle">99.941%</text>
+<text x="915.8" y="305.1" font-size="14" fill="#2EA121" font-weight="bold">达标</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文复算（示意）</text>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "type": "flow",
+  "title": "Collector 的两层部署：节点层离应用近，集中层做尾部采样和导出",
+  "subtitle": "同一条链路的所有 span 必须到同一个尾部采样实例",
+  "steps": [
+    {
+      "title": "应用",
+      "lines": [
+        "OTLP 导出器",
+        "异步、有界队列"
+      ],
+      "metric": "满了丢弃"
+    },
+    {
+      "title": "节点层",
+      "lines": [
+        "每节点一个 Collector",
+        "故障域小"
+      ]
+    },
+    {
+      "title": "负载均衡导出器",
+      "lines": [
+        "默认按 traceID 路由"
+      ],
+      "metric": "扩缩改归属",
+      "tone": "risk"
+    },
+    {
+      "title": "集中层",
+      "lines": [
+        "尾部采样处理器",
+        "多实例、跨故障域"
+      ]
+    },
+    {
+      "title": "后端",
+      "lines": [
+        "按信号分别导出"
+      ],
+      "tone": "good"
+    }
+  ],
+  "source": "来源：OpenTelemetry Collector 文档；tailsamplingprocessor、loadbalancingexporter README"
+}

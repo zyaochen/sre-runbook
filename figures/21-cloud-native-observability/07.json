@@ -1,0 +1,31 @@
+{
+  "type": "compare",
+  "title": "eBPF 的覆盖与边界：看得到内核和网络，看不到业务语义",
+  "cards": [
+    {
+      "title": "看得到",
+      "points": [
+        "网络连接和流量",
+        "系统调用、函数延迟",
+        "持续剖析，大多数语言不改代码"
+      ]
+    },
+    {
+      "title": "看不到",
+      "points": [
+        "哪个用户的哪笔订单",
+        "加密后的请求内容",
+        "跨线程池、队列的因果"
+      ]
+    },
+    {
+      "title": "运行环境的限制",
+      "points": [
+        "amd64 或 arm64 的 Linux",
+        "root 或特定的 Linux 能力",
+        "托管节点往往不给权限"
+      ]
+    }
+  ],
+  "source": "来源：ebpf.io；Cilium、Beyla、OpenTelemetry Profiles 文档；本文推论"
+}

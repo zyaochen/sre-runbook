@@ -1,0 +1,24 @@
+{
+  "type": "bars",
+  "title": "每千 rps 的代理 CPU：sidecar 0.40，ambient L4 0.12，L7 0.37",
+  "subtitle": "Istio 1.24 基准：sidecar 0.20、waypoint 0.25、ztunnel 0.06 vCPU；按一次请求经过的代理加总",
+  "unit": "vCPU",
+  "rows": [
+    {
+      "label": "sidecar：2 × 0.20",
+      "value": 0.4,
+      "tone": "risk"
+    },
+    {
+      "label": "ambient L4：2 × 0.06",
+      "value": 0.12,
+      "tone": "good"
+    },
+    {
+      "label": "ambient L7：2 × 0.06 + 0.25",
+      "value": 0.37,
+      "tone": "contrast"
+    }
+  ],
+  "source": "来源：Istio Performance and Scalability；本文推算"
+}

@@ -1,0 +1,49 @@
+{
+  "type": "timeline",
+  "title": "探针的默认值：连续 3 次失败、每次间隔 10 秒，约 30 秒后才重启",
+  "subtitle": "超时 1 秒、间隔 10 秒、失败阈值 3；启动探针的例子是 30 × 10 = 300 秒（示意）",
+  "lanes": [
+    {
+      "label": "存活探针",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "text": "第 1 次失败",
+          "tone": "risk"
+        },
+        {
+          "start": 10,
+          "end": 20,
+          "text": "第 2 次失败",
+          "tone": "risk"
+        },
+        {
+          "start": 20,
+          "end": 30,
+          "text": "第 3 次失败",
+          "tone": "risk"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 30,
+    "unit": "秒",
+    "ticks": [
+      0,
+      10,
+      20,
+      30
+    ]
+  },
+  "markers": [
+    {
+      "at": 30,
+      "label": "kubelet 重启容器",
+      "tone": "contrast"
+    }
+  ],
+  "source": "来源：Kubernetes core/v1 defaults.go；Configure Liveness, Readiness and Startup Probes"
+}

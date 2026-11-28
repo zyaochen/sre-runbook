@@ -1,0 +1,24 @@
+{
+  "type": "bars",
+  "title": "SLA 赔的是账单：7 小时的区域故障赔 10%，却用掉 99.9% 服务近十个月的预算",
+  "subtitle": "按 30 天的月份、全月只此一次故障；赔付借用 EC2 区域级 SLA 的档位（本文推算，示意）",
+  "unit": "个月的预算",
+  "rows": [
+    {
+      "label": "4 小时 17 分钟，赔 10%",
+      "value": 5.9,
+      "tone": "risk"
+    },
+    {
+      "label": "6 小时 52 分钟，赔 10%",
+      "value": 9.5,
+      "tone": "risk"
+    },
+    {
+      "label": "17 小时 8 分钟，赔 30%",
+      "value": 23.8,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Amazon Compute SLA；本文推算"
+}

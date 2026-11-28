@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="27" fill="#1F2329" font-weight="bold" data-role="title">给云记账：依赖、兑现、成本各占一组列，每一行回答云坏几个小时时靠什么</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意服务的几行；读法来自前文的算例</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">组</text>
+<text x="264" y="155" font-size="14" fill="#1F2329" font-weight="bold">项</text>
+<text x="481.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的值（示意）</text>
+<text x="788.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">读法</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">兑现</text>
+<text x="264" y="197.9" font-size="14" fill="#1F2329">容灾档位</text>
+<text x="481.2" y="197.9" font-size="14" fill="#1F2329">Gold，RTO 4 小时</text>
+<text x="788.2" y="197.9" font-size="14" fill="#D83931" font-weight="bold">六起超过 4 小时，等云恢复不够</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">依赖</text>
+<text x="264" y="239.9" font-size="14" fill="#1F2329">全局依赖</text>
+<text x="481.2" y="239.9" font-size="14" fill="#1F2329">切流要改托管 DNS</text>
+<text x="788.2" y="239.9" font-size="14" fill="#D83931" font-weight="bold">改成事先配好的切换</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">兑现</text>
+<text x="264" y="281.9" font-size="14" fill="#1F2329">SLA</text>
+<text x="481.2" y="281.9" font-size="14" fill="#1F2329">每月 10 万</text>
+<text x="788.2" y="281.9" font-size="14" fill="#1F2329">赔 1 万，业务损失另算</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">成本</text>
+<text x="264" y="323.9" font-size="14" fill="#1F2329">多区域</text>
+<text x="481.2" y="323.9" font-size="14" fill="#1F2329">评估热备</text>
+<text x="788.2" y="323.9" font-size="14" fill="#1F2329">1.5 倍到 3.0 倍</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">成本</text>
+<text x="264" y="365.9" font-size="14" fill="#1F2329">冗余</text>
+<text x="481.2" y="365.9" font-size="14" fill="#1F2329">跨可用区复制 50 TB</text>
+<text x="788.2" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">约 1,000 美元每月，标明 RPO</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：本文第 2、4、5、6、9 章；示意数字</text>
+</svg>

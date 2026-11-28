@@ -1,0 +1,70 @@
+{
+  "type": "table",
+  "title": "OpenTelemetry 的稳定性按信号分：链路稳定，Profiles 仍在开发",
+  "subtitle": "进告警路径之前，先查信号在所用语言里是否稳定（推论）",
+  "columns": [
+    "信号",
+    "API",
+    "SDK",
+    "协议",
+    "账上怎么用"
+  ],
+  "rows": [
+    [
+      "链路",
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      "长期的基础"
+    ],
+    [
+      "指标",
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      {
+        "text": "混合",
+        "tone": "contrast"
+      },
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      "SDK 升级前回归"
+    ],
+    [
+      "日志",
+      "Bridge API 稳定",
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      {
+        "text": "稳定",
+        "tone": "good"
+      },
+      "长期的基础"
+    ],
+    [
+      "Profiles",
+      "—",
+      "—",
+      {
+        "text": "development",
+        "tone": "risk"
+      },
+      "试用，不进告警路径"
+    ]
+  ],
+  "source": "来源：OpenTelemetry Specification Status；Profiles 概念页"
+}

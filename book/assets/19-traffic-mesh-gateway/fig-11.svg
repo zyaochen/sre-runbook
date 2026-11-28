@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 455" width="1200" height="455">
+<rect x="0" y="0" width="1200" height="455" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">sidecar 和 ambient 的取舍：开销、故障域和升级方式</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">ambient 省下的主要是不需要 L7 的那部分开销；故障域从 Pod 变成节点</text>
+<rect x="40" y="128" width="548" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="390" y="148" width="178" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="479" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">故障域小，开销跟着 Pod 走</text>
+<text x="60" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">sidecar</text>
+<text x="60" y="191.6" font-size="13" fill="#646A73">每个 Pod 一个代理</text>
+<line x1="60" y1="213" x2="568" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="247" font-size="14" fill="#646A73">每千 rps CPU</text>
+<rect x="458.7" y="232" width="109.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="247" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">0.40 vCPU</text>
+<line x1="60" y1="261" x2="568" y2="261" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="285" font-size="14" fill="#646A73">代理挂了影响</text>
+<text x="568" y="285" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">一个 Pod</text>
+<line x1="60" y1="299" x2="568" y2="299" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="323" font-size="14" fill="#646A73">升级代理</text>
+<text x="568" y="323" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">重启每个 Pod</text>
+<line x1="60" y1="337" x2="568" y2="337" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="361" font-size="14" fill="#646A73">L7 功能</text>
+<text x="568" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">每个 sidecar 都有</text>
+<rect x="612" y="128" width="548" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="952.6" y="148" width="187.4" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1046.3" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">开销跟着节点走，故障域变大</text>
+<text x="632" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">ambient</text>
+<text x="632" y="191.6" font-size="13" fill="#646A73">节点 ztunnel + 按需 waypoint</text>
+<line x1="632" y1="213" x2="1140" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="247" font-size="14" fill="#646A73">每千 rps CPU</text>
+<rect x="915.5" y="232" width="224.5" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="247" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">0.12（L4）/ 0.37（L7）</text>
+<line x1="632" y1="261" x2="1140" y2="261" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="285" font-size="14" fill="#646A73">代理挂了影响</text>
+<rect x="948.3" y="270" width="191.7" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="285" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">一个节点上的网格 Pod</text>
+<line x1="632" y1="299" x2="1140" y2="299" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="323" font-size="14" fill="#646A73">升级代理</text>
+<text x="1140" y="323" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">滚动升级，不重启应用</text>
+<line x1="632" y1="337" x2="1140" y2="337" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="361" font-size="14" fill="#646A73">L7 功能</text>
+<text x="1140" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">只在有 waypoint 的地方</text>
+<text x="40" y="431" font-size="12" fill="#646A73" data-role="source">来源：Istio 文档与基准；本文整理（推论）</text>
+</svg>

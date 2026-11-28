@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Pod 退出时，摘流量和停进程是并行的两条线</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">宽限期 30 秒，preStop 等待 5 秒，在途请求最长 20 秒（示意，对应第 11 章的账）</text>
+<line x1="1095.3" y1="177.6" x2="1095.3" y2="269.6" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1095.3" y="171.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">宽限期到，KILL</text>
+<text x="90" y="205.6" font-size="14" fill="#1F2329" text-anchor="end">进程</text>
+<rect x="105" y="183.6" width="163.2" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="186.6" y="205.1" font-size="13" fill="#646A73" text-anchor="middle">preStop 等待 5 秒</text>
+<rect x="270.2" y="183.6" width="658.9" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="599.6" y="205.1" font-size="13" fill="#2EA121" text-anchor="middle">收到 TERM，处理在途请求</text>
+<text x="90" y="249.6" font-size="14" fill="#1F2329" text-anchor="end">流量</text>
+<rect x="105" y="227.6" width="163.2" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="186.6" y="249.1" font-size="13" fill="#D83931" text-anchor="middle">端点移除逐跳传播</text>
+<rect x="270.2" y="227.6" width="824.1" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="682.2" y="249.1" font-size="13" fill="#2EA121" text-anchor="middle">不再有新请求</text>
+<polyline points="104,279.6 1113.3,279.6" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1113.3,273.6 1123.3,279.6 1113.3,285.6" fill="#8F959E"/>
+<line x1="104" y1="275.6" x2="104" y2="279.6" stroke="#8F959E" stroke-width="1.5"/>
+<text x="104" y="299.6" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="269.2" y1="275.6" x2="269.2" y2="279.6" stroke="#8F959E" stroke-width="1.5"/>
+<text x="269.2" y="299.6" font-size="12" fill="#646A73" text-anchor="middle">5</text>
+<line x1="930.1" y1="275.6" x2="930.1" y2="279.6" stroke="#8F959E" stroke-width="1.5"/>
+<text x="930.1" y="299.6" font-size="12" fill="#646A73" text-anchor="middle">25</text>
+<line x1="1095.3" y1="275.6" x2="1095.3" y2="279.6" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1095.3" y="299.6" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<text x="1131.3" y="284.1" font-size="12" fill="#646A73">秒</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kubernetes 文档 Pod Lifecycle；本文推论</text>
+</svg>
