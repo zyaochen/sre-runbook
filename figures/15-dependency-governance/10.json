@@ -1,0 +1,32 @@
+{
+  "type": "flow",
+  "title": "降级路径平时不跑：故障时它要接住全部流量",
+  "subtitle": "主依赖出故障时，全部请求同时转向降级路径；平时降级依赖容量很低，故障时接到峰值流量，可能也跟着失败",
+  "source": "来源：本文整理；AWS Builders' Library",
+  "steps": [
+    {
+      "title": "主路径",
+      "lines": ["推荐服务"]
+    },
+    {
+      "title": "主依赖",
+      "lines": ["故障"],
+      "tone": "risk"
+    },
+    {
+      "title": "进入降级",
+      "metric": "全部流量"
+    },
+    {
+      "title": "降级依赖",
+      "lines": ["静态列表"],
+      "tone": "risk",
+      "metric": "平时低容"
+    },
+    {
+      "title": "降级路径",
+      "lines": ["也失败"],
+      "tone": "risk"
+    }
+  ]
+}

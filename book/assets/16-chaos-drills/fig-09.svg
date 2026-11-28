@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">有手册、练过的值班：MTTR 约为临场应对的三分之一</text>
+<text x="183.6" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">临场应对（无手册）</text>
+<rect x="197.6" y="174.4" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="174.4" width="824.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1029.6" y="192.9" font-size="13" fill="#646A73">60 分钟（示意）</text>
+<text x="183.6" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">有手册、练过</text>
+<rect x="197.6" y="216.4" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="216.4" width="274.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="480.3" y="234.9" font-size="13" fill="#2EA121" font-weight="bold">20 分钟（示意）</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book（引言）；本文算例（示意）</text>
+</svg>

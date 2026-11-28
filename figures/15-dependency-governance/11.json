@@ -1,0 +1,38 @@
+{
+  "type": "flow",
+  "title": "亚稳态：触发因素让系统越过界线，维持机制让它回不来",
+  "subtitle": "部署错误让依赖变慢（触发），调用方开始重试（维持），即使依赖恢复，重试的负载仍让它处理不过来；只有削减负载才能打破循环",
+  "source": "来源：Bronson et al. (HotOS 2021)、Huang et al. (OSDI 2022)",
+  "steps": [
+    {
+      "title": "稳定状态",
+      "tone": "good"
+    },
+    {
+      "title": "触发",
+      "lines": ["部署错误", "／负载激增"],
+      "tone": "risk"
+    },
+    {
+      "title": "脆弱状态",
+      "tone": "risk"
+    },
+    {
+      "title": "维持机制",
+      "lines": ["重试", "回源"],
+      "tone": "risk"
+    },
+    {
+      "title": "亚稳态故障",
+      "tone": "risk"
+    },
+    {
+      "title": "削减负载",
+      "metric": "纠正"
+    },
+    {
+      "title": "恢复",
+      "tone": "good"
+    }
+  ]
+}

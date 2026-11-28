@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 608" width="1200" height="608">
+<rect x="0" y="0" width="1200" height="608" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">依赖护栏按顺序起作用：超时、重试、熔断与舱壁、降级</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">调用依赖时，护栏按从左到右的顺序生效；若都失效，系统进入亚稳态</text>
+<rect x="40" y="128" width="336" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">调用依赖</text>
+<text x="60" y="205.1" font-size="26" fill="#646A73" font-weight="bold">发起</text>
+<rect x="432" y="128" width="336" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">超时</text>
+<text x="452" y="205.1" font-size="26" fill="#646A73" font-weight="bold">保护</text>
+<text x="452" y="237.9" font-size="14" fill="#646A73">截止时间</text>
+<text x="452" y="259.9" font-size="14" fill="#646A73">传播</text>
+<rect x="824" y="128" width="336" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="844" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">重试</text>
+<text x="844" y="205.1" font-size="26" fill="#646A73" font-weight="bold">偶尔</text>
+<text x="844" y="237.9" font-size="14" fill="#646A73">预算</text>
+<text x="844" y="259.9" font-size="14" fill="#646A73">抖动</text>
+<text x="844" y="281.9" font-size="14" fill="#646A73">幂等</text>
+<rect x="40" y="364" width="336" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="404.3" font-size="18" fill="#1F2329" font-weight="bold">熔断／舱壁</text>
+<text x="60" y="441.1" font-size="26" fill="#646A73" font-weight="bold">持续</text>
+<text x="60" y="473.9" font-size="14" fill="#646A73">隔离</text>
+<text x="60" y="495.9" font-size="14" fill="#646A73">限制</text>
+<rect x="432" y="364" width="336" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="404.3" font-size="18" fill="#1F2329" font-weight="bold">降级</text>
+<text x="452" y="441.1" font-size="26" fill="#646A73" font-weight="bold">回退</text>
+<text x="452" y="473.9" font-size="14" fill="#646A73">备用</text>
+<text x="452" y="495.9" font-size="14" fill="#646A73">路径</text>
+<rect x="824" y="364" width="336" height="180" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="844" y="404.3" font-size="18" fill="#1F2329" font-weight="bold">若失效</text>
+<text x="844" y="441.1" font-size="26" fill="#D83931" font-weight="bold">恢复</text>
+<text x="844" y="473.9" font-size="14" fill="#646A73">亚稳态</text>
+<text x="844" y="495.9" font-size="14" fill="#646A73">削减负载</text>
+<polyline points="382,218 416,218" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,212 426,218 416,224" fill="#8F959E"/>
+<polyline points="774,218 808,218" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,212 818,218 808,224" fill="#8F959E"/>
+<polyline points="992,312 992,336 208,336 208,350" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="202,350 208,360 214,350" fill="#8F959E"/>
+<polyline points="382,454 416,454" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,448 426,454 416,460" fill="#8F959E"/>
+<polyline points="774,454 808,454" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,448 818,454 808,460" fill="#8F959E"/>
+<text x="40" y="584" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.22、AWS Builders' Library</text>
+</svg>

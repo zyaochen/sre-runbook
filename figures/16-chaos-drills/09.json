@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "有手册、练过的值班：MTTR 约为临场应对的三分之一",
+  "rows": [
+    {
+      "label": "临场应对（无手册）",
+      "value": 60
+    },
+    {
+      "label": "有手册、练过",
+      "value": 20,
+      "tone": "good"
+    }
+  ],
+  "unit": " 分钟（示意）",
+  "source": "来源：Google SRE Book（引言）；本文算例（示意）"
+}

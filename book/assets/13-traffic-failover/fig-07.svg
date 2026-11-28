@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Route 53 要至少 82% 的检查器报告失败才判不健康</text>
+<rect x="40" y="100" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270" x2="1159" y2="270" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312" x2="1159" y2="312" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="354" x2="1159" y2="354" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">指标</text>
+<text x="622.2" y="127" font-size="14" fill="#1F2329" font-weight="bold">数值</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">健康阈值</text>
+<text x="622.2" y="169.9" font-size="14" fill="#1F2329">超过 18% 的检查器报告健康</text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">不健康阈值</text>
+<text x="622.2" y="211.9" font-size="14" fill="#D83931" font-weight="bold">至少 82% 报告失败</text>
+<text x="58" y="253.9" font-size="14" fill="#1F2329">检查间隔（快速）</text>
+<text x="622.2" y="253.9" font-size="14" fill="#1F2329">10 秒</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">检查间隔（标准）</text>
+<text x="622.2" y="295.9" font-size="14" fill="#1F2329">30 秒</text>
+<text x="58" y="337.9" font-size="14" fill="#1F2329">HTTP/HTTPS 建立连接时间</text>
+<text x="622.2" y="337.9" font-size="14" fill="#1F2329">4 秒内</text>
+<text x="58" y="379.9" font-size="14" fill="#1F2329">TCP 检查时间</text>
+<text x="622.2" y="379.9" font-size="14" fill="#1F2329">10 秒内</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：AWS Route 53 Developer Guide</text>
+</svg>

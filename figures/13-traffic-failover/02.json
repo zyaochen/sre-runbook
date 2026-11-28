@@ -1,0 +1,20 @@
+{
+  "type": "bars",
+  "title": "DNS 切流的时间 = 检测时间 + TTL，不守 TTL 的客户端没有上限",
+  "rows": [
+    {
+      "label": "检测 90s + TTL 300s",
+      "value": 390
+    },
+    {
+      "label": "检测 90s + TTL 60s",
+      "value": 150
+    },
+    {
+      "label": "检测 30s + TTL 60s",
+      "value": 90
+    }
+  ],
+  "unit": " 秒",
+  "source": "来源：本文算例（示意）；Google SRE Book Ch.19"
+}

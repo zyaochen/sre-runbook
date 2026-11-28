@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">演练也花错误预算：1% 用户 30 分钟只占 0.7%</text>
+<text x="182.3" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">1% 用户 × 30 分钟</text>
+<rect x="196.3" y="140.8" width="963.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="196.3" y="140.8" width="48.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="253.1" y="159.3" font-size="13" fill="#646A73">0.7%</text>
+<text x="291.8" y="159.3" font-size="13" fill="#646A73">· 0.3 ÷ 43.2</text>
+<text x="182.3" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">1% 用户 × 120 分钟</text>
+<rect x="196.3" y="182.8" width="963.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="196.3" y="182.8" width="195.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="399.7" y="201.3" font-size="13" fill="#646A73">2.8%</text>
+<text x="438.3" y="201.3" font-size="13" fill="#646A73">· 1.2 ÷ 43.2</text>
+<text x="182.3" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">5% 用户 × 30 分钟</text>
+<rect x="196.3" y="224.8" width="963.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="196.3" y="224.8" width="244.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="448.5" y="243.3" font-size="13" fill="#646A73">3.5%</text>
+<text x="487.1" y="243.3" font-size="13" fill="#646A73">· 1.5 ÷ 43.2</text>
+<text x="182.3" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">100% 用户 × 5 分钟</text>
+<rect x="196.3" y="266.8" width="963.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="196.3" y="266.8" width="809.3" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1013.6" y="285.3" font-size="13" fill="#D83931" font-weight="bold">11.6%</text>
+<text x="1071" y="285.3" font-size="13" fill="#646A73">· 5.0 ÷ 43.2</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
+</svg>

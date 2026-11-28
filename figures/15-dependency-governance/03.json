@@ -1,0 +1,61 @@
+{
+  "type": "timeline",
+  "title": "硬编码截止时间：A 放弃 18 秒后，C 还在工作",
+  "subtitle": "若每层都自己编制截止时间而不传播上游的，下游可能白费工作",
+  "source": "来源：Google SRE Book Ch.22（示例）；本文复算",
+  "lanes": [
+    {
+      "label": "A（10 秒截止）",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "text": "等待"
+        }
+      ]
+    },
+    {
+      "label": "B（处理 8 秒）",
+      "spans": [
+        {
+          "start": 0,
+          "end": 8,
+          "text": "处理"
+        }
+      ]
+    },
+    {
+      "label": "C（正确：截止 10 秒）",
+      "spans": [
+        {
+          "start": 8,
+          "end": 10,
+          "text": "工作"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "label": "C（错误：截止 28 秒）",
+      "spans": [
+        {
+          "start": 8,
+          "end": 28,
+          "text": "白费工作"
+        }
+      ],
+      "tone": "risk"
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 30,
+    "unit": "秒"
+  },
+  "markers": [
+    {
+      "at": 10,
+      "label": "A 放弃"
+    }
+  ]
+}

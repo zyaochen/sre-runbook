@@ -1,0 +1,47 @@
+{
+  "type": "timeline",
+  "title": "Slack 2021-01-04：依赖变慢让 CPU 下降，扩缩容反而缩掉 web 层",
+  "subtitle": "Transit Gateway 过载导致丢包、延迟增大；web 层线程在等待，CPU 利用率下降，自动缩容系统据此缩掉实例，扩缩容本身也成了被压垮的依赖",
+  "source": "来源：Slack Engineering (2021)",
+  "lanes": [
+    {
+      "label": "放大",
+      "spans": [
+        {
+          "start": 0,
+          "end": 78,
+          "text": "06:57 成功率 99% → 缩容 → 加 1,200 台开坏",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "恢复",
+      "spans": [
+        {
+          "start": 78,
+          "end": 138,
+          "text": "08:15 provision 恢复",
+          "tone": "contrast"
+        },
+        {
+          "start": 138,
+          "end": 223,
+          "text": "09:15 降级 → 10:40 恢复",
+          "tone": "good"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 223,
+    "unit": "分钟（从 06:57 起）",
+    "ticks": [
+      0,
+      78,
+      138,
+      223
+    ]
+  }
+}

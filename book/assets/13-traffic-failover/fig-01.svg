@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四层切流：越往外覆盖越大，生效越慢</text>
+<rect x="40" y="117.6" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="118.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="149.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="161.6" x2="1160" y2="161.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="203.6" x2="1159" y2="203.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">层</text>
+<text x="213.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">切流靠什么</text>
+<text x="498.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">生效时间由什么决定</text>
+<text x="876.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">典型失效</text>
+<text x="58" y="187.5" font-size="14" fill="#1F2329">DNS</text>
+<text x="213.2" y="187.5" font-size="14" fill="#1F2329">改记录、健康检查自动摘除</text>
+<text x="498.2" y="187.5" font-size="14" fill="#1F2329">检测时间 + TTL + 不守 TTL 的解析器</text>
+<text x="876.2" y="187.5" font-size="14" fill="#1F2329">长尾解析器迟迟不切</text>
+<text x="58" y="229.5" font-size="14" fill="#1F2329">Anycast</text>
+<text x="213.2" y="229.5" font-size="14" fill="#1F2329">撤销或恢复 BGP 通告</text>
+<text x="498.2" y="229.5" font-size="14" fill="#1F2329">路由收敛</text>
+<text x="876.2" y="229.5" font-size="14" fill="#1F2329">长连接中断；所有站点一起撤</text>
+<text x="58" y="271.5" font-size="14" fill="#1F2329">L4</text>
+<text x="213.2" y="271.5" font-size="14" fill="#1F2329">后端列表变化、一致性哈希</text>
+<text x="498.2" y="271.5" font-size="14" fill="#1F2329">负载均衡器的健康检查</text>
+<text x="876.2" y="271.5" font-size="14" fill="#1F2329">后端变化打断连接</text>
+<text x="58" y="313.5" font-size="14" fill="#1F2329">L7</text>
+<text x="213.2" y="313.5" font-size="14" fill="#1F2329">lame duck、按负载分配</text>
+<text x="498.2" y="313.5" font-size="14" fill="#1F2329">1 到 2 个 RTT</text>
+<text x="876.2" y="313.5" font-size="14" fill="#1F2329">健康检查误判、错误回得太快</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.19–20、RFC 4786、Maglev (NSDI 2016)</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 484" width="1200" height="484">
+<rect x="0" y="0" width="1200" height="484" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">亚稳态：触发因素让系统越过界线，维持机制让它回不来</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">部署错误让依赖变慢（触发），调用方开始重试（维持），即使依赖恢复，重试的负载仍让它处理不过来；只有削减负载才能打破循环</text>
+<rect x="40" y="128" width="238" height="118" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">稳定状态</text>
+<rect x="334" y="128" width="238" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="354" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">触发</text>
+<text x="354" y="197.9" font-size="14" fill="#646A73">部署错误</text>
+<text x="354" y="219.9" font-size="14" fill="#646A73">／负载激增</text>
+<rect x="628" y="128" width="238" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="648" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">脆弱状态</text>
+<rect x="922" y="128" width="238" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="942" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">维持机制</text>
+<text x="942" y="197.9" font-size="14" fill="#646A73">重试</text>
+<text x="942" y="219.9" font-size="14" fill="#646A73">回源</text>
+<rect x="40" y="302" width="238" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="60" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">亚稳态故障</text>
+<rect x="334" y="302" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">削减负载</text>
+<text x="354" y="379.1" font-size="26" fill="#646A73" font-weight="bold">纠正</text>
+<rect x="628" y="302" width="238" height="118" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="648" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">恢复</text>
+<polyline points="284,187 318,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,181 328,187 318,193" fill="#8F959E"/>
+<polyline points="578,187 612,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,181 622,187 612,193" fill="#8F959E"/>
+<polyline points="872,187 906,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,181 916,187 906,193" fill="#8F959E"/>
+<polyline points="1041,250 1041,274 159,274 159,288" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="153,288 159,298 165,288" fill="#8F959E"/>
+<polyline points="284,361 318,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,355 328,361 318,367" fill="#8F959E"/>
+<polyline points="578,361 612,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,355 622,361 612,367" fill="#8F959E"/>
+<text x="40" y="460" font-size="12" fill="#646A73" data-role="source">来源：Bronson et al. (HotOS 2021)、Huang et al. (OSDI 2022)</text>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "type": "table",
+  "title": "四个工具：注入的层次和中止条件的来源不同",
+  "columns": [
+    "工具",
+    "注入层次",
+    "范围控制",
+    "中止与观测",
+    "依据"
+  ],
+  "rows": [
+    [
+      "AWS FIS",
+      "云资源与 API",
+      "目标选择、PERCENT(n)",
+      "CloudWatch 告警",
+      "AWS 文档"
+    ],
+    [
+      "Chaos Mesh",
+      "Kubernetes 对象",
+      "标签、注解、命名空间白名单",
+      "面板观察、快速回滚",
+      "项目文档"
+    ],
+    [
+      "LitmusChaos",
+      "Kubernetes 及非 K8s 平台",
+      "实验定义",
+      "四类探针、五种模式",
+      "项目文档"
+    ],
+    [
+      "Azure Chaos Studio",
+      "Azure 资源",
+      "场景定义",
+      "场景报告、与监控配合",
+      "微软文档"
+    ]
+  ],
+  "source": "来源：AWS FIS、Chaos Mesh、LitmusChaos、Azure Chaos Studio 文档"
+}

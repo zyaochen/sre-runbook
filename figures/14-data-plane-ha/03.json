@@ -1,0 +1,28 @@
+{
+  "type": "bars",
+  "title": "多数派：成员加到偶数不多容一个故障",
+  "subtitle": "竖轴为成员数，横轴为容错数",
+  "rows": [
+    {
+      "label": "3 个成员",
+      "value": 1
+    },
+    {
+      "label": "4 个成员",
+      "value": 1
+    },
+    {
+      "label": "5 个成员",
+      "value": 2
+    },
+    {
+      "label": "6 个成员",
+      "value": 2
+    },
+    {
+      "label": "7 个成员",
+      "value": 3
+    }
+  ],
+  "source": "来源：etcd FAQ (v3.5)"
+}

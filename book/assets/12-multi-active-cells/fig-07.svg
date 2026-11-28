@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多活数据库的两条路：避免冲突，或显式解决冲突</text>
+<rect x="40" y="117.6" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="118.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="149.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="161.6" x2="1160" y2="161.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="203.6" x2="1159" y2="203.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">方案</text>
+<text x="325.4" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">写在哪里</text>
+<text x="592.8" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">冲突怎么处理</text>
+<text x="877" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">适用数据</text>
+<text x="58" y="187.5" font-size="14" fill="#1F2329">按分区键归属</text>
+<text x="325.4" y="187.5" font-size="14" fill="#1F2329">仅在归属区域</text>
+<text x="592.8" y="187.5" font-size="14" fill="#1F2329">无冲突</text>
+<text x="877" y="187.5" font-size="14" fill="#1F2329">用户数据、账户数据</text>
+<text x="58" y="229.5" font-size="14" fill="#1F2329">全局表 LWW</text>
+<text x="325.4" y="229.5" font-size="14" fill="#1F2329">任意区域都可写</text>
+<text x="592.8" y="229.5" font-size="14" fill="#1F2329">时间戳较晚的胜出</text>
+<text x="877" y="229.5" font-size="14" fill="#1F2329">偏好、配置</text>
+<text x="58" y="271.5" font-size="14" fill="#1F2329">应用级冲突解决</text>
+<text x="325.4" y="271.5" font-size="14" fill="#1F2329">任意区域都可写</text>
+<text x="592.8" y="271.5" font-size="14" fill="#1F2329">应用合并版本</text>
+<text x="877" y="271.5" font-size="14" fill="#1F2329">购物车、集合</text>
+<text x="58" y="313.5" font-size="14" fill="#1F2329">多区域强一致</text>
+<text x="325.4" y="313.5" font-size="14" fill="#1F2329">任意区域都可写</text>
+<text x="592.8" y="313.5" font-size="14" fill="#1F2329">共识协议确保同步</text>
+<text x="877" y="313.5" font-size="14" fill="#1F2329">余额、库存</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；DynamoDB、Cosmos DB、Dynamo 文档</text>
+</svg>

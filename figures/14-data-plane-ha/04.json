@@ -1,0 +1,19 @@
+{
+  "type": "table",
+  "title": "PostgreSQL synchronous_commit 五档的保证",
+  "columns": [
+    "synchronous_commit",
+    "本地持久提交",
+    "从库 PG 崩溃后仍持久",
+    "从库操作系统崩溃后仍持久",
+    "从库查询可见"
+  ],
+  "rows": [
+    ["remote_apply", "✓", "✓", "✓", "✓"],
+    ["on（默认）", "✓", "✓", "✓", ""],
+    ["remote_write", "✓", "✓", "", ""],
+    ["local", "✓", "", "", ""],
+    ["off", "", "", "", ""]
+  ],
+  "source": "来源：PostgreSQL 文档 19.5"
+}

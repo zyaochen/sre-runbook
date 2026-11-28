@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">五种复制方式在 RPO、切换延迟、主选判定上的回答不同</text>
+<rect x="40" y="100.8" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101.8" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132.8" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144.8" x2="1160" y2="144.8" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186.8" x2="1159" y2="186.8" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228.8" x2="1159" y2="228.8" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270.8" x2="1159" y2="270.8" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312.8" x2="1159" y2="312.8" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127.8" font-size="14" fill="#1F2329" font-weight="bold">复制方式</text>
+<text x="328.6" y="127.8" font-size="14" fill="#1F2329" font-weight="bold">切换时最多丢多少已确认的写</text>
+<text x="656.5" y="127.8" font-size="14" fill="#1F2329" font-weight="bold">切换要多久</text>
+<text x="1001.3" y="127.8" font-size="14" fill="#1F2329" font-weight="bold">谁判定主已死</text>
+<text x="58" y="170.7" font-size="14" fill="#1F2329">多数派（Raft、Paxos）</text>
+<text x="328.6" y="170.7" font-size="14" fill="#1F2329">不丢</text>
+<text x="656.5" y="170.7" font-size="14" fill="#1F2329">约一个选举超时，加客户端找到新主</text>
+<text x="1001.3" y="170.7" font-size="14" fill="#1F2329">多数派投票</text>
+<text x="58" y="212.7" font-size="14" fill="#1F2329">主从同步</text>
+<text x="328.6" y="212.7" font-size="14" fill="#1F2329">按同步级别定，最严不丢</text>
+<text x="656.5" y="212.7" font-size="14" fill="#1F2329">取决于外部切换工具</text>
+<text x="1001.3" y="212.7" font-size="14" fill="#1F2329">外部工具或人</text>
+<text x="58" y="254.7" font-size="14" fill="#1F2329">主从异步</text>
+<text x="328.6" y="254.7" font-size="14" fill="#1F2329">复制延迟内的写</text>
+<text x="656.5" y="254.7" font-size="14" fill="#1F2329">取决于外部切换工具</text>
+<text x="1001.3" y="254.7" font-size="14" fill="#1F2329">外部工具或人</text>
+<text x="58" y="296.7" font-size="14" fill="#1F2329">Dynamo 式无主</text>
+<text x="328.6" y="296.7" font-size="14" fill="#1F2329">不切主，冲突留给读</text>
+<text x="656.5" y="296.7" font-size="14" fill="#1F2329">无需切换</text>
+<text x="1001.3" y="296.7" font-size="14" fill="#1F2329">无主</text>
+<text x="58" y="338.7" font-size="14" fill="#1F2329">缓存</text>
+<text x="328.6" y="338.7" font-size="14" fill="#1F2329">缓存不是事实来源，丢的是命中率</text>
+<text x="656.5" y="338.7" font-size="14" fill="#1F2329">预热时间</text>
+<text x="1001.3" y="338.7" font-size="14" fill="#1F2329">客户端或代理</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Raft (ATC 2014)、PostgreSQL 文档、Dynamo (SOSP 2007)、Redis 文档</text>
+</svg>

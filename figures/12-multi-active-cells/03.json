@@ -1,0 +1,32 @@
+{
+  "type": "bars",
+  "title": "可用区越多，为扛住丢一个要超配的越少",
+  "subtitle": "横轴：可用区数量；蓝条：超配比例；绿数字：平时峰值利用率",
+  "rows": [
+    {
+      "label": "2 个可用区",
+      "value": 100,
+      "unit": "%",
+      "tone": "contrast"
+    },
+    {
+      "label": "3 个可用区",
+      "value": 50,
+      "unit": "%",
+      "tone": "main"
+    },
+    {
+      "label": "4 个可用区",
+      "value": 33,
+      "unit": "%",
+      "tone": "main"
+    }
+  ],
+  "legend": [
+    {
+      "label": "超配比例（2 AZ 超配 100%、平时 50% 利用；3 AZ 超配 50%、平时 66.7%；4 AZ 超配 33%、平时 75%）",
+      "tone": "base"
+    }
+  ],
+  "source": "来源：AWS Builders' Library；本文算例（示意）"
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一条命令断开骨干网，各站点按设计撤销通告，全球解析失败</text>
+<rect x="40" y="125.6" width="336" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">评估骨干容量的命令</text>
+<rect x="432" y="125.6" width="336" height="68" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="452" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">骨干网全部断开</text>
+<rect x="824" y="125.6" width="336" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="844" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">DNS 服务器连不上数据中心</text>
+<rect x="40" y="249.6" width="336" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">各站点撤销 BGP 通告</text>
+<rect x="432" y="249.6" width="336" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">全球解析失败</text>
+<rect x="824" y="249.6" width="336" height="68" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="844" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">解析器查询 30 倍</text>
+<polyline points="382,159.6 416,159.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,153.6 426,159.6 416,165.6" fill="#8F959E"/>
+<polyline points="774,159.6 808,159.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,153.6 818,159.6 808,165.6" fill="#8F959E"/>
+<polyline points="992,197.6 992,221.6 208,221.6 208,235.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="202,235.6 208,245.6 214,235.6" fill="#8F959E"/>
+<polyline points="382,283.6 416,283.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,277.6 426,283.6 416,289.6" fill="#8F959E"/>
+<polyline points="774,283.6 808,283.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,277.6 818,283.6 808,289.6" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Meta (2021)、Cloudflare (2021)</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "type": "table",
+  "title": "请求成本差 1000 倍时，轮询会让后端 CPU 相差 2 倍",
+  "columns": [
+    "策略",
+    "最忙与最闲后端的 CPU 差距"
+  ],
+  "rows": [
+    [
+      "简单轮询",
+      {
+        "text": "2 倍",
+        "tone": "risk"
+      }
+    ],
+    [
+      "最少负载轮询",
+      {
+        "text": "约 2 倍",
+        "tone": "risk"
+      }
+    ],
+    [
+      "加权轮询",
+      {
+        "text": "明显缩小",
+        "tone": "good"
+      }
+    ]
+  ],
+  "source": "来源：Google SRE Book Ch.20"
+}

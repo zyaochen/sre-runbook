@@ -1,0 +1,19 @@
+{
+  "type": "flow",
+  "title": "实例下线三步：先摘流量，再等在途请求，最后退出",
+  "steps": [
+    {
+      "title": "SIGTERM / preStop"
+    },
+    {
+      "title": "readiness 失败、从端点摘除"
+    },
+    {
+      "title": "在途请求处理完"
+    },
+    {
+      "title": "宽限期内退出（或被强制杀）"
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.20；Kubernetes docs, Pod Lifecycle"
+}

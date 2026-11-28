@@ -777,4 +777,4 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 ---
 
-上一篇：[SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md) · [目录](./README.md) · 下一篇：SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本
+上一篇：[SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md) · [目录](./README.md) · 下一篇：[SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)
