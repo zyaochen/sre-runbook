@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 544" width="1200" height="544">
+<rect x="0" y="0" width="1200" height="544" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一份复盘的八个栏目</text>
+<rect x="40" y="100" width="1120" height="380" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270" x2="1159" y2="270" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312" x2="1159" y2="312" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="354" x2="1159" y2="354" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="396" x2="1159" y2="396" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="438" x2="1159" y2="438" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">栏目</text>
+<text x="338.3" y="127" font-size="14" fill="#1F2329" font-weight="bold">写什么</text>
+<text x="780.1" y="127" font-size="14" fill="#1F2329" font-weight="bold">常见错误</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">摘要</text>
+<text x="338.3" y="169.9" font-size="14" fill="#1F2329">事件简明概述，1–2 句</text>
+<text x="780.1" y="169.9" font-size="14" fill="#1F2329">太长、太笼统</text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">影响</text>
+<text x="338.3" y="211.9" font-size="14" fill="#1F2329">量化用户/业务影响，附时长</text>
+<text x="780.1" y="211.9" font-size="14" fill="#1F2329">只写'服务降级'不量化</text>
+<text x="58" y="253.9" font-size="14" fill="#1F2329">时间线</text>
+<text x="338.3" y="253.9" font-size="14" fill="#1F2329">按时间顺序记录关键事件</text>
+<text x="780.1" y="253.9" font-size="14" fill="#1F2329">跳步、关键细节丢失</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">促成因素</text>
+<text x="338.3" y="295.9" font-size="14" fill="#1F2329">导致事故的多个因素清单</text>
+<text x="780.1" y="295.9" font-size="14" fill="#1F2329">只列一条根因</text>
+<text x="58" y="337.9" font-size="14" fill="#1F2329">做得好的</text>
+<text x="338.3" y="337.9" font-size="14" fill="#1F2329">即使失败中也指出哪些地方对了</text>
+<text x="780.1" y="337.9" font-size="14" fill="#1F2329">太短或不写，只聚焦问题</text>
+<text x="58" y="379.9" font-size="14" fill="#1F2329">运气成分</text>
+<text x="338.3" y="379.9" font-size="14" fill="#1F2329">事故可能更糟，但没有（示意）</text>
+<text x="780.1" y="379.9" font-size="14" fill="#1F2329">不写，导致遗留隐患</text>
+<text x="58" y="421.9" font-size="14" fill="#1F2329">行动项</text>
+<text x="338.3" y="421.9" font-size="14" fill="#1F2329">带负责人、编号、验收标准</text>
+<text x="780.1" y="421.9" font-size="14" fill="#1F2329">笼统、无负责人、难以追踪</text>
+<text x="58" y="463.9" font-size="14" fill="#1F2329">附录与链接</text>
+<text x="338.3" y="463.9" font-size="14" fill="#1F2329">监控、代码、日志、相关 ticket</text>
+<text x="780.1" y="463.9" font-size="14" fill="#1F2329">丢失细节索引，难以回溯</text>
+<text x="40" y="520" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.15、Appendix D；SRE Workbook Ch.10；本文整理</text>
+</svg>

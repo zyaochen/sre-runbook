@@ -1,0 +1,28 @@
+{
+  "type": "flow",
+  "title": "组织怎么对待失败，决定了你能拿到多少真话",
+  "steps": [
+    {
+      "title": "病态型",
+      "lines": [
+        "失败导致",
+        "找替罪羊"
+      ]
+    },
+    {
+      "title": "官僚型",
+      "lines": [
+        "失败导致",
+        "\"公正\"处理"
+      ]
+    },
+    {
+      "title": "生成型",
+      "lines": [
+        "失败引向",
+        "探究"
+      ]
+    }
+  ],
+  "source": "来源：DORA, Generative organizational culture（Westrum 模型）"
+}

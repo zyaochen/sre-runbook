@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">分阶段放量：一次只让一个故障域冒险</text>
+<rect x="40" y="155.2" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">单盒</text>
+<text x="60" y="225.1" font-size="14" fill="#646A73">≤ 10% 流量</text>
+<text x="60" y="247.1" font-size="14" fill="#646A73">30–60 分钟</text>
+<rect x="334" y="155.2" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">单可用区</text>
+<text x="354" y="225.1" font-size="14" fill="#646A73">合成测试</text>
+<text x="354" y="247.1" font-size="14" fill="#646A73">每分钟一次</text>
+<rect x="628" y="155.2" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">单区域</text>
+<text x="648" y="225.1" font-size="14" fill="#646A73">对照指标</text>
+<text x="648" y="247.1" font-size="14" fill="#646A73">继续条件</text>
+<rect x="922" y="155.2" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="942" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">其余区域</text>
+<text x="942" y="225.1" font-size="14" fill="#646A73">bake 验证</text>
+<polyline points="284,214.2 318,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,208.2 328,214.2 318,220.2" fill="#8F959E"/>
+<polyline points="578,214.2 612,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,208.2 622,214.2 612,220.2" fill="#8F959E"/>
+<polyline points="872,214.2 906,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,208.2 916,214.2 906,220.2" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Builders' Library, Automating safe, hands-off deployments</text>
+</svg>

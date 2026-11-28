@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 456" width="1200" height="456">
+<rect x="0" y="0" width="1200" height="456" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">复盘把差距收回来：写、评、改、关、传</text>
+<rect x="40" y="100" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="140.3" font-size="18" fill="#1F2329" font-weight="bold">事故结束</text>
+<text x="60" y="169.9" font-size="14" fill="#646A73">SRE-07</text>
+<text x="60" y="191.9" font-size="14" fill="#646A73">止损完成</text>
+<rect x="334" y="100" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="140.3" font-size="18" fill="#1F2329" font-weight="bold">写复盘</text>
+<text x="354" y="169.9" font-size="14" fill="#646A73">一周内</text>
+<text x="354" y="191.9" font-size="14" fill="#646A73">全体参与者</text>
+<rect x="628" y="100" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="140.3" font-size="18" fill="#1F2329" font-weight="bold">评审</text>
+<text x="648" y="169.9" font-size="14" fill="#646A73">资深工程师</text>
+<text x="648" y="191.9" font-size="14" fill="#646A73">确保质量</text>
+<rect x="922" y="100" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="942" y="140.3" font-size="18" fill="#1F2329" font-weight="bold">行动项</text>
+<text x="942" y="169.9" font-size="14" fill="#646A73">负责人、编号</text>
+<text x="942" y="191.9" font-size="14" fill="#646A73">验收标准</text>
+<rect x="40" y="274" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="314.3" font-size="18" fill="#1F2329" font-weight="bold">追踪关闭</text>
+<text x="60" y="343.9" font-size="14" fill="#646A73">周报里跟进</text>
+<text x="60" y="365.9" font-size="14" fill="#646A73">积压监控</text>
+<rect x="334" y="274" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="314.3" font-size="18" fill="#1F2329" font-weight="bold">分享与演练</text>
+<text x="354" y="343.9" font-size="14" fill="#646A73">全组织学习</text>
+<text x="354" y="365.9" font-size="14" fill="#646A73">新人 Wheel</text>
+<rect x="628" y="274" width="238" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="314.3" font-size="18" fill="#1F2329" font-weight="bold">下次更优</text>
+<text x="648" y="343.9" font-size="14" fill="#646A73">回到 SRE-02</text>
+<text x="648" y="365.9" font-size="14" fill="#646A73">预算、设计</text>
+<polyline points="284,159 318,159" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,153 328,159 318,165" fill="#8F959E"/>
+<polyline points="578,159 612,159" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,153 622,159 612,165" fill="#8F959E"/>
+<polyline points="872,159 906,159" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,153 916,159 906,165" fill="#8F959E"/>
+<polyline points="1041,222 1041,246 159,246 159,260" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="153,260 159,270 165,260" fill="#8F959E"/>
+<polyline points="284,333 318,333" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,327 328,333 318,339" fill="#8F959E"/>
+<polyline points="578,333 612,333" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,327 622,333 612,339" fill="#8F959E"/>
+<text x="40" y="432" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.15；SRE Workbook Ch.10</text>
+</svg>

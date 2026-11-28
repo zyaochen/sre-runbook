@@ -1,0 +1,27 @@
+{
+  "type": "flow",
+  "title": "审批越重，批量越大，风险越高",
+  "steps": [
+    {
+      "title": "加重审批",
+      "lines": []
+    },
+    {
+      "title": "前置时间变长",
+      "lines": []
+    },
+    {
+      "title": "每批变更变多",
+      "lines": []
+    },
+    {
+      "title": "每次发布风险更高",
+      "lines": []
+    },
+    {
+      "title": "更多事故",
+      "lines": []
+    }
+  ],
+  "source": "来源：DORA, Streamlining change approval"
+}

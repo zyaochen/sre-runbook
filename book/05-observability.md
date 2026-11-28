@@ -807,7 +807,7 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 - 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：本篇讲信号的产生和存储；SRE-04 讲怎么用这些信号来快速排障。
 
-- 📎 SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call：用本篇的信号和新鲜度设计燃烧率告警，处理降噪和值班负担（未发布）。
+- 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call：用本篇的信号和新鲜度设计燃烧率告警，处理降噪和值班负担](./06-alerting-oncall.md)。
 
 - 📎 SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本：OTel Collector 的部署、eBPF 采集和可观测账单的治理（未发布）。
 
@@ -825,62 +825,62 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Google SRE. Chapter 6: Monitoring Distributed Systems. https://sre.google/sre-book/monitoring-distributed-systems/ (2023) [https://sre.google/sre-book/monitoring-distributed-systems/](https://sre.google/sre-book/monitoring-distributed-systems/)
+[1] Google. Site Reliability Engineering, Ch.6 Monitoring Distributed Systems (2016) [https://sre.google/sre-book/monitoring-distributed-systems/](https://sre.google/sre-book/monitoring-distributed-systems/)
 
-[2] Google SRE. Chapter 4: Monitoring. https://sre.google/workbook/monitoring/ (2020) [https://sre.google/workbook/monitoring/](https://sre.google/workbook/monitoring/)
+[2] Google. The Site Reliability Workbook, Ch.4 Monitoring (2018) [https://sre.google/workbook/monitoring/](https://sre.google/workbook/monitoring/)
 
-[3] Prometheus. Metric and Label Naming. https://prometheus.io/docs/practices/naming/ [https://prometheus.io/docs/practices/naming/](https://prometheus.io/docs/practices/naming/)
+[3] Prometheus. Metric and Label Naming [https://prometheus.io/docs/practices/naming/](https://prometheus.io/docs/practices/naming/)
 
-[4] Prometheus. Instrumentation. https://prometheus.io/docs/practices/instrumentation/ [https://prometheus.io/docs/practices/instrumentation/](https://prometheus.io/docs/practices/instrumentation/)
+[4] Prometheus. Instrumentation [https://prometheus.io/docs/practices/instrumentation/](https://prometheus.io/docs/practices/instrumentation/)
 
 [5] Prometheus. Histograms and Summaries [https://prometheus.io/docs/practices/histograms/](https://prometheus.io/docs/practices/histograms/)
 
-[6] OpenTelemetry. Sampling. https://opentelemetry.io/docs/concepts/sampling/ [https://opentelemetry.io/docs/concepts/sampling/](https://opentelemetry.io/docs/concepts/sampling/)
+[6] OpenTelemetry. Sampling [https://opentelemetry.io/docs/concepts/sampling/](https://opentelemetry.io/docs/concepts/sampling/)
 
 [7] Sigelman et al. Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google (2010) [https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf)
 
 [8] Pelkonen et al. Gorilla: A Fast, Scalable, In-Memory Time Series Database. VLDB 8 (2015) [https://www.vldb.org/pvldb/vol8/p1816-teller.pdf](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf)
 
-[9] Prometheus. Storage. https://prometheus.io/docs/prometheus/latest/storage/ [https://prometheus.io/docs/prometheus/latest/storage/](https://prometheus.io/docs/prometheus/latest/storage/)
+[9] Prometheus. Storage [https://prometheus.io/docs/prometheus/latest/storage/](https://prometheus.io/docs/prometheus/latest/storage/)
 
-[10] OpenTelemetry. Signals. https://opentelemetry.io/docs/concepts/signals/ [https://opentelemetry.io/docs/concepts/signals/](https://opentelemetry.io/docs/concepts/signals/)
+[10] OpenTelemetry. Signals [https://opentelemetry.io/docs/concepts/signals/](https://opentelemetry.io/docs/concepts/signals/)
 
-[11] OpenTelemetry. Profiles. https://opentelemetry.io/docs/concepts/signals/profiles/ [https://opentelemetry.io/docs/concepts/signals/profiles/](https://opentelemetry.io/docs/concepts/signals/profiles/)
+[11] OpenTelemetry. Profiles [https://opentelemetry.io/docs/concepts/signals/profiles/](https://opentelemetry.io/docs/concepts/signals/profiles/)
 
-[12] Prometheus. Data Model. https://prometheus.io/docs/concepts/data_model/ [https://prometheus.io/docs/concepts/data_model/](https://prometheus.io/docs/concepts/data_model/)
+[12] Prometheus. Data Model [https://prometheus.io/docs/concepts/data_model/](https://prometheus.io/docs/concepts/data_model/)
 
-[13] OpenTelemetry. Metrics. https://opentelemetry.io/docs/concepts/signals/metrics/ [https://opentelemetry.io/docs/concepts/signals/metrics/](https://opentelemetry.io/docs/concepts/signals/metrics/)
+[13] OpenTelemetry. Metrics [https://opentelemetry.io/docs/concepts/signals/metrics/](https://opentelemetry.io/docs/concepts/signals/metrics/)
 
 [14] Prometheus. Metric Types [https://prometheus.io/docs/concepts/metric_types/](https://prometheus.io/docs/concepts/metric_types/)
 
-[15] Prometheus. Native Histograms. https://prometheus.io/docs/specs/native_histograms/ [https://prometheus.io/docs/specs/native_histograms/](https://prometheus.io/docs/specs/native_histograms/)
+[15] Prometheus. Native Histograms [https://prometheus.io/docs/specs/native_histograms/](https://prometheus.io/docs/specs/native_histograms/)
 
 [16] Giltene, Gil. HdrHistogram. GitHub [https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md](https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md)
 
 [17] Tene, Gil. wrk2 - A HTTP benchmarking tool. GitHub (2014) [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
 
-[18] OpenTelemetry. Logs. https://opentelemetry.io/docs/concepts/signals/logs/ [https://opentelemetry.io/docs/concepts/signals/logs/](https://opentelemetry.io/docs/concepts/signals/logs/)
+[18] OpenTelemetry. Logs [https://opentelemetry.io/docs/concepts/signals/logs/](https://opentelemetry.io/docs/concepts/signals/logs/)
 
-[19] OpenTelemetry. Logs Data Model. https://opentelemetry.io/docs/specs/otel/logs/data-model/ [https://opentelemetry.io/docs/specs/otel/logs/data-model/](https://opentelemetry.io/docs/specs/otel/logs/data-model/)
+[19] OpenTelemetry. Logs Data Model [https://opentelemetry.io/docs/specs/otel/logs/data-model/](https://opentelemetry.io/docs/specs/otel/logs/data-model/)
 
 [20] Abraham et al. Scuba: Diving Into Data At Facebook. VLDB 6 (2013) [https://www.vldb.org/pvldb/vol6/p1057-wiener.pdf](https://www.vldb.org/pvldb/vol6/p1057-wiener.pdf)
 
-[21] OpenTelemetry. Traces. https://opentelemetry.io/docs/concepts/signals/traces/ [https://opentelemetry.io/docs/concepts/signals/traces/](https://opentelemetry.io/docs/concepts/signals/traces/)
+[21] OpenTelemetry. Traces [https://opentelemetry.io/docs/concepts/signals/traces/](https://opentelemetry.io/docs/concepts/signals/traces/)
 
-[22] W3C. Trace Context. https://www.w3.org/TR/trace-context/ (2021) [https://www.w3.org/TR/trace-context/](https://www.w3.org/TR/trace-context/)
+[22] W3C. Trace Context (2021) [https://www.w3.org/TR/trace-context/](https://www.w3.org/TR/trace-context/)
 
 [23] OpenTelemetry. Tail Sampling Processor. GitHub [https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md)
 
-[24] Gregg, Brendan. Flame Graphs. https://www.brendangregg.com/flamegraphs.html [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
+[24] Gregg, Brendan. Flame Graphs [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
 
-[25] Parca. Overview. https://www.parca.dev/docs/overview [https://www.parca.dev/docs/overview](https://www.parca.dev/docs/overview)
+[25] Parca. Overview [https://www.parca.dev/docs/overview](https://www.parca.dev/docs/overview)
 
-[26] Parca. Open Source Infrastructure-wide Continuous Profiling. https://www.parca.dev/ [https://www.parca.dev/](https://www.parca.dev/)
+[26] Parca. Open Source Infrastructure-wide Continuous Profiling [https://www.parca.dev/](https://www.parca.dev/)
 
 [27] Adams et al. Monarch: Google's Planet-Scale In-Memory Time Series Database. VLDB 13 (2020) [https://www.vldb.org/pvldb/vol13/p3181-adams.pdf](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)
 
-[28] Google SRE. Chapter 10: Practical Alerting. https://sre.google/sre-book/practical-alerting/ [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
+[28] Google SRE. Chapter 10: Practical Alerting [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
 
 ---
 
-上一篇：[SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md) · [目录](./README.md) · 下一篇：SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call
+上一篇：[SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md) · [目录](./README.md) · 下一篇：[SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)

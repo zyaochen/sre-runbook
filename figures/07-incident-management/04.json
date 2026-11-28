@@ -1,0 +1,46 @@
+{
+  "type": "timeline",
+  "title": "Cloudflare 2019：先关停 WAF 止血，根因 43 分钟后才修好",
+  "lanes": [
+    {
+      "label": "事件",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "text": "部署 → 决定全局关停",
+          "tone": "risk"
+        },
+        {
+          "start": 25,
+          "end": 27,
+          "text": "关停",
+          "tone": "good",
+          "emph": true
+        },
+        {
+          "start": 27,
+          "end": 70,
+          "text": "修根因 → 重新启用 WAF",
+          "tone": "base"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 70,
+    "unit": "分钟"
+  },
+  "markers": [
+    {
+      "at": 27,
+      "label": "14:09 恢复，中断 27 分钟"
+    },
+    {
+      "at": 70,
+      "label": "14:52 重新启用，又过 43 分钟"
+    }
+  ],
+  "source": "来源：Cloudflare Blog, Details of the Cloudflare outage on July 2, 2019"
+}

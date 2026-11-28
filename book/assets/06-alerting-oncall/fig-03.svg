@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">六种告警方案：前三种不可行，第六种最推荐</text>
+<rect x="40" y="100" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270" x2="1159" y2="270" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312" x2="1159" y2="312" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="354" x2="1159" y2="354" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">方案</text>
+<text x="233.8" y="127" font-size="14" fill="#1F2329" font-weight="bold">规则</text>
+<text x="533.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">检测时间（全量故障）</text>
+<text x="760.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">重置时间</text>
+<text x="891.6" y="127" font-size="14" fill="#1F2329" font-weight="bold">问题</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">方案 1</text>
+<text x="233.8" y="169.9" font-size="14" fill="#1F2329">错误率 ≥ SLO 阈值（10 分钟）</text>
+<text x="533.9" y="169.9" font-size="14" fill="#1F2329">0.6 秒</text>
+<text x="760.9" y="169.9" font-size="14" fill="#1F2329">10 分钟</text>
+<text x="891.6" y="169.9" font-size="14" fill="#1F2329">精确率极差，每天 144 次告警</text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">方案 2</text>
+<text x="233.8" y="211.9" font-size="14" fill="#1F2329">36 小时窗口消耗 5% 预算</text>
+<text x="533.9" y="211.9" font-size="14" fill="#1F2329">2 分 10 秒</text>
+<text x="760.9" y="211.9" font-size="14" fill="#1F2329">36 小时</text>
+<text x="891.6" y="211.9" font-size="14" fill="#1F2329">重置太长，真事故被淹没</text>
+<text x="58" y="253.9" font-size="14" fill="#1F2329">方案 3</text>
+<text x="233.8" y="253.9" font-size="14" fill="#1F2329">短窗口 + for: 1h</text>
+<text x="533.9" y="253.9" font-size="14" fill="#1F2329">60 分钟</text>
+<text x="760.9" y="253.9" font-size="14" fill="#1F2329">短时间</text>
+<text x="891.6" y="253.9" font-size="14" fill="#1F2329">检测时间无法按严重程度调整</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">方案 4</text>
+<text x="233.8" y="295.9" font-size="14" fill="#1F2329">单个燃烧率（1 小时 36 倍）</text>
+<text x="533.9" y="295.9" font-size="14" fill="#1F2329">52 秒</text>
+<text x="760.9" y="295.9" font-size="14" fill="#1F2329">1 小时</text>
+<text x="891.6" y="295.9" font-size="14" fill="#1F2329">只有一档阈值，无法分层</text>
+<text x="58" y="337.9" font-size="14" fill="#1F2329">方案 5</text>
+<text x="233.8" y="337.9" font-size="14" fill="#1F2329">多燃烧率（14.4 / 6 / 1）</text>
+<text x="533.9" y="337.9" font-size="14" fill="#1F2329">52 秒 ~ 60 分钟</text>
+<text x="760.9" y="337.9" font-size="14" fill="#1F2329">1 小时</text>
+<text x="891.6" y="337.9" font-size="14" fill="#1F2329">重置仍太长</text>
+<text x="58" y="379.9" font-size="14" fill="#1F2329">方案 6（推荐）</text>
+<text x="233.8" y="379.9" font-size="14" fill="#1F2329">多窗口多燃烧率 + 短窗口 1/12</text>
+<text x="533.9" y="379.9" font-size="14" fill="#1F2329">52 秒 ~ 60 分钟</text>
+<text x="760.9" y="379.9" font-size="14" fill="#1F2329">约 5 分钟</text>
+<text x="891.6" y="379.9" font-size="14" fill="#1F2329">精确、快速、恢复快</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Workbook Ch.5</text>
+</svg>

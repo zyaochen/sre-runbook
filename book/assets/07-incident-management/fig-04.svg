@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Cloudflare 2019：先关停 WAF 止血，根因 43 分钟后才修好</text>
+<line x1="481.4" y1="178.4" x2="481.4" y2="226.4" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="481.4" y="172.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">14:09 恢复，中断 27 分钟</text>
+<line x1="1082.6" y1="178.4" x2="1082.6" y2="226.4" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1082.6" y="172.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">14:52 重新启用，又过 43 分钟</text>
+<text x="90" y="206.4" font-size="14" fill="#1F2329" text-anchor="end">事件</text>
+<rect x="105" y="184.4" width="347.5" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="278.7" y="205.9" font-size="13" fill="#D83931" text-anchor="middle">部署 → 决定全局关停</text>
+<rect x="454.5" y="184.4" width="26" height="34" rx="6" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="span"/>
+<rect x="482.4" y="184.4" width="599.1" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="782" y="205.9" font-size="13" fill="#646A73" text-anchor="middle">修根因 → 重新启用 WAF</text>
+<polyline points="104,236.4 1100.6,236.4" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1100.6,230.4 1110.6,236.4 1100.6,242.4" fill="#8F959E"/>
+<line x1="104" y1="232.4" x2="104" y2="236.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="104" y="256.4" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="383.6" y1="232.4" x2="383.6" y2="236.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="383.6" y="256.4" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="663.2" y1="232.4" x2="663.2" y2="236.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="663.2" y="256.4" font-size="12" fill="#646A73" text-anchor="middle">40</text>
+<line x1="942.8" y1="232.4" x2="942.8" y2="236.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="942.8" y="256.4" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<text x="1118.6" y="240.9" font-size="12" fill="#646A73">分钟</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Cloudflare Blog, Details of the Cloudflare outage on July 2, 2019</text>
+</svg>

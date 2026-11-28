@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 486" width="1200" height="486">
+<rect x="0" y="0" width="1200" height="486" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Google 2010–2017 年停机触发因素：推送占 68%</text>
+<text x="139" y="118.9" font-size="14" fill="#1F2329" text-anchor="end">二进制推送</text>
+<rect x="153" y="100" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="100" width="950.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1111.8" y="118.5" font-size="13" fill="#D83931" font-weight="bold">37%</text>
+<text x="139" y="160.9" font-size="14" fill="#1F2329" text-anchor="end">配置推送</text>
+<rect x="153" y="142" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="142" width="796.6" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="957.7" y="160.5" font-size="13" fill="#D83931" font-weight="bold">31%</text>
+<text x="139" y="202.9" font-size="14" fill="#1F2329" text-anchor="end">用户行为变化</text>
+<rect x="153" y="184" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="184" width="231.3" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="392.3" y="202.5" font-size="13" fill="#646A73">9%</text>
+<text x="139" y="244.9" font-size="14" fill="#1F2329" text-anchor="end">处理流水线</text>
+<rect x="153" y="226" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="226" width="154.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="315.2" y="244.5" font-size="13" fill="#646A73">6%</text>
+<text x="139" y="286.9" font-size="14" fill="#1F2329" text-anchor="end">服务商变更</text>
+<rect x="153" y="268" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="268" width="128.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="289.5" y="286.5" font-size="13" fill="#646A73">5%</text>
+<text x="139" y="328.9" font-size="14" fill="#1F2329" text-anchor="end">性能衰退</text>
+<rect x="153" y="310" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="310" width="128.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="289.5" y="328.5" font-size="13" fill="#646A73">5%</text>
+<text x="139" y="370.9" font-size="14" fill="#1F2329" text-anchor="end">容量管理</text>
+<rect x="153" y="352" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="352" width="128.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="289.5" y="370.5" font-size="13" fill="#646A73">5%</text>
+<text x="139" y="412.9" font-size="14" fill="#1F2329" text-anchor="end">硬件</text>
+<rect x="153" y="394" width="1007" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="153" y="394" width="51.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="212.4" y="412.5" font-size="13" fill="#646A73">2%</text>
+<text x="40" y="462" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Workbook, Appendix C</text>
+</svg>

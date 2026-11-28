@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 562" width="1200" height="562">
+<rect x="0" y="0" width="1200" height="562" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">满足任一条就宣布事故，定级拿不准就往高定</text>
+<rect x="40" y="100" width="1120" height="398" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="290" x2="1159" y2="290" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="332" x2="1159" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="394" x2="1159" y2="394" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="456" x2="1159" y2="456" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">判据</text>
+<text x="251.1" y="127" font-size="14" fill="#1F2329" font-weight="bold">SEV-1</text>
+<text x="582.3" y="127" font-size="14" fill="#1F2329" font-weight="bold">SEV-2</text>
+<text x="776.3" y="127" font-size="14" fill="#1F2329" font-weight="bold">SEV-3</text>
+<text x="969.3" y="127" font-size="14" fill="#1F2329" font-weight="bold">SEV-4</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">需要第二个团队参与</text>
+<text x="251.1" y="169.9" font-size="14" fill="#1F2329">✓</text>
+<text x="582.3" y="169.9" font-size="14" fill="#1F2329">✓</text>
+<text x="776.3" y="169.9" font-size="14" fill="#1F2329">✓</text>
+<text x="969.3" y="169.9" font-size="14" fill="#1F2329"></text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">用户可见</text>
+<text x="251.1" y="211.9" font-size="14" fill="#1F2329">✓</text>
+<text x="582.3" y="211.9" font-size="14" fill="#1F2329">✓</text>
+<text x="776.3" y="211.9" font-size="14" fill="#1F2329">✓</text>
+<text x="969.3" y="211.9" font-size="14" fill="#1F2329"></text>
+<text x="58" y="252.9" font-size="14" fill="#1F2329">集中分析一小时未</text>
+<text x="58" y="274.9" font-size="14" fill="#1F2329">解决</text>
+<text x="251.1" y="263.9" font-size="14" fill="#1F2329">✓</text>
+<text x="582.3" y="263.9" font-size="14" fill="#1F2329">✓</text>
+<text x="776.3" y="263.9" font-size="14" fill="#1F2329">✓</text>
+<text x="969.3" y="263.9" font-size="14" fill="#1F2329"></text>
+<text x="58" y="315.9" font-size="14" fill="#1F2329">影响范围</text>
+<text x="251.1" y="315.9" font-size="14" fill="#1F2329">全球或跨区域</text>
+<text x="582.3" y="315.9" font-size="14" fill="#1F2329">单个重要地区或服务</text>
+<text x="776.3" y="315.9" font-size="14" fill="#1F2329">单个功能或部分用户</text>
+<text x="969.3" y="315.9" font-size="14" fill="#1F2329">内部或无用户影响</text>
+<text x="58" y="367.9" font-size="14" fill="#1F2329">对外通报</text>
+<text x="251.1" y="367.9" font-size="14" fill="#1F2329">立即，高管通知</text>
+<text x="582.3" y="367.9" font-size="14" fill="#1F2329">1 小时内，客户可见</text>
+<text x="776.3" y="356.9" font-size="14" fill="#1F2329">4 小时内或明确询</text>
+<text x="776.3" y="378.9" font-size="14" fill="#1F2329">问时</text>
+<text x="969.3" y="367.9" font-size="14" fill="#1F2329">无需主动通报</text>
+<text x="58" y="429.9" font-size="14" fill="#1F2329">参与角色</text>
+<text x="251.1" y="418.9" font-size="14" fill="#1F2329">IC、运维、沟通、规划、记录、多个</text>
+<text x="251.1" y="440.9" font-size="14" fill="#1F2329">SME</text>
+<text x="582.3" y="418.9" font-size="14" fill="#1F2329">IC、运维、沟通、</text>
+<text x="582.3" y="440.9" font-size="14" fill="#1F2329">记录</text>
+<text x="776.3" y="418.9" font-size="14" fill="#1F2329">值班工程师、可选</text>
+<text x="776.3" y="440.9" font-size="14" fill="#1F2329">沟通</text>
+<text x="969.3" y="418.9" font-size="14" fill="#1F2329">值班工程师或服务所</text>
+<text x="969.3" y="440.9" font-size="14" fill="#1F2329">有者</text>
+<text x="58" y="481.9" font-size="14" fill="#1F2329">更新频率</text>
+<text x="251.1" y="481.9" font-size="14" fill="#1F2329">每 15–30 分钟</text>
+<text x="582.3" y="481.9" font-size="14" fill="#1F2329">每 30–60 分钟</text>
+<text x="776.3" y="481.9" font-size="14" fill="#1F2329">每小时或按需</text>
+<text x="969.3" y="481.9" font-size="14" fill="#1F2329">无需实时更新</text>
+<text x="40" y="538" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.14；PagerDuty Incident Response</text>
+</svg>

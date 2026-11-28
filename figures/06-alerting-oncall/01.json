@@ -1,0 +1,49 @@
+{
+  "type": "flow",
+  "title": "从 SLO 到叫醒一个人，中间有五道工序",
+  "subtitle": "SLO 下的差距经过规则、通知、值班三层，最终导出决策和复盘",
+  "steps": [
+    {
+      "title": "SLO",
+      "lines": [
+        "错误预算"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "规则层",
+      "lines": [
+        "燃烧率、录制规则",
+        "多窗口告警"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "通知层",
+      "lines": [
+        "分组、抑制",
+        "静默、路由"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "值班",
+      "lines": [
+        "响应、交接",
+        "Playbook"
+      ],
+      "tone": "main"
+    },
+    {
+      "title": "事故处理",
+      "lines": [
+        "止损、复盘",
+        "改进"
+      ],
+      "tone": "base"
+    }
+  ],
+  "direction": "right",
+  "per_row": 5,
+  "source": "来源：本文整理"
+}

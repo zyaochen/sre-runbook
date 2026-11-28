@@ -1,0 +1,31 @@
+{
+  "type": "flow",
+  "title": "先宣布，再分工，先止损后修复",
+  "steps": [
+    {
+      "title": "发现",
+      "note": "告警，SRE-06"
+    },
+    {
+      "title": "宣布与定级"
+    },
+    {
+      "title": "分角色",
+      "note": "IC / Ops / 沟通 / 规划"
+    },
+    {
+      "title": "止损"
+    },
+    {
+      "title": "恢复与验证"
+    },
+    {
+      "title": "交接或结束"
+    },
+    {
+      "title": "复盘",
+      "note": "SRE-08"
+    }
+  ],
+  "source": "来源：本文整理；Google SRE Book Ch.14"
+}

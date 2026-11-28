@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">HPA 按比例扩，靠容忍度和稳定窗口防抖</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">期望副本 = ceil(当前副本 × 当前值 / 目标值)</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">参数</text>
+<text x="320.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">默认值</text>
+<text x="675.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">作用</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">同步周期</text>
+<text x="320.5" y="197.9" font-size="14" fill="#1F2329">15 秒</text>
+<text x="675.7" y="197.9" font-size="14" fill="#1F2329">HPA 控制器多久检查一次指标</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">容忍度</text>
+<text x="320.5" y="239.9" font-size="14" fill="#1F2329">0.1（10%）</text>
+<text x="675.7" y="239.9" font-size="14" fill="#1F2329">当前值与目标值相差不超过 10% 时不动作</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">缩容稳定窗口</text>
+<text x="320.5" y="281.9" font-size="14" fill="#1F2329">300 秒</text>
+<text x="675.7" y="281.9" font-size="14" fill="#1F2329">缩容要等 5 分钟后才真正执行，防止频繁抖动</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">示例</text>
+<text x="320.5" y="323.9" font-size="14" fill="#1F2329">4 副本 90% / 60% 目标</text>
+<text x="675.7" y="323.9" font-size="14" fill="#1F2329">ceil(4 × 90 / 60) = 6 副本需要扩到 6</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">临界点</text>
+<text x="320.5" y="365.9" font-size="14" fill="#1F2329">当前 64% 目标 60%</text>
+<text x="675.7" y="365.9" font-size="14" fill="#1F2329">比值 1.067 在容忍度内，不扩</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Kubernetes docs, Horizontal Pod Autoscaling</text>
+</svg>

@@ -1,0 +1,72 @@
+{
+  "type": "graph",
+  "title": "指挥官不动手，只让事故往前走",
+  "stages": [
+    {
+      "nodes": [
+        {
+          "id": "ic",
+          "title": "指挥官",
+          "sub": "掌握全局、做决策"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "ops",
+          "title": "运维负责人",
+          "sub": "唯一改系统"
+        },
+        {
+          "id": "comms",
+          "title": "沟通负责人",
+          "sub": "对内对外更新"
+        },
+        {
+          "id": "planning",
+          "title": "规划负责人",
+          "sub": "工单、交接、记录"
+        },
+        {
+          "id": "scribe",
+          "title": "记录员",
+          "sub": "维护时间线"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "sme",
+          "title": "专家（SME）",
+          "sub": "向 IC 提建议"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ic",
+      "to": "ops"
+    },
+    {
+      "from": "ic",
+      "to": "comms"
+    },
+    {
+      "from": "ic",
+      "to": "planning"
+    },
+    {
+      "from": "ic",
+      "to": "scribe"
+    },
+    {
+      "from": "sme",
+      "to": "ic",
+      "label": "建议"
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.14；PagerDuty Incident Response"
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动判定能拦住大多数坏发布：Gandalf 的公开数字</text>
+<rect x="40" y="151.2" width="1120" height="128" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">发布类型</text>
+<text x="427.9" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">精确率</text>
+<text x="679" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">召回率</text>
+<text x="822.6" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">说明</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">数据面</text>
+<text x="427.9" y="221.1" font-size="14" fill="#1F2329" text-anchor="middle">92.4%</text>
+<text x="679" y="221.1" font-size="14" fill="#1F2329" text-anchor="middle">100%</text>
+<text x="822.6" y="221.1" font-size="14" fill="#1F2329">拦下 155 次严重故障</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">控制面</text>
+<text x="427.9" y="263.1" font-size="14" fill="#1F2329" text-anchor="middle">94.9%</text>
+<text x="679" y="263.1" font-size="14" fill="#1F2329" text-anchor="middle">99.8%</text>
+<text x="822.6" y="263.1" font-size="14" fill="#1F2329">未造成高影响事故</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Li et al., Gandalf, NSDI 2020</text>
+</svg>

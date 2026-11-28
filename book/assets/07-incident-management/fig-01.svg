@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">先宣布，再分工，先止损后修复</text>
+<rect x="40" y="125.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">发现</text>
+<rect x="334" y="125.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">宣布与定级</text>
+<rect x="628" y="125.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">分角色</text>
+<rect x="922" y="125.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="942" y="165.9" font-size="18" fill="#1F2329" font-weight="bold">止损</text>
+<rect x="40" y="249.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">恢复与验证</text>
+<rect x="334" y="249.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">交接或结束</text>
+<rect x="628" y="249.6" width="238" height="68" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="289.9" font-size="18" fill="#1F2329" font-weight="bold">复盘</text>
+<polyline points="284,159.6 318,159.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,153.6 328,159.6 318,165.6" fill="#8F959E"/>
+<polyline points="578,159.6 612,159.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,153.6 622,159.6 612,165.6" fill="#8F959E"/>
+<polyline points="872,159.6 906,159.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,153.6 916,159.6 906,165.6" fill="#8F959E"/>
+<polyline points="1041,197.6 1041,221.6 159,221.6 159,235.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="153,235.6 159,245.6 165,235.6" fill="#8F959E"/>
+<polyline points="284,283.6 318,283.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,277.6 328,283.6 318,289.6" fill="#8F959E"/>
+<polyline points="578,283.6 612,283.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,277.6 622,283.6 612,289.6" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.14</text>
+</svg>

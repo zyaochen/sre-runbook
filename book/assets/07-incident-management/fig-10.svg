@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一年的事故样本，MTTR 也只能看出 5% 以上的变化</text>
+<text x="177.4" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">季度·严重事故</text>
+<rect x="191.4" y="157.6" width="968.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="191.4" y="157.6" width="759.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="958.8" y="176.1" font-size="13" fill="#646A73">35%</text>
+<text x="993.2" y="176.1" font-size="13" fill="#646A73">· 90% 置信区间 ±35%</text>
+<text x="177.4" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">季度·全部显著事故</text>
+<rect x="191.4" y="199.6" width="968.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="191.4" y="199.6" width="238.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="438.1" y="218.1" font-size="13" fill="#646A73">11%</text>
+<text x="472.5" y="218.1" font-size="13" fill="#646A73">· ±11%</text>
+<text x="177.4" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">一年·全部显著事故</text>
+<rect x="191.4" y="241.6" width="968.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="191.4" y="241.6" width="115" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="314.4" y="260.1" font-size="13" fill="#646A73">5.3%</text>
+<text x="353" y="260.1" font-size="13" fill="#646A73">· −5.3% 到 +5.4%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google, Incident Metrics in SRE (2021)</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">依赖慢 10 倍，在途请求也多 10 倍</text>
+<rect x="40" y="143.6" width="548" height="147" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="184.1" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">依赖快</text>
+<line x1="60" y1="208.6" x2="568" y2="208.6" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="235.6" r="3" fill="#646A73"/>
+<text x="84" y="240.5" font-size="14" fill="#1F2329" data-role="card-body">1000 QPS × 0.2 s = 200 个在途请求</text>
+<rect x="612" y="143.6" width="548" height="147" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="184.1" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">依赖慢 10 倍</text>
+<line x1="632" y1="208.6" x2="1140" y2="208.6" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="235.6" r="3" fill="#646A73"/>
+<text x="656" y="240.5" font-size="14" fill="#1F2329" data-role="card-body">1000 QPS × 2 s = 2000 个在途请求</text>
+<circle cx="636" cy="263.6" r="3" fill="#646A73"/>
+<text x="656" y="268.5" font-size="14" fill="#1F2329" data-role="card-body">线程池、连接被占满</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）；Little (2011)</text>
+</svg>

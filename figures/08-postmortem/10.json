@@ -1,0 +1,37 @@
+{
+  "type": "bar",
+  "title": "Teams 152 起事故：近八成不靠改代码就缓解",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "回滚",
+      "value": 22.4
+    },
+    {
+      "label": "基础设施变更",
+      "value": 21.1
+    },
+    {
+      "label": "外部修复",
+      "value": 15.8
+    },
+    {
+      "label": "配置修复",
+      "value": 13.2
+    },
+    {
+      "label": "临时修复",
+      "value": 11.8
+    },
+    {
+      "label": "代码修复",
+      "value": 7.9
+    },
+    {
+      "label": "自行恢复",
+      "value": 7.9
+    }
+  ],
+  "subtitle": "代码修复 7.9%、配置修复 13.2%，其余缓解手段都不改代码或配置",
+  "source": "来源：Ghosh et al., SoCC 2022, Figure 2"
+}

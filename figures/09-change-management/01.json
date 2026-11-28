@@ -1,0 +1,41 @@
+{
+  "type": "flow",
+  "title": "一次变更的护栏：小批量、分阶段、能撤回",
+  "steps": [
+    {
+      "title": "提交",
+      "lines": [
+        "小批量",
+        "同行评审"
+      ]
+    },
+    {
+      "title": "预发",
+      "lines": [
+        "自动测试",
+        "升级降级测试"
+      ]
+    },
+    {
+      "title": "金丝雀",
+      "lines": [
+        "与对照组比",
+        "先放 1% 流量"
+      ]
+    },
+    {
+      "title": "分阶段放量",
+      "lines": [
+        "单盒 → 单可用区",
+        "→ 单区域 → 其余"
+      ]
+    },
+    {
+      "title": "完成",
+      "lines": [
+        "bake 验证"
+      ]
+    }
+  ],
+  "source": "来源：本文整理；Google SRE Workbook Ch.16；Amazon Builders' Library"
+}
