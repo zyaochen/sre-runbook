@@ -1,0 +1,42 @@
+{
+  "type": "flow",
+  "title": "云原生可观测：标准、管道、后端三层，每一层都有自己的容量和失败模式",
+  "subtitle": "标准让采集更全，管道让采集更集中；「现状」本身成了要记账的系统（推论）",
+  "steps": [
+    {
+      "title": "标准",
+      "lines": [
+        "OpenTelemetry API / SDK",
+        "traceparent 传上下文"
+      ],
+      "metric": "按信号分"
+    },
+    {
+      "title": "节点层 Collector",
+      "lines": [
+        "就近接收 OTLP",
+        "简单处理"
+      ],
+      "metric": "回压",
+      "tone": "risk"
+    },
+    {
+      "title": "集中层 Collector",
+      "lines": [
+        "尾部采样",
+        "按 traceID 路由"
+      ],
+      "metric": "有状态",
+      "tone": "risk"
+    },
+    {
+      "title": "后端",
+      "lines": [
+        "指标、日志、链路存储",
+        "保留期分层"
+      ],
+      "metric": "三数相乘"
+    }
+  ],
+  "source": "来源：OpenTelemetry 文档 Collector、Sampling；Prometheus 文档 Storage"
+}

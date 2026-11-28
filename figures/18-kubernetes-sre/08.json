@@ -1,0 +1,29 @@
+{
+  "type": "bars",
+  "title": "HPA 的默认节奏：扩容每 15 秒加 4 个或翻倍，缩容要等 300 秒",
+  "subtitle": "从 2 个副本连续三轮扩容，每轮取 +4 和 ×2 的较大者，不计启动时间（本文推算）",
+  "unit": "个",
+  "rows": [
+    {
+      "label": "0 秒",
+      "value": 2,
+      "tone": "base"
+    },
+    {
+      "label": "第 15 秒",
+      "value": 6,
+      "tone": "contrast"
+    },
+    {
+      "label": "第 30 秒",
+      "value": 12,
+      "tone": "contrast"
+    },
+    {
+      "label": "第 45 秒",
+      "value": 24,
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Kubernetes 文档 Horizontal Pod Autoscaling"
+}

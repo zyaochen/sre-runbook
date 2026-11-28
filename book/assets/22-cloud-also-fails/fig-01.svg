@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">上了云以后，可靠性的账分两半：云负责云本身，客户负责云中的部分</text>
+<rect x="40" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">云负责</text>
+<line x1="60" y1="197.4" x2="377.3" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="224.4" r="3" fill="#646A73"/>
+<text x="84" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">机房、网络、硬件</text>
+<circle cx="64" cy="252.4" r="3" fill="#646A73"/>
+<text x="84" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">托管服务的副本和故障转移</text>
+<circle cx="64" cy="280.4" r="3" fill="#646A73"/>
+<text x="84" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">SLA 是对这一半的承诺</text>
+<rect x="421.3" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="441.3" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">客户负责</text>
+<line x1="441.3" y1="197.4" x2="758.7" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="445.3" cy="224.4" r="3" fill="#646A73"/>
+<text x="465.3" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">选哪些区域、几个可用区</text>
+<circle cx="445.3" cy="252.4" r="3" fill="#646A73"/>
+<text x="465.3" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">跨区域复制、备份留多久</text>
+<circle cx="445.3" cy="280.4" r="3" fill="#646A73"/>
+<text x="465.3" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">RTO 和 RPO 的兑现</text>
+<rect x="802.7" y="132.4" width="357.3" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="822.7" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">账上要写</text>
+<line x1="822.7" y1="197.4" x2="1140" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="826.7" cy="224.4" r="3" fill="#646A73"/>
+<text x="846.7" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">每类服务的共担边界</text>
+<circle cx="826.7" cy="252.4" r="3" fill="#646A73"/>
+<text x="846.7" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">云坏几个小时时靠什么</text>
+<circle cx="826.7" cy="280.4" r="3" fill="#646A73"/>
+<text x="846.7" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">冗余为了哪个目标</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS 容灾白皮书 Shared Responsibility Model for Resiliency；本文推论</text>
+</svg>

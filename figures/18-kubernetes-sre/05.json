@@ -1,0 +1,60 @@
+{
+  "type": "timeline",
+  "title": "Pod 退出时，摘流量和停进程是并行的两条线",
+  "subtitle": "宽限期 30 秒，preStop 等待 5 秒，在途请求最长 20 秒（示意，对应第 11 章的账）",
+  "lanes": [
+    {
+      "label": "进程",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "preStop 等待 5 秒",
+          "tone": "base"
+        },
+        {
+          "start": 5,
+          "end": 25,
+          "text": "收到 TERM，处理在途请求",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "label": "流量",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "端点移除逐跳传播",
+          "tone": "risk"
+        },
+        {
+          "start": 5,
+          "end": 30,
+          "text": "不再有新请求",
+          "tone": "good"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 30,
+    "unit": "秒",
+    "ticks": [
+      0,
+      5,
+      25,
+      30
+    ]
+  },
+  "markers": [
+    {
+      "at": 30,
+      "label": "宽限期到，KILL",
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Kubernetes 文档 Pod Lifecycle；本文推论"
+}

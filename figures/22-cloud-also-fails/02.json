@@ -1,0 +1,37 @@
+{
+  "type": "table",
+  "title": "单区域多可用区是第一道防线：任意两个可用区要能扛住全部负载",
+  "subtitle": "区域级 SLA 的前提是跨两个及以上可用区部署；30 天的允许不可用时间为本文推算",
+  "columns": [
+    "部署",
+    "SLA",
+    "30 天允许不可用"
+  ],
+  "rows": [
+    [
+      "单个实例",
+      "99.5%",
+      {
+        "text": "约 3.6 小时",
+        "tone": "risk"
+      }
+    ],
+    [
+      "跨两个及以上可用区",
+      "99.99%",
+      {
+        "text": "约 4.3 分钟",
+        "tone": "good"
+      }
+    ],
+    [
+      "三个可用区，任意两个扛全部负载",
+      "静态稳定",
+      {
+        "text": "总容量超配 50%",
+        "tone": "good"
+      }
+    ]
+  ],
+  "source": "来源：Amazon Compute SLA；AWS Static stability using Availability Zones"
+}

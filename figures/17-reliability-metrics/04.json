@@ -1,0 +1,34 @@
+{
+  "type": "bars",
+  "title": "同一次四小时停机：窗口越长，最差值越好看",
+  "subtitle": "30 天里完全不可用 240 分钟；每种窗口长度取最差的一段（示意）",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "1 小时",
+      "value": 0,
+      "tone": "risk"
+    },
+    {
+      "label": "4 小时",
+      "value": 0,
+      "tone": "risk"
+    },
+    {
+      "label": "1 天",
+      "value": 83.33,
+      "tone": "risk"
+    },
+    {
+      "label": "7 天",
+      "value": 97.62,
+      "tone": "contrast"
+    },
+    {
+      "label": "30 天",
+      "value": 99.44,
+      "tone": "good"
+    }
+  ],
+  "source": "来源：本文复算（示意）"
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">给可观测记账：采样和保留、管道容量、故障域独立各占一组列</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意环境的几行；读法来自前文的默认值和算例</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">组</text>
+<text x="280.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">项</text>
+<text x="503.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的值（示意）</text>
+<text x="829.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">读法</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">管道容量</text>
+<text x="280.7" y="197.9" font-size="14" fill="#1F2329">尾部采样层</text>
+<text x="503.4" y="197.9" font-size="14" fill="#1F2329">3 个实例，4,000 条每秒</text>
+<text x="829.4" y="197.9" font-size="14" fill="#D83931" font-weight="bold">水位 80%，提前扩好</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">管道容量</text>
+<text x="280.7" y="239.9" font-size="14" fill="#1F2329">远端写入</text>
+<text x="503.4" y="239.9" font-size="14" fill="#1F2329">远端延迟 1 秒</text>
+<text x="829.4" y="239.9" font-size="14" fill="#D83931" font-weight="bold">水位 66.7%</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">采样和保留</text>
+<text x="280.7" y="281.9" font-size="14" fill="#1F2329">指标存储</text>
+<text x="503.4" y="281.9" font-size="14" fill="#1F2329">15 秒抓取，保留 15 天</text>
+<text x="829.4" y="281.9" font-size="14" fill="#1F2329">86.4 到 172.8 GB</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">采样和保留</text>
+<text x="280.7" y="323.9" font-size="14" fill="#1F2329">新增标签</text>
+<text x="503.4" y="323.9" font-size="14" fill="#1F2329">请求计数加用户 ID</text>
+<text x="829.4" y="323.9" font-size="14" fill="#D83931" font-weight="bold">10 万到 10 亿条序列，拒绝</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">故障域</text>
+<text x="280.7" y="365.9" font-size="14" fill="#1F2329">监控和业务</text>
+<text x="503.4" y="365.9" font-size="14" fill="#1F2329">同一集群、同一区域</text>
+<text x="829.4" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">加一路另一区域的黑盒探测</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：本文第 3、7、9 章；示意数字</text>
+</svg>

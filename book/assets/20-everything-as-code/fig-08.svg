@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">准入 webhook 失败时：Fail 停掉自愈，Ignore 放进违规</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">默认 failurePolicy 是 Fail，默认超时 10 秒；3 个变更型 webhook 全部超时且放行时，写请求慢 30 秒（本文推算）</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">failurePolicy</text>
+<text x="413.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">webhook 坏了时</text>
+<text x="720" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">风险</text>
+<text x="58" y="221.1" font-size="14" fill="#D83931" font-weight="bold">Fail（默认）</text>
+<text x="413.4" y="221.1" font-size="14" fill="#1F2329">匹配的写请求全部被拒绝</text>
+<text x="720" y="221.1" font-size="14" fill="#1F2329">新 Pod 建不出来，HPA 扩不了容，自愈停止</text>
+<text x="58" y="263.1" font-size="14" fill="#D46B08" font-weight="bold">Ignore</text>
+<text x="413.4" y="263.1" font-size="14" fill="#1F2329">匹配的请求跳过这条策略</text>
+<text x="720" y="263.1" font-size="14" fill="#1F2329">违规资源在恢复前进入集群</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">变更型 Ignore + 校验最终状态</text>
+<text x="413.4" y="305.1" font-size="14" fill="#1F2329">可用性和合规分两层</text>
+<text x="720" y="305.1" font-size="14" fill="#2EA121" font-weight="bold">最佳实践文档的建议</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kubernetes 文档 Dynamic Admission Control、Admission Webhook Good Practices</text>
+</svg>

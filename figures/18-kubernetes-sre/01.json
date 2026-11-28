@@ -1,0 +1,24 @@
+{
+  "type": "cycle",
+  "title": "控制循环：人写期望状态，控制器比较观测状态并动手，直到两者一致",
+  "subtitle": "所有动作基于观测，控制器失败或重启后，从中断的地方接着做",
+  "source": "来源：Burns et al., Borg, Omega, and Kubernetes (ACM Queue, 2016)；Kubernetes 文档 Controllers",
+  "steps": [
+    {
+      "title": "读期望状态",
+      "sub": "人写进 API"
+    },
+    {
+      "title": "观测当前状态",
+      "sub": "实际有几个 Pod"
+    },
+    {
+      "title": "比较",
+      "sub": "期望与观测的差"
+    },
+    {
+      "title": "动手收敛",
+      "sub": "创建、删除、重启"
+    }
+  ]
+}

@@ -462,7 +462,7 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 - 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：疏散后的利用率
 - 📎 [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：cell 路由层和可用区隔离
 - 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：流量切走之后数据怎么办
-- 📎 SRE-19（未发布）：服务网格与 Gateway API
+- 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：服务网格与 Gateway API
 - 📎 系列外：[nginx-devops 云原生篇](https://zyaochen.github.io/nginx-devops/)：网关与 Ingress 的落地
 
 ## 已知局限与修订记录

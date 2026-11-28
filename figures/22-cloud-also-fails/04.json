@@ -1,0 +1,76 @@
+{
+  "type": "graph",
+  "title": "区域内的依赖链：一个服务坏了，依赖它的服务一串跟着坏，新资源先起不来",
+  "stages": [
+    {
+      "nodes": [
+        {
+          "id": "kin",
+          "title": "Kinesis 2020",
+          "sub": "线程超限，分片映射无用"
+        },
+        {
+          "id": "ddb",
+          "title": "DynamoDB DNS 2025",
+          "sub": "空记录，2:25 恢复"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "cog",
+          "title": "Cognito",
+          "sub": "阻塞在积压的缓冲上"
+        },
+        {
+          "id": "cw",
+          "title": "CloudWatch",
+          "sub": "绝大多数指标没处理"
+        },
+        {
+          "id": "dwfm",
+          "title": "EC2 DWFM",
+          "sub": "拥塞崩溃，4:14 限流重启"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "lam",
+          "title": "Lambda",
+          "sub": "6:15 起内存争用"
+        },
+        {
+          "id": "launch",
+          "title": "新实例启动",
+          "sub": "失败到 13:50"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "kin",
+      "to": "cog"
+    },
+    {
+      "from": "kin",
+      "to": "cw"
+    },
+    {
+      "from": "cw",
+      "to": "lam"
+    },
+    {
+      "from": "ddb",
+      "to": "dwfm"
+    },
+    {
+      "from": "dwfm",
+      "to": "launch"
+    }
+  ],
+  "source": "来源：AWS Kinesis 2020-11-25、DynamoDB 2025-10-19/20 事故报告（太平洋时间）"
+}

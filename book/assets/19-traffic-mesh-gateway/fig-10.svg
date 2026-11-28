@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每千 rps 的代理 CPU：sidecar 0.40，ambient L4 0.12，L7 0.37</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Istio 1.24 基准：sidecar 0.20、waypoint 0.25、ztunnel 0.06 vCPU；按一次请求经过的代理加总</text>
+<text x="246.4" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">sidecar：2 × 0.20</text>
+<rect x="260.4" y="174.4" width="899.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="260.4" y="174.4" width="801.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1070.1" y="192.9" font-size="13" fill="#D83931" font-weight="bold">0.4vCPU</text>
+<text x="246.4" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">ambient L4：2 × 0.06</text>
+<rect x="260.4" y="216.4" width="899.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="260.4" y="216.4" width="240.5" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="508.9" y="234.9" font-size="13" fill="#2EA121" font-weight="bold">0.12vCPU</text>
+<text x="246.4" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">ambient L7：2 × 0.06 + 0.25</text>
+<rect x="260.4" y="258.4" width="899.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="260.4" y="258.4" width="741.5" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1009.9" y="276.9" font-size="13" fill="#D46B08" font-weight="bold">0.37vCPU</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Istio Performance and Scalability；本文推算</text>
+</svg>

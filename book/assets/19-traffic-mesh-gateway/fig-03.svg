@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="26" fill="#1F2329" font-weight="bold" data-role="title">Gateway API 按角色分资源：谁写 GatewayClass、Gateway 和 Route</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">越靠近共享的资源，影响越大，改得越少、评审越严（推论）</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">资源</text>
+<text x="439.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">归谁改</text>
+<text x="674.1" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">改了影响谁</text>
+<text x="993.7" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">改动频率</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">GatewayClass</text>
+<text x="439.4" y="221.1" font-size="14" fill="#1F2329">基础设施提供方</text>
+<text x="674.1" y="221.1" font-size="14" fill="#D83931" font-weight="bold">用这个类的所有 Gateway</text>
+<text x="993.7" y="221.1" font-size="14" fill="#1F2329">最低</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">Gateway（监听器、端口、证书）</text>
+<text x="439.4" y="263.1" font-size="14" fill="#1F2329">集群运维</text>
+<text x="674.1" y="263.1" font-size="14" fill="#1F2329">挂在它上面的所有 Route</text>
+<text x="993.7" y="263.1" font-size="14" fill="#1F2329">中</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">HTTPRoute 等 Route</text>
+<text x="439.4" y="305.1" font-size="14" fill="#1F2329">应用开发者</text>
+<text x="674.1" y="305.1" font-size="14" fill="#2EA121" font-weight="bold">一个应用的路由</text>
+<text x="993.7" y="305.1" font-size="14" fill="#1F2329">最高</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Gateway API 文档（Roles and Personas、API Overview）；本文整理</text>
+</svg>

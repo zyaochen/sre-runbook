@@ -1,0 +1,38 @@
+{
+  "type": "milestones",
+  "title": "Datadog 2023-03-08：06:00 更新，06:31 客户可见，次日 08:58 全部恢复",
+  "subtitle": "一个遗留的自动安全更新通道绕过了逐级发布，五个区域同时受影响；从 06:03 到恢复共 26 小时 55 分（本文复算）",
+  "items": [
+    {
+      "when": "03-08 06:00",
+      "title": "systemd 安全更新自动生效",
+      "tone": "risk"
+    },
+    {
+      "when": "06:03",
+      "title": "US1、EU1、US3、US4、US5 故障开始",
+      "tone": "risk"
+    },
+    {
+      "when": "06:31",
+      "title": "离线节点多到客户可见",
+      "tone": "risk"
+    },
+    {
+      "when": "06:00–07:00",
+      "title": "数万个节点受影响",
+      "tone": "risk"
+    },
+    {
+      "when": "恢复中",
+      "title": "内部控制面先于数百个集群恢复",
+      "tone": "contrast"
+    },
+    {
+      "when": "03-09 08:58",
+      "title": "所有区域所有服务恢复",
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Datadog, 2023-03-08 multi-region infrastructure connectivity issue"
+}

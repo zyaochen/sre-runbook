@@ -1,0 +1,24 @@
+{
+  "type": "bars",
+  "title": "滚动更新的默认值：8 个副本时，任何时刻 6 到 10 个 Pod 在运行",
+  "subtitle": "maxUnavailable、maxSurge 默认都是 25%；水位 80% 的服务，只剩 6 个可用时水位变成 106.7%（本文推算）",
+  "unit": "个",
+  "rows": [
+    {
+      "label": "最少可用（75%）",
+      "value": 6,
+      "tone": "risk"
+    },
+    {
+      "label": "期望副本数",
+      "value": 8,
+      "tone": "base"
+    },
+    {
+      "label": "最多运行（125%）",
+      "value": 10,
+      "tone": "contrast"
+    }
+  ],
+  "source": "来源：Kubernetes 文档 Deployments；apps/v1 defaults.go"
+}

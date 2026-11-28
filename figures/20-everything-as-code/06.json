@@ -1,0 +1,41 @@
+{
+  "type": "table",
+  "title": "三个默认关闭的开关：prune、self-heal、allowEmpty 各自挡住一类错误",
+  "subtitle": "Argo CD 自动同步打开后，这三项默认仍然关闭",
+  "columns": [
+    "开关",
+    "默认",
+    "挡住的错误",
+    "打开前要准备"
+  ],
+  "rows": [
+    [
+      "prune",
+      "不删除 Git 里已没有的资源",
+      {
+        "text": "一次错误提交删掉资源",
+        "tone": "risk"
+      },
+      "有状态资源单独管理，删除数分级"
+    ],
+    [
+      "self-heal",
+      "不纠正对集群的直接修改",
+      {
+        "text": "事故中的止损被改回",
+        "tone": "risk"
+      },
+      "手册里有「先挂起同步」"
+    ],
+    [
+      "allowEmpty",
+      "期望状态为空时不清空应用",
+      {
+        "text": "应用被整体清空",
+        "tone": "risk"
+      },
+      "几乎不该打开"
+    ]
+  ],
+  "source": "来源：Argo CD 文档 Automated Sync Policy"
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="24" fill="#1F2329" font-weight="bold" data-role="title">多区域的纪律：区域之间不互相依赖，一次只部署一个区域，切换动作自动、决定由人</text>
+<rect x="40" y="146.4" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="186.7" font-size="18" fill="#1F2329" font-weight="bold">区域独立</text>
+<text x="60" y="216.3" font-size="14" fill="#646A73">不跨区域调用</text>
+<text x="60" y="238.3" font-size="14" fill="#646A73">共享组件、配额、权</text>
+<text x="60" y="260.3" font-size="14" fill="#646A73">限分开</text>
+<rect x="275.2" y="146.4" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="295.2" y="186.7" font-size="18" fill="#1F2329" font-weight="bold">一次一个区域</text>
+<text x="295.2" y="216.3" font-size="14" fill="#646A73">部署流水线</text>
+<text x="295.2" y="238.3" font-size="14" fill="#646A73">不同时发多个区域</text>
+<rect x="510.4" y="146.4" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="530.4" y="186.7" font-size="18" fill="#1F2329" font-weight="bold">从备用区域看</text>
+<text x="530.4" y="216.3" font-size="14" fill="#646A73">健康检查和合成测试</text>
+<text x="530.4" y="238.3" font-size="14" fill="#646A73">盯复制延迟</text>
+<rect x="745.6" y="146.4" width="179.2" height="140" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="765.6" y="186.7" font-size="18" fill="#1F2329" font-weight="bold">切换</text>
+<text x="765.6" y="216.3" font-size="14" fill="#646A73">动作 100% 自动</text>
+<text x="765.6" y="238.3" font-size="14" fill="#646A73">少数指定的人签字</text>
+<rect x="980.8" y="146.4" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="1000.8" y="186.7" font-size="18" fill="#1F2329" font-weight="bold">演练</text>
+<text x="1000.8" y="216.3" font-size="14" fill="#646A73">没测试的方案等于</text>
+<text x="1000.8" y="238.3" font-size="14" fill="#646A73">没有</text>
+<text x="1000.8" y="260.3" font-size="14" fill="#646A73">切回也要练</text>
+<polyline points="225.2,216.4 259.2,216.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,210.4 269.2,216.4 259.2,222.4" fill="#8F959E"/>
+<polyline points="460.4,216.4 494.4,216.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,210.4 504.4,216.4 494.4,222.4" fill="#8F959E"/>
+<polyline points="695.6,216.4 729.6,216.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,210.4 739.6,216.4 729.6,222.4" fill="#8F959E"/>
+<polyline points="930.8,216.4 964.8,216.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,210.4 974.8,216.4 964.8,222.4" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS Prescriptive Guidance：AWS multi-Region fundamentals</text>
+</svg>

@@ -809,7 +809,7 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 - 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call：用本篇的信号和新鲜度设计燃烧率告警，处理降噪和值班负担](./06-alerting-oncall.md)。
 
-- 📎 SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本：OTel Collector 的部署、eBPF 采集和可观测账单的治理（未发布）。
+- 📎 [SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md)：OTel Collector 的部署、eBPF 采集和可观测账单的治理。
 
 ## 已知局限与修订记录
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多区域的价钱：单区域三可用区 1.5 倍容量，加一个热备区域到 3.0 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">相对峰值负载的预留容量；未算存储、流量、许可和人力（本文推算，示意）</text>
+<text x="272.6" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">单区域三可用区，任意两个扛全部</text>
+<rect x="286.6" y="180" width="873.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="286.6" y="180" width="406.4" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="701" y="198.5" font-size="13" fill="#D46B08" font-weight="bold">1.5倍</text>
+<text x="272.6" y="240.9" font-size="14" fill="#1F2329" text-anchor="end">再加一个同样配置的热备区域</text>
+<rect x="286.6" y="222" width="873.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="286.6" y="222" width="812.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1107.3" y="240.5" font-size="13" fill="#D83931" font-weight="bold">3倍</text>
+<line x1="557.5" y1="174" x2="557.5" y2="256" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="557.5" y="274" font-size="12" fill="#646A73" text-anchor="middle">峰值负载</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS multi-Region fundamentals；AWS Static stability；本文推算</text>
+</svg>

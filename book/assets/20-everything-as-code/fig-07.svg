@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">策略先审计后拒绝：先数清现有违规，再挡住新的</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Gatekeeper 审计默认每 60 秒一次，每个约束默认只报告 20 条违规；有 500 条时报告只显示 4%（示意）</text>
+<rect x="40" y="156" width="336" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">审计 / warn</text>
+<text x="60" y="233.1" font-size="26" fill="#646A73" font-weight="bold">总数 500，报告 20</text>
+<text x="60" y="265.9" font-size="14" fill="#646A73">不拦请求</text>
+<text x="60" y="287.9" font-size="14" fill="#646A73">数清违规总数</text>
+<rect x="432" y="156" width="336" height="158" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<text x="452" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">清理</text>
+<text x="452" y="225.9" font-size="14" fill="#646A73">修掉现有违规</text>
+<text x="452" y="247.9" font-size="14" fill="#646A73">记录豁免</text>
+<rect x="824" y="156" width="336" height="158" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="844" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">deny</text>
+<text x="844" y="225.9" font-size="14" fill="#646A73">准入时拒绝新的违规</text>
+<polyline points="382,235 416,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,229 426,235 416,241" fill="#8F959E"/>
+<polyline points="774,235 808,235" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,229 818,235 808,241" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Gatekeeper 文档 Audit；本文建议</text>
+</svg>

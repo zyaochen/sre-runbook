@@ -1,0 +1,37 @@
+{
+  "type": "table",
+  "title": "准入 webhook 失败时：Fail 停掉自愈，Ignore 放进违规",
+  "subtitle": "默认 failurePolicy 是 Fail，默认超时 10 秒；3 个变更型 webhook 全部超时且放行时，写请求慢 30 秒（本文推算）",
+  "columns": [
+    "failurePolicy",
+    "webhook 坏了时",
+    "风险"
+  ],
+  "rows": [
+    [
+      {
+        "text": "Fail（默认）",
+        "tone": "risk"
+      },
+      "匹配的写请求全部被拒绝",
+      "新 Pod 建不出来，HPA 扩不了容，自愈停止"
+    ],
+    [
+      {
+        "text": "Ignore",
+        "tone": "contrast"
+      },
+      "匹配的请求跳过这条策略",
+      "违规资源在恢复前进入集群"
+    ],
+    [
+      "变更型 Ignore + 校验最终状态",
+      "可用性和合规分两层",
+      {
+        "text": "最佳实践文档的建议",
+        "tone": "good"
+      }
+    ]
+  ],
+  "source": "来源：Kubernetes 文档 Dynamic Admission Control、Admission Webhook Good Practices"
+}

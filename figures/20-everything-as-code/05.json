@@ -1,0 +1,24 @@
+{
+  "type": "cycle",
+  "title": "GitOps 的循环：代理拉取、比较、同步；默认 3 分钟看一次 Git",
+  "subtitle": "Argo CD 默认间隔 120 秒加最多 60 秒抖动；任意时刻的提交平均等 76 秒，最长 180 秒（本文推算）",
+  "steps": [
+    {
+      "title": "拉取期望状态",
+      "sub": "Git 或 OCI 制品"
+    },
+    {
+      "title": "观察实际状态",
+      "sub": "集群里的对象"
+    },
+    {
+      "title": "比较",
+      "sub": "Synced / OutOfSync"
+    },
+    {
+      "title": "同步",
+      "sub": "按同步策略应用"
+    }
+  ],
+  "source": "来源：OpenGitOps v1.0.0；Argo CD 文档 FAQ"
+}

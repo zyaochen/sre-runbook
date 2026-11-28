@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">DORA 2024：用平台的团队吞吐量低约 8%，变更稳定性低 14%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">和不用平台的团队相比的下降幅度；调查数据，是相关关系</text>
+<text x="153.9" y="210.1" font-size="14" fill="#1F2329" text-anchor="end">吞吐量下降</text>
+<rect x="167.9" y="191.2" width="992.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="167.9" y="191.2" width="534.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="710.7" y="209.7" font-size="13" fill="#D83931" font-weight="bold">8%</text>
+<text x="153.9" y="252.1" font-size="14" fill="#1F2329" text-anchor="end">变更稳定性下降</text>
+<rect x="167.9" y="233.2" width="992.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="167.9" y="233.2" width="936" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1111.8" y="251.7" font-size="13" fill="#D83931" font-weight="bold">14%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：DORA, 2024 Accelerate State of DevOps Report</text>
+</svg>

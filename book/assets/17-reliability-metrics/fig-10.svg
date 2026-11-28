@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="27" fill="#1F2329" font-weight="bold" data-role="title">MTTR 降 10% 要分辨 14.6 分钟，一千起事故的区间半宽还有 23.2 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">A 的均值 146 分钟、标准差 316 分钟；两组各 N 起事故，均值之差的 90% 区间半宽（正态近似，本文推算）</text>
+<text x="161.2" y="182.1" font-size="14" fill="#1F2329" text-anchor="end">N = 100</text>
+<rect x="175.2" y="163.2" width="984.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="175.2" y="163.2" width="898.6" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1081.8" y="181.7" font-size="13" fill="#D83931" font-weight="bold">73.5分钟</text>
+<text x="161.2" y="224.1" font-size="14" fill="#1F2329" text-anchor="end">N = 173（一年）</text>
+<rect x="175.2" y="205.2" width="984.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="175.2" y="205.2" width="683.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="866.6" y="223.7" font-size="13" fill="#D83931" font-weight="bold">55.9分钟</text>
+<text x="161.2" y="266.1" font-size="14" fill="#1F2329" text-anchor="end">N = 1,000</text>
+<rect x="175.2" y="247.2" width="984.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="175.2" y="247.2" width="283.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="466.8" y="265.7" font-size="13" fill="#D83931" font-weight="bold">23.2分钟</text>
+<line x1="353.7" y1="157.2" x2="353.7" y2="281.2" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="353.7" y="299.2" font-size="12" fill="#646A73" text-anchor="middle">要分辨的 10%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Incident Metrics in SRE (2021) 数据集 A；本文推算</text>
+</svg>

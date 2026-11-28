@@ -1,0 +1,35 @@
+{
+  "type": "table",
+  "title": "Kubernetes 上的四类信号：资源用量、对象状态、控制面 SLI、外部探测",
+  "columns": [
+    "来源",
+    "回答的问题",
+    "账上的用途"
+  ],
+  "rows": [
+    [
+      "metrics-server",
+      "Pod 和节点用了多少 CPU、内存",
+      "HPA 的输入"
+    ],
+    [
+      "kube-state-metrics",
+      "对象处在什么状态",
+      "期望和实际的对照"
+    ],
+    [
+      "控制面 SLI",
+      "API 调用和 Pod 启动快不快",
+      "Pod 启动 p99 ≤ 5 秒，不含拉镜像"
+    ],
+    [
+      "黑盒探测",
+      "从外面看通不通",
+      {
+        "text": "从另一个故障域发起",
+        "tone": "good"
+      }
+    ]
+  ],
+  "source": "来源：Kubernetes 文档 Resource metrics pipeline；kube-state-metrics；SIG Scalability SLOs；Blackbox Exporter"
+}

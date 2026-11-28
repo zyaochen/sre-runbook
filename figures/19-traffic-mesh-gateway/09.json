@@ -1,0 +1,19 @@
+{
+  "type": "bars",
+  "title": "熔断上限设成 1 时，并发从 2 加到 3，成功率从 85% 掉到 36.7%",
+  "subtitle": "Istio 熔断示例：maxConnections 和 http1MaxPendingRequests 都设成 1；3 个并发时 63.3% 被熔断",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "2 个并发，20 个请求",
+      "value": 85,
+      "tone": "contrast"
+    },
+    {
+      "label": "3 个并发，30 个请求",
+      "value": 36.7,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Istio Circuit Breaking 任务"
+}

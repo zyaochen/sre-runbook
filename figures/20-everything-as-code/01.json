@@ -1,0 +1,41 @@
+{
+  "type": "flow",
+  "title": "一切即代码：期望状态进版本库，计划是差距，控制循环负责收敛",
+  "subtitle": "IaC、GitOps、策略即代码共享同一个结构（推论）",
+  "steps": [
+    {
+      "title": "期望状态",
+      "lines": [
+        "声明式文件",
+        "进版本库、评审"
+      ],
+      "metric": "目标"
+    },
+    {
+      "title": "计划 / diff",
+      "lines": [
+        "刷新后和实际比对",
+        "删除数单独看"
+      ],
+      "metric": "差距",
+      "tone": "risk"
+    },
+    {
+      "title": "执行者",
+      "lines": [
+        "apply、GitOps 代理",
+        "准入控制器"
+      ],
+      "metric": "闭环"
+    },
+    {
+      "title": "实际状态",
+      "lines": [
+        "云资源、集群对象"
+      ],
+      "metric": "现状",
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.8；Terraform、OpenGitOps 文档"
+}

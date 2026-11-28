@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">重试的乘法：每一层的重试次数相乘</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">下游完全不可用时，每个用户请求在下游上的最坏尝试次数</text>
+<text x="215.2" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">不重试</text>
+<rect x="229.2" y="157.6" width="930.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="229.2" y="157.6" width="13.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="250.9" y="176.1" font-size="13" fill="#646A73">1次</text>
+<text x="215.2" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">只有应用重试 3 次</text>
+<rect x="229.2" y="199.6" width="930.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="229.2" y="199.6" width="54.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="291.9" y="218.1" font-size="13" fill="#646A73">4次</text>
+<text x="215.2" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">应用 3 次 + 网格 3 次</text>
+<rect x="229.2" y="241.6" width="930.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="229.2" y="241.6" width="218.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="456" y="260.1" font-size="13" fill="#646A73">16次</text>
+<text x="215.2" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">网关、网格、应用各 3 次</text>
+<rect x="229.2" y="283.6" width="930.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="229.2" y="283.6" width="875.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1112.6" y="302.1" font-size="13" fill="#646A73">64次</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文推算（示意）</text>
+</svg>

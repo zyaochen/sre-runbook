@@ -1,0 +1,33 @@
+{
+  "type": "milestones",
+  "title": "入口的七年：Gateway API 提出、GA，ingress-nginx 的漏洞与退役",
+  "subtitle": "从漏洞补丁到退役公告间隔 232 天；退役后不再修安全漏洞",
+  "items": [
+    {
+      "when": "2019",
+      "title": "KubeCon San Diego 提出 Gateway API（据 v1.0 博客往回推）",
+      "tone": "base"
+    },
+    {
+      "when": "2023-10-31",
+      "title": "Gateway API v1.0：标准通道向后兼容",
+      "tone": "good"
+    },
+    {
+      "when": "2025-03-24",
+      "title": "ingress-nginx 修复 CVE-2025-1974（CVSS 9.8）",
+      "tone": "risk"
+    },
+    {
+      "when": "2025-11-11",
+      "title": "宣布 ingress-nginx 退役",
+      "tone": "risk"
+    },
+    {
+      "when": "2026-03",
+      "title": "尽力而为的维护结束，之后不再发版",
+      "tone": "base"
+    }
+  ],
+  "source": "来源：Kubernetes Blog (2023, 2025)；本文复算"
+}

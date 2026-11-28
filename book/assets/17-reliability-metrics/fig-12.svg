@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">度量本身的账：每个数写明实现、位置、窗口和粒度</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">虚构服务，SLO 99.9%（示意）；决策按区域行做，全局只作汇总</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">服务 × 区域</text>
+<text x="400.1" y="161.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">可用性</text>
+<text x="522.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">最差 1 天</text>
+<text x="809.5" y="161.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">预算消耗</text>
+<text x="927.5" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">动作</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">下单 × 区域 A</text>
+<text x="400.1" y="204.3" font-size="14" fill="#1F2329" text-anchor="middle">99.99%</text>
+<text x="522.9" y="204.3" font-size="14" fill="#1F2329">99.9%</text>
+<text x="809.5" y="204.3" font-size="14" fill="#1F2329" text-anchor="middle">10%</text>
+<text x="927.5" y="204.3" font-size="14" fill="#1F2329">无</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">下单 × 区域 B</text>
+<text x="400.1" y="246.3" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">99.5%</text>
+<text x="522.9" y="246.3" font-size="14" fill="#D83931" font-weight="bold">97.0%</text>
+<text x="809.5" y="246.3" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">500%</text>
+<text x="927.5" y="246.3" font-size="14" fill="#1F2329">冻结发布，P0</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">下单 × 全局</text>
+<text x="400.1" y="288.3" font-size="14" fill="#1F2329" text-anchor="middle">99.941%</text>
+<text x="522.9" y="288.3" font-size="14" fill="#1F2329">—</text>
+<text x="809.5" y="288.3" font-size="14" fill="#1F2329" text-anchor="middle">59%</text>
+<text x="927.5" y="288.3" font-size="14" fill="#1F2329">不单独决策</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">首页探测 × 全局</text>
+<text x="400.1" y="330.3" font-size="14" fill="#1F2329" text-anchor="middle">100%</text>
+<text x="522.9" y="330.3" font-size="14" fill="#1F2329">100%</text>
+<text x="809.5" y="330.3" font-size="14" fill="#1F2329" text-anchor="middle">0%</text>
+<text x="927.5" y="330.3" font-size="14" fill="#1F2329">与真实流量对照</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文示意</text>
+</svg>
