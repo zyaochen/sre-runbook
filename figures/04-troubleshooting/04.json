@@ -1,0 +1,32 @@
+{
+  "type": "table",
+  "title": "USE 落到 Linux：每个资源看哪个数",
+  "source": "来源：Gregg, USE Method；Netflix, Linux Performance Analysis in 60,000 Milliseconds",
+  "columns": [
+    "资源",
+    "利用率",
+    "饱和度",
+    "错误"
+  ],
+  "rows": [
+    [
+      "CPU",
+      "mpstat 各核利用率（单核特别热：单线程瓶颈）",
+      "vmstat r 大于核数",
+      "dmesg | tail"
+    ],
+    [
+      "磁盘",
+      "iostat %util 超过 60% 通常变慢",
+      "iostat avgqu-sz 大于 1；await 变长；vmstat wa 持续",
+      "dmesg | tail"
+    ],
+    [
+      "网络",
+      "sar -n DEV 吞吐",
+      "—",
+      "sar -n TCP,ETCP 重传"
+    ]
+  ],
+  "subtitle": "阈值只写来源里给出的；“—”表示这一格要换别的工具看"
+}

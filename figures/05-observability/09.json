@@ -1,0 +1,37 @@
+{
+  "type": "flow",
+  "title": "从出事到叫人，每一段都在加延迟",
+  "steps": [
+    {
+      "title": "埋点",
+      "lines": [
+        "事件发生"
+      ]
+    },
+    {
+      "title": "抓取",
+      "lines": [
+        "最多 15 s"
+      ]
+    },
+    {
+      "title": "评估",
+      "lines": [
+        "最多 15 s"
+      ]
+    },
+    {
+      "title": "for 持续",
+      "lines": [
+        "2 min"
+      ]
+    },
+    {
+      "title": "通知",
+      "lines": [
+        "合计约 2.5 min"
+      ]
+    }
+  ],
+  "source": "来源：本文算例（示意）；Google SRE Workbook, Monitoring"
+}

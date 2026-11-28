@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">DevOps 三步工作法各管一段反馈</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从代码到生产的完整循环；每一步都有对应的反馈机制</text>
+<rect x="40" y="172" width="336" height="118" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="60" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">第一步：流动</text>
+<text x="60" y="241.9" font-size="14" fill="#646A73">加快开发到交付的流</text>
+<text x="60" y="263.9" font-size="14" fill="#646A73">消除在制品积压</text>
+<rect x="432" y="172" width="336" height="118" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="452" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">第二步：反馈</text>
+<text x="452" y="241.9" font-size="14" fill="#646A73">快速发现问题信号</text>
+<text x="452" y="263.9" font-size="14" fill="#646A73">缩短反馈周期</text>
+<rect x="824" y="172" width="336" height="118" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="844" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">第三步：学习</text>
+<text x="844" y="241.9" font-size="14" fill="#646A73">从失败中持续改进</text>
+<text x="844" y="263.9" font-size="14" fill="#646A73">建立学习文化</text>
+<polyline points="382,231 416,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,225 426,231 416,237" fill="#8F959E"/>
+<polyline points="774,231 808,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,225 818,231 808,237" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：IT Revolution, The DevOps Handbook</text>
+</svg>

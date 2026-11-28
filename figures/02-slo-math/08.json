@@ -1,0 +1,23 @@
+{
+  "type": "table",
+  "title": "云厂商的 SLA：多可用区部署比单实例高一到两个 9",
+  "columns": [
+    "厂商与部署",
+    "SLA"
+  ],
+  "rows": [
+    [
+      "EC2 区域级（多AZ）",
+      "99.99%"
+    ],
+    [
+      "EC2 单实例",
+      "99.5%"
+    ],
+    [
+      "Compute Engine 多可用区",
+      "99.99%"
+    ]
+  ],
+  "source": "来源：AWS、Google Cloud SLA页面（2026年11月）"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "table",
+  "title": "压缩和预聚合，让监控规模化",
+  "columns": ["系统", "做法", "公开数字"],
+  "rows": [
+    ["Gorilla", "XOR 压缩", "平均 1.37 字节/点，12 倍压缩"],
+    ["Prometheus", "块存储 + WAL", "平均 1–2 字节/样本"],
+    ["Monarch", "预聚合、稀疏索引", "约 9500 亿序列、750 TB 内存、集合聚合 CPU 约 25%"]
+  ],
+  "source": "来源：Pelkonen et al., VLDB 2015；Prometheus docs；Adams et al., VLDB 2020"
+}

@@ -1,0 +1,63 @@
+{
+  "type": "table",
+  "title": "60 秒十条命令，各管 USE 的一格",
+  "source": "来源：Netflix, Linux Performance Analysis in 60,000 Milliseconds (2015)",
+  "columns": [
+    "命令",
+    "看什么",
+    "USE"
+  ],
+  "rows": [
+    [
+      "uptime",
+      "load average（含等 CPU 和不可中断 I/O）",
+      "需求"
+    ],
+    [
+      "dmesg | tail",
+      "最近的内核报错",
+      "E"
+    ],
+    [
+      "vmstat 1",
+      "r 运行队列、wa、sy",
+      "S / U"
+    ],
+    [
+      "mpstat -P ALL 1",
+      "各 CPU 利用率，是否单核特别热",
+      "U"
+    ],
+    [
+      "pidstat 1",
+      "各进程 CPU",
+      "U"
+    ],
+    [
+      "iostat -xz 1",
+      "await、avgqu-sz、%util",
+      "U / S"
+    ],
+    [
+      "free -m",
+      "内存与缓存",
+      "U"
+    ],
+    [
+      "sar -n DEV 1",
+      "网卡吞吐",
+      "U"
+    ],
+    [
+      "sar -n TCP,ETCP 1",
+      "TCP 重传",
+      "E"
+    ],
+    [
+      "top",
+      "整体复核",
+      "—"
+    ]
+  ],
+  "subtitle": "先看错误和饱和，再看利用率；检查过的资源记下来"
+}

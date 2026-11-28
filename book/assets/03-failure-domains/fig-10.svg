@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三起级联故障，都越过了以为的故障域边界</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">时间点照抄各家事后报告；Meta 报告未给可核对的起止时间</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">事件</text>
+<text x="376.7" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">起止</text>
+<text x="603.1" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">越过的边界</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">AWS us-east-1 2021-12-07</text>
+<text x="376.7" y="221.1" font-size="14" fill="#1F2329">07:30 → 14:22 PST</text>
+<text x="603.1" y="221.1" font-size="14" fill="#1F2329">一次自动扩容让内部网络大量客户端异常，退避有潜伏缺陷</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">Meta 2021-10-04</text>
+<text x="376.7" y="263.1" font-size="14" fill="#1F2329">—</text>
+<text x="603.1" y="263.1" font-size="14" fill="#1F2329">评估骨干网容量的命令断开全部骨干连接，DNS 随后撤销 BGP 宣告</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">Cloudflare 2022-06-21</text>
+<text x="376.7" y="305.1" font-size="14" fill="#1F2329">06:27 → 07:42 UTC</text>
+<text x="603.1" y="305.1" font-size="14" fill="#1F2329">19 个站点只占网络 4%，却影响 50% 请求</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS (2021)；Meta (2021)；Cloudflare (2022)</text>
+</svg>

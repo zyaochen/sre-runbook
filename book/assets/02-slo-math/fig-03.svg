@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一次 10 分钟故障，按请求算的损失是按时间的 3 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">30 天 43,200 分钟，一次 10 分钟全挂，故障落在 3 倍平均流量的高峰；对照 SLO 99.95%</text>
+<rect x="40" y="150.8" width="548" height="171" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="520.6" y="170.8" width="47.4" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="544.3" y="187" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">达标</text>
+<text x="60" y="191.3" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">按时间口径</text>
+<line x1="60" y1="219.8" x2="568" y2="219.8" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="253.8" font-size="14" fill="#646A73">可用性</text>
+<text x="568" y="253.8" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">99.9769%</text>
+<line x1="60" y1="267.8" x2="568" y2="267.8" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="291.8" font-size="14" fill="#646A73">损失</text>
+<text x="568" y="291.8" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">10/43200 ≈ 0.0231%</text>
+<rect x="612" y="150.8" width="548" height="171" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="1079.8" y="170.8" width="60.2" height="24" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="pill"/>
+<text x="1109.9" y="187" font-size="12" fill="#D83931" text-anchor="middle" data-role="pill">不达标</text>
+<text x="632" y="191.3" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">按请求口径（3倍流量）</text>
+<line x1="632" y1="219.8" x2="1140" y2="219.8" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="253.8" font-size="14" fill="#646A73">可用性</text>
+<text x="1140" y="253.8" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">99.9306%</text>
+<line x1="632" y1="267.8" x2="1140" y2="267.8" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="291.8" font-size="14" fill="#646A73">损失</text>
+<text x="1140" y="291.8" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">30/43200 ≈ 0.0694%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
+</svg>

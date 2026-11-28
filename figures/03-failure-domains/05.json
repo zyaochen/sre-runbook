@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "坏盘之前，一半以上没有 SMART 预警",
+  "subtitle": "56% 的坏盘没有出现四个强 SMART 信号中的任何一个；出现信号时风险才陡增",
+  "rows": [
+    {
+      "label": "首次 scan error 后 60 天内",
+      "value": 39
+    },
+    {
+      "label": "首次离线重映射后 60 天内",
+      "value": 21
+    }
+  ],
+  "unit": "倍",
+  "source": "来源：Pinheiro et al., FAST 2007"
+}

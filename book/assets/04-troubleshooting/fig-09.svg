@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">先问 CPU 忙不忙，再选剖析工具</text>
+<rect x="138.7" y="202" width="200" height="40" rx="8" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2" data-role="node"/>
+<text x="238.7" y="226.9" font-size="14" fill="#646A73" font-weight="bold" text-anchor="middle">慢</text>
+<polyline points="338.7,222 418.7,222" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="418.7,144 418.7,300" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="418.7,144 498.7,144" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="498.7" y="124" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="598.7" y="148.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">CPU 忙</text>
+<polyline points="698.7,144 778.7,144" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="778.7,144 858.7,144" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="858.7" y="124" width="202.6" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="148.9" font-size="14" fill="#1F2329" text-anchor="middle">on-CPU 火焰图</text>
+<polyline points="418.7,196 498.7,196" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="498.7" y="176" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="598.7" y="200.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">CPU 不忙</text>
+<polyline points="698.7,196 778.7,196" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="778.7,196 858.7,196" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="858.7" y="176" width="202.6" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="200.9" font-size="14" fill="#1F2329" text-anchor="middle">off-CPU / 锁与 I/O</text>
+<polyline points="418.7,248 498.7,248" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="498.7" y="228" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="598.7" y="252.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">偶发</text>
+<polyline points="698.7,248 778.7,248" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="778.7,248 858.7,248" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="858.7" y="228" width="202.6" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="252.9" font-size="14" fill="#1F2329" text-anchor="middle">持续剖析</text>
+<polyline points="418.7,300 498.7,300" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="498.7" y="280" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="598.7" y="304.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">内核路径</text>
+<polyline points="698.7,300 778.7,300" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="778.7,300 858.7,300" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="858.7" y="280" width="202.6" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="304.9" font-size="14" fill="#1F2329" text-anchor="middle">perf / eBPF</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Brendan Gregg</text>
+</svg>

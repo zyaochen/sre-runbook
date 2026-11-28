@@ -1,0 +1,42 @@
+{
+  "type": "tree",
+  "title": "先问 CPU 忙不忙，再选剖析工具",
+  "source": "来源：本文整理；Brendan Gregg",
+  "root": {
+    "label": "慢",
+    "children": [
+      {
+        "label": "CPU 忙",
+        "children": [
+          {
+            "label": "on-CPU 火焰图"
+          }
+        ]
+      },
+      {
+        "label": "CPU 不忙",
+        "children": [
+          {
+            "label": "off-CPU / 锁与 I/O"
+          }
+        ]
+      },
+      {
+        "label": "偶发",
+        "children": [
+          {
+            "label": "持续剖析"
+          }
+        ]
+      },
+      {
+        "label": "内核路径",
+        "children": [
+          {
+            "label": "perf / eBPF"
+          }
+        ]
+      }
+    ]
+  }
+}

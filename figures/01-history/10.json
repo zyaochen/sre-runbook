@@ -1,0 +1,52 @@
+{
+  "type": "timeline",
+  "title": "三次事故，都是变更在全量前没被拦住",
+  "subtitle": "从变更生效算起的分钟数。条长只表示原文给出的时间点，不是完整的影响时长",
+  "source": "来源：SEC (2013)；CrowdStrike PIR (2024)；Microsoft (2024)；Google Cloud incident report (2025)",
+  "lanes": [
+    {
+      "label": "Knight Capital（2012）",
+      "spans": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "开盘 45 分钟发出 400 多万笔订单，亏损超 4.6 亿美元",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "CrowdStrike（2024）",
+      "spans": [
+        {
+          "start": 0,
+          "end": 78,
+          "text": "04:09 推送 → 05:27 回滚，78 分钟；850 万台设备",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "Google Cloud（2025）",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "text": "定位",
+          "tone": "base"
+        },
+        {
+          "start": 10,
+          "end": 40,
+          "text": "10 分钟定位根因，40 分钟止损开关部署完",
+          "tone": "good"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 100,
+    "unit": "分钟"
+  }
+}

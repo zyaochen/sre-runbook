@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三次事故，都是变更在全量前没被拦住</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从变更生效算起的分钟数。条长只表示原文给出的时间点，不是完整的影响时长</text>
+<text x="216.7" y="174.8" font-size="14" fill="#1F2329" text-anchor="end">Knight Capital（2012）</text>
+<rect x="231.7" y="152.8" width="381.3" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="422.4" y="174.3" font-size="13" fill="#D83931" text-anchor="middle">开盘 45 分钟发出 400 多万笔订单，亏损超 4.6 亿美元</text>
+<text x="216.7" y="218.8" font-size="14" fill="#1F2329" text-anchor="end">CrowdStrike（2024）</text>
+<rect x="231.7" y="196.8" width="662.5" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="562.9" y="218.3" font-size="13" fill="#D83931" text-anchor="middle">04:09 推送 → 05:27 回滚，78 分钟；850 万台设备</text>
+<text x="216.7" y="262.8" font-size="14" fill="#1F2329" text-anchor="end">Google Cloud（2025）</text>
+<rect x="231.7" y="240.8" width="83.2" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="273.3" y="262.3" font-size="13" fill="#646A73" text-anchor="middle">定位</text>
+<rect x="316.9" y="240.8" width="253.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="443.6" y="262.3" font-size="12" fill="#2EA121" text-anchor="middle">10 分钟定位根因，40 分钟止损开关部署完</text>
+<polyline points="230.7,292.8 1100.6,292.8" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1100.6,286.8 1110.6,292.8 1100.6,298.8" fill="#8F959E"/>
+<line x1="230.7" y1="288.8" x2="230.7" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="230.7" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="401.1" y1="288.8" x2="401.1" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="401.1" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="571.4" y1="288.8" x2="571.4" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="571.4" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">40</text>
+<line x1="741.8" y1="288.8" x2="741.8" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="741.8" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<line x1="912.2" y1="288.8" x2="912.2" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="912.2" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">80</text>
+<line x1="1082.6" y1="288.8" x2="1082.6" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1082.6" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="1118.6" y="297.3" font-size="12" fill="#646A73">分钟</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：SEC (2013)；CrowdStrike PIR (2024)；Microsoft (2024)；Google Cloud incident report (2025)</text>
+</svg>

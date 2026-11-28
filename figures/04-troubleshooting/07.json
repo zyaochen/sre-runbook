@@ -1,0 +1,27 @@
+{
+  "type": "bars",
+  "title": "单机罕见的慢，扇出之后变成常态",
+  "subtitle": "每个场景下用户请求因尾延迟超过 1 秒的比例",
+  "source": "来源：Dean & Barroso, The Tail at Scale (2013)；本文算例（示意）",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "单机 1% 请求慢",
+      "value": 1
+    },
+    {
+      "label": "1% 请求慢、扇出 100 台",
+      "value": 63.4,
+      "tone": "risk"
+    },
+    {
+      "label": "单机 0.01% 请求慢",
+      "value": 0.01
+    },
+    {
+      "label": "0.01% 请求慢、扇出 2000 台",
+      "value": 18.1,
+      "tone": "risk"
+    }
+  ]
+}

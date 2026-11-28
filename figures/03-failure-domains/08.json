@@ -1,0 +1,45 @@
+{
+  "type": "compare",
+  "title": "shuffle sharding 把一个坏客户的影响从 25% 压到 3.6%",
+  "subtitle": "示意：8 个 worker，坏客户会打挂分给它的 worker",
+  "cards": [
+    {
+      "title": "普通分片",
+      "id": "①",
+      "rows": [
+        [
+          "8 个 worker",
+          "分成 4 片"
+        ],
+        [
+          "坏客户打挂",
+          "1 片"
+        ],
+        [
+          "受影响客户",
+          "25%"
+        ]
+      ]
+    },
+    {
+      "title": "Shuffle Sharding",
+      "id": "②",
+      "primary": true,
+      "rows": [
+        [
+          "8 个 worker",
+          "每客户 2 个"
+        ],
+        [
+          "组合数",
+          "C(8,2) = 28"
+        ],
+        [
+          "与坏客户完全重合",
+          "1/28 ≈ 3.6%"
+        ]
+      ]
+    }
+  ],
+  "source": "来源：AWS Builders' Library；本文算例（示意）"
+}

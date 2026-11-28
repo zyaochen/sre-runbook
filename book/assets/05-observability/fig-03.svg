@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">加一个 user_id 标签，序列数从 50 万变成 500 亿</text>
+<rect x="40" y="132.4" width="548" height="175" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="172.9" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">不加 user_id</text>
+<line x1="60" y1="197.4" x2="568" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="224.4" r="3" fill="#646A73"/>
+<text x="84" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">50 路由 × 5 方法 × 10 状态码 × 200 Pod</text>
+<circle cx="64" cy="252.4" r="3" fill="#646A73"/>
+<text x="84" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">= 50 万条序列</text>
+<rect x="612" y="132.4" width="548" height="175" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="172.9" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">+ user_id（10 万用户）</text>
+<line x1="632" y1="197.4" x2="1140" y2="197.4" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="224.4" r="3" fill="#646A73"/>
+<text x="656" y="229.3" font-size="14" fill="#1F2329" data-role="card-body">50 万 × 10 万用户</text>
+<circle cx="636" cy="252.4" r="3" fill="#646A73"/>
+<text x="656" y="257.3" font-size="14" fill="#1F2329" data-role="card-body">= 500 亿（5.0×10^10）条序列</text>
+<circle cx="636" cy="280.4" r="3" fill="#646A73"/>
+<text x="656" y="285.3" font-size="14" fill="#1F2329" data-role="card-body">每条序列都占内存、CPU 和存储</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）；Prometheus docs</text>
+</svg>

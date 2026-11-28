@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 440" width="1200" height="440">
+<rect x="0" y="0" width="1200" height="440" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">DORA 五个指标：三个量吞吐，两个量不稳定</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">前三个量交付吞吐，后两个量交付不稳定；两组要一起看</text>
+<rect x="140" y="245" width="200" height="40" rx="8" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2" data-role="node"/>
+<text x="240" y="269.9" font-size="14" fill="#646A73" font-weight="bold" text-anchor="middle">交付性能指标</text>
+<polyline points="340,265 420,265" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="420,200 420,330" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="420,200 500,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="180" width="200" height="40" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="600" y="204.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">吞吐（速度）</text>
+<polyline points="700,200 780,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,148 780,252" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,148 860,148" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="128" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">变更前置时间</text>
+<polyline points="780,200 860,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="180" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="204.9" font-size="14" fill="#1F2329" text-anchor="middle">部署频率</text>
+<polyline points="780,252 860,252" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="232" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="256.9" font-size="14" fill="#1F2329" text-anchor="middle">失败部署恢复时间</text>
+<polyline points="420,330 500,330" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="310" width="200" height="40" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="600" y="334.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">不稳定性</text>
+<polyline points="700,330 780,330" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,304 780,356" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,304 860,304" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="284" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="960" y="308.9" font-size="14" fill="#1F2329" text-anchor="middle">变更失败率</text>
+<polyline points="780,356 860,356" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="336" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="960" y="360.9" font-size="14" fill="#1F2329" text-anchor="middle">部署返工率</text>
+<text x="40" y="416" font-size="12" fill="#646A73" data-role="source">来源：DORA, software delivery performance metrics</text>
+</svg>

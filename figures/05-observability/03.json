@@ -1,0 +1,23 @@
+{
+  "type": "compare",
+  "title": "加一个 user_id 标签，序列数从 50 万变成 500 亿",
+  "cards": [
+    {
+      "title": "不加 user_id",
+      "points": [
+        "50 路由 × 5 方法 × 10 状态码 × 200 Pod",
+        "= 50 万条序列"
+      ]
+    },
+    {
+      "title": "+ user_id（10 万用户）",
+      "points": [
+        "50 万 × 10 万用户",
+        "= 500 亿（5.0×10^10）条序列",
+        "每条序列都占内存、CPU 和存储"
+      ],
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：本文算例（示意）；Prometheus docs"
+}

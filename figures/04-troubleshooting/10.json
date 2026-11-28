@@ -1,0 +1,59 @@
+{
+  "type": "timeline",
+  "title": "limit 0.5 核：4 个线程 12.5 ms 用完配额，再等 87.5 ms",
+  "subtitle": "quota 50 ms / period 100 ms；上：4 个线程同时忙，下：一个要 60 ms CPU 的单线程请求",
+  "source": "来源：Linux kernel docs, CFS Bandwidth Control；本文算例（示意）",
+  "axis": {
+    "min": 0,
+    "max": 110,
+    "unit": "ms"
+  },
+  "lanes": [
+    {
+      "label": "4 个线程",
+      "spans": [
+        {
+          "start": 0,
+          "end": 12.5,
+          "text": "运行",
+          "tone": "good"
+        },
+        {
+          "start": 12.5,
+          "end": 100,
+          "text": "节流",
+          "tone": "risk"
+        },
+        {
+          "start": 100,
+          "end": 110,
+          "text": "运行",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "label": "单线程要 60 ms CPU",
+      "spans": [
+        {
+          "start": 0,
+          "end": 50,
+          "text": "运行 50 ms",
+          "tone": "good"
+        },
+        {
+          "start": 50,
+          "end": 100,
+          "text": "节流",
+          "tone": "risk"
+        },
+        {
+          "start": 100,
+          "end": 110,
+          "text": "10 ms",
+          "tone": "good"
+        }
+      ]
+    }
+  ]
+}

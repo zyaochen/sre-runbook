@@ -1,0 +1,23 @@
+{
+  "type": "flow",
+  "title": "DevOps 三步工作法各管一段反馈",
+  "subtitle": "从代码到生产的完整循环；每一步都有对应的反馈机制",
+  "source": "来源：IT Revolution, The DevOps Handbook",
+  "steps": [
+    {
+      "title": "第一步：流动",
+      "lines": ["加快开发到交付的流", "消除在制品积压"],
+      "tone": "main"
+    },
+    {
+      "title": "第二步：反馈",
+      "lines": ["快速发现问题信号", "缩短反馈周期"],
+      "tone": "main"
+    },
+    {
+      "title": "第三步：学习",
+      "lines": ["从失败中持续改进", "建立学习文化"],
+      "tone": "main"
+    }
+  ]
+}

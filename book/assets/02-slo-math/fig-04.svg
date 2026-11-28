@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每多一个 9，每月能停的时间少一个数量级</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">前提：没有计划停机；每月按 30 天算</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">SLO</text>
+<text x="431.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">每年可停</text>
+<text x="804.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">每月可停</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">99%</text>
+<text x="431.3" y="197.9" font-size="14" fill="#1F2329">3.65 天</text>
+<text x="804.7" y="197.9" font-size="14" fill="#1F2329">7.2 小时</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">99.9%</text>
+<text x="431.3" y="239.9" font-size="14" fill="#1F2329">8.76 小时</text>
+<text x="804.7" y="239.9" font-size="14" fill="#1F2329">43.2 分钟</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">99.95%</text>
+<text x="431.3" y="281.9" font-size="14" fill="#1F2329">4.38 小时</text>
+<text x="804.7" y="281.9" font-size="14" fill="#1F2329">21.6 分钟</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">99.99%</text>
+<text x="431.3" y="323.9" font-size="14" fill="#1F2329">52.6 分钟</text>
+<text x="804.7" y="323.9" font-size="14" fill="#1F2329">4.32 分钟</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">99.999%</text>
+<text x="431.3" y="365.9" font-size="14" fill="#1F2329">5.26 分钟</text>
+<text x="804.7" y="365.9" font-size="14" fill="#1F2329">25.9 秒</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book, Availability Table</text>
+</svg>
