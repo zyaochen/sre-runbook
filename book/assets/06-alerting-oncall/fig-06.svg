@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每小时 10 个请求时，一次失败就花掉 13.9% 的月预算</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">低流量服务的燃烧率失真问题与解决方案</text>
+<rect x="40" y="138" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="178.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">问题：10 请求/小时</text>
+<line x1="60" y1="203" x2="568" y2="203" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="230" r="3" fill="#646A73"/>
+<text x="84" y="234.9" font-size="14" fill="#1F2329" data-role="card-body">一次失败 = 10% 小时错误率</text>
+<circle cx="64" cy="258" r="3" fill="#646A73"/>
+<text x="84" y="262.9" font-size="14" fill="#1F2329" data-role="card-body">对应 100 倍燃烧率</text>
+<circle cx="64" cy="286" r="3" fill="#646A73"/>
+<text x="84" y="290.9" font-size="14" fill="#1F2329" data-role="card-body">花掉 13.9% 月预算</text>
+<rect x="612" y="138" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="178.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">四个办法</text>
+<line x1="632" y1="203" x2="1140" y2="203" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="230" r="3" fill="#646A73"/>
+<text x="656" y="234.9" font-size="14" fill="#1F2329" data-role="card-body">加合成流量补充样本</text>
+<circle cx="636" cy="258" r="3" fill="#646A73"/>
+<text x="656" y="262.9" font-size="14" fill="#1F2329" data-role="card-body">把多个服务合并到高层组</text>
+<circle cx="636" cy="286" r="3" fill="#646A73"/>
+<text x="656" y="290.9" font-size="14" fill="#1F2329" data-role="card-body">改产品设计提升流量</text>
+<circle cx="636" cy="314" r="3" fill="#646A73"/>
+<text x="656" y="318.9" font-size="14" fill="#1F2329" data-role="card-body">降低 SLO 或加长窗口</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Workbook Ch.5</text>
+</svg>

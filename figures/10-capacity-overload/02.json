@@ -1,0 +1,19 @@
+{
+  "type": "compare",
+  "title": "负载不均，预留 1000 个 CPU 只能用到约 700 个",
+  "cards": [
+    {
+      "title": "预留资源",
+      "points": [
+        "1000 个 CPU"
+      ]
+    },
+    {
+      "title": "实际可用",
+      "points": [
+        "约 700 个 CPU（浪费约 300 个，30%）"
+      ]
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.20"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "一年的事故样本，MTTR 也只能看出 5% 以上的变化",
+  "rows": [
+    {
+      "label": "季度·严重事故",
+      "value": 35,
+      "note": "90% 置信区间 ±35%"
+    },
+    {
+      "label": "季度·全部显著事故",
+      "value": 11,
+      "note": "±11%"
+    },
+    {
+      "label": "一年·全部显著事故",
+      "value": 5.3,
+      "note": "−5.3% 到 +5.4%"
+    }
+  ],
+  "unit": "%",
+  "source": "来源：Google, Incident Metrics in SRE (2021)"
+}

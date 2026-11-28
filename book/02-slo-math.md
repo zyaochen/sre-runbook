@@ -795,7 +795,7 @@ SLO 写成代码，账上的"目标"一栏就有了唯一的出处：告警、�
 - 📎 [SRE-01｜地基｜SRE 是怎么来的：运维、DevOps 到 SRE 的分工演进](./01-history.md)：错误预算在 SRE 分工里的来历。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：目标在架构上能不能达到。
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：SLI 用的数据怎么产生和聚合。
-- 📎 SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call（未发布）。
+- 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)。
 - 📎 SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度（未发布）。
 
 ## 已知局限与修订记录
@@ -813,7 +813,7 @@ SLO 写成代码，账上的"目标"一栏就有了唯一的出处：告警、�
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Google. Implementing SLOs. sre.google (2020) [https://sre.google/workbook/implementing-slos/](https://sre.google/workbook/implementing-slos/)
+[1] Google. The Site Reliability Workbook, Ch.2 Implementing SLOs (2018) [https://sre.google/workbook/implementing-slos/](https://sre.google/workbook/implementing-slos/)
 
 [2] Google. Service Level Objectives. sre.google, 2017 [https://sre.google/sre-book/service-level-objectives/](https://sre.google/sre-book/service-level-objectives/)
 
@@ -843,7 +843,7 @@ SLO 写成代码，账上的"目标"一栏就有了唯一的出处：告警、�
 
 [15] Grafana Labs. Grafana SLO documentation [https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
 
-[16] Google. Alerting on SLOs. sre.google (2020) [https://sre.google/workbook/alerting-on-slos/](https://sre.google/workbook/alerting-on-slos/)
+[16] Google. The Site Reliability Workbook, Ch.5 Alerting on SLOs (2018) [https://sre.google/workbook/alerting-on-slos/](https://sre.google/workbook/alerting-on-slos/)
 
 [17] Amazon. Amazon EC2 Service Level Agreement. aws.amazon.com (2022) [https://aws.amazon.com/compute/sla/](https://aws.amazon.com/compute/sla/)
 

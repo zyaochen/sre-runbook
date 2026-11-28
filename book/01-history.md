@@ -614,9 +614,9 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：依赖和故障域怎样约束目标。
 - 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：服务不够可靠时怎样定位问题。
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：现状一栏靠哪些信号。
-- 📎 SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call（未发布）。
-- 📎 SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故（未发布）。
-- 📎 SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结（未发布）。
+- 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)。
+- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)。
+- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)。
 - 📎 SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环（未发布）。
 - 📎 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)
 
@@ -652,9 +652,9 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 [9] Google. Site Reliability Engineering, Preface (2016) [https://sre.google/sre-book/preface/](https://sre.google/sre-book/preface/)
 
-[10] Google. Site Reliability Workbook, O'Reilly Media, 2018. https://sre.google/workbook/table-of-contents/ [https://sre.google/workbook/table-of-contents/](https://sre.google/workbook/table-of-contents/)
+[10] Google. Site Reliability Workbook, O'Reilly Media, 2018 [https://sre.google/workbook/table-of-contents/](https://sre.google/workbook/table-of-contents/)
 
-[11] Google. Building Secure & Reliable Systems. https://sre.google/books/ [https://sre.google/books/](https://sre.google/books/)
+[11] Google. Building Secure & Reliable Systems [https://sre.google/books/](https://sre.google/books/)
 
 [12] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 5 [https://sre.google/sre-book/eliminating-toil/](https://sre.google/sre-book/eliminating-toil/)
 
@@ -662,19 +662,19 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 [14] Google. Site Reliability Engineering, Availability Table (2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
 
-[15] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 3. https://sre.google/sre-book/embracing-risk/ [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
+[15] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 3 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
 [16] Jennifer Petoff (Google). Lessons Learned from Other Industries. SRE Book, Ch. 33 (2016) [https://sre.google/sre-book/lessons-learned/](https://sre.google/sre-book/lessons-learned/)
 
-[17] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 11. https://sre.google/sre-book/being-on-call/ [https://sre.google/sre-book/being-on-call/](https://sre.google/sre-book/being-on-call/)
+[17] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 11 [https://sre.google/sre-book/being-on-call/](https://sre.google/sre-book/being-on-call/)
 
-[18] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 15. https://sre.google/sre-book/postmortem-culture/ [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
+[18] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 15 [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
 
-[19] Niall Richard Murphy et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 1. https://sre.google/workbook/how-sre-relates/ [https://sre.google/workbook/how-sre-relates/](https://sre.google/workbook/how-sre-relates/)
+[19] Niall Richard Murphy et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 1 [https://sre.google/workbook/how-sre-relates/](https://sre.google/workbook/how-sre-relates/)
 
-[20] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 32. https://sre.google/sre-book/evolving-sre-engagement-model/ [https://sre.google/sre-book/evolving-sre-engagement-model/](https://sre.google/sre-book/evolving-sre-engagement-model/)
+[20] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 32 [https://sre.google/sre-book/evolving-sre-engagement-model/](https://sre.google/sre-book/evolving-sre-engagement-model/)
 
-[21] David Ferguson et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 20. https://sre.google/workbook/team-lifecycles/ [https://sre.google/workbook/team-lifecycles/](https://sre.google/workbook/team-lifecycles/)
+[21] David Ferguson et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 20 [https://sre.google/workbook/team-lifecycles/](https://sre.google/workbook/team-lifecycles/)
 
 [22] Meta. Production Engineering. Engineering at Meta Blog (engineering.fb.com) [https://engineering.fb.com/category/production-engineering/](https://engineering.fb.com/category/production-engineering/)
 
@@ -682,11 +682,11 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 [24] Joey Beyda & Ross Delinger. Lessons learned in incident management. Dropbox Tech (2021) [https://dropbox.tech/infrastructure/lessons-learned-in-incident-management](https://dropbox.tech/infrastructure/lessons-learned-in-incident-management)
 
-[25] DORA. Accelerate State of DevOps Report 2024, Google Cloud, 2024. https://dora.dev/research/2024/dora-report/ [https://dora.dev/research/2024/dora-report/](https://dora.dev/research/2024/dora-report/)
+[25] DORA. Accelerate State of DevOps Report 2024, Google Cloud, 2024 [https://dora.dev/research/2024/dora-report/](https://dora.dev/research/2024/dora-report/)
 
-[26] CNCF TAG App Delivery. Platforms White Paper, Cloud Native Computing Foundation. https://tag-app-delivery.cncf.io/whitepapers/platforms/ [https://tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
+[26] CNCF TAG App Delivery. Platforms White Paper, Cloud Native Computing Foundation [https://tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
 
-[27] Team Topologies. Key Concepts. https://teamtopologies.com/key-concepts [https://teamtopologies.com/key-concepts](https://teamtopologies.com/key-concepts)
+[27] Team Topologies. Key Concepts [https://teamtopologies.com/key-concepts](https://teamtopologies.com/key-concepts)
 
 [28] U.S. SEC. SEC Charges Knight Capital With Violations of Market Access Rule (2013) [https://www.sec.gov/newsroom/press-releases/2013-222](https://www.sec.gov/newsroom/press-releases/2013-222)
 

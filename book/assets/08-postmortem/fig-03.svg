@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">组织怎么对待失败，决定了你能拿到多少真话</text>
+<rect x="40" y="155.2" width="336" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">病态型</text>
+<text x="60" y="225.1" font-size="14" fill="#646A73">失败导致</text>
+<text x="60" y="247.1" font-size="14" fill="#646A73">找替罪羊</text>
+<rect x="432" y="155.2" width="336" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">官僚型</text>
+<text x="452" y="225.1" font-size="14" fill="#646A73">失败导致</text>
+<text x="452" y="247.1" font-size="14" fill="#646A73">"公正"处理</text>
+<rect x="824" y="155.2" width="336" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="844" y="195.5" font-size="18" fill="#1F2329" font-weight="bold">生成型</text>
+<text x="844" y="225.1" font-size="14" fill="#646A73">失败引向</text>
+<text x="844" y="247.1" font-size="14" fill="#646A73">探究</text>
+<polyline points="382,214.2 416,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,208.2 426,214.2 416,220.2" fill="#8F959E"/>
+<polyline points="774,214.2 808,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,208.2 818,214.2 808,220.2" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：DORA, Generative organizational culture（Westrum 模型）</text>
+</svg>

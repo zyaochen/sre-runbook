@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">77% 的故障要两个以上事件才触发</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">2 个以上（50% + 17% + 5% + 5% = 77%）需要多事件组合才能触发</text>
+<text x="126" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">1 个事件</text>
+<rect x="140" y="140.8" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="140.8" width="443.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="591.4" y="159.3" font-size="13" fill="#646A73">23%</text>
+<text x="126" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">2 个事件</text>
+<rect x="140" y="182.8" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="182.8" width="963.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1111.8" y="201.3" font-size="13" fill="#646A73">50%</text>
+<text x="126" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">3 个事件</text>
+<rect x="140" y="224.8" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="224.8" width="327.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="475.7" y="243.3" font-size="13" fill="#646A73">17%</text>
+<text x="126" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">4 个事件</text>
+<rect x="140" y="266.8" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="266.8" width="96.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="244.4" y="285.3" font-size="13" fill="#646A73">5%</text>
+<text x="126" y="327.7" font-size="14" fill="#1F2329" text-anchor="end">＞ 4 个事件</text>
+<rect x="140" y="308.8" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="308.8" width="96.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="244.4" y="327.3" font-size="13" fill="#646A73">5%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Yuan et al., OSDI 2014, Table 3</text>
+</svg>

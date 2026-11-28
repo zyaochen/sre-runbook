@@ -1,0 +1,32 @@
+{
+  "type": "flow",
+  "title": "两阶段部署：先能读，再开始写",
+  "steps": [
+    {
+      "title": "阶段 0 旧版本",
+      "lines": [
+        "只读写旧格式"
+      ]
+    },
+    {
+      "title": "阶段 1 准备",
+      "lines": [
+        "能读新旧两种",
+        "仍写旧格式"
+      ]
+    },
+    {
+      "title": "等待 bake",
+      "lines": [
+        "留足时间"
+      ]
+    },
+    {
+      "title": "阶段 2 激活",
+      "lines": [
+        "写新格式"
+      ]
+    }
+  ],
+  "source": "来源：Amazon Builders' Library, Ensuring rollback safety during deployments"
+}

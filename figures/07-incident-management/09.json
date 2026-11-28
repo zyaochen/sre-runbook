@@ -1,0 +1,68 @@
+{
+  "type": "timeline",
+  "title": "Fastly 2021：1 分钟发现，40 分钟定位，2 小时 48 分钟缓解",
+  "lanes": [
+    {
+      "label": "时间线",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "text": "发现",
+          "tone": "risk"
+        },
+        {
+          "start": 1,
+          "end": 11,
+          "text": "通报",
+          "tone": "base"
+        },
+        {
+          "start": 11,
+          "end": 40,
+          "text": "定位",
+          "tone": "extra"
+        },
+        {
+          "start": 40,
+          "end": 49,
+          "text": "恢复",
+          "tone": "good"
+        },
+        {
+          "start": 49,
+          "end": 73,
+          "text": "主要恢复",
+          "tone": "good"
+        },
+        {
+          "start": 73,
+          "end": 168,
+          "text": "平息",
+          "tone": "base"
+        }
+      ]
+    }
+  ],
+  "axis": {
+    "min": 0,
+    "max": 168,
+    "unit": "分钟"
+  },
+  "markers": [
+    {
+      "at": 1,
+      "label": "MTTD",
+      "tone": "risk"
+    },
+    {
+      "at": 40,
+      "label": "定位"
+    },
+    {
+      "at": 168,
+      "label": "2 小时 48 分钟"
+    }
+  ],
+  "source": "来源：Fastly, Summary of June 8 outage"
+}

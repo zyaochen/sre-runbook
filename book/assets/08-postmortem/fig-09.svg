@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 456" width="1200" height="456">
+<rect x="0" y="0" width="1200" height="456" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四起公开事故：触发很小，扩散和恢复才是大头</text>
+<rect x="40" y="100" width="1120" height="292" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="206" x2="1159" y2="206" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="268" x2="1159" y2="268" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="330" x2="1159" y2="330" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
+<text x="227.5" y="127" font-size="14" fill="#1F2329" font-weight="bold">触发</text>
+<text x="364.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">扩散</text>
+<text x="586.6" y="127" font-size="14" fill="#1F2329" font-weight="bold">止损与恢复</text>
+<text x="787.5" y="127" font-size="14" fill="#1F2329" font-weight="bold">时长</text>
+<text x="919.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">改了什么</text>
+<text x="58" y="168.9" font-size="14" fill="#1F2329">AWS S3</text>
+<text x="58" y="190.9" font-size="14" fill="#1F2329">2017-02-28</text>
+<text x="227.5" y="168.9" font-size="14" fill="#1F2329">命令参数</text>
+<text x="227.5" y="190.9" font-size="14" fill="#1F2329">输错</text>
+<text x="364.9" y="179.9" font-size="14" fill="#1F2329">移除容量过多</text>
+<text x="586.6" y="179.9" font-size="14" fill="#1F2329">9:37–13:54 恢复</text>
+<text x="787.5" y="168.9" font-size="14" fill="#1F2329">约 4 小时</text>
+<text x="787.5" y="190.9" font-size="14" fill="#1F2329">17 分钟</text>
+<text x="919.9" y="168.9" font-size="14" fill="#1F2329">工具改成更慢地移除，低于</text>
+<text x="919.9" y="190.9" font-size="14" fill="#1F2329">最低容量时拒绝</text>
+<text x="58" y="230.9" font-size="14" fill="#1F2329">GitHub</text>
+<text x="58" y="252.9" font-size="14" fill="#1F2329">2018-10-21</text>
+<text x="227.5" y="230.9" font-size="14" fill="#1F2329">两地网络</text>
+<text x="227.5" y="252.9" font-size="14" fill="#1F2329">43 秒中断</text>
+<text x="364.9" y="230.9" font-size="14" fill="#1F2329">连锁反应，自动转移</text>
+<text x="364.9" y="252.9" font-size="14" fill="#1F2329">失效</text>
+<text x="586.6" y="230.9" font-size="14" fill="#1F2329">24 小时 11 分钟才完</text>
+<text x="586.6" y="252.9" font-size="14" fill="#1F2329">全恢复</text>
+<text x="787.5" y="230.9" font-size="14" fill="#1F2329">24 小时 11</text>
+<text x="787.5" y="252.9" font-size="14" fill="#1F2329">分钟</text>
+<text x="919.9" y="230.9" font-size="14" fill="#1F2329">重新评估数据一致性 vs 可用</text>
+<text x="919.9" y="252.9" font-size="14" fill="#1F2329">性的优先级</text>
+<text x="58" y="292.9" font-size="14" fill="#1F2329">GitLab</text>
+<text x="58" y="314.9" font-size="14" fill="#1F2329">2017-01-31</text>
+<text x="227.5" y="292.9" font-size="14" fill="#1F2329">一个备份版</text>
+<text x="227.5" y="314.9" font-size="14" fill="#1F2329">本号错误</text>
+<text x="364.9" y="292.9" font-size="14" fill="#1F2329">磁盘快照没开，</text>
+<text x="364.9" y="314.9" font-size="14" fill="#1F2329">pg_dump 也没工作</text>
+<text x="586.6" y="292.9" font-size="14" fill="#1F2329">用 6 小时前快照恢</text>
+<text x="586.6" y="314.9" font-size="14" fill="#1F2329">复，丢失数据</text>
+<text x="787.5" y="303.9" font-size="14" fill="#1F2329">约 18 小时</text>
+<text x="919.9" y="292.9" font-size="14" fill="#1F2329">修复备份流程，验证备份可</text>
+<text x="919.9" y="314.9" font-size="14" fill="#1F2329">恢复</text>
+<text x="58" y="354.9" font-size="14" fill="#1F2329">Atlassian</text>
+<text x="58" y="376.9" font-size="14" fill="#1F2329">2022-04-05</text>
+<text x="227.5" y="354.9" font-size="14" fill="#1F2329">删除 ID 列表</text>
+<text x="227.5" y="376.9" font-size="14" fill="#1F2329">错误</text>
+<text x="364.9" y="354.9" font-size="14" fill="#1F2329">沟通断层，脚本在预发</text>
+<text x="364.9" y="376.9" font-size="14" fill="#1F2329">没有这些 ID</text>
+<text x="586.6" y="354.9" font-size="14" fill="#1F2329">分部分客户 14 天</text>
+<text x="586.6" y="376.9" font-size="14" fill="#1F2329">恢复</text>
+<text x="787.5" y="354.9" font-size="14" fill="#1F2329">14 天（极</text>
+<text x="787.5" y="376.9" font-size="14" fill="#1F2329">端情况）</text>
+<text x="919.9" y="354.9" font-size="14" fill="#1F2329">加强审批流程，预发和生产</text>
+<text x="919.9" y="376.9" font-size="14" fill="#1F2329">保持一致</text>
+<text x="40" y="432" font-size="12" fill="#646A73" data-role="source">来源：AWS、GitHub、GitLab、Atlassian 各自的公开事故报告</text>
+</svg>

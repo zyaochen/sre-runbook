@@ -1,0 +1,49 @@
+{
+  "type": "flow",
+  "title": "过载会自我放大：一个集群倒下，压力落到下一个",
+  "steps": [
+    {
+      "title": "集群 B 故障",
+      "lines": [
+        "失去容量"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "A 收到 B 的流量",
+      "lines": [
+        "从 1000 QPS"
+      ],
+      "lines": [
+        "涨到 1200 QPS"
+      ]
+    },
+    {
+      "title": "请求变慢",
+      "lines": [
+        "在途请求数增加"
+      ]
+    },
+    {
+      "title": "内存与 GC 压力",
+      "lines": [
+        "资源耗尽"
+      ]
+    },
+    {
+      "title": "A 的实例崩溃",
+      "lines": [
+        "剩余实例负载更高"
+      ],
+      "tone": "risk"
+    },
+    {
+      "title": "循环",
+      "lines": [
+        "全体倒下"
+      ],
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Google SRE Book Ch.22"
+}

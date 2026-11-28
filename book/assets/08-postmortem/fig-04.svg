@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 455" width="1200" height="455">
+<rect x="0" y="0" width="1200" height="455" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一条时间线，两种写法</text>
+<rect x="40" y="100" width="548" height="291" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="140.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">事后视角（指责）</text>
+<line x1="60" y1="165" x2="568" y2="165" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="192" r="3" fill="#646A73"/>
+<text x="84" y="196.9" font-size="14" fill="#1F2329" data-role="card-body">值班没有注意到告警</text>
+<circle cx="64" cy="220" r="3" fill="#646A73"/>
+<text x="84" y="224.9" font-size="14" fill="#1F2329" data-role="card-body">决定不回滚，导致问题扩散</text>
+<circle cx="64" cy="248" r="3" fill="#646A73"/>
+<text x="84" y="252.9" font-size="14" fill="#1F2329" data-role="card-body">没有及时打开灾备</text>
+<circle cx="64" cy="276" r="3" fill="#646A73"/>
+<text x="84" y="280.9" font-size="14" fill="#1F2329" data-role="card-body">没有检查依赖服务状态</text>
+<rect x="612" y="100" width="548" height="291" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="140.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">当时视角（理解）</text>
+<line x1="632" y1="165" x2="1140" y2="165" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="192" r="3" fill="#646A73"/>
+<text x="656" y="196.9" font-size="14" fill="#1F2329" data-role="card-body">告警和另外 14 条同时到达，排在第 9 位（示意）；值班正在处理多条</text>
+<text x="656" y="218.9" font-size="14" fill="#1F2329" data-role="card-body">P1 问题</text>
+<circle cx="636" cy="242" r="3" fill="#646A73"/>
+<text x="656" y="246.9" font-size="14" fill="#1F2329" data-role="card-body">当时 error rate 仅 0.5%，回滚会触发更大流量抖动；选择了观察和</text>
+<text x="656" y="268.9" font-size="14" fill="#1F2329" data-role="card-body">限流</text>
+<circle cx="636" cy="292" r="3" fill="#646A73"/>
+<text x="656" y="296.9" font-size="14" fill="#1F2329" data-role="card-body">灾备网络时延较高，当时中断看起来是短暂的，打开灾备的成本超过</text>
+<text x="656" y="318.9" font-size="14" fill="#1F2329" data-role="card-body">收益</text>
+<circle cx="636" cy="342" r="3" fill="#646A73"/>
+<text x="656" y="346.9" font-size="14" fill="#1F2329" data-role="card-body">告警来自自身日志处理，检查依赖通常需 5 分钟；当时看起来是本地问</text>
+<text x="656" y="368.9" font-size="14" fill="#1F2329" data-role="card-body">题，直接尝试重启更快</text>
+<text x="40" y="431" font-size="12" fill="#646A73" data-role="source">来源：本文整理（示意）；Cook, How Complex Systems Fail</text>
+</svg>

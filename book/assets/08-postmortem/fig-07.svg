@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">好行动项改系统，坏行动项改人</text>
+<rect x="40" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">坏写法（改人）</text>
+<line x1="60" y1="186.2" x2="568" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="213.2" r="3" fill="#646A73"/>
+<text x="84" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">加强培训，提高工程师规范意识</text>
+<circle cx="64" cy="241.2" r="3" fill="#646A73"/>
+<text x="84" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">提高操作人员的警觉性</text>
+<circle cx="64" cy="269.2" r="3" fill="#646A73"/>
+<text x="84" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">要求操作员在执行危险操作时非常小心</text>
+<circle cx="64" cy="297.2" r="3" fill="#646A73"/>
+<text x="84" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">操作前必须双人确认</text>
+<rect x="612" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">好写法（改系统）</text>
+<line x1="632" y1="186.2" x2="1140" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="213.2" r="3" fill="#646A73"/>
+<text x="656" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">容量移除工具在低于最低容量时拒绝执行（AWS S3 2017）</text>
+<circle cx="636" cy="241.2" r="3" fill="#646A73"/>
+<text x="656" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">补充自动故障检测，降低告警阈值以提前发现问题（示意）</text>
+<circle cx="636" cy="269.2" r="3" fill="#646A73"/>
+<text x="656" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">工具界面重新设计，把危险操作和安全操作分离（示意）</text>
+<circle cx="636" cy="297.2" r="3" fill="#646A73"/>
+<text x="656" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">部署流程自动化，消除手工输入的机会（示意）</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS S3 2017 事故报告；SRE Workbook Ch.10；本文整理</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">容量是一条水位线：预测、冗余、验证、保护</text>
+<rect x="40" y="103.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">需求预测</text>
+<text x="60" y="173.1" font-size="14" fill="#646A73">有机与非有机</text>
+<rect x="334" y="103.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">换算成资源</text>
+<text x="354" y="173.1" font-size="14" fill="#646A73">CPU、内存、连接数</text>
+<rect x="628" y="103.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">加上冗余</text>
+<text x="648" y="173.1" font-size="14" fill="#646A73">扛住一个故障域丢失</text>
+<rect x="922" y="103.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="942" y="143.5" font-size="18" fill="#1F2329" font-weight="bold">定水位线</text>
+<text x="942" y="173.1" font-size="14" fill="#646A73">平时峰值利用率</text>
+<rect x="40" y="255.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">压测验证</text>
+<text x="60" y="325.1" font-size="14" fill="#646A73">找到真实拐点</text>
+<rect x="334" y="255.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="354" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">扩缩与配额</text>
+<text x="354" y="325.1" font-size="14" fill="#646A73">自动化和监控</text>
+<rect x="628" y="255.2" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">过载保护</text>
+<text x="648" y="325.1" font-size="14" fill="#646A73">拒绝、节流、降级</text>
+<polyline points="284,151.2 318,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,145.2 328,151.2 318,157.2" fill="#8F959E"/>
+<polyline points="578,151.2 612,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,145.2 622,151.2 612,157.2" fill="#8F959E"/>
+<polyline points="872,151.2 906,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="906,145.2 916,151.2 906,157.2" fill="#8F959E"/>
+<polyline points="1041,203.2 1041,227.2 159,227.2 159,241.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="153,241.2 159,251.2 165,241.2" fill="#8F959E"/>
+<polyline points="284,303.2 318,303.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="318,297.2 328,303.2 318,309.2" fill="#8F959E"/>
+<polyline points="578,303.2 612,303.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,297.2 622,303.2 612,309.2" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.1、Ch.21</text>
+</svg>

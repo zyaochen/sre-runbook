@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">过载时先拒绝一部分，保住 goodput</text>
+<rect x="40" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">不卸载</text>
+<line x1="60" y1="186.2" x2="568" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="64" cy="213.2" r="3" fill="#646A73"/>
+<text x="84" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">吞吐报为 1000 req/s</text>
+<circle cx="64" cy="241.2" r="3" fill="#646A73"/>
+<text x="84" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">延迟飙升到 500 ms（超过 200 ms 超时）</text>
+<circle cx="64" cy="269.2" r="3" fill="#646A73"/>
+<text x="84" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">实际成功率接近 0</text>
+<circle cx="64" cy="297.2" r="3" fill="#646A73"/>
+<text x="84" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">goodput ≈ 0</text>
+<rect x="612" y="121.2" width="548" height="203" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="632" y="161.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">卸载</text>
+<line x1="632" y1="186.2" x2="1140" y2="186.2" stroke="#EFF0F1" stroke-width="1"/>
+<circle cx="636" cy="213.2" r="3" fill="#646A73"/>
+<text x="656" y="218.1" font-size="14" fill="#1F2329" data-role="card-body">接下 700 req/s，拒绝 300 req/s</text>
+<circle cx="636" cy="241.2" r="3" fill="#646A73"/>
+<text x="656" y="246.1" font-size="14" fill="#1F2329" data-role="card-body">接下来的请求延迟回到超时以内</text>
+<circle cx="636" cy="269.2" r="3" fill="#646A73"/>
+<text x="656" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">成功处理 700 个请求</text>
+<circle cx="636" cy="297.2" r="3" fill="#646A73"/>
+<text x="656" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">goodput = 700 req/s</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Builders' Library, Using load shedding to avoid overload</text>
+</svg>

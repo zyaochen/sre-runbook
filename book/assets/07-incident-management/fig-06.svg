@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">实时事故文档的六个栏目</text>
+<rect x="40" y="100" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="101" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="132" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="144" x2="1160" y2="144" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="186" x2="1159" y2="186" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="228" x2="1159" y2="228" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="270" x2="1159" y2="270" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="312" x2="1159" y2="312" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="354" x2="1159" y2="354" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">栏目</text>
+<text x="228.8" y="127" font-size="14" fill="#1F2329" font-weight="bold">写什么</text>
+<text x="735.6" y="127" font-size="14" fill="#1F2329" font-weight="bold">谁更新</text>
+<text x="940" y="127" font-size="14" fill="#1F2329" font-weight="bold">多久更新一次（建议）</text>
+<text x="58" y="169.9" font-size="14" fill="#1F2329">状态摘要</text>
+<text x="228.8" y="169.9" font-size="14" fill="#1F2329">系统是否可用；影响程度（用户数、功能范围、地区）</text>
+<text x="735.6" y="169.9" font-size="14" fill="#1F2329">指挥官</text>
+<text x="940" y="169.9" font-size="14" fill="#1F2329">重大变化时立即更新</text>
+<text x="58" y="211.9" font-size="14" fill="#1F2329">影响范围</text>
+<text x="228.8" y="211.9" font-size="14" fill="#1F2329">具体受影响的服务、功能、地理位置、用户群体</text>
+<text x="735.6" y="211.9" font-size="14" fill="#1F2329">指挥官 / 运维</text>
+<text x="940" y="211.9" font-size="14" fill="#1F2329">新发现时更新</text>
+<text x="58" y="253.9" font-size="14" fill="#1F2329">时间线</text>
+<text x="228.8" y="253.9" font-size="14" fill="#1F2329">发现、宣布、止损、根因定位、恢复等关键时间点</text>
+<text x="735.6" y="253.9" font-size="14" fill="#1F2329">记录员</text>
+<text x="940" y="253.9" font-size="14" fill="#1F2329">实时</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">进行中的动作</text>
+<text x="228.8" y="295.9" font-size="14" fill="#1F2329">谁在做什么、预计完成时间、是否需要其他人配合、拦阻项</text>
+<text x="735.6" y="295.9" font-size="14" fill="#1F2329">各岗位报给指挥官</text>
+<text x="940" y="295.9" font-size="14" fill="#1F2329">状态改变时更新</text>
+<text x="58" y="337.9" font-size="14" fill="#1F2329">下一次更新</text>
+<text x="228.8" y="337.9" font-size="14" fill="#1F2329">指挥官承诺的下一次更新时间</text>
+<text x="735.6" y="337.9" font-size="14" fill="#1F2329">指挥官</text>
+<text x="940" y="337.9" font-size="14" fill="#1F2329">每次更新时声明</text>
+<text x="58" y="379.9" font-size="14" fill="#1F2329">关键决策</text>
+<text x="228.8" y="379.9" font-size="14" fill="#1F2329">为什么选择这个方案、为什么不选那个、权衡是什么</text>
+<text x="735.6" y="379.9" font-size="14" fill="#1F2329">指挥官</text>
+<text x="940" y="379.9" font-size="14" fill="#1F2329">重要决策时记录</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.14</text>
+</svg>

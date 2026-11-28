@@ -1,0 +1,58 @@
+{
+  "type": "flow",
+  "title": "Alertmanager 先合并再发送",
+  "subtitle": "去重 → 分组 → 抑制 → 静默 → 路由 → 接收端",
+  "steps": [
+    {
+      "title": "去重",
+      "lines": [
+        "同一告警",
+        "多副本"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "分组",
+      "lines": [
+        "group_wait",
+        "30 秒"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "重复提醒",
+      "lines": [
+        "group_interval",
+        "5 分钟"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "抑制",
+      "lines": [
+        "压住从属",
+        "告警"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "静默",
+      "lines": [
+        "临时禁用",
+        "到期自解"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "路由",
+      "lines": [
+        "发往目标",
+        "接收端"
+      ],
+      "tone": "main"
+    }
+  ],
+  "direction": "right",
+  "per_row": 6,
+  "source": "来源：Prometheus docs, Alertmanager"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "bars",
+  "title": "Google 2010–2017 年停机触发因素：推送占 68%",
+  "rows": [
+    {"label": "二进制推送", "value": 37, "tone": "risk"},
+    {"label": "配置推送", "value": 31, "tone": "risk"},
+    {"label": "用户行为变化", "value": 9},
+    {"label": "处理流水线", "value": 6},
+    {"label": "服务商变更", "value": 5},
+    {"label": "性能衰退", "value": 5},
+    {"label": "容量管理", "value": 5},
+    {"label": "硬件", "value": 2}
+  ],
+  "unit": "%",
+  "source": "来源：Google SRE Workbook, Appendix C"
+}

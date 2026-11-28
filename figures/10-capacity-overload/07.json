@@ -1,0 +1,25 @@
+{
+  "type": "compare",
+  "title": "过载时先拒绝一部分，保住 goodput",
+  "cards": [
+    {
+      "title": "不卸载",
+      "points": [
+        "吞吐报为 1000 req/s",
+        "延迟飙升到 500 ms（超过 200 ms 超时）",
+        "实际成功率接近 0",
+        "goodput ≈ 0"
+      ]
+    },
+    {
+      "title": "卸载",
+      "points": [
+        "接下 700 req/s，拒绝 300 req/s",
+        "接下来的请求延迟回到超时以内",
+        "成功处理 700 个请求",
+        "goodput = 700 req/s"
+      ]
+    }
+  ],
+  "source": "来源：Amazon Builders' Library, Using load shedding to avoid overload"
+}

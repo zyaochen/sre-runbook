@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">告警也要记账：四个数每月看一次</text>
+<rect x="40" y="117.6" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="118.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="149.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="161.6" x2="1160" y2="161.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="203.6" x2="1159" y2="203.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">指标</text>
+<text x="295.5" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">算法</text>
+<text x="602.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">建议目标</text>
+<text x="772.5" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">超标时怎么办</text>
+<text x="58" y="187.5" font-size="14" fill="#1F2329">每次事故产生告警数</text>
+<text x="295.5" y="187.5" font-size="14" fill="#1F2329">总告警数 ÷ 总事故数</text>
+<text x="602.2" y="187.5" font-size="14" fill="#1F2329">接近 1</text>
+<text x="772.5" y="187.5" font-size="14" fill="#1F2329">删除重复告警，合并相关告警</text>
+<text x="58" y="229.5" font-size="14" fill="#1F2329">每班叫人次数</text>
+<text x="295.5" y="229.5" font-size="14" fill="#1F2329">12 小时班次内的事件数</text>
+<text x="602.2" y="229.5" font-size="14" fill="#1F2329">最多 2 次</text>
+<text x="772.5" y="229.5" font-size="14" fill="#1F2329">列出来源告警，下周改进</text>
+<text x="58" y="271.5" font-size="14" fill="#1F2329">被处理的比例</text>
+<text x="295.5" y="271.5" font-size="14" fill="#1F2329">执行 playbook 或调查的比例</text>
+<text x="602.2" y="271.5" font-size="14" fill="#1F2329">＞ 90%</text>
+<text x="772.5" y="271.5" font-size="14" fill="#1F2329">补充 playbook，或删除不可执行的告警</text>
+<text x="58" y="313.5" font-size="14" fill="#1F2329">平均检测时间</text>
+<text x="295.5" y="313.5" font-size="14" fill="#1F2329">问题开始到叫人经过的时间</text>
+<text x="602.2" y="313.5" font-size="14" fill="#1F2329">按公式调整</text>
+<text x="772.5" y="313.5" font-size="14" fill="#1F2329">短窗口告警不超过数分钟，长窗口按燃烧率</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理；Google SRE Book Ch.11；Google SRE Workbook Ch.5</text>
+</svg>

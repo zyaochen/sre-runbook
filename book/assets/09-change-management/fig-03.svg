@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">审批越重，批量越大，风险越高</text>
+<rect x="40" y="164" width="179.2" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">加重审批</text>
+<rect x="275.2" y="164" width="179.2" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="295.2" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">前置时间变长</text>
+<rect x="510.4" y="164" width="179.2" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="530.4" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">每批变更变多</text>
+<rect x="745.6" y="164" width="179.2" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="765.6" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">每次发布风险</text>
+<text x="765.6" y="232.3" font-size="18" fill="#1F2329" font-weight="bold">更高</text>
+<rect x="980.8" y="164" width="179.2" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="1000.8" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">更多事故</text>
+<polyline points="225.2,212 259.2,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,206 269.2,212 259.2,218" fill="#8F959E"/>
+<polyline points="460.4,212 494.4,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,206 504.4,212 494.4,218" fill="#8F959E"/>
+<polyline points="695.6,212 729.6,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,206 739.6,212 729.6,218" fill="#8F959E"/>
+<polyline points="930.8,212 964.8,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,206 974.8,212 964.8,218" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：DORA, Streamlining change approval</text>
+</svg>

@@ -758,8 +758,8 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 - 📎 [SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)：止损的决策门槛（SLO 和错误预算）。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：灰色故障和相关故障的原理。
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：排障用的信号怎么设计、采样和聚合。
-- 📎 SRE-07｜地基｜事故管理：指挥体系、沟通与先止损（未发布）。
-- 📎 SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故（未发布）。
+- 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)。
+- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)。
 
 ## 已知局限与修订记录
 
@@ -777,17 +777,17 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 
 [1] Google. Site Reliability Engineering, Chapter 12 "Effective Troubleshooting". sre.google/books, 2016 [https://sre.google/sre-book/effective-troubleshooting/](https://sre.google/sre-book/effective-troubleshooting/)
 
-[2] Brendan Gregg. "The USE Method". https://www.brendangregg.com/usemethod.html, ongoing [https://www.brendangregg.com/usemethod.html](https://www.brendangregg.com/usemethod.html)
+[2] Brendan Gregg. "The USE Method". ongoing [https://www.brendangregg.com/usemethod.html](https://www.brendangregg.com/usemethod.html)
 
 [3] Tom Wilkie. "The RED Method: How to instrument your services". Grafana Blog, 2018 [https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)
 
-[4] Brendan Gregg. "Performance Analysis Methodology". https://www.brendangregg.com/methodology.html, ongoing [https://www.brendangregg.com/methodology.html](https://www.brendangregg.com/methodology.html)
+[4] Brendan Gregg. "Performance Analysis Methodology". ongoing [https://www.brendangregg.com/methodology.html](https://www.brendangregg.com/methodology.html)
 
 [5] Jeffrey Dean & Luiz André Barroso. The Tail at Scale. Communications of the ACM (2013) [https://www.barroso.org/publications/TheTailAtScale.pdf](https://www.barroso.org/publications/TheTailAtScale.pdf)
 
-[6] Gil Tene. wrk2: a HTTP benchmarking tool. GitHub. https://raw.githubusercontent.com/giltene/wrk2/master/README.md [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
+[6] Gil Tene. wrk2: a HTTP benchmarking tool. GitHub [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
 
-[7] Richard Cook. "How Complex Systems Fail". https://how.complexsystems.fail/, 2000 [https://how.complexsystems.fail/](https://how.complexsystems.fail/)
+[7] Richard Cook. "How Complex Systems Fail". 2000 [https://how.complexsystems.fail/](https://how.complexsystems.fail/)
 
 [8] Brendan Gregg / Netflix Performance Engineering. Linux Performance Analysis in 60,000 Milliseconds (2015) [https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)
 
@@ -795,17 +795,17 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 
 [10] Prometheus. Histograms and Summaries [https://prometheus.io/docs/practices/histograms/](https://prometheus.io/docs/practices/histograms/)
 
-[11] Brendan Gregg. "Flame Graphs". https://www.brendangregg.com/flamegraphs.html, 2011 [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
+[11] Brendan Gregg. "Flame Graphs". 2011 [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
 
-[12] Brendan Gregg. "Off-CPU Analysis". https://www.brendangregg.com/offcpuanalysis.html, ongoing [https://www.brendangregg.com/offcpuanalysis.html](https://www.brendangregg.com/offcpuanalysis.html)
+[12] Brendan Gregg. "Off-CPU Analysis". ongoing [https://www.brendangregg.com/offcpuanalysis.html](https://www.brendangregg.com/offcpuanalysis.html)
 
-[13] Brendan Gregg. Linux perf Examples. https://www.brendangregg.com/perf.html [https://www.brendangregg.com/perf.html](https://www.brendangregg.com/perf.html)
+[13] Brendan Gregg. Linux perf Examples [https://www.brendangregg.com/perf.html](https://www.brendangregg.com/perf.html)
 
-[14] iovisor. BPF Compiler Collection (BCC). GitHub. https://raw.githubusercontent.com/iovisor/bcc/master/README.md [https://raw.githubusercontent.com/iovisor/bcc/master/README.md](https://raw.githubusercontent.com/iovisor/bcc/master/README.md)
+[14] iovisor. BPF Compiler Collection (BCC). GitHub [https://raw.githubusercontent.com/iovisor/bcc/master/README.md](https://raw.githubusercontent.com/iovisor/bcc/master/README.md)
 
-[15] bpftrace. bpftrace: eBPF tracing language. GitHub. https://raw.githubusercontent.com/bpftrace/bpftrace/master/README.md [https://raw.githubusercontent.com/bpftrace/bpftrace/master/README.md](https://raw.githubusercontent.com/bpftrace/bpftrace/master/README.md)
+[15] bpftrace. bpftrace: eBPF tracing language. GitHub [https://raw.githubusercontent.com/bpftrace/bpftrace/master/README.md](https://raw.githubusercontent.com/bpftrace/bpftrace/master/README.md)
 
-[16] Haryadi S. Gunawi et al. "Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems". USENIX FAST, 2018. https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf [https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf](https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf)
+[16] Haryadi S. Gunawi et al. "Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems". USENIX FAST, 2018 [https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf](https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf)
 
 [17] Kubernetes. "Resource Management for Pods and Containers". kubernetes.io, v1.37 [https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 

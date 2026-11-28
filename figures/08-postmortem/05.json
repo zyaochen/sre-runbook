@@ -1,0 +1,29 @@
+{
+  "type": "bar",
+  "title": "77% 的故障要两个以上事件才触发",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "1 个事件",
+      "value": 23
+    },
+    {
+      "label": "2 个事件",
+      "value": 50
+    },
+    {
+      "label": "3 个事件",
+      "value": 17
+    },
+    {
+      "label": "4 个事件",
+      "value": 5
+    },
+    {
+      "label": "> 4 个事件",
+      "value": 5
+    }
+  ],
+  "subtitle": "2 个以上（50% + 17% + 5% + 5% = 77%）需要多事件组合才能触发",
+  "source": "来源：Yuan et al., OSDI 2014, Table 3"
+}
