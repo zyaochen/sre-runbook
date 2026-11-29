@@ -610,7 +610,7 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 ## 延伸阅读
 
-- 📎 [SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)：这一篇写下的"目标"栏怎么算。
+- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：这一篇写下的"目标"栏怎么算。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：依赖和故障域怎样约束目标。
 - 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：服务不够可靠时怎样定位问题。
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：现状一栏靠哪些信号。
@@ -698,4 +698,4 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 ---
 
-上一篇：[SRE-00｜索引｜SRE-RunBook：地图、篇目与阅读路径](./README.md) · [目录](./README.md) · 下一篇：[SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)
+上一篇：[SRE-00｜索引｜SRE-RunBook：地图、篇目与阅读路径](./README.md) · [目录](./README.md) · 下一篇：[SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)

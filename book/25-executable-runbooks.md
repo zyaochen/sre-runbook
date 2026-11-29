@@ -495,7 +495,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 
 ## 延伸阅读
 
-- 📎 [SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)：账的起点
+- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：账的起点
 - 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)：事故中谁拍板
 - 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：限制一次变更的范围
 - 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：DiRT、game day 和 Wheel of Misfortune

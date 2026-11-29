@@ -772,7 +772,7 @@ Google SRE 的做法是每月看一份告警报告，用四个具体的数来评
 
 ## 延伸阅读
 
-- 📎 [SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)：燃烧率的定义与规范写法
+- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：燃烧率的定义与规范写法
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：SLI 信号的来源和成本
 - 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)：告警触发后，事故怎么处理
 - 📎 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：Agent 在告警和值班自动化中的应用

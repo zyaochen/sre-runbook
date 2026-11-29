@@ -755,7 +755,7 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 
 ## 延伸阅读
 
-- 📎 [SRE-02｜地基｜可靠性先是一笔账：SLI、SLO 与错误预算的算术](./02-slo-math.md)：止损的决策门槛（SLO 和错误预算）。
+- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：止损的决策门槛（SLO 和错误预算）。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：灰色故障和相关故障的原理。
 - 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：排障用的信号怎么设计、采样和聚合。
 - 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)。
