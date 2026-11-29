@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动修复的账：一致性的收益和集中的错误，挡错机制压住后者的上限</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动修复：一致性的收益和集中的错误，挡错机制压住后者的上限</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">FBAR 和 Diskerase 两个公开案例放在一起</text>
 <rect x="40" y="129.2" width="548" height="225" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
 <rect x="368.2" y="149.2" width="199.8" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>

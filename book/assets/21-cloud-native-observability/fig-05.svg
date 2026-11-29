@@ -10,7 +10,7 @@
 <line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">来源</text>
 <text x="384.6" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">回答的问题</text>
-<text x="773.3" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">账上的用途</text>
+<text x="773.3" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">怎样用</text>
 <text x="58" y="187.5" font-size="14" fill="#1F2329">metrics-server</text>
 <text x="384.6" y="187.5" font-size="14" fill="#1F2329">Pod 和节点用了多少 CPU、内存</text>
 <text x="773.3" y="187.5" font-size="14" fill="#1F2329">HPA 的输入</text>

@@ -1,6 +1,6 @@
 {
  "type": "compare",
- "title": "自动修复的账：一致性的收益和集中的错误，挡错机制压住后者的上限",
+ "title": "自动修复：一致性的收益和集中的错误，挡错机制压住后者的上限",
  "subtitle": "FBAR 和 Diskerase 两个公开案例放在一起",
  "source": "来源：Facebook Engineering 2011；Google SRE 书第 7 章",
  "cards": [

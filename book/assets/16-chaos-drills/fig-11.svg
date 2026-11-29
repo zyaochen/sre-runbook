@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">演练账按被验证的目标列：实测值、发现、复测日期</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">演练度量表按被验证的目标列：实测值、发现、复测日期</text>
 <rect x="40" y="117.6" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
 <rect x="41" y="118.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
 <rect x="41" y="149.6" width="1118" height="12" fill="#F5F6F7"/>
@@ -8,7 +8,7 @@
 <line x1="41" y1="203.6" x2="1159" y2="203.6" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
-<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">被验证的账目</text>
+<text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">被验证的目标</text>
 <text x="201.8" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">目标值</text>
 <text x="446.4" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">方法与环境</text>
 <text x="684.1" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">实测值</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
 <rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">入口控制器的账：维护状态、默认权限和停止支持的日期</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">入口控制器在度量表上的一行：维护状态、默认权限和停止支持的日期</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 ingress-nginx 为例：这些列平时没人看，出漏洞时决定影响有多大</text>
 <rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
 <rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
@@ -10,7 +10,7 @@
 <line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
-<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的列</text>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">度量表的列</text>
 <text x="347.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">ingress-nginx</text>
 <text x="771.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">对 SRE 的含义</text>
 <text x="58" y="197.9" font-size="14" fill="#1F2329">维护者</text>
