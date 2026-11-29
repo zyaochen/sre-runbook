@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">从一起公开事故到一道自己的演练题，五步</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">演练的格式见 SRE-16，行动项追踪见 SRE-08（建议）</text>
+<rect x="40" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">挑一起事故</text>
+<text x="60" y="230.7" font-size="14" fill="#646A73">架构相近</text>
+<text x="60" y="252.7" font-size="14" fill="#646A73">在六个共同点里</text>
+<rect x="275.2" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="295.2" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">找出放大点</text>
+<text x="295.2" y="230.7" font-size="14" fill="#646A73">小触发怎样</text>
+<text x="295.2" y="252.7" font-size="14" fill="#646A73">变成大故障</text>
+<rect x="510.4" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="530.4" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">换成自己的</text>
+<text x="530.4" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">路径</text>
+<text x="530.4" y="258.7" font-size="14" fill="#646A73">我们的工具</text>
+<text x="530.4" y="280.7" font-size="14" fill="#646A73">一次能动多少</text>
+<rect x="745.6" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="765.6" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">写成假设</text>
+<text x="765.6" y="230.7" font-size="14" fill="#646A73">稳定状态指标</text>
+<text x="765.6" y="252.7" font-size="14" fill="#646A73">和预期结果</text>
+<rect x="980.8" y="160.8" width="179.2" height="146" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="1000.8" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">演练并记账</text>
+<text x="1000.8" y="230.7" font-size="14" fill="#646A73">没过的变成</text>
+<text x="1000.8" y="252.7" font-size="14" fill="#646A73">行动项</text>
+<polyline points="225.2,233.8 259.2,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,227.8 269.2,233.8 259.2,239.8" fill="#8F959E"/>
+<polyline points="460.4,233.8 494.4,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,227.8 504.4,233.8 494.4,239.8" fill="#8F959E"/>
+<polyline points="695.6,233.8 729.6,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,227.8 739.6,233.8 729.6,239.8" fill="#8F959E"/>
+<polyline points="930.8,233.8 964.8,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,227.8 974.8,233.8 964.8,239.8" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每次检查的误报率要乘上一天的检查次数</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">1,000 条指标，每分钟检查一次；每天 5 次真异常，检出 4.5 次（示意，本文推算）</text>
+<rect x="40" y="168" width="1120" height="128" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="169" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="200" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="212" x2="1160" y2="212" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="254" x2="1159" y2="254" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="195" font-size="14" fill="#1F2329" font-weight="bold">单次误报率</text>
+<text x="467.2" y="195" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">每天检查次数</text>
+<text x="633.2" y="195" font-size="14" fill="#1F2329" font-weight="bold">每天误报</text>
+<text x="1020.4" y="195" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">真告警占比</text>
+<text x="58" y="237.9" font-size="14" fill="#1F2329">0.1%</text>
+<text x="467.2" y="237.9" font-size="14" fill="#1F2329" text-anchor="middle">1,440,000</text>
+<text x="633.2" y="237.9" font-size="14" fill="#D83931" font-weight="bold">1,440 条</text>
+<text x="1020.4" y="237.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.31%</text>
+<text x="58" y="279.9" font-size="14" fill="#1F2329">0.01%</text>
+<text x="467.2" y="279.9" font-size="14" fill="#1F2329" text-anchor="middle">1,440,000</text>
+<text x="633.2" y="279.9" font-size="14" fill="#1F2329">144 条</text>
+<text x="1020.4" y="279.9" font-size="14" fill="#1F2329" text-anchor="middle">3.03%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文推算（示意）</text>
+</svg>

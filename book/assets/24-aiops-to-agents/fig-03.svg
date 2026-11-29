@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">PA 让随机分数和真实检测分不开</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一段连续的异常里，只要有一个时刻被检出，PA 就把整段算作检出</text>
+<rect x="40" y="129.2" width="548" height="225" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="398.2" y="149.2" width="169.8" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="483.1" y="165.4" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">随机分数的 F1 也能接近 1</text>
+<text x="60" y="169.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 用 PA 打分</text>
+<text x="60" y="192.8" font-size="13" fill="#646A73">point adjustment</text>
+<line x1="60" y1="214.2" x2="568" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="248.2" font-size="14" fill="#646A73">一段异常</text>
+<text x="568" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">检出一个点即整段算对</text>
+<line x1="60" y1="262.2" x2="568" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="286.2" font-size="14" fill="#646A73">随机分数</text>
+<text x="568" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">F1 能超过现有方法</text>
+<line x1="60" y1="300.2" x2="568" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="324.2" font-size="14" fill="#646A73">分数</text>
+<rect x="447.2" y="309.2" width="120.8" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="324.2" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">高估检测能力</text>
+<rect x="612" y="129.2" width="548" height="225" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="128.2" width="524" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<rect x="1016.2" y="149.2" width="123.8" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="1078.1" y="165.4" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">先比过未训练模型</text>
+<text x="632" y="169.7" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 不用 PA 或用 PA%K</text>
+<text x="632" y="192.8" font-size="13" fill="#646A73">建议的做法</text>
+<line x1="632" y1="214.2" x2="1140" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="248.2" font-size="14" fill="#646A73">一段异常</text>
+<text x="1140" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">检出比例超过 K 才算对</text>
+<line x1="632" y1="262.2" x2="1140" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="286.2" font-size="14" fill="#646A73">基线</text>
+<text x="1140" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">未训练的单层 LSTM 自编码器</text>
+<line x1="632" y1="300.2" x2="1140" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="324.2" font-size="14" fill="#646A73">分数</text>
+<text x="1140" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">和基线的差距才算进步</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kim et al. AAAI 2022</text>
+</svg>

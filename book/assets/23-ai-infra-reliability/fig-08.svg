@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一张 A100：混跑时 goodput 1.6 请求/秒，两阶段分开后 5.6 和 10</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">13B 模型，输入 512、输出 64，按 90% 请求达标（P90）</text>
+<text x="211.3" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">prefill 与 decoding 混跑</text>
+<rect x="225.3" y="174.4" width="934.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.3" y="174.4" width="129.1" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="362.4" y="192.9" font-size="13" fill="#D83931" font-weight="bold">1.6请求/秒/卡</text>
+<text x="211.3" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">只跑 prefill</text>
+<rect x="225.3" y="216.4" width="934.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.3" y="216.4" width="451.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="685.1" y="234.9" font-size="13" fill="#646A73">5.6请求/秒/卡</text>
+<text x="211.3" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">只跑 decoding</text>
+<rect x="225.3" y="258.4" width="934.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.3" y="258.4" width="806.8" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="1040" y="276.9" font-size="13" fill="#2EA121" font-weight="bold">10请求/秒/卡</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Zhong et al. DistServe (OSDI 2024) Figure 1</text>
+</svg>

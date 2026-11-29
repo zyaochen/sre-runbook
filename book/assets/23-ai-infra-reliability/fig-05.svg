@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 556" width="1200" height="556">
+<rect x="0" y="0" width="1200" height="556" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Llama 3 的 419 次意外中断：GPU 和显存最多，静默数据错误 6 次</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">54 天预训练快照，按根因计次数</text>
+<text x="194.9" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">GPU 故障</text>
+<rect x="208.9" y="128" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="128" width="885.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1102.7" y="146.5" font-size="13" fill="#D83931" font-weight="bold">148次</text>
+<text x="194.9" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">GPU HBM3 显存</text>
+<rect x="208.9" y="170" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="170" width="430.9" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="647.8" y="188.5" font-size="13" fill="#D83931" font-weight="bold">72次</text>
+<text x="194.9" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">软件缺陷</text>
+<rect x="208.9" y="212" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="212" width="323.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="540.1" y="230.5" font-size="13" fill="#646A73">54次</text>
+<text x="194.9" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">网络交换机和线缆</text>
+<rect x="208.9" y="254" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="254" width="209.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="426.4" y="272.5" font-size="13" fill="#646A73">35次</text>
+<text x="194.9" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">非计划的主机维护</text>
+<rect x="208.9" y="296" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="296" width="191.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="408.4" y="314.5" font-size="13" fill="#646A73">32次</text>
+<text x="194.9" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">GPU SRAM</text>
+<rect x="208.9" y="338" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="338" width="113.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="330.6" y="356.5" font-size="13" fill="#646A73">19次</text>
+<text x="194.9" y="398.9" font-size="14" fill="#1F2329" text-anchor="end">GPU 系统处理器</text>
+<rect x="208.9" y="380" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="380" width="101.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="318.6" y="398.5" font-size="13" fill="#646A73">17次</text>
+<text x="194.9" y="440.9" font-size="14" fill="#1F2329" text-anchor="end">NCCL watchdog 超时</text>
+<rect x="208.9" y="422" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="422" width="41.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="258.8" y="440.5" font-size="13" fill="#646A73">7次</text>
+<text x="194.9" y="482.9" font-size="14" fill="#1F2329" text-anchor="end">静默数据错误</text>
+<rect x="208.9" y="464" width="951.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.9" y="464" width="35.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="252.8" y="482.5" font-size="13" fill="#646A73">6次</text>
+<text x="40" y="532" font-size="12" fill="#646A73" data-role="source">来源：The Llama 3 Herd of Models (2024) Table 5</text>
+</svg>

@@ -1,0 +1,59 @@
+{
+ "type": "table",
+ "title": "配置和数据推送：八起事故推的都不是代码",
+ "subtitle": "规则、路由、配置、参数、内容、策略、特征文件，走的通道比代码快",
+ "columns": [
+  "事故",
+  "推的是什么",
+  "时长"
+ ],
+ "rows": [
+  [
+   "Cloudflare 2019",
+   "WAF 规则",
+   "27 分钟"
+  ],
+  [
+   "Cloudflare 2020",
+   "骨干路由改动",
+   "27 分钟"
+  ],
+  [
+   "Fastly 2021",
+   "一份客户配置",
+   "168 分钟"
+  ],
+  [
+   "Cloudflare 2022",
+   "网络配置",
+   "06:27 至 07:42"
+  ],
+  [
+   "GCVE 2024",
+   "留空的参数",
+   "私有云被删除"
+  ],
+  [
+   {
+    "text": "CrowdStrike 2024",
+    "tone": "risk"
+   },
+   "内容配置",
+   "78 分钟"
+  ],
+  [
+   {
+    "text": "Google Cloud 2025",
+    "tone": "risk"
+   },
+   "策略数据",
+   "3 小时"
+  ],
+  [
+   "Cloudflare 2025",
+   "特征文件",
+   "5 小时 46 分钟"
+  ]
+ ],
+ "source": "来源：Cloudflare、Fastly、Google Cloud、CrowdStrike 事故报告"
+}

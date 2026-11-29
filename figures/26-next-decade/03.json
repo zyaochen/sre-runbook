@@ -1,0 +1,39 @@
+{
+ "type": "bars",
+ "title": "用的人是多数，信任的人不是",
+ "subtitle": "两份 2025 年调查，口径各不相同，不能相加",
+ "unit": "%",
+ "rows": [
+  {
+   "label": "DORA：在工作中使用 AI",
+   "value": 90,
+   "tone": "base"
+  },
+  {
+   "label": "SO：使用或计划使用",
+   "value": 84,
+   "tone": "base"
+  },
+  {
+   "label": "SO：专业开发者每天使用",
+   "value": 51,
+   "tone": "base"
+  },
+  {
+   "label": "SO：信任 AI 的准确性",
+   "value": 32.7,
+   "tone": "risk"
+  },
+  {
+   "label": "DORA：高度信任 AI 生成的代码",
+   "value": 24,
+   "tone": "risk"
+  },
+  {
+   "label": "SO：高度信任",
+   "value": 3.1,
+   "tone": "risk"
+  }
+ ],
+ "source": "来源：DORA 2025；Stack Overflow 2025 Developer Survey；信任合计为本文推算"
+}

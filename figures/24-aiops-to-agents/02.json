@@ -1,0 +1,23 @@
+{
+ "type": "bars",
+ "title": "Yahoo 基准里大部分序列用一行代码就能解决",
+ "subtitle": "Wu 与 Keogh 对每条序列暴力搜索一行代码规则的参数，能解决的比例",
+ "unit": "%",
+ "rows": [
+  {
+   "label": "A1 子集（44 / 67）",
+   "value": 65.7
+  },
+  {
+   "label": "A2 子集（97 / 100）",
+   "value": 97,
+   "tone": "risk"
+  },
+  {
+   "label": "全部（316 / 367）",
+   "value": 86.1,
+   "tone": "risk"
+  }
+ ],
+ "source": "来源：Wu & Keogh 2020, Table 1"
+}

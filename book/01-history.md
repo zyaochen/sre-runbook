@@ -617,7 +617,7 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 - 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)。
 - 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)。
 - 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)。
-- 📎 SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环（未发布）。
+- 📎 [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](./25-executable-runbooks.md)：执行闭环的从人换成 Agent 加人签字以后，Runbook 怎样写。
 - 📎 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)
 
 ## 已知局限与修订记录

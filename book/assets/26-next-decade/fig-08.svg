@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">新人的五种练法，每种都给 AI 划了位置</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">练习的机会要专门安排，真实事故给的练习次数有限（建议）</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">练法</text>
+<text x="411.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">练什么</text>
+<text x="814" y="155" font-size="14" fill="#1F2329" font-weight="bold">和 AI 的关系</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">逆向工程一个服务</text>
+<text x="411.7" y="197.9" font-size="14" fill="#1F2329">读代码、读配置、画依赖</text>
+<text x="814" y="197.9" font-size="14" fill="#1F2329">AI 只回答概念问题</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">Wheel of Misfortune</text>
+<text x="411.7" y="239.9" font-size="14" fill="#1F2329">按真实事故角色扮演排障</text>
+<text x="814" y="239.9" font-size="14" fill="#1F2329">答题时不用 AI</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">DiRT、game day</text>
+<text x="411.7" y="281.9" font-size="14" fill="#1F2329">系统和流程在真实故障下的表现</text>
+<text x="814" y="281.9" font-size="14" fill="#1F2329">把 Agent 不可用列成场景</text>
+<text x="58" y="323.9" font-size="14" fill="#2EA121" font-weight="bold">关掉 Agent 走一遍</text>
+<text x="411.7" y="323.9" font-size="14" fill="#1F2329">关键 Runbook 的每一步</text>
+<text x="814" y="323.9" font-size="14" fill="#1F2329">每人每季度至少一次</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">复盘先自己写时间线</text>
+<text x="411.7" y="365.9" font-size="14" fill="#1F2329">从数据还原事件</text>
+<text x="814" y="365.9" font-size="14" fill="#1F2329">写完再让 AI 补漏</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Google SRE 书讲值班和新人上手的两章；本文整理</text>
+</svg>

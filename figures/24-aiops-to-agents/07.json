@@ -1,0 +1,48 @@
+{
+ "type": "flow",
+ "title": "Diskerase：一个空集被当成「全部」，几分钟擦掉整个 CDN",
+ "subtitle": "Google 机架退役自动化的一次事故，按 SRE 书第 7 章的记述",
+ "source": "来源：Google SRE 书第 7 章",
+ "steps": [
+  {
+   "title": "退役失败",
+   "lines": [
+    "擦盘已经成功",
+    "之后的步骤失败"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "重跑",
+   "lines": [
+    "待擦盘集合为空",
+    "（正确）"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "空集 = 全部",
+   "lines": [
+    "几乎所有机房的机器",
+    "被送去擦盘"
+   ],
+   "tone": "risk"
+  },
+  {
+   "title": "几分钟",
+   "lines": [
+    "CDN 全部机器",
+    "磁盘被擦除"
+   ],
+   "tone": "risk"
+  },
+  {
+   "title": "事后",
+   "lines": [
+    "近两天重装",
+    "几周加限速、合理性检查、幂等"
+   ],
+   "tone": "good"
+  }
+ ]
+}

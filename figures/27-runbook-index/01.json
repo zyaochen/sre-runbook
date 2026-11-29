@@ -1,0 +1,29 @@
+{
+ "type": "bars",
+ "title": "26 份清单按阶段分布，AI 时代每份最长",
+ "subtitle": "条目数按各篇最后一个 Runbook 章节里的勾选项计数，合计 508 项（本文统计）",
+ "rows": [
+  {
+   "label": "地基 · 10 份",
+   "value": 176,
+   "tone": "base"
+  },
+  {
+   "label": "韧性 · 7 份",
+   "value": 122,
+   "tone": "base"
+  },
+  {
+   "label": "云原生 · 5 份",
+   "value": 99,
+   "tone": "base"
+  },
+  {
+   "label": "AI 时代 · 4 份",
+   "value": 111,
+   "tone": "risk"
+  }
+ ],
+ "unit": " 项",
+ "source": "来源：本文统计；AI 时代每份平均 27.8 项"
+}

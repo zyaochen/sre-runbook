@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Agent 读到的每一段文本，都可能是一段程序</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">间接注入：攻击者不碰模型，只把提示放进会被检索到的数据里</text>
+<rect x="40" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">外部可控的</text>
+<text x="60" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">文本</text>
+<text x="60" y="258.7" font-size="14" fill="#646A73">日志里的请求路径</text>
+<text x="60" y="280.7" font-size="14" fill="#646A73">工单、聊天、Wiki</text>
+<rect x="275.2" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="295.2" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">进入上下文</text>
+<text x="295.2" y="230.7" font-size="14" fill="#646A73">检索或工具</text>
+<text x="295.2" y="252.7" font-size="14" fill="#646A73">把它取回来</text>
+<rect x="510.4" y="160.8" width="179.2" height="146" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="530.4" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">改变行为</text>
+<text x="530.4" y="230.7" font-size="14" fill="#646A73">像程序一样</text>
+<text x="530.4" y="252.7" font-size="14" fill="#646A73">被模型执行</text>
+<rect x="745.6" y="160.8" width="179.2" height="146" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="765.6" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">调用工具</text>
+<text x="765.6" y="230.7" font-size="14" fill="#646A73">执行命令</text>
+<text x="765.6" y="252.7" font-size="14" fill="#646A73">调用 API</text>
+<rect x="980.8" y="160.8" width="179.2" height="146" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="1000.8" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">后果的上限</text>
+<text x="1000.8" y="230.7" font-size="14" fill="#646A73">权限、参数上限</text>
+<text x="1000.8" y="252.7" font-size="14" fill="#646A73">签字、记录</text>
+<polyline points="225.2,233.8 259.2,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,227.8 269.2,233.8 259.2,239.8" fill="#8F959E"/>
+<polyline points="460.4,233.8 494.4,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,227.8 504.4,233.8 494.4,239.8" fill="#8F959E"/>
+<polyline points="695.6,233.8 729.6,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,227.8 739.6,233.8 729.6,239.8" fill="#8F959E"/>
+<polyline points="930.8,233.8 964.8,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,227.8 974.8,233.8 964.8,239.8" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Greshake et al. 2023；OWASP LLM01 (2025)</text>
+</svg>

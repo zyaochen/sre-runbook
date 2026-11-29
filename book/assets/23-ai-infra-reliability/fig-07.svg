@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">机群的闭环：检测、隔离、重排队、修复、复检、回池，人只处理例外</text>
+<polyline points="346,160.6 464,160.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="464,154.6 474,160.6 464,166.6" fill="#8F959E"/>
+<polyline points="726,160.6 844,160.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="844,154.6 854,160.6 844,166.6" fill="#8F959E"/>
+<polyline points="854,278.6 736,278.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="736,272.6 726,278.6 736,284.6" fill="#8F959E"/>
+<polyline points="474,278.6 356,278.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="356,272.6 346,278.6 356,284.6" fill="#8F959E"/>
+<polyline points="980,193.6 980,235.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="974,235.6 980,245.6 986,235.6" fill="#8F959E"/>
+<polyline points="220,245.6 220,203.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="214,203.6 220,193.6 226,203.6" fill="#8F959E"/>
+<rect x="100" y="133.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="320" cy="155.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="320" y="160.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="116" y="165.5" font-size="14" fill="#1F2329" font-weight="bold">检测</text>
+<rect x="480" y="133.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="700" cy="155.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="700" y="160.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2</text>
+<text x="496" y="165.5" font-size="14" fill="#1F2329" font-weight="bold">隔离</text>
+<rect x="860" y="133.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1080" cy="155.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1080" y="160.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">3</text>
+<text x="876" y="165.5" font-size="14" fill="#1F2329" font-weight="bold">重排队</text>
+<rect x="860" y="251.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1080" cy="273.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1080" y="278.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">4</text>
+<text x="876" y="283.5" font-size="14" fill="#1F2329" font-weight="bold">修复</text>
+<rect x="480" y="251.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="700" cy="273.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="700" y="278.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">5</text>
+<text x="496" y="283.5" font-size="14" fill="#1F2329" font-weight="bold">复检</text>
+<rect x="100" y="251.6" width="240" height="54" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="320" cy="273.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="320" y="278.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">6</text>
+<text x="116" y="283.5" font-size="14" fill="#1F2329" font-weight="bold">回池</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kokolis et al. 2024 §II；Llama 3 (2024) §3.3.4</text>
+</svg>

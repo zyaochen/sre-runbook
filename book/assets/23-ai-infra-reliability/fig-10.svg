@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">OpenAI 2024-12-11：告警比影响早 3 分钟，全部恢复用了 262 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 15:16（PST）客户开始受影响为零点，单位分钟（本文复算）</text>
+<text x="90" y="174.8" font-size="14" fill="#1F2329" text-anchor="end">推送</text>
+<rect x="105" y="152.8" width="100.7" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="212.7" y="174.3" font-size="12" fill="#646A73">14:51–15:20 推到所有集群</text>
+<text x="90" y="218.8" font-size="14" fill="#1F2329" text-anchor="end">检测</text>
+<rect x="182.9" y="196.8" width="8.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="198.5" y="218.3" font-size="12" fill="#646A73">15:13 告警</text>
+<text x="90" y="262.8" font-size="14" fill="#1F2329" text-anchor="end">影响</text>
+<rect x="193.5" y="240.8" width="281.2" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="334.1" y="262.3" font-size="13" fill="#D83931" text-anchor="middle">受影响，+24 分钟最大</text>
+<rect x="476.7" y="240.8" width="642.3" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="797.9" y="262.3" font-size="13" fill="#646A73" text-anchor="middle">16:36 首个集群恢复，19:38 全部恢复</text>
+<polyline points="104,292.8 1138,292.8" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1138,286.8 1148,292.8 1138,298.8" fill="#8F959E"/>
+<line x1="192.5" y1="288.8" x2="192.5" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="192.5" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="546.5" y1="288.8" x2="546.5" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="546.5" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<line x1="900.5" y1="288.8" x2="900.5" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="900.5" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">200</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：OpenAI postmortem (2024)</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+ "type": "flow",
+ "title": "Agent 读到的每一段文本，都可能是一段程序",
+ "subtitle": "间接注入：攻击者不碰模型，只把提示放进会被检索到的数据里",
+ "source": "来源：Greshake et al. 2023；OWASP LLM01 (2025)",
+ "steps": [
+  {
+   "title": "外部可控的文本",
+   "lines": [
+    "日志里的请求路径",
+    "工单、聊天、Wiki"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "进入上下文",
+   "lines": [
+    "检索或工具",
+    "把它取回来"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "改变行为",
+   "lines": [
+    "像程序一样",
+    "被模型执行"
+   ],
+   "tone": "risk"
+  },
+  {
+   "title": "调用工具",
+   "lines": [
+    "执行命令",
+    "调用 API"
+   ],
+   "tone": "risk"
+  },
+  {
+   "title": "后果的上限",
+   "lines": [
+    "权限、参数上限",
+    "签字、记录"
+   ],
+   "tone": "good"
+  }
+ ]
+}

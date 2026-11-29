@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动修复的账：一致性的收益和集中的错误，挡错机制压住后者的上限</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">FBAR 和 Diskerase 两个公开案例放在一起</text>
+<rect x="40" y="129.2" width="548" height="225" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="368.2" y="149.2" width="199.8" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="468.1" y="165.4" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">2 名工程师 ≈ 200 名系统管理员</text>
+<text x="60" y="169.7" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 收益：一致性</text>
+<text x="60" y="192.8" font-size="13" fill="#646A73">FBAR</text>
+<line x1="60" y1="214.2" x2="568" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="248.2" font-size="14" fill="#646A73">覆盖</text>
+<text x="568" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">一半以上的基础设施</text>
+<line x1="60" y1="262.2" x2="568" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="286.2" font-size="14" fill="#646A73">流程</text>
+<text x="568" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">先确认故障，再摘机、换件、复检</text>
+<line x1="60" y1="300.2" x2="568" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="324.2" font-size="14" fill="#646A73">人</text>
+<text x="568" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">只换硬盘</text>
+<rect x="612" y="129.2" width="548" height="225" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="128.2" width="524" height="3" rx="1.5" fill="#BBBFC4" data-role="colorline"/>
+<rect x="990.8" y="149.2" width="149.2" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1065.4" y="165.4" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">限速、范围检查、幂等</text>
+<text x="632" y="169.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 代价：集中的错误</text>
+<text x="632" y="192.8" font-size="13" fill="#646A73">Diskerase</text>
+<line x1="632" y1="214.2" x2="1140" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="248.2" font-size="14" fill="#646A73">触发</text>
+<text x="1140" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">空集被当成「全部」</text>
+<line x1="632" y1="262.2" x2="1140" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="286.2" font-size="14" fill="#646A73">速度</text>
+<rect x="994.4" y="271.2" width="145.6" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="286.2" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">几分钟擦掉 CDN</text>
+<line x1="632" y1="300.2" x2="1140" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="324.2" font-size="14" fill="#646A73">恢复</text>
+<text x="1140" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">近两天重装，几周加检查</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Facebook Engineering 2011；Google SRE 书第 7 章</text>
+</svg>

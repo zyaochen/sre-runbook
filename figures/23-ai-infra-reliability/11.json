@@ -1,0 +1,53 @@
+{
+  "type": "timeline",
+  "title": "三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日修复",
+  "subtitle": "以 2025-08-05 为第 0 天，单位天（本文换算）",
+  "source": "来源：Anthropic, A postmortem of three recent issues (2025)",
+  "lanes": [
+    {
+      "label": "上下文窗口路由",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "text": "约 0.8% 的 Sonnet 4 请求",
+          "tone": "base"
+        },
+        {
+          "start": 24,
+          "end": 30,
+          "text": "8 月 29 日放大",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "输出损坏",
+      "spans": [
+        {
+          "start": 20,
+          "end": 28,
+          "text": "8 月 25 日至 9 月 2 日",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "近似 top-k",
+      "spans": [
+        {
+          "start": 20,
+          "end": 30,
+          "text": "Haiku 3.5 至 9 月 4 日",
+          "tone": "risk"
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "text": "Opus 3 至 9 月 12 日",
+          "tone": "base"
+        }
+      ]
+    }
+  ]
+}

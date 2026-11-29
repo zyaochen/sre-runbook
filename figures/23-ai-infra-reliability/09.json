@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "拒绝提前到 prefill 之前，被拒请求从 4,183 降到 3,589",
+  "subtitle": "8 prefill + 8 decoding 实例，23,000 条真实请求以 2 倍速回放",
+  "unit": "条",
+  "rows": [
+    {
+      "label": "基线",
+      "value": 4183,
+      "tone": "risk"
+    },
+    {
+      "label": "早拒绝",
+      "value": 3771
+    },
+    {
+      "label": "基于预测的早拒绝",
+      "value": 3589,
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Qin et al. Mooncake (2024) Table 3"
+}

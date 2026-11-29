@@ -1,0 +1,53 @@
+{
+ "type": "compare",
+ "title": "相关信息放在中间时，给了文档可能比不给还差",
+ "subtitle": "Lost in the Middle：GPT-3.5-Turbo 多文档问答",
+ "source": "来源：Liu et al. TACL 2024",
+ "cards": [
+  {
+   "title": "相关信息在开头或结尾",
+   "subtitle": "U 形曲线的两端",
+   "icon": "✓",
+   "tone": "good",
+   "verdict": "表现最好",
+   "rows": [
+    [
+     "位置",
+     "开头或结尾"
+    ],
+    [
+     "模型",
+     "13B、70B 的 Llama-2 呈 U 形"
+    ],
+    [
+     "读法",
+     "对的那份排在开头"
+    ]
+   ]
+  },
+  {
+   "title": "相关信息在中间",
+   "subtitle": "U 形曲线的底部",
+   "icon": "✗",
+   "primary": true,
+   "verdict": "可下降 20% 以上",
+   "rows": [
+    [
+     "最坏情况",
+     "20、30 篇文档时"
+    ],
+    [
+     "对比",
+     {
+      "v": "低于闭卷 56.1%",
+      "tone": "risk"
+     }
+    ],
+    [
+     "读法",
+     "检索少而准"
+    ]
+   ]
+  }
+ ]
+}
