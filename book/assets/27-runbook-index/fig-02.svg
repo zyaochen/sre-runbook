@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 572" width="1200" height="572">
+<rect x="0" y="0" width="1200" height="572" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每份清单补账上的一栏</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">有的清单跨两栏，按主要的一栏归类（本文整理）</text>
+<rect x="40" y="128" width="1120" height="380" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="466" x2="1159" y2="466" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">账的栏目</text>
+<text x="405.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">清单</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">目标</text>
+<text x="405.6" y="197.9" font-size="14" fill="#1F2329">SRE-02 SLO、SRE-11 RTO/RPO、SRE-10 容量</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">现状</text>
+<text x="405.6" y="239.9" font-size="14" fill="#1F2329">SRE-05 可观测、SRE-17 报表、SRE-21 管道</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">差距</text>
+<text x="405.6" y="281.9" font-size="14" fill="#1F2329">SRE-03 故障域、SRE-16 演练、SRE-22 云依赖、SRE-24 AIOps</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">闭环 · 事故中</text>
+<text x="405.6" y="323.9" font-size="14" fill="#1F2329">SRE-04 排障、SRE-07 前 30 分钟、SRE-13 切流</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">闭环 · 机制</text>
+<text x="405.6" y="365.9" font-size="14" fill="#1F2329">SRE-06、09、15、18、19、20、25</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">闭环 · 学习</text>
+<text x="405.6" y="407.9" font-size="14" fill="#1F2329">SRE-08 复盘</text>
+<text x="58" y="449.9" font-size="14" fill="#1F2329">设计</text>
+<text x="405.6" y="449.9" font-size="14" fill="#1F2329">SRE-12 单元化、SRE-14 存储、SRE-23 GPU 与推理</text>
+<text x="58" y="491.9" font-size="14" fill="#2EA121" font-weight="bold">组织</text>
+<text x="405.6" y="491.9" font-size="14" fill="#1F2329">SRE-01 分工体检、SRE-26 十年体检</text>
+<text x="40" y="548" font-size="12" fill="#646A73" data-role="source">来源：本文整理</text>
+</svg>

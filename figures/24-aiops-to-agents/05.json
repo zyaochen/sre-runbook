@@ -1,0 +1,27 @@
+{
+ "type": "bars",
+ "title": "分诊的期望代价：分对的概率每高一点，期望缓解时间降一截",
+ "subtitle": "分对为 1、分错为 10 倍时的期望缓解时间 p + 10(1 − p)（本文推算）",
+ "unit": "倍",
+ "rows": [
+  {
+   "label": "p = 0.83",
+   "value": 2.53,
+   "tone": "risk"
+  },
+  {
+   "label": "p = 0.90",
+   "value": 1.9
+  },
+  {
+   "label": "p = 0.95",
+   "value": 1.45
+  },
+  {
+   "label": "p = 0.99",
+   "value": 1.09,
+   "tone": "good"
+  }
+ ],
+ "source": "来源：DeepTriage (Pham et al. 2020) 的 F1 82.9% 与分错 10 倍；期望为本文推算"
+}

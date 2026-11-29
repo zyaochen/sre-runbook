@@ -79,6 +79,8 @@ extra:
     地基: 地基层 · 度量、排障与日常运转
     韧性: 韧性层 · 容灾、多活、切流、数据面、依赖与演练
     云原生: 云原生层 · 控制循环、流量治理、一切即代码、可观测与云
+    AI 时代: AI 时代 · AI 基础设施、AIOps 与 Agent、可执行 Runbook、角色与组织
+    索引: 索引 · Runbook 清单总表与公开事故案例库
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen

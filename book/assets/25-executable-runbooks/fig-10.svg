@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 572" width="1200" height="572">
+<rect x="0" y="0" width="1200" height="572" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一份可执行 Runbook 的账，每一栏都能度量</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">虚构团队处理「错误率升高」告警的 Runbook（全部为示意数字）</text>
+<rect x="40" y="128" width="1120" height="380" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="466" x2="1159" y2="466" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">栏</text>
+<text x="468.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的值</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">目标</text>
+<text x="468.9" y="197.9" font-size="14" fill="#1F2329">30 分钟内回到 SLO；最多 3 轮</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">结构</text>
+<text x="468.9" y="239.9" font-size="14" fill="#1F2329">8 步，4 步固定流程，判断交给 Agent</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">知识</text>
+<text x="468.9" y="281.9" font-size="14" fill="#1F2329">最多 3 份 Runbook；5 个指标、1 小时窗口</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">权限</text>
+<text x="468.9" y="323.9" font-size="14" fill="#1F2329">6 个工具；回滚 1 个服务、扩容至多 2 倍</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">签字</text>
+<text x="468.9" y="365.9" font-size="14" fill="#1F2329">回滚签字，每班 2–3 次</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">现状</text>
+<text x="468.9" y="407.9" font-size="14" fill="#1F2329">40 次执行：31 次恢复、6 次交给人、3 次中止</text>
+<text x="58" y="449.9" font-size="14" fill="#D83931" font-weight="bold">差距</text>
+<text x="468.9" y="449.9" font-size="14" fill="#1F2329">「判断依赖故障」一步缺信息</text>
+<text x="58" y="491.9" font-size="14" fill="#2EA121" font-weight="bold">闭环</text>
+<text x="468.9" y="491.9" font-size="14" fill="#1F2329">补查询，下月演练依赖故障</text>
+<text x="40" y="548" font-size="12" fill="#646A73" data-role="source">来源：本文示意</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">数据与自动化：三起事故里，错误一执行就很难撤回</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">挡错要在执行之前，恢复要验证过</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
+<text x="394.3" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">执行了什么</text>
+<text x="790.6" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">后果</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">GitLab 2017</text>
+<text x="394.3" y="221.1" font-size="14" fill="#1F2329">删掉了主库的数据目录</text>
+<text x="790.6" y="221.1" font-size="14" fill="#1F2329">停机约 18 小时</text>
+<text x="58" y="263.1" font-size="14" fill="#D83931" font-weight="bold">Diskerase</text>
+<text x="394.3" y="263.1" font-size="14" fill="#1F2329">把空集当成「全部」去擦盘</text>
+<text x="790.6" y="263.1" font-size="14" fill="#1F2329">CDN 全部机器的磁盘被擦</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">DynamoDB 2025</text>
+<text x="394.3" y="305.1" font-size="14" fill="#1F2329">旧的 DNS 计划覆盖新计划</text>
+<text x="790.6" y="305.1" font-size="14" fill="#1F2329">新实例启动失败到 13:50</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：GitLab；Google SRE 书第 7 章；AWS 事故报告</text>
+</svg>

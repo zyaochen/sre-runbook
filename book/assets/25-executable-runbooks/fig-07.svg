@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可信组件生成卡片，伪造叙述的攻击成功率从 0.54 降到 0.03</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">审批卡片由谁生成，决定了签字的人批准的是不是实际执行的</text>
+<rect x="40" y="151.2" width="1120" height="170" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="152.2" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="183.2" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="195.2" x2="1160" y2="195.2" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">场景</text>
+<text x="540.3" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">卡片由 Agent 叙述</text>
+<text x="999.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">卡片由可信组件生成</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">人对照任务看卡片：伪造叙述攻击成功率</text>
+<text x="540.3" y="221.1" font-size="14" fill="#D83931" font-weight="bold">0.54</text>
+<text x="999.4" y="221.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.03</text>
+<text x="58" y="263.1" font-size="14" fill="#1F2329">15 个模型做自动审批：识别出攻击的比例</text>
+<text x="540.3" y="263.1" font-size="14" fill="#D83931" font-weight="bold">0.30</text>
+<text x="999.4" y="263.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.98</text>
+<text x="58" y="305.1" font-size="14" fill="#1F2329">模拟人类审批者：洪泛攻击成功率</text>
+<text x="540.3" y="305.1" font-size="14" fill="#1F2329">—</text>
+<text x="999.4" y="305.1" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.45–0.60</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kodathala et al. 2026（arXiv:2610.21063）</text>
+</svg>

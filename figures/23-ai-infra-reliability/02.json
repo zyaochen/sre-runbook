@@ -1,0 +1,37 @@
+{
+  "type": "bars",
+  "title": "作业越大坏得越勤：MTTF 和节点数成反比，两个集群差 2.78 倍",
+  "subtitle": "MTTF = 1/(节点数 × r_f)，每节点 8 卡（本文复算）",
+  "unit": "小时",
+  "rows": [
+    {
+      "label": "4096 卡 · RSC-2",
+      "value": 20.03,
+      "tone": "good"
+    },
+    {
+      "label": "4096 卡 · RSC-1",
+      "value": 7.21
+    },
+    {
+      "label": "16384 卡 · RSC-2",
+      "value": 5.01
+    },
+    {
+      "label": "16384 卡 · RSC-1",
+      "value": 1.8,
+      "tone": "risk"
+    },
+    {
+      "label": "131072 卡 · RSC-2",
+      "value": 0.63,
+      "tone": "risk"
+    },
+    {
+      "label": "131072 卡 · RSC-1",
+      "value": 0.23,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：Kokolis et al. 2024（r_f 每千节点日 6.50 与 2.34）"
+}

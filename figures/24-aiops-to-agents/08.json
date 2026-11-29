@@ -1,0 +1,53 @@
+{
+ "type": "compare",
+ "title": "自动修复的账：一致性的收益和集中的错误，挡错机制压住后者的上限",
+ "subtitle": "FBAR 和 Diskerase 两个公开案例放在一起",
+ "source": "来源：Facebook Engineering 2011；Google SRE 书第 7 章",
+ "cards": [
+  {
+   "title": "收益：一致性",
+   "subtitle": "FBAR",
+   "icon": "✓",
+   "tone": "good",
+   "verdict": "2 名工程师 ≈ 200 名系统管理员",
+   "rows": [
+    [
+     "覆盖",
+     "一半以上的基础设施"
+    ],
+    [
+     "流程",
+     "先确认故障，再摘机、换件、复检"
+    ],
+    [
+     "人",
+     "只换硬盘"
+    ]
+   ]
+  },
+  {
+   "title": "代价：集中的错误",
+   "subtitle": "Diskerase",
+   "icon": "✗",
+   "primary": true,
+   "verdict": "限速、范围检查、幂等",
+   "rows": [
+    [
+     "触发",
+     "空集被当成「全部」"
+    ],
+    [
+     "速度",
+     {
+      "v": "几分钟擦掉 CDN",
+      "tone": "risk"
+     }
+    ],
+    [
+     "恢复",
+     "近两天重装，几周加检查"
+    ]
+   ]
+  }
+ ]
+}

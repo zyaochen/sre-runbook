@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "50 天的训练要订多长：ETTR 0.9 订 56 天，0.72 要订 70 天",
+  "subtitle": "预留天数 = 有效训练天数 ÷ ETTR，超过 14 天按 7 天取整（本文推算）",
+  "unit": "天",
+  "rows": [
+    {
+      "label": "ETTR 0.9",
+      "value": 56,
+      "tone": "good"
+    },
+    {
+      "label": "ETTR 0.8",
+      "value": 63
+    },
+    {
+      "label": "ETTR 0.72",
+      "value": 70,
+      "tone": "risk"
+    }
+  ],
+  "source": "来源：AWS Capacity Blocks 时长规则；ETTR 取自第 3 章（本文推算）"
+}

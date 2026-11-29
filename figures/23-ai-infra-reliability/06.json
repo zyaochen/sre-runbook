@@ -1,0 +1,37 @@
+{
+  "type": "bars",
+  "title": "一次 NVLink 错误耗掉的卡时，是一次找不到文件的约 112 倍",
+  "subtitle": "Acme 集群每次失败平均耗掉的 GPU 小时（失败前运行时长 × 卡数，本文换算）",
+  "unit": "GPU 小时",
+  "rows": [
+    {
+      "label": "ECC 错误（12 次）",
+      "value": 15973,
+      "tone": "risk"
+    },
+    {
+      "label": "CUDA 错误（21 次）",
+      "value": 13085,
+      "tone": "risk"
+    },
+    {
+      "label": "NVLink 错误（54 次）",
+      "value": 9761,
+      "tone": "risk"
+    },
+    {
+      "label": "网络错误（12 次）",
+      "value": 6580,
+      "tone": "risk"
+    },
+    {
+      "label": "找不到文件（568 次）",
+      "value": 87
+    },
+    {
+      "label": "类型错误（620 次）",
+      "value": 2
+    }
+  ],
+  "source": "来源：Hu et al. NSDI 2024 Table 3"
+}

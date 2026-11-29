@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">26 份清单按阶段分布，AI 时代每份最长</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">条目数按各篇最后一个 Runbook 章节里的勾选项计数，合计 508 项（本文统计）</text>
+<text x="142.4" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">地基 · 10 份</text>
+<rect x="156.4" y="157.6" width="1003.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="156.4" y="157.6" width="933.3" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1097.7" y="176.1" font-size="13" fill="#646A73">176 项</text>
+<text x="142.4" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">韧性 · 7 份</text>
+<rect x="156.4" y="199.6" width="1003.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="156.4" y="199.6" width="647" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="811.4" y="218.1" font-size="13" fill="#646A73">122 项</text>
+<text x="142.4" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">云原生 · 5 份</text>
+<rect x="156.4" y="241.6" width="1003.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="156.4" y="241.6" width="525" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="689.4" y="260.1" font-size="13" fill="#646A73">99 项</text>
+<text x="142.4" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">AI 时代 · 4 份</text>
+<rect x="156.4" y="283.6" width="1003.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="156.4" y="283.6" width="588.6" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="753" y="302.1" font-size="13" fill="#D83931" font-weight="bold">111 项</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文统计；AI 时代每份平均 27.8 项</text>
+</svg>

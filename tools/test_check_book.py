@@ -84,6 +84,11 @@ class CheckBookTest(unittest.TestCase):
         errors, _ = self.run_check(article(runbook="## 11. Runbook\n\n- 只有一条\n"))
         self.assertTrue(any("Runbook has 0" in e for e in errors))
 
+    def test_runbook_section_is_the_last_heading_naming_it(self):
+        pad = "## 第 1 章 · Runbook 本来是给人看的\n\n" + "正文。" * 9000
+        errors, _ = self.run_check(article(pad=pad))
+        self.assertEqual(errors, [])
+
     def test_heading_number_must_match_file(self):
         errors, _ = self.run_check(article(head="# SRE-03｜地基｜错号"))
         self.assertTrue(any("does not match file name" in e for e in errors))

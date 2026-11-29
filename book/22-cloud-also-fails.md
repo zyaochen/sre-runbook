@@ -572,4 +572,4 @@ SRE-08 讲过怎样读公开事故。对云的客户来说，读的目的不是�
 
 ---
 
-上一篇：[SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md) · [目录](./README.md) · 下一篇：SRE-23｜AI 时代｜AI 基础设施的可靠性：GPU 集群、训练作业、推理服务
+上一篇：[SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md) · [目录](./README.md) · 下一篇：[SRE-23｜AI 时代｜AI 基础设施的可靠性：GPU 集群、训练作业、推理服务](./23-ai-infra-reliability.md)

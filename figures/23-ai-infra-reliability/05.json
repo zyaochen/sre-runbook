@@ -1,0 +1,47 @@
+{
+  "type": "bars",
+  "title": "Llama 3 的 419 次意外中断：GPU 和显存最多，静默数据错误 6 次",
+  "subtitle": "54 天预训练快照，按根因计次数",
+  "unit": "次",
+  "rows": [
+    {
+      "label": "GPU 故障",
+      "value": 148,
+      "tone": "risk"
+    },
+    {
+      "label": "GPU HBM3 显存",
+      "value": 72,
+      "tone": "risk"
+    },
+    {
+      "label": "软件缺陷",
+      "value": 54
+    },
+    {
+      "label": "网络交换机和线缆",
+      "value": 35
+    },
+    {
+      "label": "非计划的主机维护",
+      "value": 32
+    },
+    {
+      "label": "GPU SRAM",
+      "value": 19
+    },
+    {
+      "label": "GPU 系统处理器",
+      "value": 17
+    },
+    {
+      "label": "NCCL watchdog 超时",
+      "value": 7
+    },
+    {
+      "label": "静默数据错误",
+      "value": 6
+    }
+  ],
+  "source": "来源：The Llama 3 Herd of Models (2024) Table 5"
+}

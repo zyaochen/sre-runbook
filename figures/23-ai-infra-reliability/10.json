@@ -1,0 +1,47 @@
+{
+  "type": "timeline",
+  "title": "OpenAI 2024-12-11：告警比影响早 3 分钟，全部恢复用了 262 分钟",
+  "subtitle": "以 15:16（PST）客户开始受影响为零点，单位分钟（本文复算）",
+  "source": "来源：OpenAI postmortem (2024)",
+  "lanes": [
+    {
+      "label": "推送",
+      "spans": [
+        {
+          "start": -25,
+          "end": 4,
+          "text": "14:51–15:20 推到所有集群",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "label": "检测",
+      "spans": [
+        {
+          "start": -3,
+          "end": 0,
+          "text": "15:13 告警",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "label": "影响",
+      "spans": [
+        {
+          "start": 0,
+          "end": 80,
+          "text": "受影响，+24 分钟最大",
+          "tone": "risk"
+        },
+        {
+          "start": 80,
+          "end": 262,
+          "text": "16:36 首个集群恢复，19:38 全部恢复",
+          "tone": "base"
+        }
+      ]
+    }
+  ]
+}

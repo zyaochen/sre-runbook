@@ -126,12 +126,12 @@ def check_article(path):
     if len(figs) < MIN_FIGS:
         errors.append(f"{len(figs)} figures, need at least {MIN_FIGS}")
 
-    # runbook checklist
-    rb = re.split(r"^## [^\n]*Runbook[^\n]*$", body, maxsplit=1, flags=re.M)
-    if len(rb) < 2:
+    # runbook checklist: the last ## heading naming Runbook, since chapter titles may mention it too
+    heads = list(re.finditer(r"^## [^\n]*Runbook[^\n]*$", body, flags=re.M))
+    if not heads:
         errors.append("missing a ## …Runbook… section")
     else:
-        section = re.split(r"^## ", rb[1], maxsplit=1, flags=re.M)[0]
+        section = re.split(r"^## ", body[heads[-1].end():], maxsplit=1, flags=re.M)[0]
         items = len(re.findall(r"^\s*- \[ \] ", section, re.M))
         if items < MIN_RUNBOOK_ITEMS:
             errors.append(f"Runbook has {items} checklist items, need at least {MIN_RUNBOOK_ITEMS}")

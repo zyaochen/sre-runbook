@@ -1,0 +1,34 @@
+{
+ "type": "bars",
+ "title": "26 起公开事故，按触发方式分成五类",
+ "subtitle": "按「第一个动作是什么」归类，不按后果（本文整理）",
+ "rows": [
+  {
+   "label": "代码和操作命令",
+   "value": 5,
+   "tone": "base"
+  },
+  {
+   "label": "配置和数据推送",
+   "value": 8,
+   "tone": "risk"
+  },
+  {
+   "label": "网络与物理故障域",
+   "value": 6,
+   "tone": "base"
+  },
+  {
+   "label": "依赖、容量与亚稳态",
+   "value": 4,
+   "tone": "base"
+  },
+  {
+   "label": "数据与自动化",
+   "value": 3,
+   "tone": "base"
+  }
+ ],
+ "unit": " 起",
+ "source": "来源：全书各篇引用的公开事故报告；本文整理"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "bars",
+  "title": "同一张 A100：混跑时 goodput 1.6 请求/秒，两阶段分开后 5.6 和 10",
+  "subtitle": "13B 模型，输入 512、输出 64，按 90% 请求达标（P90）",
+  "unit": "请求/秒/卡",
+  "rows": [
+    {
+      "label": "prefill 与 decoding 混跑",
+      "value": 1.6,
+      "tone": "risk"
+    },
+    {
+      "label": "只跑 prefill",
+      "value": 5.6
+    },
+    {
+      "label": "只跑 decoding",
+      "value": 10,
+      "tone": "good"
+    }
+  ],
+  "source": "来源：Zhong et al. DistServe (OSDI 2024) Figure 1"
+}

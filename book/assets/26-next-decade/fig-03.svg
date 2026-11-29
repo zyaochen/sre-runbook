@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">用的人是多数，信任的人不是</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">两份 2025 年调查，口径各不相同，不能相加</text>
+<text x="258.9" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">DORA：在工作中使用 AI</text>
+<rect x="272.9" y="128" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="128" width="815.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1096.7" y="146.5" font-size="13" fill="#646A73">90%</text>
+<text x="258.9" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">SO：使用或计划使用</text>
+<rect x="272.9" y="170" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="170" width="761.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1042.3" y="188.5" font-size="13" fill="#646A73">84%</text>
+<text x="258.9" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">SO：专业开发者每天使用</text>
+<rect x="272.9" y="212" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="212" width="462.3" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="743.2" y="230.5" font-size="13" fill="#646A73">51%</text>
+<text x="258.9" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">SO：信任 AI 的准确性</text>
+<rect x="272.9" y="254" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="254" width="296.4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="577.3" y="272.5" font-size="13" fill="#D83931" font-weight="bold">32.7%</text>
+<text x="258.9" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">DORA：高度信任 AI 生成的代码</text>
+<rect x="272.9" y="296" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="296" width="217.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="498.4" y="314.5" font-size="13" fill="#D83931" font-weight="bold">24%</text>
+<text x="258.9" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">SO：高度信任</text>
+<rect x="272.9" y="338" width="887.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="272.9" y="338" width="28.1" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="309" y="356.5" font-size="13" fill="#D83931" font-weight="bold">3.1%</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：DORA 2025；Stack Overflow 2025 Developer Survey；信任合计为本文推算</text>
+</svg>

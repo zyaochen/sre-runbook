@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">预测快了、事后觉得快了，实测慢了 19%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">METR 随机对照试验：16 名开发者、246 个任务，平均每个 2.0 小时</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">谁</text>
+<text x="451.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">怎么得到的</text>
+<text x="851.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">完成时间</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">34 名经济学专家</text>
+<text x="451.2" y="197.9" font-size="14" fill="#1F2329">了解研究设计后预测</text>
+<text x="851.2" y="197.9" font-size="14" fill="#1F2329">缩短 39%</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">54 名机器学习专家</text>
+<text x="451.2" y="239.9" font-size="14" fill="#1F2329">了解研究设计后预测</text>
+<text x="851.2" y="239.9" font-size="14" fill="#1F2329">缩短 38%</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">16 名开发者</text>
+<text x="451.2" y="281.9" font-size="14" fill="#1F2329">任务分配前预测</text>
+<text x="851.2" y="281.9" font-size="14" fill="#1F2329">缩短 24%</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">16 名开发者</text>
+<text x="451.2" y="323.9" font-size="14" fill="#1F2329">研究结束后估计</text>
+<text x="851.2" y="323.9" font-size="14" fill="#1F2329">缩短 20%</text>
+<text x="58" y="365.9" font-size="14" fill="#D83931" font-weight="bold">实测</text>
+<text x="451.2" y="365.9" font-size="14" fill="#1F2329">随机对照</text>
+<text x="851.2" y="365.9" font-size="14" fill="#D83931" font-weight="bold">增加 19%</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Becker et al. (METR) 2025</text>
+</svg>

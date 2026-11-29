@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">26 起公开事故，按触发方式分成五类</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按「第一个动作是什么」归类，不按后果（本文整理）</text>
+<text x="183.6" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">代码和操作命令</text>
+<rect x="197.6" y="140.8" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="140.8" width="570" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="775.5" y="159.3" font-size="13" fill="#646A73">5 起</text>
+<text x="183.6" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">配置和数据推送</text>
+<rect x="197.6" y="182.8" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="182.8" width="912" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1117.5" y="201.3" font-size="13" fill="#D83931" font-weight="bold">8 起</text>
+<text x="183.6" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">网络与物理故障域</text>
+<rect x="197.6" y="224.8" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="224.8" width="684" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="889.5" y="243.3" font-size="13" fill="#646A73">6 起</text>
+<text x="183.6" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">依赖、容量与亚稳态</text>
+<rect x="197.6" y="266.8" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="266.8" width="456" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="661.6" y="285.3" font-size="13" fill="#646A73">4 起</text>
+<text x="183.6" y="327.7" font-size="14" fill="#1F2329" text-anchor="end">数据与自动化</text>
+<rect x="197.6" y="308.8" width="962.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="197.6" y="308.8" width="342" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="547.6" y="327.3" font-size="13" fill="#646A73">3 起</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：全书各篇引用的公开事故报告；本文整理</text>
+</svg>
