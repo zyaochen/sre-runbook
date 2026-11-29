@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">错误预算让发布决定变成查账</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">错误预算让发布决定变成可量化的选择</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从设定 SLO 开始，自动推导预算、追踪消耗、做出发布判断的闭环</text>
 <rect x="40" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
 <text x="60" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">设定 SLO</text>

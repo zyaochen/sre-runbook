@@ -20,7 +20,7 @@
 <text x="765.6" y="230.7" font-size="14" fill="#646A73">稳定状态指标</text>
 <text x="765.6" y="252.7" font-size="14" fill="#646A73">和预期结果</text>
 <rect x="980.8" y="160.8" width="179.2" height="146" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
-<text x="1000.8" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">演练并记账</text>
+<text x="1000.8" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">演练并记录</text>
 <text x="1000.8" y="230.7" font-size="14" fill="#646A73">没过的变成</text>
 <text x="1000.8" y="252.7" font-size="14" fill="#646A73">行动项</text>
 <polyline points="225.2,233.8 259.2,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>

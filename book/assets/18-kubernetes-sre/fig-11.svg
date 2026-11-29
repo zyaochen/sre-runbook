@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 530" width="1200" height="530">
 <rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">给控制器记账：参数、允许的中断、控制面余量各占一列</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">控制器也要列进度量表：参数、允许的中断、控制面余量各占一列</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一个虚构服务（全部为示意数字）</text>
 <rect x="40" y="128" width="1120" height="338" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
 <rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
@@ -13,7 +13,7 @@
 <line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">列</text>
-<text x="303.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">账上的值</text>
+<text x="303.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">示意值</text>
 <text x="760" y="155" font-size="14" fill="#1F2329" font-weight="bold">读法</text>
 <text x="58" y="197.9" font-size="14" fill="#1F2329">发布参数</text>
 <text x="303.9" y="197.9" font-size="14" fill="#1F2329">8 个副本，25% / 25%，水位 80%</text>

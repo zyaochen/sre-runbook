@@ -1,20 +1,20 @@
 # SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期
 
-> **一句话**：Kubernetes 把运维动作写成了控制循环：期望状态写进 API，控制器不断比较观测到的状态，动手让两者收敛。发布、重启、摘流量、驱逐、扩缩容，执行闭环的从人换成了控制器。好处是一致、自愈、不知疲倦；代价是控制器按参数执行，参数错了它会忠实地放大错误，控制面本身也成了要记账的依赖。账上要多记三样：每个控制器的参数和默认值，它被允许造成多大的中断，控制面离规模上限还有多远。
+> **一句话**：Kubernetes 把运维动作写成了控制循环：期望状态写进 API，控制器不断比较观测到的状态，动手让两者收敛。发布、重启、摘流量、驱逐、扩缩容，执行闭环的从人换成了控制器。好处是一致、自愈、不知疲倦；代价是控制器按参数执行，参数错了它会忠实地放大错误，控制面本身也成了要记录的依赖。记录里要多记三样：每个控制器的参数和默认值，它被允许造成多大的中断，控制面离规模上限还有多远。
 >
-> 🎯 **这篇文档解决什么问题**：服务搬上 Kubernetes 以后常见的情形是：存活探针查了下游数据库，数据库一慢，所有 Pod 被一起重启；Pod 删除时连接被硬切断，每次发布都有一小撮 5xx；节点排空时一次走掉一半副本，因为没有 PDB；HPA 来回抖，副本数一会儿 10 一会儿 15；控制面的 etcd 逼近存储上限，没人知道；一个操作系统的自动更新绕过了所有的逐级发布，几个区域同时出事。这篇讲控制循环的来路，Deployment、探针、终止、驱逐、PDB、HPA 这些控制器的参数和默认值，控制面的规模上限，再用 Datadog 2023 年 3 月的事故看一次控制器之外的变更怎样同时击穿多个区域，最后把控制器列成账。
+> 🎯 **这篇文档解决什么问题**：服务搬上 Kubernetes 以后常见的情形是：存活探针查了下游数据库，数据库一慢，所有 Pod 被一起重启；Pod 删除时连接被硬切断，每次发布都有一小撮 5xx；节点排空时一次走掉一半副本，因为没有 PDB；HPA 来回抖，副本数一会儿 10 一会儿 15；控制面的 etcd 逼近存储上限，没人知道；一个操作系统的自动更新绕过了所有的逐级发布，几个区域同时出事。这篇讲控制循环的来路，Deployment、探针、终止、驱逐、PDB、HPA 这些控制器的参数和默认值，控制面的规模上限，再用 Datadog 2023 年 3 月的事故看一次控制器之外的变更怎样同时击穿多个区域，最后把控制器列成表。
 >
 > 使用方式：第 1–2 章讲控制循环为什么可靠、从哪来；第 3–8 章逐个讲工作负载生命周期上的控制器，写 YAML 时对照着看；第 9–10 章讲控制面和一次真实事故。要评审一个工作负载的配置，直接翻第 13 章的清单。读前最好知道 SRE-09 的灰度、SRE-10 的容量和 SRE-15 的依赖护栏。文中公开数据核对于 2026 年 11 月。
 
 ## 导读 · 先给结论
 
 - **执行者换成了控制循环**。Kubernetes 里的每个控制器都在把集群的当前状态推向期望状态[[1]](https://kubernetes.io/docs/concepts/architecture/controller/)。这个思路从 Borg 经 Omega 传到 Kubernetes：比较期望状态和观测状态，采取行动让两者收敛[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)；因为所有动作都基于观测而不是状态图，控制器失败或重启后，从中断的地方接着做就行[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。
-- **发布、摘流量、重启都有默认值**。滚动更新默认保证至少 75%、至多 125% 的期望 Pod 在运行[[3]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)；就绪探针失败时，EndpointSlice 控制器把 Pod 的 IP 从所有匹配的 Service 里摘掉[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。默认值是给一般情况的，账上要写明哪些用了默认、哪些改了、为什么。
+- **发布、摘流量、重启都有默认值**。滚动更新默认保证至少 75%、至多 125% 的期望 Pod 在运行[[3]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)；就绪探针失败时，EndpointSlice 控制器把 Pod 的 IP 从所有匹配的 Service 里摘掉[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。默认值是给一般情况的，记录里要写明哪些用了默认、哪些改了、为什么。
 - **自动扩缩是一个算式**。HPA 按期望指标和当前指标的比例算副本数[[5]](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)，比例在默认 0.1 的容差内就不动[[5]](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)，缩容有 300 秒的稳定窗口[[5]](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)。算式写在文档里，它在什么时候会抖、会追不上，可以事先算出来。
-- **控制面有规模上限**。Kubernetes 的可扩展性阈值是 5,000 个节点[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)、150,000 个 Pod[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。这是测试过的上限，离它多远要记在账上。
+- **控制面有规模上限**。Kubernetes 的可扩展性阈值是 5,000 个节点[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)、150,000 个 Pod[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。这是测试过的上限，离它多远要记在记录里。
 - **控制器之外的变更照样能击穿多个区域**。2023 年 3 月 8 日，一个 systemd 安全更新自动装到了 Datadog 的一批虚拟机上[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)；基础镜像开着一个遗留的自动安全更新通道[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)，绕过了逐级发布，US1、EU1、US3、US4、US5 五个区域的所有服务同时受影响[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。
 
-SRE-17 把账的「现状」和「差距」两栏量准了，到那一篇为止，按账采取行动的主要是人。本篇开始，执行闭环的换成了控制器：人写下期望状态，控制器不停地比较、动手。账本身没有变，多了一个新问题：控制器按参数办事，参数就成了账上要记、要评审的东西。
+SRE-17 把「现状」和「差距」量准了。本篇开始，执行闭环的换成了控制器：人写下期望状态，控制器不停地比较、动手。目标、现状、差距、闭环本身没有变，多了一个新问题：控制器按参数办事，参数就成了要记下、要评审的东西。
 
 ![控制循环：人写期望状态，控制器比较观测状态并动手，直到两者一致](assets/18-kubernetes-sre/fig-01.svg)
 
@@ -52,7 +52,7 @@ Google 2016 年在 ACM Queue 上发表的《Borg, Omega, and Kubernetes》把这
 
 内置控制器管的是通用的工作负载。数据库、消息队列这类有状态系统，运维动作更专门。Operator 模式就是为此而来的：它的目标是捕捉一个管理服务的人类运维者的核心意图[[10]](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)；照看特定应用的人，深知系统应当怎样运行、怎样部署、出了问题怎样应对[[10]](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)。部署 Operator 最常见的办法，是往集群里加一个自定义资源定义和对应的控制器[[10]](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)。
 
-Operator 是 runbook 的一种形态：原来写在文档里、由人执行的步骤，写成了循环里的代码（推论）。SRE-25 会再回到这个话题：AI 时代，runbook 还可以变成 Agent 可执行的知识。不论哪种形态，账上要记的是同一件事：这段自动化会做哪些动作、被允许做到什么程度。
+Operator 是 runbook 的一种形态：原来写在文档里、由人执行的步骤，写成了循环里的代码（推论）。SRE-25 会再回到这个话题：AI 时代，runbook 还可以变成 Agent 可执行的知识。不论哪种形态，要记下的是同一件事：这段自动化会做哪些动作、被允许做到什么程度。
 
 ![从人到控制器：同一件运维动作，触发方式和失败方式都变了](assets/18-kubernetes-sre/fig-02.svg)
 
@@ -80,7 +80,7 @@ Borg 里每个作业都有一个优先级，是一个小的正整数[[8]](https:
 
 《Borg, Omega, and Kubernetes》还列了几条教训。Borg 上所有容器共享宿主机的 IP，所以 Borg 只能在调度时给容器分配唯一的端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)，文章的结论是不要让容器系统去管理端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Kubernetes 因此给每个 Pod 分配一个 IP，让网络身份和应用身份对齐[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。标签可以重叠，一个对象可以属于多个集合，所以标签比显式的对象列表更灵活[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Omega 把集群状态存在一个基于 Paxos 的、面向事务的中心存储里，控制面的各部分直接访问它，用乐观并发控制处理偶发的冲突[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)；Kubernetes 则把状态的访问收进第 1 章讲的 REST API。
 
-由此看，Kubernetes 的控制器、标签、每 Pod 一个 IP、统一的 API，都是在大规模集群上反复出错之后定下来的。默认值也是：它们来自一般情况，下一章开始，逐个看工作负载生命周期上的控制器和它们的默认值。
+由此看，Kubernetes 的控制器、标签、每 Pod 一个 IP、统一的 API，都是在大规模集群上反复出错之后定下来的。默认值也是来自一般情况，接下来逐个看工作负载生命周期上的控制器和它们的默认值。
 
 ## 第 3 章 · 发布交给 Deployment：滚动更新的默认值
 
@@ -100,13 +100,13 @@ Deployment 还有一个进度期限。默认的 progressDeadlineSeconds 是 600 
 
 要注意的是停滞以后发生什么。文档写的是：更上层的编排器可以利用这个状态采取行动，例如把 Deployment 回滚到上一个版本[[3]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。也就是说，Deployment 本身只报告，不回滚；默认的修订历史保留 10 个[[12]](https://raw.githubusercontent.com/kubernetes/kubernetes/master/pkg/apis/apps/v1/defaults.go)，回滚要有人或别的工具去做（推论）。
 
-这正好是 SRE-09 讲的灰度和自动回滚之间的空当。Deployment 能保证「一次最多坏掉多少」，不能保证「坏了就退回」。自动回滚需要一个读 SLI 的控制器（例如渐进式交付工具），或者需要值班的人；账上要写明是哪一个（建议）。
+这正好是 SRE-09 讲的灰度和自动回滚之间的空当。Deployment 能保证「一次最多坏掉多少」，不能保证「坏了就退回」。自动回滚需要一个读 SLI 的控制器（例如渐进式交付工具），或者需要值班的人；要写明是哪一个（建议）。
 
 ### 3.3 滚动的速度和爆炸半径
 
 maxSurge 和 maxUnavailable 同时决定了速度和爆炸半径（推论）。设得大，发布快，一次换掉的副本多，新版本有问题时同时受影响的 Pod 也多；设得小，发布慢，但每一步的影响小。和 SRE-09 讲的分批发布是同一个取舍，只是批次大小写成了百分比。
 
-对 SRE 来说，比参数本身更重要的是：新 Pod 什么时候算「可用」。Deployment 按就绪状态计数，一个 Pod 就绪了才算替换成功；就绪由探针决定。所以滚动更新的安全性，最终落在下一章的探针上。
+对 SRE 来说，比参数本身更重要的是：新 Pod 什么时候算「可用」。Deployment 按就绪状态计数，一个 Pod 就绪了才算替换成功；就绪由探针决定。所以滚动更新的安全性，最终落在探针的配置上。
 
 ## 第 4 章 · 探针决定谁接流量、谁被重启
 
@@ -122,7 +122,7 @@ Kubernetes 有三种探针，各自触发不同的动作：
 
 存活探针存在的理由是：长时间运行的应用有时会进入坏状态，除了重启没有办法恢复[[13]](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)。就绪探针和存活探针互不依赖对方成功[[13]](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)，两者并行执行。
 
-三种动作的代价不同（推论）：摘流量是可逆的，Pod 恢复就绪就会被加回去；重启是有损的，进程内的状态、正在处理的请求都会丢；所以一个检查应该触发哪种动作，取决于「这个问题重启能不能解决」。
+三种动作的代价不同（推论）：摘流量是可逆的，Pod 恢复就绪就会被加回去；重启是有损的，进程内的状态、正在处理的请求都会丢。一个检查触发哪种动作，取决于「这个问题重启能不能解决」。
 
 ### 4.2 默认值算出来的时间
 
@@ -177,7 +177,7 @@ Pod 代表节点上运行的进程，所以不再需要时，要让进程优雅�
 
 1. 应用收到 TERM 后，先继续处理请求一段时间，再停止接受新连接，最后处理完在途请求退出。
 2. 或者用 preStop 钩子先等几秒，给端点更新留出传播时间，再让 TERM 送达。
-3. 等待时间、在途请求的处理时间加起来，要小于宽限期；默认 30 秒不够就调大，账上写明。
+3. 等待时间、在途请求的处理时间加起来，要小于宽限期；默认 30 秒不够就调大，并写明。
 
 ![Pod 退出时，摘流量和停进程是并行的两条线](assets/18-kubernetes-sre/fig-05.svg)
 
@@ -215,7 +215,7 @@ kubelet 启动容器时，把容器的 CPU 和内存 requests、limits 传给容
 | 设了 request，用量超过 request | 靠前，再按优先级和超出比例排 |
 | 用量在 request 以内 | 靠后 |
 
-所以 request 是一种承诺：写多少，节点紧张时就按这个数保护你（推论）。账上每个工作负载的 request 应当接近它的实际用量，而不是随手填一个小数。
+所以 request 是一种承诺：写多少，节点紧张时就按这个数保护你（推论）。每个工作负载的 request 应当接近它的实际用量，而不是随手填一个小数。
 
 ![节点压力驱逐：先看用量是否超过 request，再看优先级](assets/18-kubernetes-sre/fig-06.svg)
 
@@ -223,7 +223,7 @@ kubelet 启动容器时，把容器的 CPU 和内存 requests、limits 传给容
 
 Pod 优先级表示一个 Pod 相对于其他 Pod 的重要程度[[15]](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)。PriorityClass 的 preemptionPolicy 默认是 PreemptLowerPriority，也就是允许这个优先级的 Pod 抢占低优先级的 Pod[[15]](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)；被抢占的 Pod 得到它配置的优雅终止期[[15]](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)。
 
-这是 Borg 优先级段的翻版：高优先级的任务可以通过抢占低优先级任务获取资源[[8]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf)。Borg 还禁止生产段内的任务相互抢占[[8]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf)，以免连锁抢占。在 Kubernetes 里没有这条默认规则，优先级怎么分段要自己定，账上要写明哪些工作负载在哪一段（建议）。
+这是 Borg 优先级段的翻版：高优先级的任务可以通过抢占低优先级任务获取资源[[8]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf)。Borg 还禁止生产段内的任务相互抢占[[8]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf)，以免连锁抢占。在 Kubernetes 里没有这条默认规则，优先级怎么分段要自己定，记录里要写明哪些工作负载在哪一段（建议）。
 
 资源和优先级决定节点紧张时谁先走。节点维护、缩容这类主动的下线，由另一个机制约束。
 
@@ -261,7 +261,7 @@ PDB 管应用，节点的中断要另外限速。Karpenter 一次只执行一种
 
 节点层的限速是 NodePool 的中断预算。没有定义时，Karpenter 默认只有一个预算：节点数的 10%[[19]](https://karpenter.sh/docs/concepts/disruption/)。200 个节点的 NodePool，同时最多中断 20 个节点（本文推算）。
 
-这里有一个账上要注意的叠加（推论）：PDB 让每个应用一次只少几个 Pod，节点预算让集群一次只动 10% 的节点，两者各管一层。一个应用如果把副本集中在少数几个节点上，10% 的节点里可能恰好包含它的大部分副本；PDB 会让 drain 排队，但被驱逐的 Pod 能不能在别处起来，取决于剩下的容量。合并的目标是把节点用满，这和 SRE-10 讲的容量余量方向相反，consolidateAfter 和预算要按容量余量来定（建议）。
+这里有一个要注意的叠加（推论）：PDB 让每个应用一次只少几个 Pod，节点预算让集群一次只动 10% 的节点，两者各管一层。一个应用如果把副本集中在少数几个节点上，10% 的节点里可能恰好包含它的大部分副本；PDB 会让 drain 排队，但被驱逐的 Pod 能不能在别处起来，取决于剩下的容量。合并的目标是把节点用满，这和 SRE-10 讲的容量余量方向相反，consolidateAfter 和预算要按容量余量来定（建议）。
 
 Cluster Autoscaler 是另一种做法。它在 1.0 GA 时声明支持 1,000 个节点、每节点 30 个 Pod 的规模测试[[20]](https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md)，支持最长 10 分钟的优雅终止[[20]](https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md)。
 
@@ -306,7 +306,7 @@ $$
 2. **新副本也要容量**。HPA 只改 Deployment 的副本数，节点不够时，新 Pod 处于 Pending，要等节点自动化加机器。两层自动化的延迟是叠加的。
 3. **指标选错，扩缩就错**。CPU 利用率对 CPU 密集的服务是好信号；对等待下游的服务，下游一慢，CPU 反而下降，HPA 会缩容。这时应当用请求排队或在途请求数这类更接近饱和的指标。
 
-缩容的 300 秒窗口是故意的：它让一次流量下降不会立刻引起缩容，避免流量回来时再扩。代价是缩容慢，账上会多出几分钟的空闲容量，这是用成本换稳定，值得写明。
+缩容的 300 秒窗口是故意的：它让一次流量下降不会立刻引起缩容，避免流量回来时再扩。代价是缩容慢，会多出几分钟的空闲容量，这是用成本换稳定，要写明。
 
 HPA、PDB、Deployment、kubelet，这些控制器都通过同一个 API server 读写状态。它们的可靠性，最终依赖控制面。
 
@@ -320,7 +320,7 @@ SIG Scalability 维护一张可扩展性阈值表。几个常被引用的数是�
 
 ![可扩展性阈值要成对读：5,000 个节点、150,000 个 Pod，平均每节点 30 个](assets/18-kubernetes-sre/fig-09.svg)
 
-阈值表同时给出了控制面的 SLI，例如每种资源的 watch 延迟：从对象写进存储到准备好发给所有观察者的时间，按过去 5 分钟的 99 分位衡量[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)；每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)，同样按过去 5 分钟的 99 分位。这些 SLI 是第 11 章给控制面记账的现成口径。
+阈值表同时给出了控制面的 SLI，例如每种资源的 watch 延迟：从对象写进存储到准备好发给所有观察者的时间，按过去 5 分钟的 99 分位衡量[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)；每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)，同样按过去 5 分钟的 99 分位。这些 SLI 是第 11 章给控制面记录的现成口径。
 
 ### 9.2 etcd 的几个数
 
@@ -348,7 +348,7 @@ etcd 的硬件需求随集群规模增长。官方给的示例里，50 个节点
 
 这是 SRE-15 讲的隔离和限流，用在控制面自己身上：控制面是所有控制器共用的依赖，一个控制器的重试风暴，不该让 kubelet 的心跳和 leader 选举排不上队（推论）。
 
-控制面的这些数，平时离上限都很远；出事的时候，往往是有什么东西让大量节点同时变化。下一章是一个公开的例子。
+控制面的这些数，平时离上限都很远；出事的时候，往往是有什么东西让大量节点同时变化。Datadog 2023-03-08 是一个公开的例子。
 
 ## 第 10 章 · Datadog 2023-03-08：一个绕过逐级发布的更新
 
@@ -374,15 +374,15 @@ Datadog 在事后报告里写了这次故障。2023 年 3 月 8 日 06:00 UTC，
 
 报告列出的改进里，有两条直接对应根因：修改了 systemd-networkd 的配置，让它重启时不改动路由表；在所有受影响的区域关闭了遗留的安全更新通道[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。
 
-从账的角度看（推论），这次故障说明账上要记的不只是控制器的参数，还有「哪些变更路径不经过控制器」：操作系统的自动更新、节点镜像的后台任务、云厂商侧的维护。每一条都要么纳入逐级发布，要么写明它的影响范围，并在演练里验证（SRE-16）。
+这次故障说明（推论），要记下的不只是控制器的参数，还有「哪些变更路径不经过控制器」：操作系统的自动更新、节点镜像的后台任务、云厂商侧的维护。每一条都要么纳入逐级发布，要么写明它的影响范围，并在演练里验证（SRE-16）。
 
-控制器接手了发布、重启、驱逐和扩缩，这些动作就要像人做的动作一样进账：谁做的、按什么参数、被允许做到什么程度、做了多少次。
+控制器接手了发布、重启、驱逐和扩缩，这些动作就要像人做的动作一样记录：谁做的、按什么参数、被允许做到什么程度、做了多少次。
 
-## 第 11 章 · 给控制器记账
+## 第 11 章 · 控制器的参数也要列进度量表
 
-### 11.1 账上多出的三列
+### 11.1 度量表多出的三列
 
-前十章的每一个控制器，都在替人执行账上的「闭环」一栏。执行者换了，账要多记三样东西（建议）：
+前十章的每一个控制器，都在替人执行「闭环」。执行者换了，度量表要多记三样东西（建议）：
 
 1. **参数**：每个控制器用了哪些参数，哪些是默认值，改过的为什么改。
 2. **允许的中断**：它被允许一次造成多大的中断，这个上限和容量余量是否对得上。
@@ -402,11 +402,11 @@ Datadog 在事后报告里写了这次故障。2023 年 3 月 8 日 06:00 UTC，
 | 控制面 | 节点数、Pod 数、对象数与上限之比；etcd 数据量与配额之比；API 延迟 SLI | 第 9 章 |
 | 旁路 | 不经过控制器的变更路径，例如操作系统自动更新 | 第 10 章 |
 
-### 11.2 一张示意的账
+### 11.2 一张示意的表
 
 下面是一个虚构服务的几行（全部为示意数字，算法用的是前文的默认值）：
 
-| 项 | 账上的值 | 读法 |
+| 项 | 示意值 | 读法 |
 |---|---|---|
 | 副本与发布 | 8 个副本，25% / 25%，水位 80% | 滚动时只剩 6 个可用，水位 106.7%，要先改参数（第 3 章） |
 | 存活探针 | 只查进程，默认参数 | 卡死约 30 秒后重启 |
@@ -417,11 +417,11 @@ Datadog 在事后报告里写了这次故障。2023 年 3 月 8 日 06:00 UTC，
 | 控制面 | 1,200 个节点，36,000 个 Pod | Pod 数是上限的 24%，etcd 按 1,000 节点那档配 |
 | 旁路 | 节点镜像的自动安全更新已关闭，改由节点轮换发布 | 对应第 10 章 |
 
-这张表里的读法一列，每一条都是用前文的默认值和算式推出来的。控制器的行为大部分可以事先算出来，所以这张账可以在上线前评审，而不是等事故以后再查（推论）。
+这张表里的读法一列，每一条都是用前文的默认值和算式推出来的。控制器的行为大部分可以事先算出来，所以这张表可以在上线前评审，而不是等事故以后再查（推论）。
 
-![给控制器记账：参数、允许的中断、控制面余量各占一列](assets/18-kubernetes-sre/fig-11.svg)
+![控制器也要列进度量表：参数、允许的中断、控制面余量各占一列](assets/18-kubernetes-sre/fig-11.svg)
 
-### 11.3 控制器自己做了什么，也要进账
+### 11.3 控制器自己做了什么，也要记下来
 
 控制器做的每一次动作，都应当能从事件和指标里查到：Deployment 的每次滚动、kubelet 的每次重启、每次驱逐、HPA 的每次扩缩、Karpenter 的每次合并（建议）。SRE-17 讲的预算消耗，在这里多了一个来源：控制器的动作本身会消耗预算。一次 drain 让某个服务的错误率短暂升高，这个消耗应当记在「节点维护」名下，而不是混在服务自己的预算里。
 
@@ -465,19 +465,19 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 
 ### 13.1 发布
 
-- [ ] **滚动时的水位算过**：判定：账上写着滚动时最少可用副本数，以及这时的容量水位；水位超过上限的，已经改参数或先扩容。
+- [ ] **滚动时的水位算过**：判定：记录里写着滚动时最少可用副本数，以及这时的容量水位；水位超过上限的，已经改参数或先扩容。
 - [ ] **停滞以后有人接**：判定：写明 progressDeadlineSeconds，以及停滞以后由谁（工具或值班的人）决定回滚。
 - [ ] **修订历史够用**：判定：revisionHistoryLimit 至少能回到上一个已知正常的版本。
 
 ### 13.2 探针和退出
 
 - [ ] **三种探针各有分工**：判定：存活探针只查进程自身；就绪探针不查所有副本共享的下游；启动慢的应用有启动探针，failureThreshold × periodSeconds 覆盖最坏启动时间。
-- [ ] **重启的时间算过**：判定：账上写着卡死到重启的秒数，以及重启退避的上限。
+- [ ] **重启的时间算过**：判定：记录里写着卡死到重启的秒数，以及重启退避的上限。
 - [ ] **退出不丢请求**：判定：发布期间的错误率和平时相同；做不到的，有 preStop 等待或延迟关闭监听，等待时间加在途请求时间小于宽限期。
 
 ### 13.3 资源和中断
 
-- [ ] **request 接近实际用量**：判定：账上有 request 和过去四周实际用量的比，偏低的已调整。
+- [ ] **request 接近实际用量**：判定：记录里有 request 和过去四周实际用量的比，偏低的已调整。
 - [ ] **优先级段写明**：判定：每个工作负载属于哪个 PriorityClass，哪些可以被抢占。
 - [ ] **有 PDB，且预算大于 0**：判定：多副本应用都有 PDB；在全部副本健康时，允许的中断至少为 1。
 - [ ] **节点自动化有预算**：判定：节点层的中断预算写明（例如 Karpenter 的 NodePool 预算），合并的等待时间和容量余量对得上。
@@ -485,12 +485,12 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 ### 13.4 扩缩
 
 - [ ] **HPA 的指标选对**：判定：指标随负载上升而上升；等待型服务不用 CPU。
-- [ ] **扩容的延迟实测过**：判定：从负载上升到新副本就绪的时间，在演练里量过，写在账上。
+- [ ] **扩容的延迟实测过**：判定：从负载上升到新副本就绪的时间，在演练里量过，写在记录里。
 - [ ] **上下限和节点容量匹配**：判定：HPA 的上限乘以每个 Pod 的 request，节点自动化能在可接受的时间内提供。
 
 ### 13.5 控制面和旁路
 
-- [ ] **规模余量成对记**：判定：节点数、Pod 数、对象数、etcd 数据量各有一列，和上限的比都在账上。
+- [ ] **规模余量成对记**：判定：节点数、Pod 数、对象数、etcd 数据量各有一列，和上限的比都在记录里。
 - [ ] **控制面有 SLI**：判定：API 延迟、watch 延迟有告警；etcd 成员数是奇数，分在不同故障域。
 - [ ] **旁路都列出来**：判定：操作系统自动更新、镜像后台任务、云厂商维护这类不经过控制器的变更，要么关闭，要么纳入逐级发布，要么写明影响范围。
 - [ ] **控制器的动作进变更记录**：判定：滚动、重启、驱逐、扩缩、节点合并都能按时间查到，事故复盘时能和人的变更放在一起看。
@@ -504,7 +504,7 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 - 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：水位线和容量余量
 - 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：重试风暴和降级，第 4 章的存活探针反模式
 - 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：怎样验证控制器真的按预期动作
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：控制器读的那张账
+- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：控制器读的那些度量
 - 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：流量护栏下沉到平台
 - 📎 [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：期望状态怎样放进版本库
 

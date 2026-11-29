@@ -18,7 +18,7 @@
 <text x="452" y="325.1" font-size="14" fill="#646A73">计时、核数据</text>
 <rect x="824" y="255.2" width="336" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
 <text x="844" y="295.5" font-size="18" fill="#1F2329" font-weight="bold">实测与差距</text>
-<text x="844" y="325.1" font-size="14" fill="#646A73">填账本、改进</text>
+<text x="844" y="325.1" font-size="14" fill="#646A73">填记录、改进</text>
 <polyline points="382,151.2 416,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="416,145.2 426,151.2 416,157.2" fill="#8F959E"/>
 <polyline points="774,151.2 808,151.2" fill="none" stroke="#8F959E" stroke-width="2"/>

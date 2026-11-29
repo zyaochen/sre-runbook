@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: SRE-RunBook
 site_url: https://zyaochen.github.io/sre-runbook/
-site_description: SRE 的知识栈与演进：可靠性的账怎么记、云原生时代谁来执行闭环、AI 时代变了什么。26 篇，每篇附可照做的 Runbook 清单。
+site_description: SRE 的知识栈与演进：可靠性的目标怎么定、现状怎么量，云原生时代谁来执行闭环，AI 时代变了什么。26 篇，每篇附可照做的 Runbook 清单。
 repo_url: https://github.com/zyaochen/sre-runbook
 repo_name: zyaochen/sre-runbook
 edit_uri: blob/main/book/

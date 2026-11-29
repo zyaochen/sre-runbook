@@ -1,10 +1,10 @@
 {
  "type": "table",
- "title": "一份可执行 Runbook 的账，每一栏都能度量",
+ "title": "一份可执行 Runbook 的度量表，每一栏都能度量",
  "subtitle": "虚构团队处理「错误率升高」告警的 Runbook（全部为示意数字）",
  "columns": [
   "栏",
-  "账上的值"
+  "度量表里的值"
  ],
  "rows": [
   [

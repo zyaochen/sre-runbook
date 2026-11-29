@@ -1,7 +1,7 @@
 {
   "type": "timeline",
   "title": "Pod 退出时，摘流量和停进程是并行的两条线",
-  "subtitle": "宽限期 30 秒，preStop 等待 5 秒，在途请求最长 20 秒（示意，对应第 11 章的账）",
+  "subtitle": "宽限期 30 秒，preStop 等待 5 秒，在途请求最长 20 秒（示意，对应第 11 章的表）",
   "lanes": [
     {
       "label": "进程",

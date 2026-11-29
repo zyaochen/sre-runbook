@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可靠性的账：目标、现状、差距、闭环，每一栏都要写明口径和粒度</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可靠性度量：目标、现状、差距、闭环，每一项都要写明口径和粒度</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">目标和现状用同一个口径才能相减；差距用错误预算表示，才能跨服务排序</text>
 <rect x="40" y="156" width="238" height="158" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
 <text x="60" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">目标</text>
