@@ -1,0 +1,24 @@
+{
+ "type": "bars",
+ "title": "每层重试 3 次，三层叠起来是 64 倍",
+ "subtitle": "每层最多 4 次尝试，一次用户操作在最底层产生的尝试次数 (1 + 3)^d",
+ "rows": [
+  {
+   "label": "1 层",
+   "value": 4,
+   "tone": "base"
+  },
+  {
+   "label": "2 层",
+   "value": 16,
+   "tone": "base"
+  },
+  {
+   "label": "3 层（后端、前端、浏览器）",
+   "value": 64,
+   "tone": "risk"
+  }
+ ],
+ "unit": " 次",
+ "source": "来源：Google SRE《Addressing Cascading Failures》"
+}
