@@ -129,7 +129,7 @@ SEV-2 及以上自动算重大事故，获得更密集的应对响应 [[7]](http
 
 **沟通负责人（Communications Lead）**是事故应急团队的公众代表 [[1]](https://sre.google/sre-book/managing-incidents/)，负责向事故应急团队和干系人定期发布更新。内部更新告诉团队现在在做什么、预计多久恢复；外部更新告诉客户现在的状态、我们在处理、感谢你的耐心。沟通负责人自主决定更新时机和措辞，IC 和 Ops Lead 专注技术，不用分心去想"该不该告诉客户"。
 
-**规划负责人（Planning Lead）**支持运维负责人处理更长期的问题，比如记录 bug、安排交接、追踪系统变更 [[1]](https://sre.google/sre-book/managing-incidents/)。如果事故超过 1 个小时，就需要规划负责人来做"下一步是什么"的计划。
+**规划负责人（Planning Lead）**支持运维负责人处理更长期的问题，比如记录 bug、安排交接、追踪系统变更 [[1]](https://sre.google/sre-book/managing-incidents/)。
 
 Google SRE Book 说的是这四个角色，PagerDuty 还额外强调了两个角色：**记录员（Scribe）**负责维护事故期间的关键事件时间线 [[8]](https://response.pagerduty.com/training/scribe/)，让指挥团队专注于问题本身而不是文档；**专家（Subject Matter Expert, SME）**是对某个系统很了解的人，把所有解决建议宣布给 IC，由 IC 做决策 [[9]](https://response.pagerduty.com/during/during_an_incident/)。
 
@@ -516,7 +516,7 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 
 ### 11.1 事故规模的判断与流程裁剪
 
-"大"事故不是按故障范围看，而看系统复杂度、涉及团队数和并行操作数 [[3]](https://sre.google/workbook/incident-response/)。部署错误只需一人回滚时，IC 体系反而增加开销；系统交互多时需要多人协调 [[3]](https://sre.google/workbook/incident-response/)。核心角色（指挥官、运维、沟通）无论规模都需要；记录员可选但推荐；规划角色用于长事故（>4 小时）。角色分工原则（谁指挥、谁动手、谁说话）不能缩。
+"大"事故不是按故障范围看，而看系统复杂度、涉及团队数和并行操作数 [[3]](https://sre.google/workbook/incident-response/)。部署错误只需一人回滚时，IC 体系反而增加开销；系统交互多时需要多人协调 [[3]](https://sre.google/workbook/incident-response/)。核心角色（指挥官、运维、沟通）无论规模都需要；记录员可选但推荐；规划角色在事故拖长、需要安排交接和追踪系统偏离正常状态时再设 [[1]](https://sre.google/sre-book/managing-incidents/)。角色分工原则（谁指挥、谁动手、谁说话）不能缩。
 
 ### 11.2 外部参考与本组织的标准
 
