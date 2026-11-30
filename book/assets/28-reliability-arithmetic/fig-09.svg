@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一千起事故也分辨不出 MTTR 缩短 10%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">两组事故 MTTR 之差的 90% 置信区间半宽；标准差 316 分钟，正态近似</text>
+<text x="141" y="182.1" font-size="14" fill="#1F2329" text-anchor="end">每组 100 起</text>
+<rect x="155" y="163.2" width="1005" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="155" y="163.2" width="913.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1076.8" y="181.7" font-size="13" fill="#D83931" font-weight="bold">73.5 分钟</text>
+<text x="141" y="224.1" font-size="14" fill="#1F2329" text-anchor="end">每组 173 起</text>
+<rect x="155" y="205.2" width="1005" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="155" y="205.2" width="695" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="858" y="223.7" font-size="13" fill="#D83931" font-weight="bold">55.9 分钟</text>
+<text x="141" y="266.1" font-size="14" fill="#1F2329" text-anchor="end">每组 1,000 起</text>
+<rect x="155" y="247.2" width="1005" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="155" y="247.2" width="288.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="451.5" y="265.7" font-size="13" fill="#D83931" font-weight="bold">23.2 分钟</text>
+<line x1="336.5" y1="157.2" x2="336.5" y2="281.2" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="336.5" y="299.2" font-size="12" fill="#646A73" text-anchor="middle">要分辨的 10%：14.6 分钟</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：SRE-17 复算；Davidovic《Incident Metrics in SRE》</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每加一个 9，每月可坏时间除以 10</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">30 天窗口（43,200 分钟）下的每月可坏时间；对数刻度</text>
+<text x="126" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">99%</text>
+<rect x="140" y="128" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="128" width="848.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="996.1" y="146.5" font-size="13" fill="#646A73">432 分钟</text>
+<text x="126" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">99.5%</text>
+<rect x="140" y="170" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="170" width="783.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="931.5" y="188.5" font-size="13" fill="#646A73">216 分钟</text>
+<text x="126" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">99.9%</text>
+<rect x="140" y="212" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="212" width="633.5" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="781.5" y="230.5" font-size="13" fill="#245BDB" font-weight="bold">43.2 分钟</text>
+<text x="126" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">99.95%</text>
+<rect x="140" y="254" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="254" width="568.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="716.9" y="272.5" font-size="13" fill="#646A73">21.6 分钟</text>
+<text x="126" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">99.99%</text>
+<rect x="140" y="296" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="296" width="418.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="566.9" y="314.5" font-size="13" fill="#646A73">4.32 分钟</text>
+<text x="126" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">99.999%</text>
+<rect x="140" y="338" width="1020" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="338" width="204.2" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="352.2" y="356.5" font-size="13" fill="#D83931" font-weight="bold">0.432 分钟</text>
+<text x="439.3" y="356.5" font-size="13" fill="#646A73">· 约 26 秒</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：本文推算，按 (1 − SLO) × 43,200 分钟</text>
+</svg>

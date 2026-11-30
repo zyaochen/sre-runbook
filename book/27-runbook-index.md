@@ -555,4 +555,4 @@ SRE-16 讲过演练题要从没验证过的目标里挑，写成可证伪的假�
 
 ---
 
-上一篇：[SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md) · [目录](./README.md)
+上一篇：[SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md) · [目录](./README.md) · 下一篇：[SRE-28｜索引｜可靠性算术速查：七组公式、适用条件与复算脚本](./28-reliability-arithmetic.md)

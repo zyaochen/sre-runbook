@@ -1,0 +1,36 @@
+{
+ "type": "bars",
+ "title": "加副本压不下共因故障：不可用率停在 0.5%",
+ "subtitle": "每个副本 1% 不可用，其中 0.5% 是所有副本一起坏；对数刻度",
+ "rows": [
+  {
+   "label": "单副本",
+   "value": 1,
+   "tone": "base"
+  },
+  {
+   "label": "两副本，完全独立",
+   "value": 0.01,
+   "tone": "good",
+   "note": "独立假设"
+  },
+  {
+   "label": "两副本，含共因",
+   "value": 0.5025,
+   "tone": "risk"
+  },
+  {
+   "label": "三副本，含共因",
+   "value": 0.5,
+   "tone": "risk",
+   "note": "几乎全是共因"
+  }
+ ],
+ "unit": "%",
+ "log": true,
+ "ref": {
+  "value": 0.5,
+  "label": "共因 0.5%"
+ },
+ "source": "来源：SRE-03 算例；三副本为本文推算"
+}

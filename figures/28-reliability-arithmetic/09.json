@@ -1,0 +1,28 @@
+{
+ "type": "bars",
+ "title": "一千起事故也分辨不出 MTTR 缩短 10%",
+ "subtitle": "两组事故 MTTR 之差的 90% 置信区间半宽；标准差 316 分钟，正态近似",
+ "rows": [
+  {
+   "label": "每组 100 起",
+   "value": 73.5,
+   "tone": "risk"
+  },
+  {
+   "label": "每组 173 起",
+   "value": 55.9,
+   "tone": "risk"
+  },
+  {
+   "label": "每组 1,000 起",
+   "value": 23.2,
+   "tone": "risk"
+  }
+ ],
+ "unit": " 分钟",
+ "ref": {
+  "value": 14.6,
+  "label": "要分辨的 10%：14.6 分钟"
+ },
+ "source": "来源：SRE-17 复算；Davidovic《Incident Metrics in SRE》"
+}

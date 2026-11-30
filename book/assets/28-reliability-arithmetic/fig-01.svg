@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 530" width="1200" height="530">
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可靠性算术分七组，每组一个最常见的误用</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按用途分组；每组列出核心公式和评审里最常见的误用（本文整理）</text>
+<rect x="40" y="128" width="1120" height="338" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">组</text>
+<text x="367.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">核心公式</text>
+<text x="735.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">最常见的误用</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">错误预算与燃烧率</text>
+<text x="367.3" y="197.9" font-size="14" fill="#1F2329">(1 − SLO) × 窗口</text>
+<text x="735.1" y="197.9" font-size="14" fill="#1F2329">只谈几个 9，不换成分钟和触发时间</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">串联、并联、共因</text>
+<text x="367.3" y="239.9" font-size="14" fill="#1F2329">∏A、1 − ∏(1 − A)</text>
+<text x="735.1" y="239.9" font-size="14" fill="#1F2329">把副本数当成可用率的唯一来源</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">扇出与分位数</text>
+<text x="367.3" y="281.9" font-size="14" fill="#1F2329">1 − (1 − p)^N</text>
+<text x="735.1" y="281.9" font-size="14" fill="#1F2329">把各实例的 p99 取平均</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">排队、水位与过载</text>
+<text x="367.3" y="323.9" font-size="14" fill="#1F2329">S / (1 − ρ)、(r − 1) / r</text>
+<text x="735.1" y="323.9" font-size="14" fill="#1F2329">照搬 M/M/1 的数值定水位线</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">检验与判定</text>
+<text x="367.3" y="365.9" font-size="14" fill="#1F2329">z 值、样本量 N</text>
+<text x="735.1" y="365.9" font-size="14" fill="#1F2329">把期望 z 当成判定结果</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">采样与度量误差</text>
+<text x="367.3" y="407.9" font-size="14" fill="#1F2329">1/p 加权、σ√(2/N)</text>
+<text x="735.1" y="407.9" font-size="14" fill="#1F2329">用 MTTR 的季度变化证明改进</text>
+<text x="58" y="449.9" font-size="14" fill="#1F2329">容灾目标与复制</text>
+<text x="367.3" y="449.9" font-size="14" fill="#1F2329">RTO 四段之和、二项分布</text>
+<text x="735.1" y="449.9" font-size="14" fill="#1F2329">把平时的复制延迟当 RPO</text>
+<text x="40" y="506" font-size="12" fill="#646A73" data-role="source">来源：本文整理，各组出处见对应章节</text>
+</svg>

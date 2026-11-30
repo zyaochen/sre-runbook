@@ -19,7 +19,7 @@
 这一篇的五个结论是：
 
 - **容量用资源量而不是 QPS**。按「每秒请求数」建模容量会出错，因为请求成本不同、还会变 [[2]](https://sre.google/sre-book/handling-overload/)；直接按 CPU、内存量更好 [[2]](https://sre.google/sre-book/handling-overload/)。
-- **利用率越接近 1，等待越陡**。M/M/1 的平均响应时间是 $`S/(1−ρ)`$，服务时间 10 ms 时，利用率 50% 是 20 ms，90% 是 100 ms，99% 是 1,000 ms（示意）；教材例子到达率 0.8、服务率 0.9 时平均逗留时间 10 [[3]](https://www.win.tue.nl/~iadan/queueing.pdf)。
+- **利用率越接近 1，等待越陡**。M/M/1 的平均响应时间是 $`S/(1-ρ)`$，服务时间 10 ms 时，利用率 50% 是 20 ms，90% 是 100 ms，99% 是 1,000 ms（示意）；教材例子到达率 0.8、服务率 0.9 时平均逗留时间 10 [[3]](https://www.win.tue.nl/~iadan/queueing.pdf)。
 - **水位线要把冗余算进去**。三区域要扛住一个区域丢失，平时每个区域不能超过 66.7%（示意）；Google 的例子里集群 B 故障后集群 A 从 1,000 QPS 涨到 1,200 QPS 而倒下 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
 - **过载会自我放大，要先拒绝**。过载是级联故障最常见的原因 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)；在 10,000 QPS 健康、11,000 QPS 开始级联的服务，降到 9,000 QPS 也停不下来；负载卸除保住 goodput [[5]](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)。
 - **水位线要用压测验证**。Facebook 的 Kraken 用真实流量压测，压测上限从理论容量约 70% 提到 90% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，硬件利用率提升 20% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。
@@ -163,7 +163,7 @@ Netflix 的 concurrency-limits 库用的就是这个式子：并发上限 = 平�
 
 ### 3.2 M/M/1：利用率和响应时间
 
-最简单的排队模型是 M/M/1：到达间隔服从指数分布，服务时间服从指数分布，一个服务台。系统里有 n 个顾客的概率是 $`(1−ρ)ρ^n`$ [[3]](https://www.win.tue.nl/~iadan/queueing.pdf)，$`ρ = λ/μ`$ 是利用率（到达率 / 服务率）。
+最简单的排队模型是 M/M/1：到达间隔服从指数分布，服务时间服从指数分布，一个服务台。系统里有 n 个顾客的概率是 $`(1-ρ)ρ^n`$ [[3]](https://www.win.tue.nl/~iadan/queueing.pdf)，$`ρ = λ/μ`$ 是利用率（到达率 / 服务率）。
 
 设平均服务时间为 $`S`$，则 $`μ = 1/S`$。平均逗留时间（从进队到离开）是：
 
