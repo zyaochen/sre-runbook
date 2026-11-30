@@ -137,6 +137,12 @@ Raft 对时序有一个重要的要求，即：广播时间 ≪ 选举超时 ≪
 
 这就是为什么 etcd FAQ 建议奇数个成员[[11]](https://etcd.io/docs/v3.5/faq/)。而且在网络分区时，奇数可以保证始终有一侧是多数派，能继续运行[[11]](https://etcd.io/docs/v3.5/faq/)。
 
+把容错个数换成概率：假设每个成员在任一时刻独立地以概率 p 不可用，每个成员是一次伯努利试验，多数派可用的概率可以从二项分布读出[[31]](https://brooker.co.za/blog/2021/01/06/quorum-availability.html)：
+
+$$P(\text{多数派可用}) = \sum_{j=\lfloor n/2 \rfloor + 1}^{n} \binom{n}{j} (1-p)^{j} p^{\,n-j}$$
+
+p = 1% 时，3、4、5、7 个成员丢失多数派的概率分别约为 3.0×10⁻⁴、5.9×10⁻⁴、9.9×10⁻⁶、3.4×10⁻⁷（本文推算）。4 个成员比 3 个更差：它同样只能坏 1 个，可能坏的成员却多了一个。这个算式只在故障相互独立时成立。Brooker 的看法是，单机故障只在 p 很小时近似独立，p 一高往往有共同原因（电源、网络、人为操作），一旦故障相关，上面的算式大多失效，起决定作用的是相关的原因[[31]](https://brooker.co.za/blog/2021/01/06/quorum-availability.html)。跨可用区部署时把整个可用区当作故障单元，3 个可用区可以选 9 个成员，丢掉一整个可用区（3 个成员）再坏一个，仍保有多数派[[31]](https://brooker.co.za/blog/2021/01/06/quorum-availability.html)。
+
 ![多数派：成员加到偶数不多容一个故障](assets/14-data-plane-ha/fig-03.svg)
 
 SRE 书的建议是跑 5 个副本，这样可以容忍 2 个故障，同时不会太多[[2]](https://sre.google/sre-book/managing-critical-state/)。每多加一个成员，写的延迟和网络通信都会增加，因为需要复制到更多的节点。
@@ -553,6 +559,8 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 [29] AWS. Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region (2025) [https://aws.amazon.com/message/101925/](https://aws.amazon.com/message/101925/)
 
 [30] Kyle Kingsbury. Jepsen: MongoDB 4.2.6. Analysis (2020) [https://jepsen.io/analyses/mongodb-4.2.6](https://jepsen.io/analyses/mongodb-4.2.6)
+
+[31] Marc Brooker. Quorum Availability. Marc's Blog (2021) [https://brooker.co.za/blog/2021/01/06/quorum-availability.html](https://brooker.co.za/blog/2021/01/06/quorum-availability.html)
 
 ---
 
