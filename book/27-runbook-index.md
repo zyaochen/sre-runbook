@@ -193,7 +193,7 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 ### 5.2 Cloudflare，2020 年 7 月 17 日
 
-为了缓解一段骨干网拥塞，一次改动把所有骨干流量引到了亚特兰大，21:12 到 21:39 亚特兰大吸入了骨干各处的流量，路由器被压垮[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)；停用亚特兰大的路由器后，服务在 21:47 前恢复[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，全站故障 27 分钟（SRE-13 复算）。
+为了缓解一段骨干网拥塞，一次改动把所有骨干流量引到了亚特兰大，21:12 到 21:39 亚特兰大吸入了骨干各处的流量，路由器被压垮[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)；停用亚特兰大的路由器后，服务在 21:47 前恢复[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。故障持续 27 分钟，全网流量下降约 50%；由于骨干网的架构，影响只落在部分地区，没有波及整个网络[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。
 
 放大点：切流的改动本身成了故障源。对应清单：SRE-13 的区域切流清单、SRE-19 的配置评审。原篇：SRE-13 第 9.3 节。
 
