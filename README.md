@@ -1,6 +1,6 @@
 # SRE-RunBook
 
-我写的一本 SRE 电子书，讲可靠性工作怎么做：先写下目标，再按对的口径量出现状，最后用反馈闭环把差距收回来。全书分四层：地基（度量、排障、值班、事故、变更、容量）、韧性（容灾、多活、切流、数据面、依赖治理、演练、可靠性度量）、云原生（控制循环、流量治理、一切即代码、可观测、公有云故障）、AI 时代（AI 基础设施、AIOps 与 Agent、可执行的 Runbook、SRE 的下一个十年）。每篇末尾有一节能照着做的 Runbook 清单。
+我写的一本 SRE 电子书，讲可靠性工作怎么做：先写下目标，再按对的口径量出现状，最后用反馈闭环把差距收回来。全书分四层：地基（度量、排障、值班、事故、变更、容量）、韧性（容灾、多活、切流、数据面、依赖治理、演练、可靠性度量）、云原生（控制循环、流量治理、一切即代码、可观测、公有云故障）、AI 时代（AI 基础设施、AIOps 与 Agent、可执行的 Runbook、SRE 的下一个十年）。每篇末尾有一节能照着做的 Runbook 清单。最后两篇是索引卷：SRE-27 汇总清单和公开事故，SRE-28 是公式速查和复算脚本。
 
 正文在 [`book/`](book/README.md)，从总览 SRE-00 读起；各篇末尾有上一篇、目录、下一篇的链接。
 
@@ -16,12 +16,13 @@
 | `figures/NN-slug/KK.json` | 配图的 spec：只写内容（一句判断、要素、数字、来源），版式由排版引擎算 |
 | `tools/check_book.py` | 全书规则检查：标题格式、引用编号与文献表一一对应、配图、Runbook 清单、篇幅和禁用词 |
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 检查 SVG 是否过期 |
+| `tools/arith.py` | 复算书里的公式（错误预算、串并联、排队、样本量、多数派等），只用标准库；`--help` 列出子命令，`test_arith.py` 把书里的算例写成断言 |
 | `mkdocs.yml`、`docs-site/` | 在线阅读版的配置、构建钩子和锁定的依赖，与我的其他系列仓库共用 |
 
 ## 怎么检查
 
 ```bash
-python3 -m unittest discover -s tools     # check_book 的单测
+python3 -m unittest discover -s tools     # check_book 和 arith 的单测
 python3 tools/check_book.py --all         # 每篇都要 OK，最后一行是 N/N files pass
 ```
 

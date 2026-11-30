@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">扇出 100 时，1% 的慢节点拖慢 63% 的请求</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每个后端独立地以概率 p 变慢时，至少碰上一个慢后端的请求占比 1 − (1 − p)^N</text>
+<text x="40" y="140" font-size="12" fill="#646A73">碰上慢后端的请求（%）</text>
+<line x1="79.6" y1="452" x2="982.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="982.1" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="982.1" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="982.1" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="982.1" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="982.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="208.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="337.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">50</text>
+<text x="466.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="595.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">200</text>
+<text x="724.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">500</text>
+<text x="853.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">1000</text>
+<text x="982.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">2000</text>
+<text x="530.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">扇出数 N</text>
+<polygon points="79.6,449 208.5,423.2 337.5,333.5 466.4,261.8 595.3,192.2 724.2,154.1 853.2,152 982.1,152 982.1,452 79.6,452" fill="#FEF1F1" fill-opacity="0.6"/>
+<polyline points="79.6,449 208.5,423.2 337.5,333.5 466.4,261.8 595.3,192.2 724.2,154.1 853.2,152 982.1,152" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="449" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="208.5" cy="423.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="337.5" cy="333.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="466.4" cy="261.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="595.3" cy="192.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="724.2" cy="154.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="853.2" cy="152" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="982.1" cy="152" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,452 208.5,451.7 337.5,450.5 466.4,449 595.3,446.1 724.2,437.4 853.2,423.4 982.1,397.6" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="452" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="208.5" cy="451.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="337.5" cy="450.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="466.4" cy="449" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="595.3" cy="446.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="724.2" cy="437.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="853.2" cy="423.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="982.1" cy="397.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="994.1" y="156.5" font-size="13" fill="#D83931" font-weight="bold">p = 1%</text>
+<text x="994.1" y="402.1" font-size="13" fill="#245BDB" font-weight="bold">p = 0.01%</text>
+<text x="345.5" y="353.5" font-size="13" fill="#D83931" font-weight="bold">39.5%</text>
+<text x="474.4" y="281.8" font-size="13" fill="#D83931" font-weight="bold">63.4%</text>
+<text x="974.1" y="387.6" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="end">18.1%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：Tail at Scale；SRE-04 示意；其余点为本文推算</text>
+</svg>

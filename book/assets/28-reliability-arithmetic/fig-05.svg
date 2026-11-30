@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">利用率从 90% 到 99%，响应时间从 100 毫秒涨到 1,000 毫秒</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">M/M/1 模型，服务时间 S = 10 毫秒，平均响应时间 R = S / (1 − ρ)</text>
+<text x="40" y="140" font-size="12" fill="#646A73">平均响应时间（ms）</text>
+<line x1="90.6" y1="452" x2="1070.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="80.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="90.6" y1="392" x2="1070.9" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="396" font-size="12" fill="#646A73" text-anchor="end">200</text>
+<line x1="90.6" y1="332" x2="1070.9" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="336" font-size="12" fill="#646A73" text-anchor="end">400</text>
+<line x1="90.6" y1="272" x2="1070.9" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="276" font-size="12" fill="#646A73" text-anchor="end">600</text>
+<line x1="90.6" y1="212" x2="1070.9" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="216" font-size="12" fill="#646A73" text-anchor="end">800</text>
+<line x1="90.6" y1="152" x2="1070.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="156" font-size="12" fill="#646A73" text-anchor="end">1,000</text>
+<text x="90.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">50%</text>
+<text x="286.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">70%</text>
+<text x="482.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">80%</text>
+<text x="678.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">90%</text>
+<text x="874.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">95%</text>
+<text x="1070.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">99%</text>
+<text x="580.8" y="498" font-size="12" fill="#646A73" text-anchor="middle">利用率 ρ</text>
+<polygon points="90.6,446 286.7,442 482.8,437 678.8,422 874.9,392 1070.9,152 1070.9,452 90.6,452" fill="#FEF1F1" fill-opacity="0.6"/>
+<polyline points="90.6,446 286.7,442 482.8,437 678.8,422 874.9,392 1070.9,152" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="90.6" cy="446" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="98.6" y="436" font-size="12" fill="#D83931" font-weight="bold">20ms</text>
+<circle cx="286.7" cy="442" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="286.7" y="430" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">33.3ms</text>
+<circle cx="482.8" cy="437" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="482.8" y="425" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">50ms</text>
+<circle cx="678.8" cy="422" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="678.8" y="410" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">100ms</text>
+<circle cx="874.9" cy="392" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="874.9" y="414" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">200ms</text>
+<circle cx="1070.9" cy="152" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="1082.9" y="153" font-size="13" fill="#D83931" font-weight="bold">M/M/1</text>
+<text x="1082.9" y="169" font-size="12" fill="#D83931">1,000ms</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：SRE-10 算例；Adan &amp; Resing《Queueing Systems》</text>
+</svg>

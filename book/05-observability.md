@@ -545,6 +545,12 @@ Span 的状态有 Unset、Ok、Error 三种，大多数 Span 不设置状态，�
 
 第 5 章讲过 Scuba 的做法：每一行带一个可选的采样率，表示库里只存了原始事件的 1/100 到 1/1,000,000[[20]](https://www.vldb.org/pvldb/vol6/p1057-wiener.pdf)。链路也一样，采样率要写在每条链路或 Span 的属性里，不同策略留下的链路各带各的采样率。查询端还原总数时按每条记录的采样率加权，也就是乘以采样率的倒数。
 
+写成公式：按概率 $`p_i`$ 留下的第 i 条记录代表 $`1/p_i`$ 条原始记录，OpenTelemetry 把这个倒数叫调整计数（adjusted count），总数的估计是
+
+$$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
+
+这就是 Horvitz-Thompson 估计量，成立的前提是采样决策本身无偏[[29]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。还原出的总数带有方差，样本越多方差越小，一分钟的样本不够时可以按小时合并[[29]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。按固定概率 p 独立采样、留下 k 条（k ≈ Np）时，估计值的相对标准误差是 $`\sqrt{(1-p)/(Np)} \approx 1/\sqrt{k}`$（本文推算）。上面的例子里 1% 采样留下 10 条错误链路，还原出的约 1,000 条误差约 ±32%；要把误差压到 ±10%，要留约 100 条。
+
 用链路统计错误率是危险的：错误全留、正常 1% 的组合下，直接数链路，错误率会被放大约 100 倍。错误率这类比例要从未采样的指标算（第 2 章的两个 Counter 相除），链路只用来看具体的请求。
 
 | 数据 | 采样吗 | 用来回答 |
@@ -880,6 +886,8 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 [27] Adams et al. Monarch: Google's Planet-Scale In-Memory Time Series Database. VLDB 13 (2020) [https://www.vldb.org/pvldb/vol13/p3181-adams.pdf](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)
 
 [28] Google SRE. Chapter 10: Practical Alerting [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
+
+[29] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
 
 ---
 

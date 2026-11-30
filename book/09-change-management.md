@@ -184,7 +184,29 @@ z = 9.8 对应的单侧 p 值约为 6 × 10⁻²³，几乎不可能是巧合，
 
 Workbook 举的例子是金丝雀部署到 5% 的人群、持续 30 分钟[[6]](https://sre.google/workbook/canarying-releases/)。按上表的算法，5% 流量是 1% 的 5 倍样本，同样的 z 值所需时间大约缩短到五分之一；由此看，30 分钟、5% 的组合对“错误率翻倍”这一级的回归是富余的，留出的余量用来覆盖更小的回归和低峰时段的样本不足。
 
-### 3.6 金丝雀观察的常见陷阱
+### 3.6 换成对照组比较，再按检验功效定时长
+
+3.5 的算法把基线 0.1% 当成已知常数。实际评估比的是同一时段的对照组：时间本身是指标变化的最大来源之一，降级也可能同时发生在对照组上[[6]](https://sre.google/workbook/canarying-releases/)。两组错误率的比较用合并比例的 z 检验[[24]](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)：
+
+$$z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}, \quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}$$
+
+$`\hat{p}_1`$、$`\hat{p}_2`$ 是金丝雀和对照组的错误率，$`n_1`$、$`n_2`$ 是两组的请求数，$`x_1`$、$`x_2`$ 是两组的错误数。代入场景 B（本文推算）：对照组承载其余 99%，每分钟 594,000 个请求，1 分钟的 z 是 2.43，和泊松近似的 2.45 几乎一样，因为对照组大到它自身的波动可以忽略。如果对照组只和金丝雀一样大（每分钟 6,000 个请求），两组的波动叠加，1、10、30 分钟的 z 降到 1.42、4.48、7.75，要拿到同样的 z 得多跑约 3 倍时间（z 随时长的平方根增长，$`(2.45/1.42)^2 \approx 3.0`$）。
+
+第二点，表里的 z 是期望值，单次观测的 z 会在它附近上下波动约 1。按 z > 3 判定（单侧 p ≈ 0.00135），期望 z 为 2.45 时，一次 1 分钟的观察越过阈值的概率只有约 29%（本文推算）。定时长时要问的是：回归真的发生时，有多大把握检出，也就是检验功效（power）。检验一个比例是否偏离基线，NIST 给出的最小样本量是[[25]](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)：
+
+$$N \ge \left(\frac{z_{1-\alpha}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{\delta}\right)^2$$
+
+$`p_0`$ 是基线错误率，$`p_1`$ 是要检出的错误率，$`\delta = p_1 - p_0`$；单侧 $`z_{1-\alpha}`$ 取 3，功效 90% 对应 $`z_{1-\beta}`$ ≈ 1.28。代入本节的金丝雀（本文推算）：
+
+| 要检出的错误率 | 最少请求数 | 1% 流量（100 QPS）需时 | 5% 流量（500 QPS）需时 |
+|---|---|---|---|
+| 0.5%（5 倍） | 2,144 | 0.4 分钟 | 0.1 分钟 |
+| 0.2%（2 倍） | 23,127 | 3.9 分钟 | 0.8 分钟 |
+| 0.15%（1.5 倍） | 83,425 | 13.9 分钟 | 2.8 分钟 |
+
+这张表和 3.5 的结论方向一致，给出的下限更短：“错误率翻倍”按 90% 功效算 1% 流量跑 4 分钟就够，3.5 说的 10 分钟多出来的是余量。公式假设基线已知，对应对照组很大的情形；对照组和金丝雀一样大时，按上一段的换算约要 3 倍时长。金丝雀若同时看 m 个指标、每个都按 α 判定，至少一个误报的概率是 $`1-(1-\alpha)^m`$，SRE-28 给出了这个换算。
+
+### 3.7 金丝雀观察的常见陷阱
 
 在实际执行金丝雀时，还需要避免几个陷阱。首先，**不能同时跑多个金丝雀**。如果同时推送两个变更各占 5% 流量，出问题时无法判断是哪一个导致的。这个约束看似简单，但在快速发布的团队里往往会被打破——有些团队会尝试并行跑三四个金丝雀来加快速度，结果反而因为问题定位困难而拖慢了整个流程。
 
@@ -192,7 +214,7 @@ Workbook 举的例子是金丝雀部署到 5% 的人群、持续 30 分钟[[6]](
 
 第三，**不能用时间前后对比**。比如说"前 10 分钟用旧版本，后 10 分钟用新版本，对比错误率"。这样做的问题是时间本身是指标变化的最大来源——早上 10 点和 11 点的用户行为、负载、网络状况可能都不同。金丝雀的威力正在于**同时运行两个版本**，这样排除了时间维度的混淆。
 
-### 3.7 推论：金丝雀的信号来自 SLI，判定规则来自燃烧率
+### 3.8 推论：金丝雀的信号来自 SLI，判定规则来自燃烧率
 
 金丝雀分析的输入就是 SRE-02 里定义的 SLI（服务等级指标），判定规则来自 SRE-06 里的燃烧率告警。金丝雀在小流量下的燃烧率，要换算到全量流量下的影响来决策——这正是第 3.2 节那个爆炸半径的计算。好的金丝雀架构会自动拿当前的燃烧率、当前的错误预算和金丝雀规模来计算"这个金丝雀如果全量发布会消耗多少预算"，然后决定是否自动回滚或告警。
 
@@ -642,6 +664,10 @@ DORA 提出了三个度量变更的指标：变更失败率（部署后需立即
 [22] Google. Embracing Risk. sre.google, 2017 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
 [23] Google. Example Error Budget Policy. sre.google (2018) [https://sre.google/workbook/error-budget-policy/](https://sre.google/workbook/error-budget-policy/)
+
+[24] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+
+[25] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.2.4.2: Sample sizes required [https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)
 
 ---
 

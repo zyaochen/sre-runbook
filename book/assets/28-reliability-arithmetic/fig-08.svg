@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">误报率 0.1% 时，告警里只有 0.31% 是真的</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每天 1,440,000 次检查、4.5 次真检出时，告警中真告警的占比</text>
+<text x="150.7" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">误报率 0.1%</text>
+<rect x="164.7" y="174.4" width="995.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="164.7" y="174.4" width="10.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="183.4" y="192.9" font-size="13" fill="#D83931" font-weight="bold">0.31%</text>
+<text x="240.7" y="192.9" font-size="13" fill="#646A73">· 1,440 条误报</text>
+<text x="150.7" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">误报率 0.01%</text>
+<rect x="164.7" y="216.4" width="995.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="164.7" y="216.4" width="104.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="277.5" y="234.9" font-size="13" fill="#646A73">3.03%</text>
+<text x="323.9" y="234.9" font-size="13" fill="#646A73">· 144 条误报</text>
+<text x="150.7" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">误报率 0.001%</text>
+<rect x="164.7" y="258.4" width="995.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="164.7" y="258.4" width="823.5" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="996.2" y="276.9" font-size="13" fill="#245BDB" font-weight="bold">23.8%</text>
+<text x="1053.5" y="276.9" font-size="13" fill="#646A73">· 14.4 条误报</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：SRE-24 算例；后两档为本文推算</text>
+</svg>

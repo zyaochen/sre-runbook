@@ -1,0 +1,41 @@
+{
+ "type": "bars",
+ "title": "每加一个 9，每月可坏时间除以 10",
+ "subtitle": "30 天窗口（43,200 分钟）下的每月可坏时间；对数刻度",
+ "rows": [
+  {
+   "label": "99%",
+   "value": 432,
+   "tone": "base"
+  },
+  {
+   "label": "99.5%",
+   "value": 216,
+   "tone": "base"
+  },
+  {
+   "label": "99.9%",
+   "value": 43.2,
+   "tone": "main"
+  },
+  {
+   "label": "99.95%",
+   "value": 21.6,
+   "tone": "base"
+  },
+  {
+   "label": "99.99%",
+   "value": 4.32,
+   "tone": "base"
+  },
+  {
+   "label": "99.999%",
+   "value": 0.432,
+   "tone": "risk",
+   "note": "约 26 秒"
+  }
+ ],
+ "unit": " 分钟",
+ "log": true,
+ "source": "来源：本文推算，按 (1 − SLO) × 43,200 分钟"
+}

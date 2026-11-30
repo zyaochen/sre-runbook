@@ -1,0 +1,38 @@
+{
+ "type": "line",
+ "title": "利用率从 90% 到 99%，响应时间从 100 毫秒涨到 1,000 毫秒",
+ "subtitle": "M/M/1 模型，服务时间 S = 10 毫秒，平均响应时间 R = S / (1 − ρ)",
+ "x": {
+  "labels": [
+   "50%",
+   "70%",
+   "80%",
+   "90%",
+   "95%",
+   "99%"
+  ],
+  "title": "利用率 ρ"
+ },
+ "y": {
+  "title": "平均响应时间",
+  "unit": " ms",
+  "min": 0
+ },
+ "series": [
+  {
+   "name": "M/M/1",
+   "values": [
+    20,
+    33.3,
+    50,
+    100,
+    200,
+    1000
+   ],
+   "tone": "risk",
+   "area": true,
+   "labels": true
+  }
+ ],
+ "source": "来源：SRE-10 算例；Adan & Resing《Queueing Systems》"
+}

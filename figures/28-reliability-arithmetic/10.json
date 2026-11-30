@@ -1,0 +1,30 @@
+{
+ "type": "bars",
+ "title": "4 个成员比 3 个更容易丢多数派",
+ "subtitle": "每个成员独立地以 1% 的概率不可用时丢多数派的概率，单位百万分之一；对数刻度",
+ "rows": [
+  {
+   "label": "3 个成员，容忍 1 个",
+   "value": 298,
+   "tone": "base"
+  },
+  {
+   "label": "4 个成员，容忍 1 个",
+   "value": 592,
+   "tone": "risk"
+  },
+  {
+   "label": "5 个成员，容忍 2 个",
+   "value": 9.85,
+   "tone": "good"
+  },
+  {
+   "label": "7 个成员，容忍 3 个",
+   "value": 0.342,
+   "tone": "good"
+  }
+ ],
+ "unit": " ppm",
+ "log": true,
+ "source": "来源：SRE-14 算例（按二项分布推算）"
+}
