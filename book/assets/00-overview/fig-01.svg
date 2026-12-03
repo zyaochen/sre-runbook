@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 580" width="1200" height="580">
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">执行者换了四代，可靠性始终走完目标到闭环四步</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从下往上是从运维地基到 AI 时代的四层演进；右侧是贯穿全书的四步反馈闭环</text>
+<rect x="40" y="128" width="926.4" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#245BDB" font-weight="bold">AI 时代</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">23–26</text>
+<rect x="172" y="144" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="264.8" y="167" font-size="14" fill="#1F2329" text-anchor="middle">AI 基础设施</text>
+<text x="264.8" y="187" font-size="12" fill="#646A73" text-anchor="middle">GPU / 训练 / 推理</text>
+<rect x="369.6" y="144" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="462.4" y="167" font-size="14" fill="#1F2329" text-anchor="middle">AIOps 到 Agent</text>
+<text x="462.4" y="187" font-size="12" fill="#646A73" text-anchor="middle">检测 / 定位 / 自愈</text>
+<rect x="567.2" y="144" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="660" y="167" font-size="14" fill="#1F2329" text-anchor="middle">可执行 Runbook</text>
+<text x="660" y="187" font-size="12" fill="#646A73" text-anchor="middle">上下文 / 人签字</text>
+<rect x="764.8" y="144" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="857.6" y="167" font-size="14" fill="#1F2329" text-anchor="middle">下一个十年</text>
+<text x="857.6" y="187" font-size="12" fill="#646A73" text-anchor="middle">角色 / 技能 / 组织</text>
+<rect x="40" y="228" width="926.4" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#646A73" font-weight="bold">云原生</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">18–22</text>
+<rect x="172" y="244" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="264.8" y="267" font-size="14" fill="#1F2329" text-anchor="middle">K8s 控制循环</text>
+<text x="264.8" y="287" font-size="12" fill="#646A73" text-anchor="middle">声明式 / 生命周期</text>
+<rect x="369.6" y="244" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="462.4" y="267" font-size="14" fill="#1F2329" text-anchor="middle">流量治理下沉</text>
+<text x="462.4" y="287" font-size="12" fill="#646A73" text-anchor="middle">网格 / Gateway API</text>
+<rect x="567.2" y="244" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="660" y="267" font-size="14" fill="#1F2329" text-anchor="middle">一切即代码</text>
+<text x="660" y="287" font-size="12" fill="#646A73" text-anchor="middle">IaC / GitOps / 策略</text>
+<rect x="764.8" y="244" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="857.6" y="267" font-size="14" fill="#1F2329" text-anchor="middle">可观测与云故障</text>
+<text x="857.6" y="287" font-size="12" fill="#646A73" text-anchor="middle">OTel·eBPF / 多云</text>
+<rect x="40" y="328" width="926.4" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="368.8" font-size="18" fill="#646A73" font-weight="bold">韧性</text>
+<text x="60" y="390.2" font-size="12" fill="#646A73">11–17</text>
+<rect x="172" y="344" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="264.8" y="367" font-size="14" fill="#1F2329" text-anchor="middle">容灾与单元化</text>
+<text x="264.8" y="387" font-size="12" fill="#646A73" text-anchor="middle">RTO/RPO / Cell 多活</text>
+<rect x="369.6" y="344" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="462.4" y="367" font-size="14" fill="#1F2329" text-anchor="middle">切流与数据面</text>
+<text x="462.4" y="387" font-size="12" fill="#646A73" text-anchor="middle">DNS·Anycast / 仲裁</text>
+<rect x="567.2" y="344" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="660" y="367" font-size="14" fill="#1F2329" text-anchor="middle">依赖与亚稳态</text>
+<text x="660" y="387" font-size="12" fill="#646A73" text-anchor="middle">超时 / 重试 / 熔断</text>
+<rect x="764.8" y="344" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="857.6" y="367" font-size="14" fill="#1F2329" text-anchor="middle">演练与度量</text>
+<text x="857.6" y="387" font-size="12" fill="#646A73" text-anchor="middle">混沌验证 / 口径粒度</text>
+<rect x="40" y="428" width="926.4" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="468.8" font-size="18" fill="#646A73" font-weight="bold">地基</text>
+<text x="60" y="490.2" font-size="12" fill="#646A73">01–10</text>
+<rect x="172" y="444" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="264.8" y="467" font-size="14" fill="#1F2329" text-anchor="middle">分工与 SLO</text>
+<text x="264.8" y="487" font-size="12" fill="#646A73" text-anchor="middle">演进 / 错误预算算术</text>
+<rect x="369.6" y="444" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="462.4" y="467" font-size="14" fill="#1F2329" text-anchor="middle">故障域与排障</text>
+<text x="462.4" y="487" font-size="12" fill="#646A73" text-anchor="middle">爆炸半径 / USE·RED</text>
+<rect x="567.2" y="444" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="660" y="467" font-size="14" fill="#1F2329" text-anchor="middle">可观测与告警</text>
+<text x="660" y="487" font-size="12" fill="#646A73" text-anchor="middle">四信号 / 燃烧率值班</text>
+<rect x="764.8" y="444" width="185.6" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="857.6" y="467" font-size="14" fill="#1F2329" text-anchor="middle">事故复盘与变更</text>
+<text x="857.6" y="487" font-size="12" fill="#646A73" text-anchor="middle">止损闭环 / 灰度压测</text>
+<rect x="978.4" y="128" width="181.6" height="388" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="side"/>
+<text x="1069.2" y="162" font-size="18" fill="#D46B08" font-weight="bold" text-anchor="middle">四步反馈闭环</text>
+<rect x="994.4" y="184" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1069.2" y="211" font-size="14" fill="#1F2329" text-anchor="middle">目标</text>
+<rect x="994.4" y="238" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1069.2" y="265" font-size="14" fill="#1F2329" text-anchor="middle">现状</text>
+<rect x="994.4" y="292" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1069.2" y="319" font-size="14" fill="#1F2329" text-anchor="middle">差距</text>
+<rect x="994.4" y="346" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1069.2" y="373" font-size="14" fill="#1F2329" text-anchor="middle">闭环</text>
+<text x="40" y="556" font-size="12" fill="#646A73" data-role="source">来源：SRE-RunBook 全书 26 篇正文与 SRE-27、SRE-28 整理</text>
+</svg>

@@ -26,17 +26,22 @@ class CheckBookTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         book = Path(self.tmp.name) / "book"
+        figs = Path(self.tmp.name) / "figures"
         (book / "assets" / "02-slo").mkdir(parents=True)
         for i in range(1, 9):
             (book / "assets" / "02-slo" / f"fig-{i:02d}.svg").write_text("<svg/>")
         (book / "01-history.md").write_text("x")
         (book / "README.md").write_text("x")
         self.book = book
+        self.figs = figs
         self.saved = check_book.BOOK
+        self.saved_figs = check_book.FIGURES
         check_book.BOOK = book
+        check_book.FIGURES = figs
 
     def tearDown(self):
         check_book.BOOK = self.saved
+        check_book.FIGURES = self.saved_figs
         self.tmp.cleanup()
 
     def run_check(self, text):
@@ -104,6 +109,19 @@ class CheckBookTest(unittest.TestCase):
     def test_thin_article(self):
         errors, _ = self.run_check(article(pad="短。"))
         self.assertTrue(any("characters, need at least" in e for e in errors))
+
+    def test_overview_figures_checked(self):
+        (self.book / "assets" / "00-overview").mkdir(parents=True)
+        (self.figs / "00-overview").mkdir(parents=True)
+        (self.book / "assets" / "00-overview" / "fig-01.svg").write_text("<svg/>")
+        (self.figs / "00-overview" / "01.json").write_text('{"title": "正确标题"}', encoding="utf-8")
+        p = self.book / "README.md"
+        p.write_text("# SRE-00｜索引｜总览\n\n![错误标题](assets/00-overview/fig-01.svg)\n", encoding="utf-8")
+        errors, _ = check_book.check_index(p)
+        self.assertTrue(any("!= spec title" in e for e in errors))
+        p.write_text("# SRE-00｜索引｜总览\n\n![正确标题](assets/00-overview/fig-01.svg)\n", encoding="utf-8")
+        errors, _ = check_book.check_index(p)
+        self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":

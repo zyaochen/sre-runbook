@@ -8,6 +8,8 @@
 
 可靠性工作分四步：写下目标（SLO、RTO/RPO），按正确的口径和粒度量出现状，算出差距，再用反馈闭环把差距收回来。运维、SRE、云原生、AI 四个阶段变的是谁来执行这个闭环：先是值班的人，然后是平台与控制器，现在是 Agent 起草、人签字。四步本身没有变。
 
+![执行者换了四代，可靠性始终走完目标到闭环四步](assets/00-overview/fig-01.svg)
+
 | 项 | 含义 | 典型载体 | 首次展开 |
 |---|---|---|---|
 | 目标 | 要达到什么，写成可检验的数 | SLO、错误预算、RTO/RPO、容量水位线 | SRE-02、SRE-11 |
@@ -17,7 +19,7 @@
 
 ## 篇目
 
-全书 26 篇正文，分地基、韧性、云原生、AI 时代四层，另有两篇索引卷 SRE-27、SRE-28；合计约 115 万字符、303 张图（本文统计，含参考文献）。每篇末尾的 Runbook 清单共 508 项，SRE-27 把它们按所属的一项和使用时机重排，并把全书读过的 26 起公开事故按触发方式分类。SRE-28 把全书用到的公式分成七组，每条写清前提和失效条件，`tools/arith.py` 可以逐条复算书里的算例。
+全书 26 篇正文，分地基、韧性、云原生、AI 时代四层，另有两篇索引卷 SRE-27、SRE-28；合计约 115 万字符、305 张图（本文统计，含总览 2 张；字符数含参考文献）。每篇末尾的 Runbook 清单共 508 项，SRE-27 把它们按所属的一项和使用时机重排，并把全书读过的 26 起公开事故按触发方式分类。SRE-28 把全书用到的公式分成七组，每条写清前提和失效条件，`tools/arith.py` 可以逐条复算书里的算例。
 
 | # | 层 | 篇目 | 图 | 字符 |
 |---|---|---|---|---|
@@ -52,6 +54,8 @@
 
 ## 阅读路径
 
+![按手上的问题直接跳到先读篇目与索引卷](assets/00-overview/fig-02.svg)
+
 | 你手上的问题 | 先读 | 再读 |
 |---|---|---|
 | 刚接手一个服务，不知道它够不够稳 | SRE-02、SRE-05 | SRE-06、SRE-17 |
@@ -68,6 +72,11 @@
 
 | 主题 | 在这里 | 在别处 |
 |---|---|---|
+| 协议栈、Clos 机房、骨干多活、云原生 eBPF 与万卡 RDMA 网络 | SRE-12、SRE-13、SRE-19 讲单元化、切流顺序与网格治理策略 | [SRE-Network](https://zyaochen.github.io/sre-network/) |
+| Linux 内核、NUMA/KVM 虚拟化、容器运行时、K8s 混部与 AI 节点系统 | SRE-04、SRE-18、SRE-23 讲单机定界方法、工作负载生命周期与集群可靠性 | [SRE-System](https://zyaochen.github.io/sre-system/) |
+| B+Tree/LSM 引擎、Raft/etcd 共识、数据库多活、缓存/流存储与 AI 数据底座 | SRE-11、SRE-14 讲 RTO/RPO 目标与数据面副本、仲裁、一致性取舍 | [SRE-Data](https://zyaochen.github.io/sre-data/) |
+| PKI/mTLS 证书防雪崩、零信任与 KMS/Vault、内核 eBPF 安全、供应链与 GPU 机密计算 | SRE-09、SRE-19、SRE-20、SRE-25 讲变更护栏、网格 mTLS、策略即代码与 Agent 权限边界 | [SRE-Security](https://zyaochen.github.io/sre-security/) |
+| 直方图与 OTel 采集背压、TSDB 高基数治理、列式日志/尾部采样、持续剖析与 FinOps | SRE-05、SRE-06、SRE-17、SRE-21 讲四类信号选型、燃烧率告警、度量口径与管道成本 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) |
 | LLM 在运维场景的落地、AIOps Agent 基准 | SRE-24、SRE-25 写工作流、护栏和组织面 | [LLM 系列](https://zyaochen.github.io/llm-atlas/) LLM-06、LLM-17 |
 | LLM 推理服务的稳定性 | SRE-23 只写和通用 SRE 不同的部分 | LLM 系列 LLM-07、[vLLM 系列](https://zyaochen.github.io/zero-to-vllm/) 第 18 篇 |
 | GPU 集群的可靠性 | SRE-23 | [GPU 系列](https://zyaochen.github.io/zero-to-gpu/) 第 19、20 篇 |
@@ -78,4 +87,4 @@
 - 事实只来自公开资料：Google SRE 的三本书、论文、官方文档和各家公开的事故报告；每个数字在正文里都带引用，可以点开原文核对。
 - 没有公开出处的数字都是算例，正文写明了「示意」和算法。
 - Runbook 清单给的是检查顺序和判断依据，命令和阈值要按自己的系统改过、演练过再用。
-- 前半部分有 8 份清单的条目没有单独写判定标准（SRE-27 第 1.2 节列出），用之前先补一句「做到什么程度算勾上」。
+- 全书 26 份清单、全部 508 项检查都附有显式的验证标准（「判定」「判断标准」或「做到了」，见 SRE-27 第 1.2 节），但里面的数值阈值、窗口和命令只是通用基线，落地前仍要换成自己服务的数据。

@@ -1,0 +1,50 @@
+{
+  "type": "tree",
+  "title": "按手上的问题直接跳到先读篇目与索引卷",
+  "subtitle": "先分清是接手服务、值班排障、容灾上云、引入 Agent 还是查表复算，再翻对应篇目",
+  "source": "来源：SRE-RunBook 阅读路径与 SRE-27、SRE-28 索引卷",
+  "root": {
+    "label": "手上的问题",
+    "sub": "26 篇正文 · 508 项检查",
+    "tone": "main",
+    "children": [
+      {
+        "label": "接手服务与值班",
+        "sub": "地基层",
+        "tone": "base",
+        "children": [
+          { "label": "服务够不够稳", "sub": "先读 SRE-02 / SRE-05" },
+          { "label": "值班累告警多", "sub": "先读 SRE-06 / SRE-07" }
+        ]
+      },
+      {
+        "label": "容灾与云原生",
+        "sub": "韧性与云原生",
+        "tone": "base",
+        "children": [
+          { "label": "容灾或多活方案", "sub": "先读 SRE-03 / SRE-11" },
+          { "label": "上 K8s 和云之后", "sub": "先读 SRE-18 / SRE-20" }
+        ]
+      },
+      {
+        "label": "AI 运维与团队",
+        "sub": "AI 时代层",
+        "tone": "base",
+        "children": [
+          { "label": "让 Agent 参与运维", "sub": "先读 SRE-24 / SRE-25" },
+          { "label": "AI 时代调分工", "sub": "先读 SRE-26 / SRE-01" }
+        ]
+      },
+      {
+        "label": "演练清单与复算",
+        "sub": "两卷索引",
+        "tone": "contrast",
+        "children": [
+          { "label": "出题或查事故放大", "sub": "SRE-27 第 4–9 章" },
+          { "label": "直接拿检查清单", "sub": "SRE-27 第 1–3 章" },
+          { "label": "评审核对一个数", "sub": "SRE-28 与 arith.py" }
+        ]
+      }
+    ]
+  }
+}

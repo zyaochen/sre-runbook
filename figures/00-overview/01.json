@@ -1,0 +1,62 @@
+{
+  "type": "layers",
+  "title": "执行者换了四代，可靠性始终走完目标到闭环四步",
+  "subtitle": "从下往上是从运维地基到 AI 时代的四层演进；右侧是贯穿全书的四步反馈闭环",
+  "source": "来源：SRE-RunBook 全书 26 篇正文与 SRE-27、SRE-28 整理",
+  "layers": [
+    {
+      "name": "AI 时代",
+      "note": "23–26",
+      "tone": "main",
+      "items": [
+        { "label": "AI 基础设施", "sub": "GPU / 训练 / 推理" },
+        { "label": "AIOps 到 Agent", "sub": "检测 / 定位 / 自愈" },
+        { "label": "可执行 Runbook", "sub": "上下文 / 人签字" },
+        { "label": "下一个十年", "sub": "角色 / 技能 / 组织" }
+      ]
+    },
+    {
+      "name": "云原生",
+      "note": "18–22",
+      "tone": "base",
+      "items": [
+        { "label": "K8s 控制循环", "sub": "声明式 / 生命周期" },
+        { "label": "流量治理下沉", "sub": "网格 / Gateway API" },
+        { "label": "一切即代码", "sub": "IaC / GitOps / 策略" },
+        { "label": "可观测与云故障", "sub": "OTel·eBPF / 多云" }
+      ]
+    },
+    {
+      "name": "韧性",
+      "note": "11–17",
+      "tone": "base",
+      "items": [
+        { "label": "容灾与单元化", "sub": "RTO/RPO / Cell 多活" },
+        { "label": "切流与数据面", "sub": "DNS·Anycast / 仲裁" },
+        { "label": "依赖与亚稳态", "sub": "超时 / 重试 / 熔断" },
+        { "label": "演练与度量", "sub": "混沌验证 / 口径粒度" }
+      ]
+    },
+    {
+      "name": "地基",
+      "note": "01–10",
+      "tone": "base",
+      "items": [
+        { "label": "分工与 SLO", "sub": "演进 / 错误预算算术" },
+        { "label": "故障域与排障", "sub": "爆炸半径 / USE·RED" },
+        { "label": "可观测与告警", "sub": "四信号 / 燃烧率值班" },
+        { "label": "事故复盘与变更", "sub": "止损闭环 / 灰度压测" }
+      ]
+    }
+  ],
+  "side": {
+    "title": "四步反馈闭环",
+    "tone": "contrast",
+    "items": [
+      "目标",
+      "现状",
+      "差距",
+      "闭环"
+    ]
+  }
+}

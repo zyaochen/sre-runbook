@@ -537,41 +537,41 @@ cell 那一行的「丢一个后」写的是「不迁移」，因为 cell 里的
 
 **盘点现状**
 
-- [ ] 画出当前的冗余形态：单栈、主备、多可用区、还是已经有 cell
-- [ ] 列出所有共享依赖：路由层、全局配置、全局数据库、身份认证、监控；每个标上爆炸半径（多数是 100%）
-- [ ] 看最近一次故障的切换用时和恢复用时；如果没有最近数据，立即演练一次并记录
-- [ ] 对比 SRE-11 定的 RTO、RPO 和实测值，算出差距
+- [ ] 画出当前的冗余形态：单栈、主备、多可用区、还是已经有 cell；判定：架构图明确标出计算、存储、路由各层的当前冗余形态
+- [ ] 列出所有共享依赖：路由层、全局配置、全局数据库、身份认证、监控；每个标上爆炸半径（多数是 100%）；判定：共享依赖清单完整列出且每项标明故障影响比例
+- [ ] 看最近一次故障的切换用时和恢复用时；如果没有最近数据，立即演练一次并记录；判定：拿到最近 90 天内真实故障或演练的切换耗时实测值
+- [ ] 对比 SRE-11 定的 RTO、RPO 和实测值，算出差距；判定：算出实测值减目标值的分钟级差距并作为改造输入
 
 **多可用区阶段（如果当前是单栈或主备）**
 
-- [ ] 计算所需的超配比例：2 个可用区 100%、3 个 50%、4 个约 33%[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
-- [ ] 预申请计算资源，放在各可用区，不等故障时再扩容[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
-- [ ] 确保无状态服务的副本分散在各可用区；NAT 这类网络出口按可用区各配一份[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
-- [ ] 有状态数据跨可用区复制，备选主节点事先选好[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
-- [ ] 演练一次可用区故障，记录流量转移用时；确保负载均衡器的健康检查生效[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
+- [ ] 计算所需的超配比例：2 个可用区 100%、3 个 50%、4 个约 33%[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；判定：容量规划文档写明可用区数对应的静态稳定超配比例
+- [ ] 预申请计算资源，放在各可用区，不等故障时再扩容[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；判定：各可用区常驻实例数在不调用扩容 API 时即可承接单区跌落流量
+- [ ] 确保无状态服务的副本分散在各可用区；NAT 这类网络出口按可用区各配一份[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；判定：拓扑检查确认实例均衡分布且无跨可用区共享 NAT 单点
+- [ ] 有状态数据跨可用区复制，备选主节点事先选好[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；判定：主备分布在不同可用区且自动选主策略已启用
+- [ ] 演练一次可用区故障，记录流量转移用时；确保负载均衡器的健康检查生效[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；判定：摘除单可用区演练中健康检查自动剔除异常后端且耗时达标
 
 **从多可用区到 cell（隔离阶段）**
 
-- [ ] 选择分区键：通常是用户 ID、租户 ID 或账户 ID，要能让跨粒度的调用最少[[11]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-partition.html)
-- [ ] 确定 cell 的大小：放得下最大的单个客户，小到能按满规模压测，大到有规模效益；各 cell 尺寸一致[[12]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-sizing.html)
-- [ ] 路由层只做映射和转发，不承载业务逻辑；映射服务不可用时能用缓存的旧映射继续工作[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)
-- [ ] cell 之间不直接调用，跨 cell 的请求回到路由层
-- [ ] 改造运维工具，限制部署、配置变更、扩缩容的操作范围到单个 cell[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)
-- [ ] 发布按 cell 分波（如 1 → 2 → 4 → 8），定好每波观察时长，算出总发布时间；先发流量小的 cell[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)
+- [ ] 选择分区键：通常是用户 ID、租户 ID 或账户 ID，要能让跨粒度的调用最少[[11]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-partition.html)；判定：线上流量统计验证核心链路按该分区键可单元内闭环
+- [ ] 确定 cell 的大小：放得下最大的单个客户，小到能按满规模压测，大到有规模效益；各 cell 尺寸一致[[12]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-sizing.html)；判定：单单元容量上限写明且完成过 100% 满载压测
+- [ ] 路由层只做映射和转发，不承载业务逻辑；映射服务不可用时能用缓存的旧映射继续工作[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)；判定：断开映射控制面测试时转发面凭本地缓存零报错运行
+- [ ] cell 之间不直接调用，跨 cell 的请求回到路由层；判定：网络策略或服务网格规则阻断单元间直接东西向互访
+- [ ] 改造运维工具，限制部署、配置变更、扩缩容的操作范围到单个 cell[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)；判定：发布与配置平台拒绝未指定单 cell 目标的全量下发命令
+- [ ] 发布按 cell 分波（如 1 → 2 → 4 → 8），定好每波观察时长，算出总发布时间；先发流量小的 cell[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)；判定：流水线强制执行按单元分波与观察等待时间
 
 **多活与数据一致性（跨区域）**
 
-- [ ] 决定数据写的归属：按分区键单元内闭环、或全局表允许多处写[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)[[14]](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
-- [ ] 如果用多处写，为每类数据定义冲突规则：LWW（最后写者胜）只适合可覆盖数据，不适合计数[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)；应用级合并适合购物车、集合这类数据[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
-- [ ] 测出复制延迟，用它和热点键的写入率估算冲突频率（第 8 章的表）[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)
-- [ ] 如果用会话一致性，确保会话令牌能跨 geode 转移[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)
+- [ ] 决定数据写的归属：按分区键单元内闭环、或全局表允许多处写[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)[[14]](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)；判定：每张核心表在架构表里明确标注单点写归属或多写模式
+- [ ] 如果用多处写，为每类数据定义冲突规则：LWW（最后写者胜）只适合可覆盖数据，不适合计数[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)；应用级合并适合购物车、集合这类数据[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)；判定：多写表逐字段写明冲突消解策略并有并发写入单测验证
+- [ ] 测出复制延迟，用它和热点键的写入率估算冲突频率（第 8 章的表）[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)；判定：监控采集跨区复制延迟并算出峰值并发冲突概率
+- [ ] 如果用会话一致性，确保会话令牌能跨 geode 转移[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)；判定：跨地域切流测试中客户端携带令牌不读到回退旧数据
 
 **验收与度量表**
 
-- [ ] 演练一个 cell 故障，确认其他 cell 的错误率不变，把结果和日期写进度量表[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)
-- [ ] 排流实测用时对比设计目标（Slack 的目标是 5 分钟内）[[4]](https://slack.engineering/slacks-migration-to-a-cellular-architecture/)；恢复时先放 1% 流量试探
-- [ ] 发布是否真的按 cell 分波；没有的话要改运维流程[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)
-- [ ] 建立架构度量表：单元、承载比例、平时峰值利用率、丢一个后的利用率、上次排流实测（带日期）、分波边界、共享依赖；共享依赖单独成行
+- [ ] 演练一个 cell 故障，确认其他 cell 的错误率不变，把结果和日期写进度量表[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)；判定：单单元故障注入期间其余单元 SLI 零抖动并留有记录
+- [ ] 排流实测用时对比设计目标（Slack 的目标是 5 分钟内）[[4]](https://slack.engineering/slacks-migration-to-a-cellular-architecture/)；恢复时先放 1% 流量试探；判定：排流耗时在目标以内且回切脚本默认从 1% 灰度起步
+- [ ] 发布是否真的按 cell 分波；没有的话要改运维流程[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)；判定：抽查近一个月全部代码与配置变更均按单元分波执行
+- [ ] 建立架构度量表：单元、承载比例、平时峰值利用率、丢一个后的利用率、上次排流实测（带日期）、分波边界、共享依赖；共享依赖单独成行；判定：架构度量表七列数据齐全且共享依赖单独成行跟踪
 
 清单跑完，架构度量表里每一行都有实测和日期。故障真来时流量怎么切走、每一层切流要多久生效，这是 SRE-13 的内容。
 

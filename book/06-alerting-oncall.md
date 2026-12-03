@@ -733,36 +733,36 @@ Google SRE 的做法是每月看一份告警报告，用四个具体的数来评
 
 **规则与录制**
 
-- [ ] 已生成 SLI 录制规则 `job:slo_errors_per_request:ratio_rate5m/1h/30m/6h`，或用 Sloth / Pyrra 自动生成 [[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) [[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)（Prometheus 或 eBPF 采集的 SLI 要这样做窗口聚合）
-- [ ] 配置了两条分页告警规则：1 小时窗口 + 5 分钟短窗口、燃烧率 14.4；6 小时窗口 + 30 分钟短窗口、燃烧率 6（见第 4 章，对应消耗预算 2% 和 5%）
-- [ ] 配置了一条工单告警规则：3 天窗口、燃烧率 1，对应 10% 预算消耗 [[2]](https://sre.google/workbook/alerting-on-slos/)（工单不需要立刻响应，可以在工作时间内处理）
-- [ ] 对于低流量服务（< 100 请求/小时），已采取合成流量、服务合并或调整 SLO 的措施 [[2]](https://sre.google/workbook/alerting-on-slos/) [[2]](https://sre.google/workbook/alerting-on-slos/)（防止单次失败造成虚假告警）
+- [ ] 已生成 SLI 录制规则 `job:slo_errors_per_request:ratio_rate5m/1h/30m/6h`，或用 Sloth / Pyrra 自动生成 [[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) [[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)（Prometheus 或 eBPF 采集的 SLI 要这样做窗口聚合）；判定：`promtool check rules` 通过且能查出四组窗口序列
+- [ ] 配置了两条分页告警规则：1 小时窗口 + 5 分钟短窗口、燃烧率 14.4；6 小时窗口 + 30 分钟短窗口、燃烧率 6（见第 4 章，对应消耗预算 2% 和 5%）；判定：两条规则在线生效并绑定分页通道
+- [ ] 配置了一条工单告警规则：3 天窗口、燃烧率 1，对应 10% 预算消耗 [[2]](https://sre.google/workbook/alerting-on-slos/)（工单不需要立刻响应，可以在工作时间内处理）；判定：触发后自动建单且不发夜间寻呼
+- [ ] 对于低流量服务（< 100 请求/小时），已采取合成流量、服务合并或调整 SLO 的措施 [[2]](https://sre.google/workbook/alerting-on-slos/) [[2]](https://sre.google/workbook/alerting-on-slos/)（防止单次失败造成虚假告警）；判定：单次请求失败不会直接触发分页告警
 
 **通知与聚合**
 
-- [ ] 告警已按 `alertname, service` 或其他业务维度分组，group_wait 设为 30 秒或以上 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（让相关的告警一起到达）
-- [ ] 配置了抑制规则：如"区域不可用"抑制同区域的服务级告警，避免一个上游故障产生几十条下游告警 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（见第 11 章，这是降噪的关键）
-- [ ] 配置了静默规则，并带有自动到期时间，不要用手工删除的方式管理 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（防止维护时告警刷屏，同时防止静默被遗忘）
-- [ ] repeat_interval 设为 group_interval 的倍数，建议 4 小时，不要短于 1 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（如 group_interval 5 分钟，repeat_interval 应是 20、25、30... 分钟的倍数）
+- [ ] 告警已按 `alertname, service` 或其他业务维度分组，group_wait 设为 30 秒或以上 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（让相关的告警一起到达）；判定：同批次多实例故障合并为单条通知送达
+- [ ] 配置了抑制规则：如"区域不可用"抑制同区域的服务级告警，避免一个上游故障产生几十条下游告警 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（见第 11 章，这是降噪的关键）；判定：`amtool` 或演练验证上游告警触发时下游被抑制
+- [ ] 配置了静默规则，并带有自动到期时间，不要用手工删除的方式管理 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（防止维护时告警刷屏，同时防止静默被遗忘）；判定：当前活跃静默项均有到期时间与创建原因
+- [ ] repeat_interval 设为 group_interval 的倍数，建议 4 小时，不要短于 1 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（如 group_interval 5 分钟，repeat_interval 应是 20、25、30... 分钟的倍数）；判定：配置文件核验两参数满足整数倍且不短于 1 小时
 
 **值班与响应**
 
-- [ ] 确定了值班人数：单点团队至少 8 人 [[3]](https://sre.google/sre-book/being-on-call/)；双站点每站至少 6 人 [[3]](https://sre.google/sre-book/being-on-call/)；主备轮值周期已定（主值班负责响应，副值班负责支持和知识库更新）
-- [ ] 定了响应时间目标：用户面向或极端时间敏感的服务 5 分钟，不敏感系统 30 分钟 [[3]](https://sre.google/sre-book/being-on-call/)（要写进章程，作为值班考核的一部分）
-- [ ] 确认了每班最多事件数上限为 2，计算出一周的叫人次数预算（如 7 天主值班、每天两班，上限 28 次）（超过上限要上报，当做差距处理）
-- [ ] 编制了值班交接模板，包括：进行中的事件、被静默的告警及到期时间、近期变更、待跟进的工单（交接要用书面形式，防止信息丢失）
+- [ ] 确定了值班人数：单点团队至少 8 人 [[3]](https://sre.google/sre-book/being-on-call/)；双站点每站至少 6 人 [[3]](https://sre.google/sre-book/being-on-call/)；主备轮值周期已定（主值班负责响应，副值班负责支持和知识库更新）；判定：排班表人数达标且主备名单公开可查
+- [ ] 定了响应时间目标：用户面向或极端时间敏感的服务 5 分钟，不敏感系统 30 分钟 [[3]](https://sre.google/sre-book/being-on-call/)（要写进章程，作为值班考核的一部分）；判定：值班章程写明响应时限且升级策略自动兜底
+- [ ] 确认了每班最多事件数上限为 2，计算出一周的叫人次数预算（如 7 天主值班、每天两班，上限 28 次）（超过上限要上报，当做差距处理）；判定：周报统计每班事件数，超标班次有跟进单
+- [ ] 编制了值班交接模板，包括：进行中的事件、被静默的告警及到期时间、近期变更、待跟进的工单（交接要用书面形式，防止信息丢失）；判定：最近四周每次换班都有按模板填写的书面记录
 
 **Playbook 与能力**
 
-- [ ] 给每一条分页告警配了 playbook，链接在告警的注解或 Runbook 里 [[18]](https://sre.google/sre-book/introduction/)（playbook 是决策树：发现问题 → 是否立刻可修 → 能修就修 → 修不了就升级给谁）
-- [ ] Playbook 的结构：症状 → 先查什么（命令或指标）→ 止损动作 → 升级给谁，每条 1–3 分钟内能用（太复杂就拆成多个 playbook）
-- [ ] 团队每人每季度至少值班一两次 [[3]](https://sre.google/sre-book/being-on-call/)；新入职工程师用 Wheel of Misfortune 演练 [[20]](https://sre.google/sre-book/accelerating-sre-on-call/)（能力衰退很快，要常练）
+- [ ] 给每一条分页告警配了 playbook，链接在告警的注解或 Runbook 里 [[18]](https://sre.google/sre-book/introduction/)（playbook 是决策树：发现问题 → 是否立刻可修 → 能修就修 → 修不了就升级给谁）；判定：所有分页规则的 `runbook_url` 均可打开对应文档
+- [ ] Playbook 的结构：症状 → 先查什么（命令或指标）→ 止损动作 → 升级给谁，每条 1–3 分钟内能用（太复杂就拆成多个 playbook）；判定：非原作者按文档在 3 分钟内能跑完首轮检查
+- [ ] 团队每人每季度至少值班一两次 [[3]](https://sre.google/sre-book/being-on-call/)；新入职工程师用 Wheel of Misfortune 演练 [[20]](https://sre.google/sre-book/accelerating-sre-on-call/)（能力衰退很快，要常练）；判定：季度排班覆盖全员且新人上线前有演练记录
 
 **告警质量与改进**
 
-- [ ] 建立了月度告警报告：事故总数、每次事故平均告警数（目标接近 1）、每班被叫次数、被处理的告警比例、平均检测时间 [[3]](https://sre.google/sre-book/being-on-call/) [[3]](https://sre.google/sre-book/being-on-call/)（见第 10 章，这四个数要在值班周报里出现）
-- [ ] 定期清理无人处理的告警，转移来自原因监控的告警为工单，合并重复告警（至少每月一次审视）
-- [ ] 对连续触发但无人响应的规则进行改进：删除、改阈值或改成燃烧率告警、添加 playbook 链接（如果改了两个月还无人处理，就删掉）
+- [ ] 建立了月度告警报告：事故总数、每次事故平均告警数（目标接近 1）、每班被叫次数、被处理的告警比例、平均检测时间 [[3]](https://sre.google/sre-book/being-on-call/) [[3]](https://sre.google/sre-book/being-on-call/)（见第 10 章，这四个数要在值班周报里出现）；判定：最近一期月报完整列出这五项实测值
+- [ ] 定期清理无人处理的告警，转移来自原因监控的告警为工单，合并重复告警（至少每月一次审视）；判定：每月有告警治理提交记录，无响应分页占比下降
+- [ ] 对连续触发但无人响应的规则进行改进：删除、改阈值或改成燃烧率告警、添加 playbook 链接（如果改了两个月还无人处理，就删掉）；判定：连续两月零操作告警清零或已降为工单
 
 优先级：(1) 告警质量 → (2) Playbook → (3) 值班与响应 → (4) 通知聚合 → (5) 规则。
 

@@ -11,6 +11,7 @@ checklist, prev/next links that resolve, size thresholds, and two word lists: te
 not appear in a public book, and stock phrases the series avoids.
 """
 
+import json
 import os
 import re
 import sys
@@ -18,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = ROOT / "book"
+FIGURES = ROOT / "figures"
 STAGES = {"地基", "韧性", "云原生", "AI 时代", "索引"}
 MIN_CHARS, MAX_CHARS = 25000, 45000
 MIN_FIGS, MIN_REFS, MIN_RUNBOOK_ITEMS = 8, 20, 5
@@ -26,7 +28,7 @@ HEADING = re.compile(r"^# SRE-(\d{2})｜([^｜]+)｜(.+)$")
 CITE = re.compile(r"\[\[(\d+)\]\]\((\S+?)\)")
 REF_LINE = re.compile(r"^\[(\d+)\]\s+.*\((https?://[^)\s]+)\)\s*$")
 FIG = re.compile(r"!\[([^\]]*)\]\((assets/[^)\s]+)\)")
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
+LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
 FENCE = re.compile(r"^\s*```")
 
 # Terms that would tie the book to an employer or to internal systems. Names that are specific
@@ -188,15 +190,35 @@ def word_checks(prose, warns):
 
 
 def check_index(path):
-    """The overview: heading, every listed article exists, word lists."""
+    """The overview: heading, every listed article exists, figure captions match specs, word lists."""
     errors, warns = [], []
     text = path.read_text(encoding="utf-8")
+    prose = strip_code(text)
     if not HEADING.match(text.splitlines()[0]):
         errors.append('first line must be "# SRE-00｜索引｜title"')
-    for target in LINK.findall(strip_code(text)):
+    used = set()
+    for alt, src in FIG.findall(prose):
+        used.add(src)
+        if not (BOOK / src).is_file():
+            errors.append(f"figure {src} does not exist")
+        if not alt.strip():
+            errors.append(f"figure {src} has no alt text")
+        fm = re.match(r"^assets/([^/]+)/fig-(\d+)\.svg$", src)
+        if fm and FIGURES.is_dir():
+            spec = FIGURES / fm.group(1) / f"{fm.group(2)}.json"
+            if spec.is_file():
+                data = json.loads(spec.read_text(encoding="utf-8"))
+                if data.get("title") and data["title"] != alt:
+                    errors.append(f"figure {src} alt {alt!r} != spec title {data['title']!r}")
+    folder = BOOK / "assets" / "00-overview"
+    for f in sorted(folder.glob("*")) if folder.is_dir() else []:
+        if f"assets/00-overview/{f.name}" not in used:
+            errors.append(f"assets/00-overview/{f.name} is not used")
+    for target in LINK.findall(prose):
         if not target.startswith("http") and not (BOOK / target).is_file():
             errors.append(f"link to {target} does not resolve")
-    errors += word_checks(strip_code(text), warns)
+    errors += word_checks(prose, warns)
+    errors += math_checks(prose)
     return errors, warns
 
 

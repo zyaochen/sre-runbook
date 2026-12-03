@@ -680,38 +680,38 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 **建模与预测**
 
-- [ ] 列出关键资源：CPU、内存、网络、磁盘、连接数、配额，哪个最先接近上限。用近几个月的监控趋势确认，不凭感觉。
-- [ ] 分解请求组合：按请求类型统计 QPS 和每请求 CPU 时间，例如「80% 查询、每个 10 ms CPU；20% 写入、每个 50 ms CPU」。
-- [ ] 算单位吞吐：上例加权平均每请求 0.8 × 10 + 0.2 × 50 = 18 ms CPU，一个核每秒约 1000 ÷ 18 ≈ 55 个请求，100 个核约 5,500 QPS。这是理论值，用压测校正。
-- [ ] 做需求预测：有机增长按历史趋势外推，例如月增 2%，一年后约为现在的 1.02¹² ≈ 1.27 倍；非有机增长（发布、营销）从业务方拿到书面计划，预测跨度超过采购周期 [[7]](https://sre.google/sre-book/introduction/)。
-- [ ] 把以上写进容量表（10.1 的栏目）。
+- [ ] 列出关键资源：CPU、内存、网络、磁盘、连接数、配额，哪个最先接近上限。用近几个月的监控趋势确认，不凭感觉。判定：标出最先触顶的第一瓶颈资源及近三个月水位曲线。
+- [ ] 分解请求组合：按请求类型统计 QPS 和每请求 CPU 时间，例如「80% 查询、每个 10 ms CPU；20% 写入、每个 50 ms CPU」。判定：容量表列出主要请求类型的流量占比与单次资源消耗。
+- [ ] 算单位吞吐：上例加权平均每请求 0.8 × 10 + 0.2 × 50 = 18 ms CPU，一个核每秒约 1000 ÷ 18 ≈ 55 个请求，100 个核约 5,500 QPS。这是理论值，用压测校正。判定：同时记下理论单核吞吐与压测校正后的实测值。
+- [ ] 做需求预测：有机增长按历史趋势外推，例如月增 2%，一年后约为现在的 1.02¹² ≈ 1.27 倍；非有机增长（发布、营销）从业务方拿到书面计划，预测跨度超过采购周期 [[7]](https://sre.google/sre-book/introduction/)。判定：预测窗口覆盖扩容交付周期且附业务活动书面输入。
+- [ ] 把以上写进容量表（10.1 的栏目）。判定：容量表栏目齐全且归入团队共享文档库。
 
 **定水位线**
 
-- [ ] 写下冗余要求：要扛住丢几个、哪一级故障域，由 SLO 推出来，并让服务负责人确认。
-- [ ] 算硬上限和目标水位：r 个等容量区域，硬上限是 (r−1)/r；要求丢一个后不超过 90%，目标是 90% × (r−1)/r。三区域分别是 66.7% 和 60%。
-- [ ] 验算：东区容量 3,000 核，目标 60% 即平时最多 1,800 核；丢一个区域后，东区要多接对方的一半，(1,800 + 900) ÷ 3,000 = 90%。
-- [ ] 在目标水位上设告警，分预警和告急两档；阈值从压测拐点倒推。
-- [ ] 每月把实际值写进月报，按故障域列，不合并。
+- [ ] 写下冗余要求：要扛住丢几个、哪一级故障域，由 SLO 推出来，并让服务负责人确认。判定：文档写明可容忍丢失的故障域级别与服务负责人签字。
+- [ ] 算硬上限和目标水位：r 个等容量区域，硬上限是 (r−1)/r；要求丢一个后不超过 90%，目标是 90% × (r−1)/r。三区域分别是 66.7% 和 60%。判定：算出硬上限与日常目标水位两个具体百分比。
+- [ ] 验算：东区容量 3,000 核，目标 60% 即平时最多 1,800 核；丢一个区域后，东区要多接对方的一半，(1,800 + 900) ÷ 3,000 = 90%。判定：写出任一故障域失效后剩余域的峰值承接验算式。
+- [ ] 在目标水位上设告警，分预警和告急两档；阈值从压测拐点倒推。判定：两档水位告警规则在线生效并与压测拐点留有余量。
+- [ ] 每月把实际值写进月报，按故障域列，不合并。判定：最近一期月报按各故障域分别列出峰值利用率。
 
 **过载防护**
 
-- [ ] 服务端快速拒绝：线程池满或队列到上限时立即返回 429/503，不无限等待。
-- [ ] 设队列上限：通常不超过线程池的 50% [[4]](https://sre.google/sre-book/addressing-cascading-failures/)；再用 Little 定律核对，例如 1,000 QPS × 0.1 s = 100 个在途请求。
-- [ ] 按重要性分档：四档重要性，过载时先丢低档 [[2]](https://sre.google/sre-book/handling-overload/)；CRITICAL 和 CRITICAL_PLUS 的预期流量要有足够容量 [[2]](https://sre.google/sre-book/handling-overload/)。
-- [ ] 客户端节流：记录最近 2 分钟的 requests 和 accepts [[2]](https://sre.google/sre-book/handling-overload/)，按 max(0, (requests − K × accepts) / (requests + 1)) 本地拒绝，K 先取 2 [[2]](https://sre.google/sre-book/handling-overload/)。验算：requests = 1,000、accepts = 400 时拒绝概率 = 200 ÷ 1,001 ≈ 20%。
-- [ ] 重试：只在一层重试，写下全链路允许的最大放大倍数（SRE-15 详述）。
-- [ ] 演练：用高于水位线的流量压一次，确认拒绝、节流、降级真的生效，被拒的请求返回明确的错误码。
+- [ ] 服务端快速拒绝：线程池满或队列到上限时立即返回 429/503，不无限等待。判定：过载测试中队列满立即返回明确错误码且延迟不发散。
+- [ ] 设队列上限：通常不超过线程池的 50% [[4]](https://sre.google/sre-book/addressing-cascading-failures/)；再用 Little 定律核对，例如 1,000 QPS × 0.1 s = 100 个在途请求。判定：配置里显式设置有界队列长度并附 Little 定律核对式。
+- [ ] 按重要性分档：四档重要性，过载时先丢低档 [[2]](https://sre.google/sre-book/handling-overload/)；CRITICAL 和 CRITICAL_PLUS 的预期流量要有足够容量 [[2]](https://sre.google/sre-book/handling-overload/)。判定：请求携带优先级标签且压测过载时高优请求成功率达标。
+- [ ] 客户端节流：记录最近 2 分钟的 requests 和 accepts [[2]](https://sre.google/sre-book/handling-overload/)，按 max(0, (requests − K × accepts) / (requests + 1)) 本地拒绝，K 先取 2 [[2]](https://sre.google/sre-book/handling-overload/)。验算：requests = 1,000、accepts = 400 时拒绝概率 = 200 ÷ 1,001 ≈ 20%。判定：客户端监控可看到本地节流拒绝计数与接受比曲线。
+- [ ] 重试：只在一层重试，写下全链路允许的最大放大倍数（SRE-15 详述）。判定：调用链配置确认仅单层开启重试且配有重试预算上限。
+- [ ] 演练：用高于水位线的流量压一次，确认拒绝、节流、降级真的生效，被拒的请求返回明确的错误码。判定：有超水位压测记录，流量回落后服务自动恢复正常。
 
 **验证与监控**
 
-- [ ] 压测：用 k6 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/) 或 wrk2 [[19]](https://github.com/giltene/wrk2)，至少做冒烟、平均负载、压力、浸泡、尖峰、断点几类 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/)；断点测试找出真实拐点 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/)。
-- [ ] 用恒定吞吐的工具，按预期发送时间算延迟，记录 p50、p95、p99 [[19]](https://github.com/giltene/wrk2)；p99 要明显低于客户端超时。
-- [ ] 模拟丢一个故障域：把一个区域的流量切走，确认剩余区域在目标水位推算的利用率下延迟仍达标。
-- [ ] 有条件时用真实流量压测：把一部分生产流量导到被测集群 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，对比延迟和错误率。
-- [ ] 配 HPA：目标利用率低于目标水位，给扩容留反应时间；容忍度默认 0.1 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，缩容稳定窗口默认 300 秒 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)。
-- [ ] 监控云配额：关键配额进月报，接近上限自动告警 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html)。
-- [ ] 每月复盘预测偏差：实际比预测偏离超过一成，查原因（代码优化、业务变化、计量口径变了）。
+- [ ] 压测：用 k6 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/) 或 wrk2 [[19]](https://github.com/giltene/wrk2)，至少做冒烟、平均负载、压力、浸泡、尖峰、断点几类 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/)；断点测试找出真实拐点 [[18]](https://grafana.com/docs/k6/latest/testing-guides/test-types/)。判定：压测报告给出延迟突增或错误冒头的真实拐点吞吐值。
+- [ ] 用恒定吞吐的工具，按预期发送时间算延迟，记录 p50、p95、p99 [[19]](https://github.com/giltene/wrk2)；p99 要明显低于客户端超时。判定：压测命令开启恒定速率模式且实测 p99 低于客户端超时值。
+- [ ] 模拟丢一个故障域：把一个区域的流量切走，确认剩余区域在目标水位推算的利用率下延迟仍达标。判定：单故障域排空演练时剩余区域 SLI 保持达标。
+- [ ] 有条件时用真实流量压测：把一部分生产流量导到被测集群 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，对比延迟和错误率。判定：导流至单实例或被测集群验证出真实单机上限且无故障。
+- [ ] 配 HPA：目标利用率低于目标水位，给扩容留反应时间；容忍度默认 0.1 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，缩容稳定窗口默认 300 秒 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)。判定：HPA 配置提交入库且扩容完成耗时短于流量爬坡时间。
+- [ ] 监控云配额：关键配额进月报，接近上限自动告警 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html)。判定：实例数、网卡、负载均衡等配额使用率均接入告警。
+- [ ] 每月复盘预测偏差：实际比预测偏离超过一成，查原因（代码优化、业务变化、计量口径变了）。判定：月报记录预测与实测偏差率，超 10% 的项附归因说明。
 
 这一篇给「目标」补上了容量水位：用资源而不是 QPS 来量，用排队论解释为什么要留余量，用冗余算出余量留多少，用过载防护兜住算错的情况，再用压测证明水位线是真的。地基层到此结束。下一层从 SRE-11 开始，把故障域放大到机房和区域，讲可靠性目标怎么写成 RTO 和 RPO。
 
