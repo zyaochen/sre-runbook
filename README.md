@@ -25,6 +25,7 @@
 | `book/NN-slug.md` | 第 NN 篇正文，文件名里的编号与标题里的 `SRE-NN` 一致 |
 | `book/assets/NN-slug/fig-KK.svg` | 第 NN 篇的配图，按正文出现顺序编号 |
 | `figures/NN-slug/KK.json` | 配图的 spec：只写内容（一句判断、要素、数字、来源），版式由排版引擎算 |
+| `book.json` | 篇号前缀、阶段名与门禁阈值，由 `tools/check_book.py` 读取；检查脚本、配图构建、站点钩子和 CI 与我的其他书稿仓库共用同一份 |
 | `tools/check_book.py` | 全书规则检查：标题格式、引用编号与文献表一一对应、配图、Runbook 清单、篇幅和禁用词 |
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 检查 SVG 是否过期 |
 | `tools/arith.py` | 复算书里的公式（错误预算、串并联、排队、样本量、多数派等），只用标准库；`--help` 列出子命令，`test_arith.py` 把书里的算例写成断言 |
@@ -37,7 +38,7 @@ python3 -m unittest discover -s tools     # check_book 和 arith 的单测
 python3 tools/check_book.py --all         # 每篇都要 OK，最后一行是 N/N files pass
 ```
 
-CI 在每个 PR 上跑这两条，并用 `mkdocs build --strict` 构建在线版。
+CI 在每次推送与 PR 上运行 `ruff` 和这两条，并用 `mkdocs build --strict` 构建在线版。
 
 ## 限制
 

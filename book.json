@@ -1,0 +1,18 @@
+{
+  "title": "SRE-RunBook",
+  "github_user": "zyaochen",
+  "repo": "sre-runbook",
+  "prefix": "SRE",
+  "stages": [
+    "地基",
+    "韧性",
+    "云原生",
+    "AI 时代"
+  ],
+  "min_chars": 25000,
+  "max_chars": 45000,
+  "min_figs": 8,
+  "min_refs": 20,
+  "min_runbook_items": 5,
+  "max_inline_bold": 53
+}
