@@ -108,7 +108,9 @@ def two_sample_z(x1, n1, x2, n2):
 def sample_size(p0, p1, alpha=0.00135, power=0.9):
     """NIST e-Handbook 7.2.4.2, one-sided test of a proportion against a known baseline."""
     za, zb = Z.inv_cdf(1 - alpha), Z.inv_cdf(power)
-    return ((za * math.sqrt(p0 * (1 - p0)) + zb * math.sqrt(p1 * (1 - p1))) / abs(p1 - p0)) ** 2
+    return (
+        (za * math.sqrt(p0 * (1 - p0)) + zb * math.sqrt(p1 * (1 - p1))) / abs(p1 - p0)
+    ) ** 2
 
 
 def zero_failure_bound(n, conf=0.95):
@@ -195,7 +197,9 @@ def run(cmd, a):
         exact, rule = zero_failure_bound(int(f[0]))
         return f"95% upper bound {exact:.1%} (rule of three {rule:.1%})"
     if cmd == "falsepos":
-        return f"P(at least one false alarm) = {false_positive(f[0] / 100, int(f[1])):.2%}"
+        return (
+            f"P(at least one false alarm) = {false_positive(f[0] / 100, int(f[1])):.2%}"
+        )
     if cmd == "precision":
         fp, prec = precision(f[0], f[1] / 100, f[2])
         return f"false alarms {fp:,.0f}, real share of alerts {prec:.2%}"
@@ -206,7 +210,9 @@ def run(cmd, a):
     if cmd == "quorum":
         return f"P(majority lost) = {quorum_loss(int(f[0]), f[1] / 100):.3g}"
     if cmd == "mttr":
-        return f"90% half-width of the difference {mttr_half_width(f[0], int(f[1])):.1f}"
+        return (
+            f"90% half-width of the difference {mttr_half_width(f[0], int(f[1])):.1f}"
+        )
     if cmd == "avail":
         return f"availability {availability(f[0], f[1]):.4%}"
     if cmd == "conflict":
