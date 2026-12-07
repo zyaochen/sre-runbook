@@ -604,6 +604,8 @@ DORA 提出了三个度量变更的指标：变更失败率（部署后需立即
 - 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：预算策略与冻结条件
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：波次为什么要按故障域切
 - 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)：止损动作
+- 📎 [CTL-13｜配置秒级推送与毒丸防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)（SRE-Control）：配置秒级推送的分阶段与最后已知良好版本
+- 📎 [CTL-15｜金丝雀的统计判定](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)（SRE-Control）：金丝雀判定的样本量与序贯检验
 
 ## 已知局限与修订记录
 

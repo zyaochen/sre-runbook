@@ -467,6 +467,8 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 - 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：存储切主时的未提交写
 - 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：护栏怎么在演练里验证
 - 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：服务网格里的重试与熔断配置
+- 📎 [CTL-07｜重试预算与截止时间传播](https://zyaochen.github.io/sre-control/07-retry-budget-deadline/)（SRE-Control）：重试放大算术与 deadline 透传
+- 📎 [CTL-08｜熔断与异常摘除的动态行为](https://zyaochen.github.io/sre-control/08-circuit-breaker-outlier/)（SRE-Control）：熔断与异常摘除的恢复振荡
 
 ## 已知局限与修订记录
 

@@ -624,6 +624,8 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 - 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域：副本放置和故障域落到存储系统](./14-data-plane-ha.md)
 - 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障：第 9 章级联故障的系统性防线](./15-dependency-governance.md)
 - 📎 系列外：[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)：GPU 集群里的故障和静默错误
+- 📎 [FAC-04｜设施等级与可用性算术](https://zyaochen.github.io/sre-facility/04-tier-availability-math/)（SRE-Facility）：Tier 等级、并行维护与组合可用性的设施侧算术
+- 📎 [FAC-11｜物理故障域](https://zyaochen.github.io/sre-facility/11-physical-fault-domains/)（SRE-Facility）：机房、楼、园区与可用区之间共享的物理基础设施
 
 ## 已知局限与修订记录
 
