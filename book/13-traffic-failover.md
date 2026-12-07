@@ -464,6 +464,7 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 - 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：流量切走之后数据怎么办
 - 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：服务网格与 Gateway API
 - 📎 系列外：[nginx-devops 云原生篇](https://zyaochen.github.io/nginx-devops/)：网关与 Ingress 的落地
+- 📎 [CTL-20｜全局切流作为控制器](https://zyaochen.github.io/sre-control/20-global-traffic-shift-control/)（SRE-Control）：把全局切流当作控制器：切流速率、缓存冷启动与切回迟滞
 
 ## 已知局限与修订记录
 

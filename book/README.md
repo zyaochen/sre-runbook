@@ -77,6 +77,8 @@
 | B+Tree/LSM 引擎、Raft/etcd 共识、数据库多活、缓存/流存储与 AI 数据底座 | SRE-11、SRE-14 讲 RTO/RPO 目标与数据面副本、仲裁、一致性取舍 | [SRE-Data](https://zyaochen.github.io/sre-data/) |
 | PKI/mTLS 证书防雪崩、零信任与 KMS/Vault、内核 eBPF 安全、供应链与 GPU 机密计算 | SRE-09、SRE-19、SRE-20、SRE-25 讲变更护栏、网格 mTLS、策略即代码与 Agent 权限边界 | [SRE-Security](https://zyaochen.github.io/sre-security/) |
 | 直方图与 OTel 采集背压、TSDB 高基数治理、列式日志/尾部采样、持续剖析与 FinOps | SRE-05、SRE-06、SRE-17、SRE-21 讲四类信号选型、燃烧率告警、度量口径与管道成本 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) |
+| 限流、弃载、重试、熔断、自动扩缩、配置推送、渐进发布、功率封顶与全局切流的运行时控制 | SRE-09、SRE-10、SRE-13 讲变更、过载与切流的方法和指挥 | [SRE-Control](https://zyaochen.github.io/sre-control/) |
+| 供电链、UPS 与柴发、制冷与热余量、物理故障域、硬件故障率与维修闭环 | SRE-03、SRE-11、SRE-22 讲冗余算术、容灾目标与云厂商自身故障 | [SRE-Facility](https://zyaochen.github.io/sre-facility/) |
 | LLM 在运维场景的落地、AIOps Agent 基准 | SRE-24、SRE-25 写工作流、护栏和组织面 | [LLM 系列](https://zyaochen.github.io/llm-atlas/) LLM-06、LLM-17 |
 | LLM 推理服务的稳定性 | SRE-23 只写和通用 SRE 不同的部分 | LLM 系列 LLM-07、[vLLM 系列](https://zyaochen.github.io/zero-to-vllm/) 第 18 篇 |
 | GPU 集群的可靠性 | SRE-23 | [GPU 系列](https://zyaochen.github.io/zero-to-gpu/) 第 19、20 篇 |

@@ -720,6 +720,8 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：冗余与故障域
 - 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：饱和度与协调遗漏
 - 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：加容量本身也是一次变更
+- 📎 [CTL-05｜自适应并发限制](https://zyaochen.github.io/sre-control/05-adaptive-concurrency/)（SRE-Control）：自适应并发限制把容量上限变成控制环
+- 📎 [CTL-06｜弃载](https://zyaochen.github.io/sre-control/06-load-shedding/)（SRE-Control）：过载时按优先级和成本弃载
 
 ## 已知局限与修订记录
 
