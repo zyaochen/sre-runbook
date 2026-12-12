@@ -10,28 +10,29 @@
 <line x1="41" y1="276" x2="1159" y2="276" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="338" x2="1159" y2="338" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
-<text x="258.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">触发</text>
-<text x="576.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">数据影响</text>
-<text x="846.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">恢复用时</text>
+<text x="254.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">触发</text>
+<text x="567" y="155" font-size="14" fill="#1F2329" font-weight="bold">数据影响</text>
+<text x="831.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">恢复用时</text>
 <text x="58" y="197.9" font-size="14" fill="#1F2329">GitLab 2017</text>
-<text x="258.3" y="197.9" font-size="14" fill="#1F2329">修复复制时删掉了主库数据目录</text>
-<text x="576.4" y="197.9" font-size="14" fill="#1F2329">丢失 6 小时 40 分钟的修改</text>
-<text x="846.1" y="197.9" font-size="14" fill="#1F2329">只能用预发布库的副本恢复</text>
+<text x="254.7" y="197.9" font-size="14" fill="#1F2329">修复复制时删掉了主库数据目录</text>
+<text x="567" y="197.9" font-size="14" fill="#1F2329">丢失 6 小时 40 分钟的修改</text>
+<text x="831.7" y="197.9" font-size="14" fill="#1F2329">只能用预发布库的副本恢复</text>
 <text x="58" y="249.9" font-size="14" fill="#1F2329">AWS S3 2017</text>
-<text x="258.3" y="238.9" font-size="14" fill="#1F2329">按 playbook 执行命令，误删更多服</text>
-<text x="258.3" y="260.9" font-size="14" fill="#1F2329">务器</text>
-<text x="576.4" y="249.9" font-size="14" fill="#1F2329">没有丢数据</text>
-<text x="846.1" y="249.9" font-size="14" fill="#1F2329">3 小时 41 分钟</text>
+<text x="254.7" y="238.9" font-size="14" fill="#1F2329">按 playbook 执行命令，误删更多服</text>
+<text x="254.7" y="260.9" font-size="14" fill="#1F2329">务器</text>
+<text x="567" y="249.9" font-size="14" fill="#1F2329">没有丢数据</text>
+<text x="831.7" y="238.9" font-size="14" fill="#1F2329">index 3 小时 41 分钟 / 全量 4 小时</text>
+<text x="831.7" y="260.9" font-size="14" fill="#1F2329">17 分钟</text>
 <text x="58" y="311.9" font-size="14" fill="#1F2329">GitHub 2018</text>
-<text x="258.3" y="311.9" font-size="14" fill="#1F2329">43 秒的断网</text>
-<text x="576.4" y="300.9" font-size="14" fill="#1F2329">几秒写入没复制到西岸，人工</text>
-<text x="576.4" y="322.9" font-size="14" fill="#1F2329">对账</text>
-<text x="846.1" y="311.9" font-size="14" fill="#1F2329">24 小时 11 分钟降级</text>
+<text x="254.7" y="311.9" font-size="14" fill="#1F2329">43 秒的断网</text>
+<text x="567" y="300.9" font-size="14" fill="#1F2329">几秒写入没复制到西岸，人工</text>
+<text x="567" y="322.9" font-size="14" fill="#1F2329">对账</text>
+<text x="831.7" y="311.9" font-size="14" fill="#1F2329">24 小时 11 分钟降级</text>
 <text x="58" y="362.9" font-size="14" fill="#1F2329">europe-west9</text>
 <text x="58" y="384.9" font-size="14" fill="#1F2329">2023</text>
-<text x="258.3" y="373.9" font-size="14" fill="#1F2329">冷却水管漏水，后起火</text>
-<text x="576.4" y="373.9" font-size="14" fill="#1F2329">副本没在三栋楼间正确分布</text>
-<text x="846.1" y="362.9" font-size="14" fill="#1F2329">约 20 小时（次日 12:47 Spanner 恢</text>
-<text x="846.1" y="384.9" font-size="14" fill="#1F2329">复）</text>
+<text x="254.7" y="373.9" font-size="14" fill="#1F2329">冷却水管漏水，后起火</text>
+<text x="567" y="373.9" font-size="14" fill="#1F2329">副本没在三栋楼间正确分布</text>
+<text x="831.7" y="362.9" font-size="14" fill="#1F2329">约 20 小时（次日 12:47 Spanner 恢</text>
+<text x="831.7" y="384.9" font-size="14" fill="#1F2329">复）</text>
 <text x="40" y="440" font-size="12" fill="#646A73" data-role="source">来源：GitLab (2017)、GitHub (2018)、AWS (2017)、Google Cloud (2023) 事故报告</text>
 </svg>

@@ -129,7 +129,7 @@ $$T_{\text{检测}} + T_{\text{通知}} + T_{\text{决策}} + T_{\text{恢复}} 
 
 这里的前三项（检测、通知、决策）常常被遗忘。规划容灾时，讨论容易集中在“恢复需要多快”这个技术问题上，前面三项也要花时间，却常被漏掉。结果是定出来的 RTO 看起来没问题，但一到真的故障，这些"软"的环节（发现、通知、决策）一拖累，恢复根本赶不上。
 
-### 3.2 真实例子：2023 年 Google Cloud europe-west9 漏水事件
+### 3.2 【公开事故】2023 年 Google Cloud europe-west9 漏水事件
 
 2023 年 4 月 25 日，Google Cloud europe-west9 区域（巴黎）的一个数据中心冷却系统水管漏水[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。前面三项加起来能有多长，这次事故给了一组实测。
 
@@ -178,7 +178,7 @@ NIST 把应急计划的要素列得很详细：包括角色与职责、清单（
 
 **指示灯**（pilot light）在灾备区域运行一套最小化的系统：只部署数据和核心组件，计算资源缩到最少。按本文的示意参数，平时开的容量约为生产峰值的 110%（数据和核心组件约占 10%），故障时扩容到全量。RPO 分钟级，RTO 几十分钟 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。指示灯存的是持续复制的数据加必要的配置，所以故障转移速度快，但需要可靠的自动扩容（SRE-13 会讲）。这个方案的假设是：灾备区的核心配置（数据库 schema、应用配置、DNS 记录等）能被快速激活并扩容到生产规模。如果激活过程不清楚、自动扩容系统不可信，故障时就会卡壳。指示灯适合数据量大但计算资源易弹缩的业务，比如流量驱动的 API 服务。对于有状态的中间件（消息队列、缓存），即使只开最小化配置，故障时也要验证它们能否扩到全量并保持一致性。
 
-**温备**（warm standby）在灾备区域常开一套缩小规模但功能完整的系统。按示意参数取生产规模的 25%，平时总共开约 125% 的容量，故障时扩到 100%。RPO 秒级，RTO 分钟级 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。这个方案里灾备区域常态就在处理真实流量，所以一旦检测到故障，逐步扩容往往比急速切流更安全。温备在故障时要兼顾两个动作：扩容和切流。扩容幅度越大，依赖的控制面（auto-scaling、load balancer）就越复杂；相比之下，多活用 load balancer 分流，不需要扩容 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。
+**温备**（warm standby）在灾备区域常开一套缩小规模但功能完整的系统。按示意参数取生产规模的 25%，平时总共开约 125% 的容量，故障时扩到 100%。RPO 秒级，RTO 分钟级 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。温备属于主备（active/passive）模式，灾备区域常态不承接生产流量，但应用与数据都已部署并运行，故障时能立即承接降级流量并迅速扩容到全量[[1]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)[[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。温备在故障时要兼顾两个动作：扩容和切流。需要扩容的幅度越大，对控制面（如 auto-scaling）的依赖就越重；相比之下，多活各区域常态就在处理流量，故障时只需切流，不需要临时扩容[[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。
 
 **多站点多活**两个或多个地域都开满容量，常态就按某种比例分流。RPO 接近零，RTO 可能也接近零 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)——因为故障区域流量快速自动转向其他区域。代价是平时要开约 200% 的容量（两个区域各自能扛全部流量，示意），还要解决数据一致性、跨域事务这类问题（SRE-14 讲）。这个方案最复杂，只有对可用性有极端要求或流量本身就要多地域分散的业务才用。
 
@@ -203,7 +203,7 @@ AWS 的容灾白皮书给了一条朴素的判断：如果恢复策略的成本�
 
 架构决定了平时开多少容量。备份恢复是最省的，故障才启动，所以成本主要是备份存储的钱。指示灯要在灾备区常开最小配置，所以成本是生产的一个百分比加上存储复制的网络费——按示意参数约为生产峰值的 110%。温备按 25% 的规模常开，总量约 125%。多活两个区域都开满，各自独立扛全流量，约 200%。这些百分比只是为了比较量级，实际比例取决于哪些组件必须常开。
 
-这个容量数字不只是资源成本问题，还关乎故障时的操作空间。温备开得越大，故障时既要扩容又要切流，控制面的依赖就越重；相比之下多活只是切流，扩容这环在灾难时不用动 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。AWS 的说法是：温备扩得越大，RTO 越低，对控制面的依赖也越少 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。推到极端，灾备侧开到和生产一样大，就成了多活。
+这个容量数字不只是资源成本问题，还关乎故障时的操作空间。温备平时开得越小，故障时需要扩容的幅度越大，对控制面的依赖就越重；相比之下多活只需切流，扩容这环在灾难时不用动 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。AWS 的说法是：温备平时预置的规模越大，RTO 越低，对控制面的依赖也越少 [[3]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)。推到极端，灾备侧开到和生产一样大，就成了多活。
 
 ### 4.4 冷存储降低备份恢复的成本
 
@@ -259,7 +259,7 @@ WAL 按 16 MB 的段文件组织，可以方便、廉价地传送到任意距离
 
 ### 5.4 异步复制的一致性问题
 
-GitHub 2018 事件里，东岸集群有几秒钟的写入还没复制到西岸 [[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。最后没有用户数据丢失，但几秒钟的数据库写入仍在人工对账 [[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这说明异步复制切换的真实问题不只是"丢了多少数据"，而是"哪边的数据算数"。如果主库有东岸独有的 5 秒写入，灾备副本上没有，故障后选择西岸作为新主，那 5 秒数据就得人工对账或选择舍弃。这个问题属于数据一致性范畴，SRE-14 会展开讲。
+GitHub 2018 事件里，东岸集群有几秒钟的写入还没复制到西岸 [[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。最后没有用户数据丢失，但截至 10 月 30 日复盘发布时，几秒钟的数据库写入仍在人工核对 [[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这说明异步复制切换的真实问题不只是"丢了多少数据"，而是"哪边的数据算数"。如果主库有东岸独有的 5 秒写入，灾备副本上没有，故障后选择西岸作为新主，那 5 秒数据就得人工对账或选择舍弃。这个问题属于数据一致性范畴，SRE-14 会展开讲。
 
 现在只需知道：RPO 在切换那一刻变成了"哪个副本上的数据才被认为是真相"。如果有多个副本，每个上面的数据还不一样，恢复流程就得有办法选择权威数据源，这比单纯的"数据没丢"复杂多了。这种一致性问题在分布式系统中常见，所以要求强一致的系统用同步复制或仲裁（quorum）来保证一致性，代价是延迟或复杂度提升。这又回到了前面讲的权衡——要快要便宜，就得接受某种程度的一致性风险；反之就要付成本。RPO 只是这个权衡中"时间维度"的一个侧面，真实的恢复流程还要考虑数据的正确性。
 
@@ -298,7 +298,7 @@ Google 对 19 次数据恢复案例的分析发现，最常见的用户可见数
 | 故障类型 | 复制能防？ | 备份能防？ |
 |---|---|---|
 | 区域灾难（机房断电、网络分区） | 是 | 是 |
-| 存储损坏（校验和错误、RAID 失败） | 否 | 是 |
+| 存储损坏（单机校验和错误、RAID 失败 / 共享存储栈缺陷） | 部分（防单点损坏，防不了共享存储栈缺陷） | 是（需独立介质与校验） |
 | 应用 bug 删除（逻辑错误） | 否 | 是 |
 | 低级损坏（几周后才发现） | 否 | 是（如果保留期足够长） |
 | 勒索软件（删除在线备份） | 否 | 是（如果有离线备份） |
@@ -317,7 +317,7 @@ Google SRE 书里描述的分层是这样的。第一层是大量频繁、恢复
 
 放在哪里，有一条流传很广的 3-2-1 规则：重要文件留 3 份（1 份主数据、2 份备份），放在 2 种不同的介质上，其中 1 份在异地[[15]](https://www.us-cert.gov/sites/default/files/publications/data_backup_options.pdf)。CISA 的勒索软件指南再加了一条：要有离线的备份[[17]](https://www.cisa.gov/stopransomware/ransomware-guide)。每一条都在防一类相关故障：如果所有备份都在线且能被访问，勒索软件可能一次性删除或加密所有备份。如果所有副本都用同一种存储技术，存储层的 bug（如校验和损坏）可能同时破坏所有副本。如果所有副本都在同一地点，一次数据中心级灾难可能摧毁所有备份。
 
-第一层保留多久，SRE 书给了一个参考点：2011 年的一次 Gmail 事件说明，四天是很长的时间，也许「太长」了，此后他们认为 24 小时是一个好的起点[[5]](https://sre.google/sre-book/data-integrity/)。这个数字说的是频繁备份那一层的时间尺度，不是全部备份只留 24 小时；更深的层要按第 2 章的分级和数据损坏通常多久被发现来定，合规类的历史数据可以放进恢复慢、成本低的冷层。
+SRE 书还讨论过数据不可用多久算「太长」：2011 年的一次 Gmail 事件说明，四天是很长的时间，也许「太长」了，此后他们认为 24 小时是划定数据不可用上限的一个好起点[[5]](https://sre.google/sre-book/data-integrity/)。这个 24 小时约束的是恢复速度，不是备份保留期；第一层备份本身通常保留几小时到个位数天[[5]](https://sre.google/sre-book/data-integrity/)，更深的层要按第 2 章的分级和数据损坏通常多久被发现来定，合规类的历史数据可以放进恢复慢、成本低的冷层。
 
 层数和保留期定下来，存储成本可以先算一遍。示意：10 TB 的数据库，每天变化 2%，保留 30 天。如果每天拍摄一次全量备份，每个月需要 10 TB × 30 = 300 TB 的存储。如果改为每周拍摄一次全量备份加每天拍摄增量备份，需要 5 次全量 × 10 TB 加 25 次增量 × (10 TB × 2%) = 50 TB + 5 TB = 55 TB，省下约 82% 的存储。代价是恢复变长：要恢复到某一天，得先恢复最近的全量，再逐个回放之后的增量。PostgreSQL 的 WAL 归档把这个思路推到头[[12]](https://www.postgresql.org/docs/current/warm-standby.html)，基础备份加连续的日志，能恢复到任意时间点，第 9 章 GitLab 的事故里缺的正是这一层。
 
@@ -325,7 +325,7 @@ Google SRE 书里描述的分层是这样的。第一层是大量频繁、恢复
 
 | 恢复场景 | 通常多久被发现（示意） | 由哪一层接住 | 这一层至少要留多久 |
 |---|---|---|---|
-| 误删一张表、一次坏的批量更新 | 几分钟到几小时 | 第一层：快照、时间点恢复 | 长于发现时间，参考 24 小时起步 |
+| 误删一张表、一次坏的批量更新 | 几分钟到几小时 | 第一层：快照、时间点恢复 | 长于发现时间，几小时到个位数天 |
 | 应用 bug 悄悄写坏一部分数据 | 几天到几周 | 第二层：分布式存储里的备份 | 覆盖最长的发现间隔，个位数到低十位数天 |
 | 低级损坏、迟发现的删除 | 数周到数月 | 更深的层：近线、异地 | 按月计，并留有余量 |
 | 整个站点或区域不可用 | 立即 | 异地的那一份 | 与上面各层并存，不单独定保留期 |
@@ -363,15 +363,15 @@ Google SRE 书里描述的分层是这样的。第一层是大量频繁、恢复
 
 2017 年 1 月 31 日 GitLab.com 因生产数据库意外删除导致服务不可用[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。具体来说，丢失了 17:20 UTC 至 00:00 UTC 之间对数据库的修改，包括项目、评论、用户账户、issue 和 snippet[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。这个窗口是 6 小时 40 分钟。起因是一次修复复制的操作：本该删除从库的数据目录，结果删掉了主库的[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。为什么丢的正好是 17:20 之后的数据？因为那天 17:20 前后，一名工程师为了做压测，给生产库拍了一份 LVM 快照并加载到预发布环境[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)；最后 GitLab.com 只能用这份预发布库的副本恢复，它跑在另一个区域、更慢的虚拟机上[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。救场的是一份为别的目的临时做的拷贝，不是备份体系本身。GitLab.com 当时也没有用 WAL 归档，从库只能手动重新同步[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)，时间点恢复无从谈起。事后他们把 LVM 快照从每 24 小时一次改成每小时一次[[13]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。用第 5 章的话说，这次事故的 RPO 是由「碰巧有一份快照」决定的。
 
-2017 年 2 月 28 日 AWS S3 经历了一次索引子系统故障[[19]](https://aws.amazon.com/message/41926/)。9 点 37 分，一名有权限的 S3 团队成员按既定 playbook 执行命令，本意是移除少量服务器，结果误删除了更多的服务器[[19]](https://aws.amazon.com/message/41926/)。S3 索引子系统管理所有对象的元数据和位置信息[[19]](https://aws.amazon.com/message/41926/)，对所有 GET、LIST、PUT、DELETE 请求都是必需的。从 9:37 到 13:18 index 子系统完全恢复、GET、LIST、DELETE 恢复正常，用了 3 小时 41 分钟[[19]](https://aws.amazon.com/message/41926/)。这次没有丢数据，时间花在整个子系统的重启上。AWS 列的改进里最重要的一条，是把服务切成称为 cell 的小分区[[19]](https://aws.amazon.com/message/41926/)：一次要重启的范围变小，恢复用时也跟着变短。RTO 不只由流程决定，也由要恢复的单元有多大决定，SRE-12 会接着讲 cell。
+2017 年 2 月 28 日 AWS S3 经历了一次索引子系统故障[[19]](https://aws.amazon.com/message/41926/)。9 点 37 分，一名有权限的 S3 团队成员按既定 playbook 执行命令，本意是移除少量服务器，结果误删除了更多的服务器[[19]](https://aws.amazon.com/message/41926/)。S3 索引子系统管理所有对象的元数据和位置信息[[19]](https://aws.amazon.com/message/41926/)，对所有 GET、LIST、PUT、DELETE 请求都是必需的。从 9:37 AM PST 到 1:18 PM PST，index 子系统完全恢复、GET、LIST、DELETE 恢复正常，用了 3 小时 41 分钟；依赖 placement 子系统的 PUT API 到 1:54 PM PST 才恢复，整个 S3 恢复共耗时 4 小时 17 分钟[[19]](https://aws.amazon.com/message/41926/)。这次没有丢数据，时间花在两个子系统的全量重启上。AWS 介绍的快速恢复手段中最重要的方法之一，是把服务切成称为 cell 的小分区，事后他们将原定年内推进的索引子系统进一步分区提前到立即执行[[19]](https://aws.amazon.com/message/41926/)：一次要重启的范围变小，恢复用时也跟着变短。RTO 不只由流程决定，也由要恢复的单元有多大决定，SRE-12 会接着讲 cell。
 
-2018 年 10 月 21 日，GitHub 美东网络枢纽和美东主数据中心之间断了网[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。连接在 43 秒内恢复[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，这 43 秒却引出一连串事件，造成 24 小时 11 分钟的服务降级[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，持续时间约是触发的 2,025 倍。备份每 4 小时一次、存在公有云[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。恢复数 TB 的备份数据花了几个小时[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。事故中，东岸有几秒的写入没有复制到西岸，最终没有用户数据丢失，但几秒钟的数据库写入仍在人工对账[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这几秒就是异步复制在一次切换里的 RPO，它没有变成丢数据，代价是事后的人工对账。事故后，仍有几十个数据库只读副本落后主库数小时[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。推论：如果只能靠备份恢复，每 4 小时一次的备份意味着最多丢 4 小时的写入，备份间隔就是这种恢复方式下 RPO 的上限。
+2018 年 10 月 21 日，GitHub 美东网络枢纽和美东主数据中心之间断了网[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。连接在 43 秒内恢复[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，这 43 秒却引出一连串事件，造成 24 小时 11 分钟的服务降级[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，持续时间约是触发的 2,025 倍。备份每 4 小时一次、存在公有云[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。恢复数 TB 的备份数据花了几个小时[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。事故中，东岸有几秒的写入没有复制到西岸，最终没有用户数据丢失，但截至 10 月 30 日复盘发布时，几秒钟的数据库写入仍在人工核对[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这几秒就是异步复制在一次切换里的 RPO，它没有变成丢数据，代价是事后的人工对账。在将主库切回美东的恢复过程中，仍有几十个数据库只读副本落后主库数小时，导致部分用户在事故期间看到不一致的数据[[14]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。推论：如果只能靠备份恢复，每 4 小时一次的备份意味着最多丢 4 小时的写入，备份间隔就是这种恢复方式下 RPO 的上限。
 
-2023 年 4 月 25 日，Google Cloud europe-west9 区域先漏水、后起火。16:46（美西时间），一个数据中心的冷却系统水管漏水[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。17:31，工程师收到告警，发现一个集群可能受漏水严重影响[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。漏水到告警用了 45 分钟。工程师在 18:37 预防性地给受漏水影响的这个集群全部设备断电[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从告警到这个决定又过了 66 分钟。之后 19:14 检测到烟雾[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，22:45 大楼灭火系统水源耗尽[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。物理设施的恢复花费了更长的时间。区域 Spanner 在 2023-04-26 12:47（次日下午）恢复[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，IAM 在 14:42 恢复[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从漏水到区域 Spanner 恢复约 20 小时。区域服务恢复得这么慢，报告给的原因是 europe-west9 由三栋冷却、供电、网络各自独立的楼组成[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，但区域 Spanner 的副本没有在三栋楼之间正确分布，受影响的楼断电后无法保持仲裁[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。副本数是够的，摆放不对，三栋楼的独立性就没用上。这类问题在设计文档里看不出来，要在演练或定期核对副本摆放时才会暴露。
+2023 年 4 月 25 日，Google Cloud europe-west9 区域先漏水、后起火。16:46（美西时间），一个数据中心的冷却系统水管漏水[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。17:31，工程师收到告警，发现一个集群可能受漏水严重影响[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。漏水到告警用了 45 分钟。工程师在 18:37 决定预防性地给受漏水影响的这个集群全部设备断电（19:42 完成断电）[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从告警到这个决定又过了 66 分钟。之后 19:14 检测到烟雾[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，22:45 大楼灭火系统水源耗尽[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。物理设施的恢复花费了更长的时间。区域 Spanner 在 2023-04-26 12:47（次日下午）恢复[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，IAM 在 14:42 恢复[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从漏水到区域 Spanner 恢复约 20 小时。区域服务恢复得这么慢，报告给的原因是 europe-west9 由三栋冷却、供电、网络各自独立的楼组成[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，但区域 Spanner 的副本没有在三栋楼之间正确分布，受影响的楼断电后无法保持仲裁[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。副本数是够的，摆放不对，三栋楼的独立性就没用上。这类问题在设计文档里看不出来，要在演练或定期核对副本摆放时才会暴露。
 
 ![四起公开事故：触发很小，恢复用时很长](assets/11-dr-objectives/fig-09.svg)
 
-四起事故放在一起看：GitLab 的数据丢失窗口 6 小时 40 分钟，由一份碰巧存在的快照决定；S3 恢复 3 小时 41 分钟，由要重启的子系统有多大决定；GitHub 43 秒的断网换来 24 小时 11 分钟的降级，其中几个小时花在从远端恢复备份；europe-west9 约 20 小时，卡在副本摆放上。如果你的业务把某类事件的 RTO 写成 1 小时，而恢复路径要从远端拉几 TB 的备份，这个目标就还没有实测撑着。
+四起事故放在一起看：GitLab 的数据丢失窗口 6 小时 40 分钟，由一份碰巧存在的快照决定；S3 的 index 子系统恢复用了 3 小时 41 分钟（含 placement 子系统与 PUT API 共 4 小时 17 分钟），由要重启的子系统有多大决定；GitHub 43 秒的断网换来 24 小时 11 分钟的降级，其中几个小时花在从远端恢复备份；europe-west9 约 20 小时，卡在副本摆放上。如果你的业务把某类事件的 RTO 写成 1 小时，而恢复路径要从远端拉几 TB 的备份，这个目标就还没有实测撑着。
 
 每起事故的改进方向各自落在后面的篇目里：WAL 归档和副本摆放是 SRE-14 数据面的内容，cell 是 SRE-12，切流和回切是 SRE-13。它们共同的前提是把目标和实测并排写下来。
 
@@ -433,8 +433,8 @@ Google SRE 书里描述的分层是这样的。第一层是大量频繁、恢复
 | 现象 | 为什么错 | 改法 |
 |---|---|---|
 | 给某个工作负载定了 RTO，但从没跟其他依赖业务商量过 | RTO 和 RPO 是对整个链路的承诺。上游可能依赖下游快速恢复才能保证自己的 SLA。定目标前必须了解你的上下游、确认下游能撑得住你的需求 | 每个业务梳理自己的依赖链，确保下游依赖的恢复时间短于自己的 RTO；这个依赖关系要写进度量表 |
-| 把 RTO 或 RPO 定成零 | AWS 把零恢复时间、零数据丢失列为反模式：对多数工作负载配置不可实现。检测、决策、切换都要时间，定成零的结果是任何方案都达不到 [[2]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) | RTO 里先留出检测和决策的时间。europe-west9 的事故里从漏水到告警 45 分钟、从告警到断电决策又 66 分钟（第 3 章）；目标定出来以后，用演练实测检验 |
-| 目标比实际业务需求更严 | 更严的目标要更贵的基础设施、更复杂的恢复流程。按第 4 章的示意参数，多活平时开约 200% 的容量，温备约 125%。如果业务能容忍 4 小时停机，定 2 小时的 RTO 会逼出更贵、更复杂的恢复实现 [[2]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) [[2]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) | 通过业务影响分析定目标，而不是靠感觉或"看起来很保险"。估算停机和丢数据的损失，再算恢复方案的成本；成本高于损失就不该实施，除非有监管这类其他驱动 [[1]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf) |
+| 把 RTO 或 RPO 定成零 | AWS 把零恢复时间、零数据丢失列为反模式：对具体工作负载配置可能不可实现。检测、决策、切换通常都要时间，不顾业务需求硬定成零往往难以达成或代价极高 [[2]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) | RTO 里先留出检测和决策的时间。europe-west9 的事故里从漏水到告警 45 分钟、从告警到断电决策又 66 分钟（第 3 章）；目标定出来以后，用演练实测检验 |
+| 目标比实际业务需求更严 | 更严的目标要更贵的基础设施、更复杂的恢复流程。按第 4 章的示意参数，多活平时开约 200% 的容量，温备约 125%。如果业务能容忍 4 小时停机，定 2 小时的 RTO 会逼出更贵、更复杂的恢复实现 [[2]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) | 通过业务影响分析定目标，而不是靠感觉或"看起来很保险"。估算停机和丢数据的损失，再算恢复方案的成本；成本高于损失就不该实施，除非有监管这类其他驱动 [[1]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf) |
 | "我们有异步复制，所以不用备份" | 复制防不了应用层的 bug——当应用 bug 在主库把数据删了，复制会把这个删除同时送到灾备库。最常见的用户数据丢失正是软件 bug 造成的删除或引用完整性丧失 [[5]](https://sre.google/sre-book/data-integrity/) | 复制和备份防的是不同的故障。复制防地区故障，备份防软件错误、低级损坏、勒索软件。两个都要有 [[5]](https://sre.google/sre-book/data-integrity/) |
 | 备份保留期短于问题被发现的时间 | 最难处理的是低级损坏或删除，可能在上线数周到数月后才被发现 [[5]](https://sre.google/sre-book/data-integrity/)。示意：备份只留 7 天，第 20 天才发现第 1 天起的损坏，所有备份里都已经是坏数据 | 保留期从恢复场景倒推（第 7 章）：至少覆盖从问题引入到被发现的时间；对低级损坏，要有一层保留到月级的备份 |
 | 恢复了备份，但没有任何人检查数据的正确性就直接切回去了 | 备份里可能存在低级损坏、静默的数据不一致。用户看到坏数据才发现问题时已经太晚了。AWS 把“恢复了备份却不查数据”列为反模式 [[7]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html) | 恢复到新位置后要做数据校验——建议对关键表核对行数、对账务数据做余额对账、对时间序列检查是否有断档，并把校验写进演练步骤 [[7]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html) |
@@ -491,13 +491,13 @@ Google SRE 书里描述的分层是这样的。第一层是大量频繁、恢复
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] AWS. Disaster Recovery of Workloads on AWS. AWS Whitepapers (2024) [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
+[1] AWS. Disaster Recovery of Workloads on AWS: Recovery in the Cloud. AWS Whitepapers (2021, updated 2022) [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
 
 [2] AWS. Well-Architected Reliability Pillar, REL13-BP01 Define recovery objectives for downtime and data loss (2024) [https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html)
 
 [3] AWS. Well-Architected Reliability Pillar, REL13-BP02 Use defined recovery strategies to meet the recovery objectives (2024) [https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)
 
-[4] Google Cloud. Incident report: europe-west9 water leak and fire (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
+[4] Google Cloud. Multiple Google Cloud services in the europe-west9-a zone are impacted (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
 
 [5] Google. Data Integrity. Google SRE Book [https://sre.google/sre-book/data-integrity/](https://sre.google/sre-book/data-integrity/)
 
