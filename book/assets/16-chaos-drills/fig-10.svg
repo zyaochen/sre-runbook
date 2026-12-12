@@ -3,19 +3,23 @@
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">198 个故障：多数在 3 个节点、一个单元测试里就能复现</text>
 <text x="242.9" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">灾难性故障源于错误处理不当</text>
 <rect x="256.9" y="140.8" width="903.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
-<rect x="256.9" y="140.8" width="846.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
-<text x="1111.8" y="159.3" font-size="13" fill="#646A73">92%</text>
-<text x="242.9" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">简单测试可发现</text>
+<rect x="256.9" y="140.8" width="662.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="927.1" y="159.3" font-size="13" fill="#646A73">92%</text>
+<text x="961.6" y="159.3" font-size="13" fill="#646A73">· 48 个灾难性故障中</text>
+<text x="242.9" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">灾难性故障可由简单测试发现</text>
 <rect x="256.9" y="182.8" width="903.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
-<rect x="256.9" y="182.8" width="533.9" height="28" rx="4" fill="#34C724" data-role="bar"/>
-<text x="798.8" y="201.3" font-size="13" fill="#2EA121" font-weight="bold">58%</text>
+<rect x="256.9" y="182.8" width="417.5" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="682.4" y="201.3" font-size="13" fill="#2EA121" font-weight="bold">58%</text>
+<text x="724.6" y="201.3" font-size="13" fill="#646A73">· 48 个灾难性故障中</text>
 <text x="242.9" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">是确定性的</text>
 <rect x="256.9" y="224.8" width="903.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
-<rect x="256.9" y="224.8" width="681.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
-<text x="946.1" y="243.3" font-size="13" fill="#646A73">74%</text>
+<rect x="256.9" y="224.8" width="532.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="797.6" y="243.3" font-size="13" fill="#646A73">74%</text>
+<text x="832" y="243.3" font-size="13" fill="#646A73">· 198 个故障中（147/198）</text>
 <text x="242.9" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">单元测试可复现</text>
 <rect x="256.9" y="266.8" width="903.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
-<rect x="256.9" y="266.8" width="708.8" height="28" rx="4" fill="#34C724" data-role="bar"/>
-<text x="973.8" y="285.3" font-size="13" fill="#2EA121" font-weight="bold">77%</text>
+<rect x="256.9" y="266.8" width="554.3" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="819.2" y="285.3" font-size="13" fill="#2EA121" font-weight="bold">77%</text>
+<text x="861.3" y="285.3" font-size="13" fill="#646A73">· 198 个故障中（153/198）</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Yuan et al. (OSDI 2014)</text>
 </svg>
