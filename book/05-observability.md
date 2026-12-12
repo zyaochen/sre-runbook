@@ -245,7 +245,7 @@ sum(scrape_series_added)
 
 第一条列出序列数最多的 10 个指标名；第二条数某个标签有多少个取值，把 `user_id` 换成怀疑的标签名；第三条是各抓取目标在本次抓取里新增的序列数之和，持续偏高说明有标签在不断产生新值。Prometheus 的 Web 界面里，TSDB Status 页也列出序列数最多的指标和标签。
 
-发现之后的处理按代价从低到高排：在抓取配置里用 `metric_relabel_configs` 丢掉这个标签，代价最低，但会让带它的告警和看板失效；在代码里改埋点，把标签挪进日志字段；最后才是给存储扩容。扩容把问题推迟到下一次增长，标签的取值数还在跟着用户数涨。
+发现之后的处理按代价从低到高排：在抓取配置里用 `metric_relabel_configs`（`action: drop`）临时丢弃整条失控指标来止血，代价最低，但会让依赖该指标的告警和看板失效（注意不能直接用 `labeldrop` 删掉 `user_id`，否则同一次抓取里多条序列标签会撞车，Prometheus 不会自动聚合而是丢弃重复样本）；在代码里改埋点，把高基数维度挪进日志字段；最后才是给存储扩容。扩容把问题推迟到下一次增长，标签的取值数还在跟着用户数涨。
 
 基数是量现状的主要成本：每个标签都要能说清它的取值数和它回答的问题，说不清的，留给日志和事件。
 
@@ -257,7 +257,7 @@ sum(scrape_series_added)
 
 SRE Workbook 写道，能在记录延迟时计算分位数（50、95、99 分位）的监控系统，能让你看出是 50%、5% 还是 1% 的请求太慢，而算术平均只能笼统地告诉你请求变慢了[[2]](https://sre.google/workbook/monitoring/)。
 
-示意：一个服务 1,000 个请求，990 个用时 10 毫秒，10 个用时 2,000 毫秒。平均是 (990 × 10 + 10 × 2,000) ÷ 1,000 = 29.9 毫秒，看起来很好；p99 却落在那 10 个慢请求上，是 2,000 毫秒。平均值说"比 SLO 的 100 毫秒快三倍"，分位数说"1% 的用户等了 2 秒"。记哪一个取决于 SLO 怎么写，而延迟 SLO 几乎总是按分位数写的。
+示意：一个服务 1,000 个请求，989 个用时 10 毫秒，11 个用时 2,000 毫秒。平均是 (989 × 10 + 11 × 2,000) ÷ 1,000 = 31.89 毫秒，看起来很好；因为只有 98.9% 的请求在 10 毫秒以内，p99 落在那 11 个慢请求上，是 2,000 毫秒。平均值说"比 SLO 的 100 毫秒快三倍"，分位数说"超过 1% 的用户等了 2 秒"。记哪一个取决于 SLO 怎么写，而延迟 SLO 几乎总是按分位数写的。
 
 ### 4.2 Summary 和直方图
 
@@ -281,11 +281,11 @@ Prometheus 有两种记录分布的类型。两者的根本区别是：Summary �
 
 经典直方图的难点是选桶：桶太少，误差大；桶太多，每个桶都是一条序列，第 3 章的基数乘法再乘一次。Prometheus 的原生直方图用指数增长的桶，分辨率由相邻桶之间的增长因子决定[[15]](https://prometheus.io/docs/specs/native_histograms/)，并用稀疏表示让空桶的成本几乎为零[[15]](https://prometheus.io/docs/specs/native_histograms/)。
 
-示意：增长因子约 1.09 时，每个桶的上界是下界的 1.09 倍，每个十倍区间大约需要 ln 10 ÷ ln 1.09 ≈ 26.6 个桶。从 1 毫秒到 10 秒是四个十倍区间，约 106 个桶，落在任何一个桶里的分位数，相对误差都在 9% 以内；稀疏表示下，没有观测值的桶不占空间。
+示意：增长因子取 1.09 时，每个桶的上界是下界的 1.09 倍，每个十倍区间大约需要 ln 10 ÷ ln 1.09 ≈ 26.7 个桶。从 1 毫秒到 10 秒是四个十倍区间，约 107 个桶（若按 Prometheus 原生直方图 schema 3 的精确因子 2^(1/8) ≈ 1.0905 计算，则约每十倍 26.6 个、共 106 个），落在任何一个桶里的分位数，相对误差都在 9% 以内；稀疏表示下，没有观测值的桶不占空间。
 
 HdrHistogram 走的是另一条路：它以高分辨率保留记录，计算任意分位数、遍历汇总、求均值和标准差，都可以在记录之后再做，精度损失低且可配置[[16]](https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md)。由此看，它适合压测工具和离线分析，那里需要事后从多个角度看同一批数据。
 
-### 4.4 算例：两个 p99 的平均与合并后的 p99
+### 4.4 【示意】算例：两个 p99 的平均与合并后的 p99
 
 示意场景：
 
@@ -302,7 +302,7 @@ HdrHistogram 走的是另一条路：它以高分辨率保留记录，计算任�
 python3 -c "
 a = [10] * 985 + [1000] * 15
 b = [20] * 100
-p99 = lambda xs: sorted(xs)[-(len(xs) // 100)]
+p99 = lambda xs: sorted(xs)[(len(xs) * 99 + 99) // 100 - 1]
 print(p99(a), p99(b), (p99(a) + p99(b)) / 2, p99(a + b))
 "
 ```
@@ -486,7 +486,7 @@ Dapper 论文给出了几组开销数字。创建和销毁一个根 Span 平均 
 
 **头部采样**尽可能早地做出采样决定[[6]](https://opentelemetry.io/docs/concepts/sampling/)，通常在入口生成 trace_id 的同时决定，不看整条链路。决定写进 `traceparent` 的 sampled 标志（见 6.2），下游服务照着执行，自己不再判断。它简单、便宜，每个服务都只多看一个比特；代价是决定时还不知道这个请求会不会出错、会不会慢。
 
-**尾部采样**在看到一条链路的全部或大部分 Span 之后再决定[[6]](https://opentelemetry.io/docs/concepts/sampling/)，可以按"有没有出错""总耗时超没超过阈值"来留。OpenTelemetry 的文档列出了它目前的三个主要缺点，第一个就是难以实现[[6]](https://opentelemetry.io/docs/concepts/sampling/)：同一条链路的 Span 来自不同服务，要先汇到同一个 Collector 实例，再在内存里等齐。
+**尾部采样**在看到一条链路的全部或大部分 Span 之后再决定[[6]](https://opentelemetry.io/docs/concepts/sampling/)，可以按"有没有出错""总耗时超没超过阈值"来留。OpenTelemetry 的文档列出了它目前的三个主要缺点，前两个分别是难以实现（采样策略需随分布式系统变化持续维护）和难以运维[[6]](https://opentelemetry.io/docs/concepts/sampling/)：尾部采样组件必须是有状态的，同一条链路的 Span 来自不同服务，要先汇到同一个 Collector 实例，再在内存里等齐。
 
 | | 头部采样 | 尾部采样 |
 |---|---|---|
@@ -575,7 +575,7 @@ $$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
 - **横向宽度是样本占比**，一个方块越宽，采样时它在栈上出现得越多；横轴的左右顺序没有时间含义；
 - **颜色通常没有含义**，只用来区分相邻的方块。
 
-先找顶部最宽的方块，那是正在 CPU 上执行的函数；再往下看它是被谁调用的。示意：顶部最宽的是 JSON 序列化函数，往下看是从日志模块调进来的，说明 CPU 花在把日志写成 JSON 上，业务逻辑本身的开销不大。如果宽方块在 `futex`、`read` 这类系统调用上，问题可能在锁竞争或 I/O，那要换 off-CPU 分析（见 SRE-04 第 9 章）。
+先找顶部最宽的方块，那是正在 CPU 上执行的函数；再往下看它是被谁调用的。示意：顶部最宽的是 JSON 序列化函数，往下看是从日志模块调进来的，说明 CPU 花在把日志写成 JSON 上，业务逻辑本身的开销不大。on-CPU 火焰图只采样正在 CPU 上执行的线程，线程在 `futex`、`read` 等系统调用上阻塞睡眠的时间不会直接显示为宽方块；如果 CPU 不高却延迟偏高，或火焰图里 `futex`、`read` 的系统调用开销本身异常偏宽，说明瓶颈可能在锁竞争或 I/O 等待，需要改用 off-CPU 分析（见 SRE-04 第 9 章）。
 
 ### 8.2 持续剖析：低开销所以能常开
 
@@ -683,7 +683,7 @@ Google 的 Monarch 是一个全球规模的内存时间序列数据库。截至 
 
 | 配置 | 抓取间隔 | 评估间隔 | for | 最坏告警延迟 |
 |---|---|---|---|---|
-| 常见默认 | 15 s | 15 s | 2 min | 15 + 15 + 120 = 150 s，即 2.5 min |
+| 常见示例 | 15 s | 15 s | 2 min | 15 + 15 + 120 = 150 s，即 2.5 min |
 | 省成本 | 60 s | 60 s | 2 min | 60 + 60 + 120 = 240 s，即 4 min |
 | 追求快 | 15 s | 15 s | 0 | 15 + 15 = 30 s |
 
@@ -693,7 +693,7 @@ Google 的 Monarch 是一个全球规模的内存时间序列数据库。截至 
 
 `for` 存在的理由是抖动。Google SRE 书里写过，经验表明告警会抖动（状态来回切换），所以规则允许设一个最短持续时间，条件持续成立这么久才发出告警[[28]](https://sre.google/sre-book/practical-alerting/)。指标在阈值附近上下波动时，没有 `for` 的规则会反复触发、恢复、再触发，值班的人每次都被叫起来，看到的却是已经恢复的状态。
 
-`for` 的代价可以折成错误预算来算。99.9% 的 SLO、30 天窗口，整月预算是 43.2 分钟（SRE-02）。一次全量故障，从发生到告警至少 2.5 分钟，这段时间里错误照常在花预算：2.5 ÷ 43.2 ≈ 5.8%。也就是说，按上面那组默认配置，每次全量故障在有人知道之前就已经花掉近 6% 的月预算，再加上人赶到、定位、止损的时间。所以 `for` 不是越长越稳，它直接决定了“现状”这一栏的数据在差距出现后多久才变成一个动作。
+`for` 的代价可以折成错误预算来算。99.9% 的 SLO、30 天窗口，整月预算是 43.2 分钟（SRE-02）。一次全量故障，从发生到告警至少 2.5 分钟，这段时间里错误照常在花预算：2.5 ÷ 43.2 ≈ 5.8%。也就是说，按上面那组 15 s 抓取 / 15 s 评估 / 2 min 持续的常见配置（注：Prometheus 内置默认值为抓取与评估间隔各 1 min、for 为 0 s），每次全量故障在有人知道之前就已经花掉近 6% 的月预算，再加上人赶到、定位、止损的时间。所以 `for` 不是越长越稳，它直接决定了“现状”这一栏的数据在差距出现后多久才变成一个动作。
 
 另一条约束是每次叫人都要可执行[[1]](https://sre.google/sre-book/monitoring-distributed-systems/)。新鲜度和 `for` 决定的是什么时候叫人，可执行决定的是叫来之后能做什么。告警里写清楚症状、影响范围、对应的面板和 Runbook 链接，收到的人才能直接开始处理。
 
@@ -730,7 +730,7 @@ absent(up{job="checkout"})                  # 整个 job 的序列消失
 | 把 user_id、request_id 加成指标标签 [[3]](https://prometheus.io/docs/practices/naming/) | 每个取值都生成一组新序列，用户数一涨序列数跟着涨（第 3 章示意：50 万变 500 亿），内存和磁盘随之上涨 | 用户和请求级的明细放在日志、事件或链路里，指标只保留低基数聚合维度如服务名、方法名 |
 | 对 Summary 类型指标的 p99 分位数做跨实例平均 [[5]](https://prometheus.io/docs/practices/histograms/) | Summary 是客户端计算的百分位，无法跨时间序列聚合，平均后得到错误的结果（第 4 章示意：1000 ms 和 20 ms 平均成 510 ms，真实 p99 是 1000 ms） | 用直方图（Histogram）代替 Summary，直方图的桶可以聚合；或者只看每个实例的 p99，不做跨实例合并 |
 | 监控仪表板只展示平均延迟 | 平均值反映不了尾部的慢请求；少数慢实例会被多数快实例平均掉 | 展示 p50、p95、p99 三个分位数，或者用直方图展示完整分布 |
-| 指标中混用毫秒和秒，日志时间戳用不同格式 [[3]](https://prometheus.io/docs/practices/naming/) | 单位不一致导致聚合、对账时出错，单位转换的失误会导致错误的告警阈值 | 指标采用基础单位（秒、字节、米），日志时间戳统一用 ISO 8601 格式 |
+| 指标中混用毫秒和秒 [[3]](https://prometheus.io/docs/practices/naming/)，日志时间戳用不同格式 | 单位不一致导致聚合、对账时出错，单位转换的失误会导致错误的告警阈值 | 指标采用基础单位（秒、字节、米），日志时间戳统一用 ISO 8601 格式 |
 | 全量链路不采样，每个请求都产生链路数据 | 链路数据量 = 请求数 × 每请求 Span 数；示意：100,000 请求/秒、每个请求 10 个 Span，就是每秒 100 万个 Span | 对链路采样；高流量系统 1% 甚至更低的采样率常常够用（第 7 章），采样率随数据一起记下 |
 | 实施尾部采样但没有容量规划 | 尾部采样处理器需要在内存中保留所有链路直到决策完成，常见配置保留 50,000 条、等待 30 秒做决策，能承接的新链路速率约 50,000 ÷ 30 ≈ 1,667 条/秒，超出时链路会在决策前被挤出 | 计算系统能承载的新链路速率（内存条数 / 决策等待时间），根据实际流量选择采样率；监控尾部采样处理器的内存使用和链路丢弃率 |
 | 监控系统自己没有被监控 [[2]](https://sre.google/workbook/monitoring/) | 监控系统和其他服务一样重要；它坏了，所有告警一起失效，而且没人知道 | 监控系统本身需要冗余、备份和独立的告警，包括数据摄入延迟、存储查询延迟、规则评估失败等指标 |
@@ -775,7 +775,7 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 - [ ] 检查指标名称和标签是否遵循基础单位规范。指标名称用秒而不是毫秒（例如 `request_duration_seconds` 而不是 `request_duration_ms`），用字节而不是 MB（例如 `memory_usage_bytes`）。**怎么判断做到了**：在 Prometheus 或其他指标系统里查询时，单位转换公式是简单的（乘以 1 而不是 1000）。
 
-- [ ] 预估每个指标的基数（即标签值的不同组合数）。一个常见的场景：50 条 HTTP 路由 × 5 个方法（GET/POST 等） × 10 个 HTTP 状态码 × 200 个 Pod → 500,000 条时间序列。如果再加上 user_id 标签（假设 100,000 个活跃用户），序列数就变成 50 万 × 100,000 = 500 亿条。**怎么判断做到了**：能用公式计算出每个指标的基数上限，并且基数超过 100 的指标要么移到日志/事件里，要么用预聚合降维。
+- [ ] 预估每个指标的基数（即标签值的不同组合数）。一个常见的场景：50 条 HTTP 路由 × 5 个方法（GET/POST 等） × 10 个 HTTP 状态码 × 200 个 Pod → 500,000 条时间序列。如果再加上 user_id 标签（假设 100,000 个活跃用户），序列数就变成 50 万 × 100,000 = 500 亿条。**怎么判断做到了**：能用公式计算出每个指标的基数上限，并且单进程暴露的单个指标基数超过 100 时，已评估是否降维、预聚合或将高基数维度移到日志/事件里。
 
 - [ ] 计算存储需求。公式是：所需磁盘 = 保留天数 × 每天秒数 × 每秒样本数 × 每样本字节数。假设保留 15 天、指标基数 50 万、抓取间隔 15 秒，那么每秒样本数约是 50 万 ÷ 15 ≈ 33,333，15 天 = 1,296,000 秒，每样本 1–2 字节，所需磁盘约 43.2–86.4 GB。**怎么判断做到了**：指标系统的存储用量与计算值在同一个数量级，或者有合理的解释为什么不同（例如压缩率比预期更高）。
 
@@ -861,7 +861,7 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 [15] Prometheus. Native Histograms [https://prometheus.io/docs/specs/native_histograms/](https://prometheus.io/docs/specs/native_histograms/)
 
-[16] Giltene, Gil. HdrHistogram. GitHub [https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md](https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md)
+[16] Tene, Gil. HdrHistogram. GitHub [https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md](https://raw.githubusercontent.com/HdrHistogram/HdrHistogram/master/README.md)
 
 [17] Tene, Gil. wrk2 - A HTTP benchmarking tool. GitHub (2014) [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
 
@@ -885,7 +885,7 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 [27] Adams et al. Monarch: Google's Planet-Scale In-Memory Time Series Database. VLDB 13 (2020) [https://www.vldb.org/pvldb/vol13/p3181-adams.pdf](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)
 
-[28] Google SRE. Chapter 10: Practical Alerting [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
+[28] Google. Site Reliability Engineering, Ch.10 Practical Alerting from Time-Series Data (2016) [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
 
 [29] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
 
