@@ -9,24 +9,24 @@
 <line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">类型</text>
-<text x="279.3" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">用途</text>
-<text x="612.9" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">寿命</text>
-<text x="901.4" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">谁来翻</text>
+<text x="266.7" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">用途</text>
+<text x="587.7" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">寿命</text>
+<text x="914" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">谁来翻</text>
 <text x="58" y="187.5" font-size="14" fill="#1F2329">发布开关</text>
-<text x="279.3" y="187.5" font-size="14" fill="#1F2329">未完成代码上线</text>
-<text x="612.9" y="187.5" font-size="14" fill="#1F2329">一两周</text>
-<text x="901.4" y="187.5" font-size="14" fill="#1F2329">发布工程师</text>
+<text x="266.7" y="187.5" font-size="14" fill="#1F2329">未完成代码上线</text>
+<text x="587.7" y="187.5" font-size="14" fill="#1F2329">一两周</text>
+<text x="914" y="187.5" font-size="14" fill="#1F2329">发布工程师</text>
 <text x="58" y="229.5" font-size="14" fill="#1F2329">实验开关</text>
-<text x="279.3" y="229.5" font-size="14" fill="#1F2329">A/B 测试</text>
-<text x="612.9" y="229.5" font-size="14" fill="#1F2329">数周至数月</text>
-<text x="901.4" y="229.5" font-size="14" fill="#1F2329">数据科学或产品</text>
+<text x="266.7" y="229.5" font-size="14" fill="#1F2329">A/B 测试</text>
+<text x="587.7" y="229.5" font-size="14" fill="#1F2329">数小时至数周</text>
+<text x="914" y="229.5" font-size="14" fill="#1F2329">数据科学或产品</text>
 <text x="58" y="271.5" font-size="14" fill="#1F2329">运维开关</text>
-<text x="279.3" y="271.5" font-size="14" fill="#1F2329">临时降级、kill switch</text>
-<text x="612.9" y="271.5" font-size="14" fill="#1F2329">按需，仅在事故时</text>
-<text x="901.4" y="271.5" font-size="14" fill="#1F2329">SRE / 值班</text>
+<text x="266.7" y="271.5" font-size="14" fill="#1F2329">临时降级、kill switch</text>
+<text x="587.7" y="271.5" font-size="14" fill="#1F2329">多数短期，少数长期保留</text>
+<text x="914" y="271.5" font-size="14" fill="#1F2329">SRE / 值班</text>
 <text x="58" y="313.5" font-size="14" fill="#1F2329">权限开关</text>
-<text x="279.3" y="313.5" font-size="14" fill="#1F2329">特定用户群体启用功能</text>
-<text x="612.9" y="313.5" font-size="14" fill="#1F2329">从几天到永久</text>
-<text x="901.4" y="313.5" font-size="14" fill="#1F2329">产品 / 权限系统</text>
+<text x="266.7" y="313.5" font-size="14" fill="#1F2329">特定用户群体启用功能</text>
+<text x="587.7" y="313.5" font-size="14" fill="#1F2329">从几天到永久</text>
+<text x="914" y="313.5" font-size="14" fill="#1F2329">产品 / 权限系统</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Pete Hodgson, Feature Toggles (martinfowler.com)；本文整理</text>
 </svg>

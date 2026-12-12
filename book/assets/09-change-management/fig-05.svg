@@ -22,5 +22,5 @@
 <polygon points="612,208.2 622,214.2 612,220.2" fill="#8F959E"/>
 <polyline points="872,214.2 906,214.2" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="906,208.2 916,214.2 906,220.2" fill="#8F959E"/>
-<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Builders' Library, Automating safe, hands-off deployments</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Builders' Library（Automating safe, hands-off deployments；Going faster with continuous delivery）</text>
 </svg>

@@ -8,20 +8,20 @@
 <line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
-<text x="367.7" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">推送的是什么</text>
-<text x="565.1" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">多快到全网</text>
-<text x="913.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">改进措施</text>
+<text x="361" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">推送的是什么</text>
+<text x="551.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">多快到全网</text>
+<text x="920.1" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">改进措施</text>
 <text x="58" y="204.3" font-size="14" fill="#1F2329">Cloudflare 2025-11-18</text>
-<text x="367.7" y="204.3" font-size="14" fill="#1F2329">特征文件</text>
-<text x="565.1" y="204.3" font-size="14" fill="#1F2329">每 5 分钟生成，传播到全网</text>
-<text x="913.4" y="204.3" font-size="14" fill="#1F2329">文件校验、全局开关</text>
+<text x="361" y="204.3" font-size="14" fill="#1F2329">特征文件</text>
+<text x="551.6" y="204.3" font-size="14" fill="#1F2329">每 5 分钟生成，传播到全网</text>
+<text x="920.1" y="204.3" font-size="14" fill="#1F2329">文件校验、全局开关</text>
 <text x="58" y="246.3" font-size="14" fill="#1F2329">CrowdStrike 2024-07-19</text>
-<text x="367.7" y="246.3" font-size="14" fill="#1F2329">内容配置更新</text>
-<text x="565.1" y="246.3" font-size="14" fill="#1F2329">04:09 推送，05:27 回滚，78 分钟</text>
-<text x="913.4" y="246.3" font-size="14" fill="#1F2329">分阶段、先金丝雀</text>
+<text x="361" y="246.3" font-size="14" fill="#1F2329">内容配置更新</text>
+<text x="551.6" y="246.3" font-size="14" fill="#1F2329">未经灰度直接推生产（78 分钟后回滚）</text>
+<text x="920.1" y="246.3" font-size="14" fill="#1F2329">分阶段、先金丝雀</text>
 <text x="58" y="288.3" font-size="14" fill="#1F2329">Google Cloud 2025-06-12</text>
-<text x="367.7" y="288.3" font-size="14" fill="#1F2329">配额元数据策略</text>
-<text x="565.1" y="288.3" font-size="14" fill="#1F2329">数秒内复制到全球</text>
-<text x="913.4" y="288.3" font-size="14" fill="#1F2329">审计消费系统、功能开关</text>
+<text x="361" y="288.3" font-size="14" fill="#1F2329">配额元数据策略</text>
+<text x="551.6" y="288.3" font-size="14" fill="#1F2329">数秒内复制到全球</text>
+<text x="920.1" y="288.3" font-size="14" fill="#1F2329">审计消费系统、功能开关</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Cloudflare Blog；CrowdStrike PIR；Google Cloud incident report</text>
 </svg>
