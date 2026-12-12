@@ -17,7 +17,7 @@
 <text x="58" y="197.9" font-size="14" fill="#1F2329">兑现</text>
 <text x="264" y="197.9" font-size="14" fill="#1F2329">容灾档位</text>
 <text x="481.2" y="197.9" font-size="14" fill="#1F2329">Gold，RTO 4 小时</text>
-<text x="788.2" y="197.9" font-size="14" fill="#D83931" font-weight="bold">六起超过 4 小时，等云恢复不够</text>
+<text x="788.2" y="197.9" font-size="14" fill="#D83931" font-weight="bold">七起超过 4 小时，等云恢复不够</text>
 <text x="58" y="239.9" font-size="14" fill="#1F2329">依赖</text>
 <text x="264" y="239.9" font-size="14" fill="#1F2329">全局依赖</text>
 <text x="481.2" y="239.9" font-size="14" fill="#1F2329">切流要改托管 DNS</text>
