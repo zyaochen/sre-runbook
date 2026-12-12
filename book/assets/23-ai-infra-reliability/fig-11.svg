@@ -1,29 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日修复</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日开始部署修复</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 2025-08-05 为第 0 天，单位天（本文换算）</text>
 <text x="157.9" y="174.8" font-size="14" fill="#1F2329" text-anchor="end">上下文窗口路由</text>
-<rect x="172.9" y="152.8" width="596.8" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
-<text x="471.3" y="174.3" font-size="13" fill="#646A73" text-anchor="middle">约 0.8% 的 Sonnet 4 请求</text>
-<rect x="771.7" y="152.8" width="147.7" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
-<text x="845.5" y="174.3" font-size="13" fill="#D83931" text-anchor="middle">8 月 29 日放大</text>
+<rect x="172.9" y="152.8" width="515.2" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="430.5" y="174.3" font-size="13" fill="#646A73" text-anchor="middle">约 0.8% 的 Sonnet 4 请求</text>
+<rect x="690" y="152.8" width="127.3" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="753.7" y="174.3" font-size="13" fill="#D83931" text-anchor="middle">8 月 29 日放大</text>
+<rect x="819.3" y="152.8" width="299.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="969.2" y="174.3" font-size="13" fill="#646A73" text-anchor="middle">9 月 4 日起部署，16–18 日全量完成</text>
 <text x="157.9" y="218.8" font-size="14" fill="#1F2329" text-anchor="end">输出损坏</text>
-<rect x="671.9" y="196.8" width="197.6" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
-<text x="770.7" y="218.3" font-size="13" fill="#D83931" text-anchor="middle">8 月 25 日至 9 月 2 日</text>
+<rect x="603.8" y="196.8" width="170.4" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="689" y="218.3" font-size="13" fill="#D83931" text-anchor="middle">8 月 25 日至 9 月 2 日</text>
 <text x="157.9" y="262.8" font-size="14" fill="#1F2329" text-anchor="end">近似 top-k</text>
-<rect x="671.9" y="240.8" width="247.5" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
-<text x="795.6" y="262.3" font-size="13" fill="#D83931" text-anchor="middle">Haiku 3.5 至 9 月 4 日</text>
-<rect x="921.4" y="240.8" width="197.6" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
-<text x="1020.2" y="262.3" font-size="13" fill="#646A73" text-anchor="middle">Opus 3 至 9 月 12 日</text>
+<rect x="603.8" y="240.8" width="213.5" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="710.6" y="262.3" font-size="13" fill="#D83931" text-anchor="middle">Haiku 3.5 至 9 月 4 日</text>
+<rect x="819.3" y="240.8" width="170.4" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="904.5" y="262.3" font-size="13" fill="#646A73" text-anchor="middle">Opus 3 至 9 月 12 日</text>
 <polyline points="171.9,292.8 1138,292.8" fill="none" stroke="#8F959E" stroke-width="1.5"/>
 <polygon points="1138,286.8 1148,292.8 1138,298.8" fill="#8F959E"/>
 <line x1="171.9" y1="288.8" x2="171.9" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
 <text x="171.9" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">0</text>
-<line x1="421.4" y1="288.8" x2="421.4" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
-<text x="421.4" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">10</text>
-<line x1="670.9" y1="288.8" x2="670.9" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
-<text x="670.9" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">20</text>
-<line x1="920.4" y1="288.8" x2="920.4" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
-<text x="920.4" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<line x1="387.4" y1="288.8" x2="387.4" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="387.4" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<line x1="602.8" y1="288.8" x2="602.8" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="602.8" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="818.3" y1="288.8" x2="818.3" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="818.3" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<line x1="1033.8" y1="288.8" x2="1033.8" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1033.8" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">40</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Anthropic, A postmortem of three recent issues (2025)</text>
 </svg>

@@ -1,6 +1,6 @@
 {
   "type": "timeline",
-  "title": "三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日修复",
+  "title": "三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日开始部署修复",
   "subtitle": "以 2025-08-05 为第 0 天，单位天（本文换算）",
   "source": "来源：Anthropic, A postmortem of three recent issues (2025)",
   "lanes": [
@@ -18,6 +18,12 @@
           "end": 30,
           "text": "8 月 29 日放大",
           "tone": "risk"
+        },
+        {
+          "start": 30,
+          "end": 44,
+          "text": "9 月 4 日起部署，16–18 日全量完成",
+          "tone": "base"
         }
       ]
     },
