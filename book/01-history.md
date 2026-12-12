@@ -91,7 +91,7 @@ dev2ops 对这场演讲的总结是，开发和运维的紧密协作靠两个要
 
 ### 2.3 DevOps 的方法沉淀
 
-2010 年，Jez Humble 和 David Farley 出版了《Continuous Delivery》，把构建、测试、部署自动化的做法系统化 [[7]](https://continuousdelivery.com/about/)。它的核心主张是：发布的风险主要来自大批量、不可控的变更，把变更拆小、每一步都可以快速回滚，频繁发布反而降低总体风险。
+2010 年，Jez Humble 和 David Farley 出版了《Continuous Delivery》，把构建、测试、部署自动化的做法系统化 [[7]](https://continuousdelivery.com/)。它的核心主张是：发布的风险主要来自大批量、不可控的变更，把变更拆小、每一步都可以快速回滚，频繁发布反而降低总体风险。
 
 SRE 书把 DevOps 的核心原则概括为三条：IT 职能参与系统设计和开发的每个阶段，重度依赖自动化而不是人力，把工程实践和工具用到运维任务上；并指出这三条和 SRE 的许多原则一致 [[1]](https://sre.google/sre-book/introduction/)。
 
@@ -196,13 +196,13 @@ toil 的来源，SRE 们报告的第一位是中断，即非紧急的服务相�
 
 ### 4.3 轮班先占掉一块下限
 
-值班本身就给 toil 设了一个下限。SRE 书的算法是：6 个人的轮换里，每人每 6 周至少有 2 周在值班和处理中断，所以 toil 的下限是 2/6 = 33% [[12]](https://sre.google/sre-book/eliminating-toil/)。按同样的轮换方式示意推算：8 个人时下限是 2/8 = 25%，4 个人时是 2/4 = 50%。
+值班本身就给 toil 设了一个下限。SRE 书的算法是：6 个人的轮换里，每人每 6 周至少有 2 周在值班和处理中断，所以 toil 的下限是 2/6 = 33%；8 个人时下限是 2/8 = 25% [[12]](https://sre.google/sre-book/eliminating-toil/)。按同样的轮换方式示意推算，4 个人时是 2/4 = 50%。
 
 | 轮换人数 | 每轮值班周数 | toil 下限 |
 |---|---|---|
 | 4 | 2 / 4 | 50%（示意） |
 | 6 | 2 / 6 | 33% |
-| 8 | 2 / 8 | 25%（示意） |
+| 8 | 2 / 8 | 25% |
 
 这张表解释了一个常见的困境：4 个人支撑一个关键服务，单是轮班就占掉一半时间，再加上工单和发布，50% 的上限在结构上就守不住。可选的路有三条：扩大轮换、减少值班要处理的中断、或者承认这个团队暂时做不了工程项目。每一条都有成本，需要写下来让负责人选。
 
@@ -279,7 +279,7 @@ SRE 书的观察是，100% 对几乎所有系统都是错误的可靠性目标�
 
 作者的推论是，这个转变也让决定可以下放。没有预算时，大的发布要由负责人权衡拍板；有了预算，只要预算算得准、跟踪得及时，团队自己就能回答"还能不能发"。下放的前提是预算策略已经事先签了字，SRE-02 第 8 章给出策略的写法。
 
-### 5.4 算例：剩下 13.2 分钟还能发几次
+### 5.4 【示意】算例：剩下 13.2 分钟还能发几次
 
 示意：某服务 SLO 99.9%，30 天窗口。
 
@@ -497,7 +497,7 @@ Charity Majors 写过一句话：把团队改名叫"DevOps"或"SRE"或别的什�
 
 前面几章写下的规则，放到公开的大事故里检验最直接。下面三次事故跨度 13 年，分别在金融交易、终端安全和公有云三个领域，触发方式都是一次变更：代码、内容配置、策略数据各一次。三份公开材料都写明了变更是怎样绕过或没有触发本该拦住它的机制。
 
-### 10.1 Knight Capital 2012：一次部署唤醒了旧代码
+### 10.1 【公开事故】Knight Capital 2012：一次部署唤醒了旧代码
 
 SEC 的处罚公告描述了经过 [[28]](https://www.sec.gov/newsroom/press-releases/2013-222)：
 
@@ -510,7 +510,7 @@ SEC 认定 Knight 违反了市场准入规则，指控之一是它的股票订�
 
 按目标、现状、差距、闭环逐项看，缺的不止一条规则：失效的代码留在生产里七年没有清理；部署没有可靠的验证手段；错误信号发出来了，但没有被设计成告警，也没有人负责看。
 
-### 10.2 CrowdStrike 2024：内容更新没有分阶段
+### 10.2 【公开事故】CrowdStrike 2024：内容更新没有分阶段
 
 2024 年 7 月 19 日 04:09 UTC，CrowdStrike 作为日常操作的一部分，给 Windows 传感器推送了一次内容配置更新，用于采集可能的新型攻击技术的遥测 [[29]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)；05:27 UTC，这次更新的缺陷被回滚 [[29]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)，前后 78 分钟。微软估计，这次更新影响了约 850 万台 Windows 设备，不到全部 Windows 机器的百分之一 [[30]](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)。
 
@@ -518,14 +518,14 @@ CrowdStrike 在初步复盘里列出的改进项之一是：对快速响应内�
 
 由此看，"变更"的范围要比"代码发布"宽。内容、配置、规则这类更新往往走一条比代码更快的通道，如果分阶段和回滚只覆盖了代码，这条快通道就绕开了它们。
 
-### 10.3 Google Cloud 2025：代码分阶段了，数据没有
+### 10.3 【公开事故】Google Cloud 2025：代码分阶段了，数据没有
 
 Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)：
 
 - 2025 年 5 月 29 日，Service Control 增加了一项额外的配额策略检查。这次代码和二进制发布按区域逐个上线，但出问题的那条代码路径需要一次策略变更才会触发，所以在上线过程中从没被执行过。
 - 这次代码变更带了一个关闭该策略服务路径的红按钮，但既没有恰当的错误处理，也没有用功能开关保护。报告写道：如果有功能开关保护，问题会在预发环境被发现。
 - 6 月 12 日约 10:45 PDT，一条策略变更被写入 Service Control 使用的区域 Spanner 表。由于配额管理是全局的，这份元数据在几秒内复制到了全球。策略数据里有意外的空白字段，各区域的 Service Control 读到它，走进那条代码路径，空指针让二进制崩溃并陷入循环重启。
-- 10 分钟内定位到根因并开始部署红按钮，40 分钟内红按钮部署完成，各区域开始恢复。
+- 10 分钟内定位到根因并着手准备红按钮，约 25 分钟时红按钮具备推送条件，40 分钟内红按钮部署完成，各区域开始恢复（先从小区域起）。
 - 一些大区域恢复得更慢：Service Control 任务重启时对底层 Spanner 造成了惊群效应，因为它没有实现随机指数退避。
 - 报告给出的时间线是：事故开始于 10:49 PDT，除 us-central1 外的区域在 12:48 完成缓解，事故在 13:49 结束，持续 3 小时。
 
@@ -625,7 +625,7 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 1. **Google 的数字有前提**：50% 上限、平均 33% 的 toil、每班两个事件、playbook 约 3 倍的 MTTR 改善，都来自 Google 在 SRE 书里公开的经验。SRE 书自己说明，这些做法建立在"出了问题不会直接危及生命"的前提上；风险更高的领域要按自己的风险重新定数。
 2. **调查数据有口径**：DORA 2024 报告和 Catchpoint 2025 报告都是问卷研究，样本、定义和自选倾向会影响结果；第 4.6 节已说明 Catchpoint 的中位数和 Google 的平均数不能直接比较。文中对 DORA 发现的原因推测，标明了是作者的推测。
 3. **事故案例有选择**：第 10 章的三次事故都有详细的公开复盘，才被选进来。没有公开的事故远多于公开的，这三例不能代表故障的整体分布，只用来说明规则的缺口。
-4. **示意算例**：第 1.2 节的扩编算例、第 4.3 节 4 人和 8 人的轮班下限、第 4.4 节的 6 人团队工时、第 5.4 节的发布次数，都是为了说明算法构造的数。
+4. **示意算例**：第 1.2 节的扩编算例、第 4.3 节 4 人的轮班下限、第 4.4 节的 6 人团队工时、第 5.4 节的发布次数，都是为了说明算法构造的数。
 5. **没有覆盖的部分**：可观测系统的建设见 SRE-05，告警和值班的细节见 SRE-06，事故指挥和复盘见 SRE-07、SRE-08，灰度和回滚的实现见 SRE-09。
 
 修订记录：2026-11-28 初版。
@@ -634,7 +634,7 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 1 [https://sre.google/sre-book/introduction/](https://sre.google/sre-book/introduction/)
+[1] Benjamin Treynor Sloss. Introduction, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 1 [https://sre.google/sre-book/introduction/](https://sre.google/sre-book/introduction/)
 
 [2] DORA. DORA's software delivery performance metrics (guide, 2025) [https://dora.dev/guides/dora-metrics/](https://dora.dev/guides/dora-metrics/)
 
@@ -646,39 +646,39 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 [6] Alex Honor. 10+ Deploys Per Day: Dev and Ops Cooperation at Flickr. dev2ops (2009) [http://dev2ops.org/2009/06/10-deploys-per-day-dev-and-ops-cooperation-at-flickr/](http://dev2ops.org/2009/06/10-deploys-per-day-dev-and-ops-cooperation-at-flickr/)
 
-[7] Jez Humble & David Farley. Continuous Delivery. continuousdelivery.com [https://continuousdelivery.com/about/](https://continuousdelivery.com/about/)
+[7] Jez Humble & David Farley. What is Continuous Delivery? continuousdelivery.com [https://continuousdelivery.com/](https://continuousdelivery.com/)
 
-[8] Gene Kim et al. The Three Ways Revisited: The DevOps Handbook, Second Edition. IT Revolution (2021) [https://itrevolution.com/articles/three-ways-revisited-devops-handbook/](https://itrevolution.com/articles/three-ways-revisited-devops-handbook/)
+[8] IT Revolution. The Three Ways Revisited: The DevOps Handbook, Second Edition (2021) [https://itrevolution.com/articles/three-ways-revisited-devops-handbook/](https://itrevolution.com/articles/three-ways-revisited-devops-handbook/)
 
 [9] Google. Site Reliability Engineering, Preface (2016) [https://sre.google/sre-book/preface/](https://sre.google/sre-book/preface/)
 
 [10] Google. Site Reliability Workbook, O'Reilly Media, 2018 [https://sre.google/workbook/table-of-contents/](https://sre.google/workbook/table-of-contents/)
 
-[11] Google. Building Secure & Reliable Systems [https://sre.google/books/](https://sre.google/books/)
+[11] Google. SRE Books [https://sre.google/books/](https://sre.google/books/)
 
-[12] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 5 [https://sre.google/sre-book/eliminating-toil/](https://sre.google/sre-book/eliminating-toil/)
+[12] Vivek Rau. Eliminating Toil, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 5 [https://sre.google/sre-book/eliminating-toil/](https://sre.google/sre-book/eliminating-toil/)
 
 [13] Catchpoint. The SRE Report 2025. catchpoint.com (2025) [https://www.catchpoint.com/press-releases/the-sre-report-2025-highlighting-critical-trends-in-site-reliability-engineering](https://www.catchpoint.com/press-releases/the-sre-report-2025-highlighting-critical-trends-in-site-reliability-engineering)
 
 [14] Google. Site Reliability Engineering, Availability Table (2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
 
-[15] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 3 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
+[15] Marc Alvidrez. Embracing Risk, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 3 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
 [16] Jennifer Petoff (Google). Lessons Learned from Other Industries. SRE Book, Ch. 33 (2016) [https://sre.google/sre-book/lessons-learned/](https://sre.google/sre-book/lessons-learned/)
 
-[17] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 11 [https://sre.google/sre-book/being-on-call/](https://sre.google/sre-book/being-on-call/)
+[17] Andrea Spadaccini. Being On-Call, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 11 [https://sre.google/sre-book/being-on-call/](https://sre.google/sre-book/being-on-call/)
 
-[18] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 15 [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
+[18] John Lunney & Sue Lueder. Postmortem Culture: Learning from Failure, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 15 [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
 
 [19] Niall Richard Murphy et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 1 [https://sre.google/workbook/how-sre-relates/](https://sre.google/workbook/how-sre-relates/)
 
-[20] Ben Treynor Sloss et al. Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 32 [https://sre.google/sre-book/evolving-sre-engagement-model/](https://sre.google/sre-book/evolving-sre-engagement-model/)
+[20] Acacio Cruz & Ashish Bhambhani. The Evolving SRE Engagement Model, in Betsy Beyer et al. (eds.), Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016, Ch. 32 [https://sre.google/sre-book/evolving-sre-engagement-model/](https://sre.google/sre-book/evolving-sre-engagement-model/)
 
 [21] David Ferguson et al. Site Reliability Workbook, O'Reilly Media, 2018, Ch. 20 [https://sre.google/workbook/team-lifecycles/](https://sre.google/workbook/team-lifecycles/)
 
 [22] Meta. Production Engineering. Engineering at Meta Blog (engineering.fb.com) [https://engineering.fb.com/category/production-engineering/](https://engineering.fb.com/category/production-engineering/)
 
-[23] David Henke et al. Building the SRE Culture at LinkedIn. Engineering at LinkedIn Blog (2017) [https://engineering.linkedin.com/blog/2017/05/building-the-sre-culture-at-linkedin](https://engineering.linkedin.com/blog/2017/05/building-the-sre-culture-at-linkedin)
+[23] Bruno Connelly & Bhaskaran Devaraj. Building the SRE Culture at LinkedIn. Engineering at LinkedIn Blog (2017) [https://engineering.linkedin.com/blog/2017/05/building-the-sre-culture-at-linkedin](https://engineering.linkedin.com/blog/2017/05/building-the-sre-culture-at-linkedin)
 
 [24] Joey Beyda & Ross Delinger. Lessons learned in incident management. Dropbox Tech (2021) [https://dropbox.tech/infrastructure/lessons-learned-in-incident-management](https://dropbox.tech/infrastructure/lessons-learned-in-incident-management)
 
@@ -690,7 +690,7 @@ Google Cloud 的事故报告写得更细 [[31]](https://status.cloud.google.com/
 
 [28] U.S. SEC. SEC Charges Knight Capital With Violations of Market Access Rule (2013) [https://www.sec.gov/newsroom/press-releases/2013-222](https://www.sec.gov/newsroom/press-releases/2013-222)
 
-[29] CrowdStrike. Preliminary Post Incident Review: Falcon Content Update for Windows Hosts (2024) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+[29] CrowdStrike. Preliminary Post Incident Review (PIR): Content Configuration Update Impacting the Falcon Sensor and the Windows Operating System (BSOD) (2024) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
 
 [30] David Weston (Microsoft). Helping our customers through the CrowdStrike outage. Official Microsoft Blog (2024) [https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
 
