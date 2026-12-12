@@ -12,11 +12,11 @@
 
 - **评判一条告警好不好的指标只有四个：精确率、召回率、检测时间、重置时间[[2]](https://sre.google/workbook/alerting-on-slos/)。** 精确率低，值班人会麻木；召回率低，就会漏报真实故障；检测时间长，预算在叫人前已经花掉了；重置时间长，恢复后告警还在响，会把下一次真事故淹掉。这四个数互相拉扯，窗口越长精确率越高但检测越慢，阈值越低召回越高但精确率越低。任何告警方案的选择，本质是在这四个维度上做出的权衡。
 
-- **前三种传统告警方案都不可行，第六种多窗口多燃烧率最推荐[[2]](https://sre.google/workbook/alerting-on-slos/)。** 推荐起点是 1 小时内消耗 2% 的预算、6 小时内消耗 5% 的预算作为分页告警的起点，3 天内消耗 10% 作为工单告警的基准；短窗口取长窗口的 1/12，这样恢复后约 5 分钟就停[[2]](https://sre.google/workbook/alerting-on-slos/)。这个方案最推荐的原因是它同时优化了所有四个数：精确率高（只在真正花钱的时候才告警）、召回率完整（不会漏掉任何重大问题）、检测时间随严重程度调整（越严重越快叫）、重置时间短（恢复后很快停止响）。
+- **前三种传统告警方案都不可行，第六种多窗口多燃烧率最推荐[[2]](https://sre.google/workbook/alerting-on-slos/)。** 推荐起点是 1 小时内消耗 2% 的预算、6 小时内消耗 5% 的预算作为分页告警的起点，3 天内消耗 10% 作为工单告警的基准；短窗口取长窗口的 1/12，这样恢复后约 5 分钟就停[[2]](https://sre.google/workbook/alerting-on-slos/)。这个方案最推荐的原因是它在四个数之间取得了较好的平衡：精确率高（只在消耗可观预算且仍在持续消耗时告警）、召回率高（靠长窗口兜住缓慢消耗的问题）、检测时间随严重程度调整（越严重越快叫）、重置时间短（恢复后很快停止响）。
 
 - **低流量服务里一次失败就可能花掉 13.9% 的月度预算[[2]](https://sre.google/workbook/alerting-on-slos/)，要么加合成流量、要么合并多个小服务、要么改 SLO[[2]](https://sre.google/workbook/alerting-on-slos/)；超高 SLO 的服务（如 99.999%）预算 26 秒就耗尽，可靠性要做在架构里而不是告警里[[2]](https://sre.google/workbook/alerting-on-slos/)。** 这两种极端情况下，告警不再是问题的关键；真正的关键是要么增加样本量，要么改变可靠性的实现策略。
 
-- **值班是有严格上限的：单站点至少 8 人、双站点每站至少 6 人，每 12 小时班次最多 2 次事件；17 至 19 小时不睡眠后，部分测试表现相当于或差于血液酒精浓度 0.05%[[3]](https://sre.google/sre-book/being-on-call/)。** 运维工作不超过 50%、在此之内值班不超过 25%；一条告警消耗的是预算和人的精力，两样都要记下用量。如果超过了这个上限，增加班次或人手，而不是靠个人多加班吸收。
+- **值班是有严格上限的：单站点至少 8 人、双站点每站至少 6 人，每 12 小时班次最多 2 次事件[[3]](https://sre.google/sre-book/being-on-call/)；17 至 19 小时不睡眠后，部分测试表现相当于或差于血液酒精浓度 0.05%[[14]](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)。** 运维工作不超过 50%、在此之内值班不超过 25%；一条告警消耗的是预算和人的精力，两样都要记下用量。如果超过了这个上限，增加班次或人手，而不是靠个人多加班吸收。
 
 本篇讲告警系统决定什么时候叫人、叫谁、叫多少次还可持续，讲的是差距从被检测到有人响应的完整闭环，从规则层一直到通知层。SRE-02 定义了燃烧率的算术，SRE-05 讲了信号怎么产生；本篇用燃烧率决定什么时候叫人，以及值班轮换怎样才能持续。
 
@@ -71,7 +71,7 @@ Prometheus 的告警规则擅长判断"现在什么坏了"，但不是完整的�
 
 例如，一条"流量下降 50%"的告警，对应的 SLO 可能没有说什么。流量下降可能是因为发生了大规模故障，也可能只是因为这个时段的流量本来就低。第一步做什么？可能需要查看错误率是否升高、响应时间是否变长、或者某个上游服务是否有问题。后果是什么？如果只是某个时段的低峰，可能对用户没有影响。这样的告警不要 page，要进工单系统或者直接作为看板的一部分。
 
-相反，"错误率（相对于 SLO）达到月预算的 5%"这条告警就清晰得多：它对应的 SLO 明确、SLI 明确（错误率），第一步做什么也很明确（查看是哪个组件、哪类错误最多），后果也很明确（如果继续下去，6 小时后预算就用完了）。
+相反，"6 小时内消耗月度错误预算的 5%"这条告警就清晰得多：它对应的 SLO 明确、SLI 明确（错误率），第一步做什么也很明确（查看是哪个组件、哪类错误最多），后果也很明确（如果继续下去，120 小时即 5 天后月度预算就用完了）。
 
 由此推论：一条好的告警需要症状清晰（黑盒指标）、信号有效（SLI 而非随便一个白盒指标）、后果明确（30 分钟内对用户的影响能说清楚），以及可执行（叫来的人知道第一步做什么）。这四样缺一不可。
 
@@ -96,15 +96,15 @@ Prometheus 的告警规则擅长判断"现在什么坏了"，但不是完整的�
 
 **检测时间**[[2]](https://sre.google/workbook/alerting-on-slos/)是从问题发生到叫人经过的时间。检测越快，能采取行动的时间窗口就越大，故障持续的时间就越短。但检测时间快的代价是容易因为短期波动而误告。例如，如果一个依赖服务在 10 秒内恢复，太灵敏的告警可能会不必要地叫人；但如果告警设置得太保守，可能要等 10 分钟才能叫人，这 10 分钟里用户已经在受影响。
 
-**重置时间**[[2]](https://sre.google/workbook/alerting-on-slos/)是故障解决后告警仍然发送的时长。重置时间长会导致困惑或告警被忽视，更严重的是会把下一次真实故障的信号淹掉。假设故障在 15:00 发生并于 15:10 解决，但告警因为某个配置问题在 15:70 才停止。如果 15:30 又发生了一次真实故障，值班人可能以为还是上一个故障的残余告警而直接关闭它，从而漏掉真实问题。
+**重置时间**[[2]](https://sre.google/workbook/alerting-on-slos/)是故障解决后告警仍然发送的时长。重置时间长会导致困惑或告警被忽视，更严重的是会把下一次真实故障的信号淹掉。假设故障在 15:00 发生并于 15:10 解决，但告警因为某个配置问题在 16:10 才停止。如果 15:30 又发生了一次真实故障，值班人可能以为还是上一个故障的残余告警而直接关闭它，从而漏掉真实问题。
 
 ### 2.2 四个数互相拉扯的机制
 
 窗口和阈值是这四个数的两个主要杠杆。窗口越长，错误行为的概率越低，精确率越高；但同时故障发生到告警触发的时间就越长，检测时间越慢，重置时间也越长。阈值越低，就越容易捕捉到小问题，召回越高；但同时噪声也就越多，精确率越低。
 
-以 SLO 99.9% 为例。这个 SLO 的月度错误预算是 43.2 分钟，对应日均 1.44 分钟或每小时 2.88 秒。如果用 10 分钟窗口、在错误率超过 0.1% 时告警，那么全量故障（100% 错误率）只需 0.6 秒就会触发[[2]](https://sre.google/workbook/alerting-on-slos/)。这个数字怎么来的：10 分钟内许可 0.1% 的错误率，即每秒许可 0.001% 的错误；当错误率从 0 跳到 100% 时，10 分钟 × 0.1% ÷ 100% = 0.6 秒。检测快，但精确率差：10 分钟 0.1% 只花掉月预算的 0.02%[[2]](https://sre.google/workbook/alerting-on-slos/)。这个计算是：10 分钟按 0.1% 错误率消耗 10 × 0.1% 个“全量分钟”，月预算是 43,200 × 0.1% 个，两者相除得 10 ÷ 43,200 ≈ 0.000231，即约 0.02%，万分之二。
+以 SLO 99.9% 为例。这个 SLO 的月度错误预算是 43.2 分钟，对应日均 1.44 分钟或每小时 3.6 秒。如果用 10 分钟窗口、在错误率超过 0.1% 时告警，那么全量故障（100% 错误率）只需 0.6 秒就会触发[[2]](https://sre.google/workbook/alerting-on-slos/)。这个数字怎么来的：10 分钟（600 秒）内许可 0.1% 的错误率，等价于 0.6 秒的全量不可用；当错误率从 0 跳到 100% 时，600 秒 × 0.1% ÷ 100% = 0.6 秒。检测快，但精确率差：10 分钟 0.1% 只花掉月预算的 0.02%[[2]](https://sre.google/workbook/alerting-on-slos/)。这个计算是：10 分钟按 0.1% 错误率消耗 10 × 0.1% 个“全量分钟”，月预算是 43,200 × 0.1% 个，两者相除得 10 ÷ 43,200 ≈ 0.000231，即约 0.02%，万分之二。
 
-极端情况下每天可以收到 144 次告警[[2]](https://sre.google/workbook/alerting-on-slos/)——因为 24 × 60 ÷ 10 = 144。但一个都不理，系统仍然能达成 99.9% 的 SLO，因为这些告警消耗的预算总和还不到 3%。这样的告警没有任何价值，值班人会学会忽视它，真正的问题也就随之被漏掉。在某些团队里，这种频繁的低质量告警导致了一个恶性循环：值班人最后会创建一个黑名单把这类告警都过滤掉，宁愿漏掉真实问题也要获得一点点安宁。这个现象在监控系统文献里被称为"告警疲劳"（alert fatigue），是导致可靠性故障的一个重要原因。
+极端情况下每天可以收到 144 次告警[[2]](https://sre.google/workbook/alerting-on-slos/)——因为 24 × 60 ÷ 10 = 144。哪怕每天都收到 144 次且一个都不理，系统仍然能达成 99.9% 的 SLO：每天 144 次 10 分钟 0.1% 错误率合计消耗月预算的 1/30（约 3.33%），连续 30 天才刚好用满月预算。这样的告警没有任何价值，值班人会学会忽视它，真正的问题也就随之被漏掉。在某些团队里，这种频繁的低质量告警导致了一个恶性循环：值班人最后会创建一个黑名单把这类告警都过滤掉，宁愿漏掉真实问题也要获得一点点安宁。这个现象在监控系统文献里被称为"告警疲劳"（alert fatigue），是导致可靠性故障的一个重要原因。
 
 ### 2.3 超高 SLO 下预算瞬间耗尽
 
@@ -112,7 +112,7 @@ SLO 越高，留给告警反应的时间越短。对于 99.999% 的服务，100%
 
 验证一下：30 天 × 24 小时 × 3600 秒 = 2,592,000 秒，错误预算是 (1 − 0.99999) × 2,592,000 = 25.92 秒。如果监控系统花 15 秒收集数据、15 秒计算和告警、15 秒通知，到值班人的手上可能已经是第 45 秒，预算早就用完了。这类目标往往要把可靠性做在架构里——冗余、自动切换、快速恢复——告警的作用只是确认自动化做了该做的事，而不是人手动处理。
 
-SLO 越高，越不能依赖人工响应。99.9% 的 SLO 可能还能通过人工值班来维护（给人 1 小时的反应时间）；99.999% 的 SLO 只能依赖自动化。超高 SLO 的系统通常都采用自动故障转移、自动扩容、自动修复这样的架构。告警在这里的作用是确认自动化成功处理了问题，而非人手动处理。
+SLO 越高，越不能依赖人工响应。99.9% 的 SLO 在 30 天窗口下有 43.2 分钟错误预算，部分故障还能通过人工值班响应；99.999% 的 SLO 在 30 天窗口下仅 26 秒预算，只能依赖架构冗余与自动化恢复。超高 SLO 的系统通常都采用自动故障转移、自动扩容、自动修复这样的架构。告警在这里的作用是确认自动化成功处理了问题，而非人手动处理。
 
 在实践中，许多团队发现这四个数无法同时优化。检测时间很快会导致精确率低；追求高精确率则检测时间必然很长。这个矛盾的根源在于短窗口容易捕捉到短期波动，长窗口才能平滑掉这些波动。而且这四个数通常不是均匀重要的：page 告警的检测时间通常比精确率更重要（漏报一次真实故障的代价更大）；工单告警则精确率可能比检测时间更重要。理解你的系统和组织在这四个数上的优先级，是设计告警系统的关键。
 
@@ -192,13 +192,13 @@ Prometheus 的 `for` 子句和 `pending` 状态的语义是这样的：规则在
 | 6 小时 | 5% | 6 | 0.6% | 立即分页 |
 | 3 天 | 10% | 1 | 0.1% | 创建工单 |
 
-这三条规则像分级的报警器。全量故障（100% 错误率）时，1 小时规则最先触发，立即分页；即使无人响应，6 小时规则也会再通知一次；到第三天还没修，工单系统会自动跟进。规则之间的分界线由错误预算和上班时间共同决定：1 小时 2% 是说"如果这样烧下去，只需 50 小时预算就耗尽"（计算：720 小时 × 2% / 100% = 14.4 小时，即约 50 小时的操作空间）；6 小时 5% 允许有更多的喘息空间，同时仍在一个工作日内能应对；3 天 10% 则是开工单、按标准流程分配的节奏。
+这三条规则像分级的报警器。全量故障（100% 错误率）时，1 小时规则约 52 秒就先触发分页，若不配置告警抑制，6 小时规则约 2 分 10 秒、3 天规则约 4 分 19 秒也会相继触发；而在低错误率（如 0.1%）缓慢消耗时，前两条不会响，3 天规则会在消耗 10% 预算后自动建工单跟进。规则之间的分界线由错误预算和上班时间共同决定：1 小时 2% 对应燃烧率 720 × 2% / 1 = 14.4，意思是"如果这样烧下去，只需 720 ÷ 14.4 = 50 小时预算就耗尽"；6 小时 5%（燃烧率 6，耗尽需 120 小时）允许有更多的喘息空间，同时仍在一个工作日内能应对；3 天 10%（燃烧率 1，耗尽需 30 天）则是开工单、按标准流程分配的节奏。
 
 这三个层级还体现了不同场景的需求：分页告警要求快速响应，工程师需要在问题扩大前介入；工单告警则允许时间更长，可以纳入普通的值班队列和工作流中。如果两个告警都已触发，说明故障的严重性已经超过了分页的处理能力，需要进一步升级。
 
 ### 4.3 检测时间随错误率变化
 
-前面 F11 表里说 10 分钟 0.1% 错误率的规则在全量故障时 0.6 秒就触发。用同样的 1 小时窗口、14.4 燃烧率的规则，触发时间会随错误率而变。公式是：
+第 2.2 节算过，10 分钟 0.1% 错误率的规则在全量故障时 0.6 秒就触发。用同样的 1 小时窗口、14.4 燃烧率的规则，触发时间会随错误率而变。公式是：
 
 $`触发时间 = \frac{窗口长度 \times 阈值错误率}{实际错误率}`$
 
@@ -219,14 +219,14 @@ $`触发时间 = \frac{窗口长度 \times 阈值错误率}{实际错误率}`$
 
 ### 4.4 加短窗口：让恢复后的响声更快停止
 
-方案 5（三条规则）的残留问题是重置时间过长。一次 10 分钟的全量故障，只用 1 小时窗口时，故障结束后还要再响 59.1 分钟[[2]](https://sre.google/workbook/alerting-on-slos/)，因为窗口里的"坏"数据要完全消退。这段时间内如果又出现真正的问题，告警可能会被淹没。
+方案 5（三条规则）的残留问题是重置时间过长[[2]](https://sre.google/workbook/alerting-on-slos/)。以一次 10 分钟的全量故障为例（示意算例），只用 1 小时窗口、1.44% 阈值时，故障结束后还要再响约 59.1 分钟，因为窗口里的"坏"数据要完全消退。这段时间内如果又出现真正的问题，告警可能会被淹没。
 
-解决办法是加一条短窗口的规则，短窗口取长窗口的 1/12[[2]](https://sre.google/workbook/alerting-on-slos/)。1 小时配 5 分钟，6 小时配 30 分钟，每条短窗口规则的阈值是对应长窗口的 1/12。这样：
+解决办法是给每条长窗口条件再「与（and）」上一条短窗口条件，短窗口时长取长窗口的 1/12[[2]](https://sre.google/workbook/alerting-on-slos/)。1 小时配 5 分钟，6 小时配 30 分钟，3 天配 6 小时，短窗口与对应长窗口使用相同的燃烧率（错误率）阈值。这样：
 
-- 长窗口（1 小时）捕捉持续的、缓慢的漂移
-- 短窗口（5 分钟）快速检测尖峰和快速恢复
+- 长窗口（1 小时）确保已经消耗了足够比例的预算，过滤短暂抖动
+- 短窗口（5 分钟）确认预算当下仍在消耗，并在故障结束后快速停止告警
 
-同一个示意场景，100% 故障 10 分钟，加了短窗口后，恢复后约 4.9 分钟就停[[2]](https://sre.google/workbook/alerting-on-slos/)。算式是：5 分钟窗口长度 − 重叠消退时间，省略细节，核心是**短窗口在故障结束后 5 分钟内完全清空，不再重复通知**。这让值班工程师可以清晰地看到"问题已修"与"问题又来了"的分界线，在快速恢复后立即回到待命状态，而不用再等等看。
+同一个示意场景，100% 故障 10 分钟，按 [2] 的多窗口方法加上 5 分钟短窗口后，恢复后约 4.9 分钟就停（5 - 5 × 1.44% ≈ 4.93 分钟）。算式是：5 分钟窗口长度 − 重叠消退时间，省略细节，核心是**短窗口在故障结束后 5 分钟内完全清空，不再重复通知**。这让值班工程师可以清晰地看到"问题已修"与"问题又来了"的分界线，在快速恢复后立即回到待命状态，而不用再等等看。
 
 ![加一个 5 分钟短窗口，恢复后约 5 分钟就停](assets/06-alerting-oncall/fig-05.svg)
 
@@ -236,9 +236,9 @@ Workbook 和实践都认为多窗口多燃烧率是保护应用 SLO 最恰当的
 
 Prometheus 用录制规则事先计算好各时间窗口的错误率，然后告警规则直接在录制规则的结果上设置阈值。这样避免了在告警规则里重复写复杂的 PromQL，同时也让 Prometheus 的评估更高效——录制规则每 10 秒更新一次，告警规则每 30 秒或更长时间检查一次，从而减轻了评估的开销。
 
-前提是你的指标能准确反映错误率。常见的做法是用请求总数和错误请求总数的比值：
+前提是你的指标能准确反映错误率。常见的做法是先按 `job` 聚合掉 `status` 等明细标签，再用错误请求速率除以总请求速率：
 ```
-错误率 = rate(requests_total{status=~"5.."}[时间窗口]) / rate(requests_total[时间窗口])
+错误率 = sum by (job) (rate(requests_total{status=~"5.."}[时间窗口])) / sum by (job) (rate(requests_total[时间窗口]))
 ```
 
 这里 `requests_total` 是递增计数器，`rate()` 计算每秒速率，确保不同时间段错误率正确反映。典型设置如下：
@@ -249,41 +249,42 @@ groups:
     interval: 10s
     rules:
       - record: job:slo_errors_per_request:ratio_rate5m
-        expr: rate(requests_total{status=~"5.."}[5m]) / rate(requests_total[5m])
+        expr: sum by (job) (rate(requests_total{status=~"5.."}[5m])) / sum by (job) (rate(requests_total[5m]))
       - record: job:slo_errors_per_request:ratio_rate1h
-        expr: rate(requests_total{status=~"5.."}[1h]) / rate(requests_total[1h])
+        expr: sum by (job) (rate(requests_total{status=~"5.."}[1h])) / sum by (job) (rate(requests_total[1h]))
       - record: job:slo_errors_per_request:ratio_rate30m
-        expr: rate(requests_total{status=~"5.."}[30m]) / rate(requests_total[30m])
+        expr: sum by (job) (rate(requests_total{status=~"5.."}[30m])) / sum by (job) (rate(requests_total[30m]))
       - record: job:slo_errors_per_request:ratio_rate6h
-        expr: rate(requests_total{status=~"5.."}[6h]) / rate(requests_total[6h])
+        expr: sum by (job) (rate(requests_total{status=~"5.."}[6h])) / sum by (job) (rate(requests_total[6h]))
       - record: job:slo_errors_per_request:ratio_rate3d
-        expr: rate(requests_total{status=~"5.."}[3d]) / rate(requests_total[3d])
-      - record: job:slo_errors_per_request:ratio_rate6h_long
-        expr: rate(requests_total{status=~"5.."}[6h]) / rate(requests_total[6h])
+        expr: sum by (job) (rate(requests_total{status=~"5.."}[3d])) / sum by (job) (rate(requests_total[3d]))
 
   - name: slo_alerting_rules
     interval: 30s
     rules:
       - alert: SLOBurnRate1h
-        expr: job:slo_errors_per_request:ratio_rate1h > 0.0144 or job:slo_errors_per_request:ratio_rate5m > 0.0144
-        for: 2m
+        expr: job:slo_errors_per_request:ratio_rate1h > 0.0144 and job:slo_errors_per_request:ratio_rate5m > 0.0144
+        labels:
+          severity: page
         annotations:
           summary: "{{ $labels.job }} SLO 1h burn rate alert"
 
       - alert: SLOBurnRate6h
-        expr: job:slo_errors_per_request:ratio_rate6h > 0.006 or job:slo_errors_per_request:ratio_rate30m > 0.006
-        for: 5m
+        expr: job:slo_errors_per_request:ratio_rate6h > 0.006 and job:slo_errors_per_request:ratio_rate30m > 0.006
+        labels:
+          severity: page
         annotations:
           summary: "{{ $labels.job }} SLO 6h burn rate alert"
 
       - alert: SLOBurnRate3d
-        expr: job:slo_errors_per_request:ratio_rate3d > 0.001
-        for: 15m
+        expr: job:slo_errors_per_request:ratio_rate3d > 0.001 and job:slo_errors_per_request:ratio_rate6h > 0.001
+        labels:
+          severity: ticket
         annotations:
           summary: "{{ $labels.job }} SLO 3d burn rate ticket"
 ```
 
-要点：记录规则按 job 分组；长短窗口都需要；告警用 or 连接各窗口；for 子句防毛刺。阈值是绝对错误率（0.0144 = 1.44%）。
+要点：录制规则必须用 `sum by (job)` 聚合掉 `status` 等标签再相除，否则同标签序列相除会恒为 1；同一档告警的长短窗口用 `and` 连接（不同档位之间才用 `or`），且不加 `for` 子句以免拖长检测时间。阈值是绝对错误率（0.0144 = 1.44%）。
 
 多窗口多燃烧率让检测时间跟着严重程度走：全量故障约 52 秒就叫人，错误率刚好 1.44% 时要满一小时，短窗口让问题消失后告警很快停下。Sloth[[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) 和 Pyrra[[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md) 可以从 SLO 自动生成这些规则，但阈值背后的算术要自己懂。
 
@@ -297,7 +298,7 @@ groups:
 
 30 天这个月里，这个服务期望收到 10 × 24 × 30 = 7,200 个请求，允许 7,200 × 0.1% = 7.2 个失败。一次失败意味着 1 / 7.2 ≈ 13.9% 的月预算[[2]](https://sre.google/workbook/alerting-on-slos/)。
 
-Workbook 原文说"1,000 倍燃烧率、消耗 13.9% 预算"[[2]](https://sre.google/workbook/alerting-on-slos/)，这里的 1,000 倍与 100 倍需要区分清楚。按 1 小时窗口、14.4 燃烧率的规则，这一个失败造成该小时 10% 的错误率，即 100 倍燃烧率（10% / 0.1% = 100）；但如果从 5 分钟短窗口来看，假设这个请求是这 5 分钟内唯一的请求，则那个请求的错误率是 100%，即 1,000 倍燃烧率（100% / 0.1% = 1,000）。所以 Workbook 的 1,000 倍是指短窗口且请求落在极端稀疏的采样期间的情况；实际按 1 小时计算则是 100 倍。两个数字都对，只是时间窗口不同。
+Workbook 原文在同一段里先说每小时错误率 10%，紧接着又写成"1,000 倍燃烧率、消耗 13.9% 预算"[[2]](https://sre.google/workbook/alerting-on-slos/)。按 1 小时窗口复算，10% 错误率对 99.9% SLO 对应的燃烧率应为 10% ÷ 0.1% = 100 倍，而非 1,000 倍（原文此处有数量级笔误）；只有在更短窗口（例如 5 分钟）内该次失败恰好是唯一请求、窗口错误率达到 100% 时，瞬时燃烧率才是 100% ÷ 0.1% = 1,000 倍。
 
 示意表（每小时 10 / 100 / 1000 个请求时，一次失败的影响）：
 
@@ -315,7 +316,7 @@ Workbook 给出的处理方案[[2]](https://sre.google/workbook/alerting-on-slos
 
 **合并服务**：多个低流量服务共同构成同一功能时，把请求合并到高层组。这样在更粗粒度、更高流量的层面上看错误率，会更稳定、误报更少[[2]](https://sre.google/workbook/alerting-on-slos/)。比如一个支付系统由"卡券服务""用户中心""账户服务"三个低流量组件组成，可以把它们的请求合并到"支付系统总错误率"这一层来告警，而不是每个组件单独告警。
 
-**改产品设计**：有些低流量反映了产品不受欢迎或设计有问题。如果单个用户操作的失败率很高，检查产品流程是否过于复杂、决策树逻辑是否有缺陷。在这种情况下，降低告警敏感性可能会掩盖真正的问题。这个方案最慢，但长期收益最大——一旦产品改进了，自然就会有更多用户，流量问题也迎刃而解。
+**改动产品与客户端机制**：Workbook 原文指的是降低单次请求失败对用户的影响，或让更多请求失败才构成一次故障[[2]](https://sre.google/workbook/alerting-on-slos/)，例如让客户端使用带随机抖动的指数退避重试，或在客户端/服务端增加回退路径缓存请求以便稍后执行[[2]](https://sre.google/workbook/alerting-on-slos/)。这样既降低了瞬时错误对用户的伤害，也让错误预算能容纳更多失败事件、给告警留出更充裕的反应时间。
 
 **调整 SLO 或窗口**：降低 SLO 目标或加长时间窗口，让单次错误的相对影响下降。如果用户能接受 99.5% 的 SLO 而不是 99.9%，工程师就不需要为每一个失败马上分页[[2]](https://sre.google/workbook/alerting-on-slos/)。这个方案最直白，但需要确认用户的真实需求——有时候低流量带来的高波动度完全可以接受。比如内部的一个定时维护任务每天只跑几次，99% 的 SLO 比 99.9% 更符合实际成本效益。
 
@@ -355,7 +356,7 @@ Alertmanager 的五个关键职能[[9]](https://prometheus.io/docs/alerting/late
 
 **路由**：按告警的标签把消息送到不同的目标——有些送给 PagerDuty，有些发 Slack，有些发邮件。这让不同严重程度、不同服务的告警能送到各自合适的接收端。比如 `severity: page` 的告警立即发 PagerDuty 叫醒值班工程师，`severity: ticket` 的告警发进工单系统等标准工作流处理。
 
-**抑制**：如果某条"严重"的告警已经触发，就暂时压住一些"不那么严重"的告警的通知。比如"整个数据中心下线"时，不用通知"单台服务器离线"，因为你已经知道了根本原因。抑制规则用 `source_match` 定义"根本问题"，`target_match` 定义"要被压住的从属问题"，可以显著减少告警的数量。
+**抑制**：如果某条"严重"的告警已经触发，就暂时压住一些"不那么严重"的告警的通知。比如"整个数据中心下线"时，不用通知"单台服务器离线"，因为你已经知道了根本原因。抑制规则用 `source_matchers`（旧版为已弃用的 `source_match`）定义"根本问题"，`target_matchers`（旧版为 `target_match`）定义"要被压住的从属问题"，可以显著减少告警的数量。
 
 **静默**：用户可以手工指定某个时间范围内静默某条告警，比如在维护窗口期间。静默是临时且受控的，到期后会自动解除，不会像改代码那样产生持久的副作用。
 
@@ -365,7 +366,7 @@ Alertmanager 配置里有三个关键的时间参数[[10]](https://prometheus.io
 
 **group_wait**（默认 30 秒[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：在发送首个通知前等待的时间。用来在短时间内收集同一组的多条告警，以便合并通知。如果 group_wait 太短，第一条通知可能不完整；同时，抑制告警可能还没生效，不抑制的告警会被意外发送[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。另一个好处是，如果告警在 group_wait 内恢复，就不会发任何通知[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
 
-**group_interval**（默认 5 分钟[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：在第一条通知后，每次发送后续通知的时间间隔。假如一个告警一直在触发，每 5 分钟会重新提醒一次。
+**group_interval**（默认 5 分钟[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：首个通知发出后，检查同一分组内是否有新增触发或已恢复告警并发送后续通知的时间间隔[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。如果分组内的告警没有任何变化、只是持续触发，Alertmanager 不会每 5 分钟重发，而是等到 `repeat_interval` 到期再重复提醒[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
 
 **repeat_interval**（默认 4 小时[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：对于长期存在的告警，多久提醒一次接收者。repeat_interval 应该设为 group_interval 的倍数，否则会被向上取整[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
 
@@ -387,27 +388,25 @@ route:
   group_interval: 5m
   repeat_interval: 4h
   routes:
-    - match:
-        severity: page
+    - matchers:
+        - severity = "page"
       receiver: on_call_pagerduty
       continue: false
-    - match:
-        severity: ticket
+    - matchers:
+        - severity = "ticket"
       receiver: ticket_system
       continue: false
 
 inhibit_rules:
-  - source_match:
-      severity: critical
-      region: "{{ $labels.region }}"
-    target_match:
-      severity: warning
-      region: "{{ $labels.region }}"
+  - source_matchers:
+      - severity = "critical"
+    target_matchers:
+      - severity = "warning"
     equal: [region]
-  - source_match:
-      alertname: RegionDown
-    target_match:
-      severity: warning
+  - source_matchers:
+      - alertname = "RegionDown"
+    target_matchers:
+      - severity = "warning"
     equal: [region]
 
 receivers:
@@ -468,12 +467,12 @@ Google SRE 团队的标准政策是把时间在项目工作和响应式运维之
 
 假设任何时刻都有两人值班（主值班负责处置，备值班作为第二线[[11]](https://response.pagerduty.com/oncall/being_oncall/)），以 25% 的个人值班时间为目标，单站点团队需要多少人？
 
-简单的除法：1 / 0.25 = 4 人，但这只是保证覆盖率。实际上还要考虑：
-- 假期与病假（人员可用性往往是 85–90%）
+直接按公式算：同时有主、备两人在班，每人值班时间不超过 25%，最少就需要 2 ÷ 0.25 = 8 人（如果只有单人值班，理论下限才是 1 ÷ 0.25 = 4 人）。实践中还要留余量应对：
+- 假期与病假
 - 知识分布不均导致某些关键岗位需要特定的人
 - 新人培养与知识转移的开销
 
-Google 的经验是单点团队至少 8 人[[3]](https://sre.google/sre-book/being-on-call/)。按示意数字计算，8 人每周轮值一人，每人值班占比：
+Google 的经验是单点团队至少 8 人[[3]](https://sre.google/sre-book/being-on-call/)。按主备两人同时在班、按周轮值计算（示意），每人值班占比（2 ÷ 人数）：
 
 | 人数 | 轮值周期 | 每人占比 |
 |---|---|---|
@@ -493,11 +492,11 @@ follow-the-sun 模式在两个地点分别部署时，每点至少需要 6 人[[
 
 5 分钟响应时间对用户面向的服务很关键：一旦告警触发，意味着用户已经在体验故障，每一秒都在消耗预算。假设一个用户面向服务触发了 1 小时 2% 预算的告警，从触发到工程师坐到电脑前的时间如下：
 
-| 响应时间 | 触发到响应期间消耗的预算 | 累计消耗 |
+| 响应时间 | 触发到响应期间消耗的预算 | 响应等待期消耗（含触发前 2% 共计） |
 |---|---|---|
-| 5 分钟 | 2% × (5 / 60) | 0.17% |
-| 15 分钟 | 2% × (15 / 60) | 0.5% |
-| 30 分钟 | 2% × (30 / 60) | 1.0% |
+| 5 分钟 | 2% × (5 / 60) | 0.17%（2.17%） |
+| 15 分钟 | 2% × (15 / 60) | 0.50%（2.50%） |
+| 30 分钟 | 2% × (30 / 60) | 1.00%（3.00%） |
 
 30 分钟响应时间适用于那些内部基础设施或可以自动降级的场景，以及已经被 Alertmanager 分组并可以同时处理多个告警的情形。但无论哪一类，响应时间都不是判断值班好坏的唯一指标；更关键的是事件到达的频率是否可持续，以及工程师在响应时能否按照明确的 playbook 快速止损。
 
@@ -517,7 +516,7 @@ follow-the-sun 模式在两个地点分别部署时，每点至少需要 6 人[[
 
 ### 8.1 夜班对健康有害，跨站点轮值可以完全避开夜班
 
-值班轮值制度最常见的两种：单站点全天候值班（包含夜班），或者双站点 follow-the-sun 轮值（一个站点值日班，另一个值晚班）。Google SRE 的观察是：**夜班对身体健康有不利影响**[[3]](https://sre.google/sre-book/being-on-call/)。多站点 follow-the-sun 模式的一个重要好处是可以避免夜班，让所有工程师都在自己的工作时段值班[[13]](https://sre.google/workbook/on-call/)。
+值班轮值制度最常见的两种：单站点全天候值班（包含夜班），或者双站点 follow-the-sun 轮值（两个跨时区站点各自覆盖当地白天时段）。Google SRE 的观察是：**夜班对身体健康有不利影响**，多站点 follow-the-sun 模式的一个重要好处是可以避免夜班[[3]](https://sre.google/sre-book/being-on-call/)，尽量把班次分散在各团队的白天时段[[13]](https://sre.google/workbook/on-call/)。
 
 这不只是舒适度问题。夜班对身体和工作质量都有负面影响。从工作质量来看，夜班时段值班的工程师判断力会下降，处置事故的质量会受影响。所以如果团队规模和地理分布允许，建立跨时区的 follow-the-sun 模式是值班可持续性的一项重要投资——不仅保护了工程师的健康，也间接提升了系统的可靠性。
 
@@ -586,7 +585,7 @@ Playbook 不需要面面俱到，核心是把常见故障的处理路径写下�
 | 步骤 | 时间限制 | 操作 | 检查方式 |
 |---|---|---|---|
 | 1. 确认现状 | < 2 分钟 | 检查 Prometheus 中 db_connections_active vs db_connections_max 的比值 | 告警中 DB_CONNECTION_POOL_USAGE > 90% |
-| 1. 确认现状 | < 2 分钟 | 查看慢查询日志找出耗时操作 | `SELECT COUNT(*) FROM slow_log WHERE duration > 1s` |
+| 1. 确认现状 | < 2 分钟 | 查看慢查询日志找出耗时操作 | `SELECT COUNT(*) FROM mysql.slow_log WHERE query_time > '00:00:01'` |
 | 1. 确认现状 | < 2 分钟 | 列出当前建立的连接 | `mysql> SHOW PROCESSLIST` |
 | 2. 止损 | < 10 分钟 | 临时增加连接池大小（从 100 改到 150） | 应用配置中修改并重启节点 |
 | 2. 止损 | < 10 分钟 | 确认错误率回到基线 | 查看 Prometheus 错误率指标 |
@@ -603,7 +602,7 @@ Playbook 的另一个价值是**知识的系统化**。团队里往往有几个"
 
 ### 9.2 能力在不用的情况下会快速衰退
 
-事故管理能力衰退得很快。如果一个工程师半年没有参与真实事故，再碰到类似的情况时反应会明显变慢[[19]](https://sre.google/sre-book/managing-incidents/)。这种衰退包括多个方面：
+事故管理能力在缺乏持续练习时会很快衰退[[19]](https://sre.google/sre-book/managing-incidents/)。长期不参与真实事故，再碰到类似情况时反应会明显变慢。这种衰退包括多个方面：
 
 1. **心理准备的消退**：长期没有值班压力，突然接到重大告警时心理应激反应会很强
 2. **系统知识的遗忘**：不常用的命令、系统架构细节、依赖关系容易模糊
@@ -650,12 +649,12 @@ Playbook 写法最有效的形式是"症状 → 先查什么 → 止损动作 �
 
 ```yaml
 alert: APIServiceHighLatency
-expr: histogram_quantile(0.95, api_request_duration) > 1
+expr: histogram_quantile(0.95, sum by (le, service) (rate(api_request_duration_seconds_bucket[5m]))) > 1
 for: 5m
 annotations:
   summary: "API 服务 P95 延迟高于 1 秒"
   description: "{{ $labels.service }} 在过去 5 分钟的 P95 响应延迟为 {{ $value | humanizeDuration }}"
-  playbook: "https://runbook.company.com/api-service/high-latency"
+  playbook: "https://runbook.example.com/api-service/high-latency"
   escalate_to: "api-platform-team"
 ```
 
@@ -669,13 +668,13 @@ annotations:
 
 告警是一条边界线：一旦越过，就叫一个人来处理。叫错了人、叫得太频繁或漏了该叫的，都是浪费。一个人一个月能处理的告警数量有限，和错误预算一样，告警的质量也要按月记下来看。
 
-Google SRE 的做法是每月看一份告警报告，用四个具体的数来评估告警系统的质量。
+实践中可以每月整理一份告警报告，用四个具体的数来评估告警系统的质量（其中前两项来自 Google SRE 的值班上限与降噪目标，第四项来自第 2 章的检测时间，第三项为常见运营指标）。
 
 ![告警的质量每月看四个数](assets/06-alerting-oncall/fig-10.svg)
 
 四个数都很简单，但一起看才能说清"现在这套告警系统是不是在工作"。
 
-**第一个数：每次事故产生多少条告警。** 理想值接近 1，意思是一个真实的问题引发一条告警。如果一个小故障能触发 3 条告警，或者一条告警成了多个互不相关的原因，就要合并或拆分。Google SRE 的标准是"高于 1 的重复或无效告警应该被优化或聚合" [[3]](https://sre.google/sre-book/being-on-call/)。这个比例也能预测团队的疲劳程度：如果平均每个事故产生 5 条告警，值班工程师就要在嘈杂的信号里找出真实问题，半分钟的真实告警藏在十条假告警里面。Google 的实践表明，最好的做法是每月查一次这个比例，然后按原因分类：有多少条是重复的通知（同一个问题、不同维度），有多少条是噪音（发生了但用户不受影响），有多少条是合并空间（多个相关问题可以合成一条）。
+**第一个数：每次事故产生多少条告警。** 理想值接近 1，意思是一个真实的问题引发一条告警。如果一个小故障能触发 3 条告警，或者一条告警成了多个互不相关的原因，就要合并或拆分。Google SRE 的标准是"高于 1 的重复或无效告警应该被优化或聚合" [[3]](https://sre.google/sre-book/being-on-call/)。这个比例也能预测团队的疲劳程度：如果平均每个事故产生 5 条告警，值班工程师就要在嘈杂的信号里找出真实问题，半分钟的真实告警藏在十条假告警里面。实践中的常见做法是按月复查这个比例，然后按原因分类：有多少条是重复的通知（同一个问题、不同维度），有多少条是噪音（发生了但用户不受影响），有多少条是合并空间（多个相关问题可以合成一条）。
 
 **第二个数：每班叫人多少次。** 推荐上限是每 12 小时班次最多 2 次事件 [[3]](https://sre.google/sre-book/being-on-call/)。按主值班连续 7 天、每天两个 12 小时班次算，一周的叫人次数上限是 28 次。超过这个数字的周要列出来源告警，下一周的改进方向就有了。这个上限的原因是，处理一次事件平均需要 6 小时（包括根因、止损、复盘、修复），12 小时内最多完成 2 个 [[3]](https://sre.google/sre-book/being-on-call/)。如果一班超过 2 次，工程师就要在之间快速切换，每次切换本身就要损失几小时的有效工作 [[15]](https://sre.google/sre-book/dealing-with-interrupts/)；再加上疲劳的影响（见第 8 章），处置质量会明显下降。
 
@@ -715,11 +714,11 @@ Google SRE 的做法是每月看一份告警报告，用四个具体的数来评
 |---|---|---|
 | 告警是"CPU 高"或"磁盘 83%"，工程师收到后要去查日志才能找到原因 | 原因监控会膨胀：一个高 CPU 可能有十种原因，每种都加一条规则就是十倍告警。症状优先于原因，原因只在明确且紧迫时才告警 [[1]](https://sre.google/sre-book/monitoring-distributed-systems/)。在大规模系统里单机故障告警太吵 [[4]](https://sre.google/sre-book/practical-alerting/)。 | 改成症状监控：错误率、延迟、可用性。如果一定要告警原因，检查"这个原因发生时用户一定会受影响吗"。 |
 | 用固定阈值配长 for，如"错误率 ≥ 0.1% for: 1h" | 100% 故障和 0.2% 故障的检测时间都是 1 小时，无法按故障严重程度调整 [[2]](https://sre.google/workbook/alerting-on-slos/)。结果是大事故来不及响应，小故障等太久才警。 | 改成多窗口多燃烧率，让严重程度和检测时间挂钩。 |
-| 只用一个长窗口告警，如 36 小时窗口消耗 5% 预算 | 恢复后还会再响约 36 小时，把下一次真事故淹掉 [[2]](https://sre.google/workbook/alerting-on-slos/)。这时值班工程师已经在处理下一个问题，或者已经睡着，第二个告警会再次吵醒。 | 加短窗口，短窗口取长窗口的 1/12，重置时间会从 36 小时降到约 5 分钟 [[2]](https://sre.google/workbook/alerting-on-slos/)。 |
+| 只用一个长窗口告警，如 36 小时窗口消耗 5% 预算 | 恢复后还会再响约 36 小时，把下一次真事故淹掉 [[2]](https://sre.google/workbook/alerting-on-slos/)。这时值班工程师已经在处理下一个问题，或者已经睡着，第二个告警会再次吵醒。 | 改用多窗口多燃烧率：短窗口取长窗口的 1/12（例如 1 小时窗口配 5 分钟短窗口、重置时间降到约 5 分钟；若是 36 小时窗口，1/12 短窗口为 3 小时）[[2]](https://sre.google/workbook/alerting-on-slos/)。 |
 | 低流量服务直接用燃烧率告警，比如 10 个请求/小时的服务 | 一次失败就可能造成 100 倍燃烧率、花掉 13.9% 月预算 [[2]](https://sre.google/workbook/alerting-on-slos/)，每个工程师都要来处理，但这个损失并不反映真实用户体验的影响。这样做的结果是低流量服务频繁叫人，但大多数时候没有什么实际的问题。 | 用合成流量补充样本，或把多个相关的低流量服务合并到一个高层组里 [[2]](https://sre.google/workbook/alerting-on-slos/)、[[2]](https://sre.google/workbook/alerting-on-slos/)；若合成流量会掩盖真实问题 [[2]](https://sre.google/workbook/alerting-on-slos/)，要两者并行。 |
 | repeat_interval 太短，比如 15 分钟 | 一条持久的告警会一直重复，刷屏，工程师麻木。第 8 章讲过，打断本身就要损失有效工作时间；频繁重复的通知就是持续的打断。 | repeat_interval 应至少是 group_interval 的倍数，建议 4 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)；每班 2 个事件的前提包括工程师能听完告警通知而不是被重复刷屏打断 |
 | group_wait 太短，比如 5 秒 | 第一条通知可能不完整，抑制告警来不及生效，出现一个大问题产生几十条独立通知的局面 [[10]](https://prometheus.io/docs/alerting/latest/configuration/) | group_wait 默认 30 秒，对多数情况足够；太短的 group_wait 还会导致告警在恢复前发出，然后立刻发恢复通知 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)。 |
-| 值班人数少于 8 人还采用 24 小时主备轮值 | 每人值班占比超过 25%，不仅不可持续，而且按"每班 2 个事件"的上限，人数不足时更容易过载。6 人的团队要达到 25%，每人每周得值班 1.5 天，这样密度下很难保持警觉和判断力。 | 对于单点团队，最少 8 人 [[3]](https://sre.google/sre-book/being-on-call/)；对双站点 follow-the-sun 每站至少 6 人 [[3]](https://sre.google/sre-book/being-on-call/)；主值班期间主要工作是响应告警，副值班处理非紧急的改进和审查 |
+| 值班人数少于 8 人还采用 24 小时主备轮值 | 每人值班占比超过 25%，不仅不可持续，而且按"每班 2 个事件"的上限，人数不足时更容易过载。6 人维持 24 小时主备两人同时在班时，每人占比高达 33.3%（折合每周约 2.33 天，即每 3 周轮值 1 周），根本压不到 25%（7 天的 25% 是 1.75 天）。 | 对于单点团队，最少 8 人 [[3]](https://sre.google/sre-book/being-on-call/)；对双站点 follow-the-sun 每站至少 6 人 [[3]](https://sre.google/sre-book/being-on-call/)；主值班期间主要工作是响应告警，副值班处理非紧急的改进和审查 |
 | 告警没有链接到 playbook | 工程师每次都要找到 playbook、读懂里面的诊断步骤，第一次响应可能花一倍的时间。在紧张的时刻，一个诊断失误可能导致用户体验进一步恶化。 | 在告警的注解里放 playbook 链接；一份做过的 playbook 相比即兴应对能改进 MTTR 约 3 倍 [[18]](https://sre.google/sre-book/introduction/)。 |
 | 值班轮值只有一个时区，团队成员长期轮值夜班 | 夜班对身体健康有害 [[3]](https://sre.google/sre-book/being-on-call/)；且每人每季度必须值班 1–2 次来保持能力，夜班强度过高无法做到。长期夜班工程师的判断力会下降（见第 8 章），处置事故的质量会受影响。 | 双站点 follow-the-sun 避免夜班，每个时区的团队都有完整的编制和能力 |
 
@@ -735,7 +734,7 @@ Google SRE 的做法是每月看一份告警报告，用四个具体的数来评
 
 - [ ] 已生成 SLI 录制规则 `job:slo_errors_per_request:ratio_rate5m/1h/30m/6h`，或用 Sloth / Pyrra 自动生成 [[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) [[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)（Prometheus 或 eBPF 采集的 SLI 要这样做窗口聚合）；判定：`promtool check rules` 通过且能查出四组窗口序列
 - [ ] 配置了两条分页告警规则：1 小时窗口 + 5 分钟短窗口、燃烧率 14.4；6 小时窗口 + 30 分钟短窗口、燃烧率 6（见第 4 章，对应消耗预算 2% 和 5%）；判定：两条规则在线生效并绑定分页通道
-- [ ] 配置了一条工单告警规则：3 天窗口、燃烧率 1，对应 10% 预算消耗 [[2]](https://sre.google/workbook/alerting-on-slos/)（工单不需要立刻响应，可以在工作时间内处理）；判定：触发后自动建单且不发夜间寻呼
+- [ ] 配置了一条工单告警规则：3 天窗口 + 6 小时短窗口、燃烧率 1，对应 10% 预算消耗 [[2]](https://sre.google/workbook/alerting-on-slos/)（工单不需要立刻响应，可以在工作时间内处理）；判定：触发后自动建单且不发夜间寻呼
 - [ ] 对于低流量服务（< 100 请求/小时），已采取合成流量、服务合并或调整 SLO 的措施 [[2]](https://sre.google/workbook/alerting-on-slos/) [[2]](https://sre.google/workbook/alerting-on-slos/)（防止单次失败造成虚假告警）；判定：单次请求失败不会直接触发分页告警
 
 **通知与聚合**
@@ -743,7 +742,7 @@ Google SRE 的做法是每月看一份告警报告，用四个具体的数来评
 - [ ] 告警已按 `alertname, service` 或其他业务维度分组，group_wait 设为 30 秒或以上 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（让相关的告警一起到达）；判定：同批次多实例故障合并为单条通知送达
 - [ ] 配置了抑制规则：如"区域不可用"抑制同区域的服务级告警，避免一个上游故障产生几十条下游告警 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（见第 11 章，这是降噪的关键）；判定：`amtool` 或演练验证上游告警触发时下游被抑制
 - [ ] 配置了静默规则，并带有自动到期时间，不要用手工删除的方式管理 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)（防止维护时告警刷屏，同时防止静默被遗忘）；判定：当前活跃静默项均有到期时间与创建原因
-- [ ] repeat_interval 设为 group_interval 的倍数，建议 4 小时，不要短于 1 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（如 group_interval 5 分钟，repeat_interval 应是 20、25、30... 分钟的倍数）；判定：配置文件核验两参数满足整数倍且不短于 1 小时
+- [ ] repeat_interval 设为 group_interval 的整数倍，默认 4 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)（实践中建议不短于 1 小时；如 group_interval 为 5 分钟，repeat_interval 应是 5 分钟的整数倍，如 1 小时、2 小时、4 小时）；判定：配置文件核验两参数满足整数倍且不短于 1 小时
 
 **值班与响应**
 

@@ -19,7 +19,7 @@
 <circle cx="636" cy="258" r="3" fill="#646A73"/>
 <text x="656" y="262.9" font-size="14" fill="#1F2329" data-role="card-body">把多个服务合并到高层组</text>
 <circle cx="636" cy="286" r="3" fill="#646A73"/>
-<text x="656" y="290.9" font-size="14" fill="#1F2329" data-role="card-body">改产品设计提升流量</text>
+<text x="656" y="290.9" font-size="14" fill="#1F2329" data-role="card-body">客户端重试与回退降影响</text>
 <circle cx="636" cy="314" r="3" fill="#646A73"/>
 <text x="656" y="318.9" font-size="14" fill="#1F2329" data-role="card-body">降低 SLO 或加长窗口</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Workbook Ch.5</text>
