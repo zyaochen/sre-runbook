@@ -144,7 +144,7 @@
 
 代价：漏掉工具看不到的资源或现象，排障方向从一开始就偏了。
 
-**随机变更**[[4]](https://www.brendangregg.com/methodology.html)：在未有基线的情况下随意调整系统参数，衡量性能变化，然后判断是否保留改动。这个方法的诱惑在于很快就能试出一个"好像有效"的改法。问题在于变更引入了太多新变量，每一个参数的改变都可能是有意还是无意地影响性能，导致破坏证据，下次无法复现。
+**随机变更**[[4]](https://www.brendangregg.com/methodology.html)：测出性能基线后，不经分析就随机挑一个参数往两个方向试调、测结果，比基线好就保留、否则回退。这个方法的诱惑在于很快就能试出一个"好像有效"的改法。问题在于变更引入了太多新变量，每一个参数的改变都可能是有意还是无意地影响性能，导致破坏证据，下次无法复现。
 
 代价：引入新变量，破坏排障现场，改法往往不可靠，测试逻辑完全混乱。
 
@@ -164,7 +164,7 @@ RED 方法[[3]](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instru
 
 有了这两套方法作为骨架，排障就有了方向。工程师不再盲目地四处翻监控，而是系统地回答"CPU 怎样、磁盘怎样、网络怎样"，然后"服务的请求速率怎样、错误率怎样、延迟怎样"。这个过程中，问题点逐渐浮出水面。方法的价值在于它强制排障者全面思考，而不是跟着感觉走。
 
-### 3.3 同一个故障，有方法和没方法（示意）
+### 3.3 【示意】同一个故障，有方法和没方法
 
 一个服务的 p99 延迟从 80 ms 升到 400 ms，CPU 利用率只有 30%。
 
@@ -212,7 +212,7 @@ USE（Utilization, Saturation, Errors）方法对任何资源检查三个维度[
 
 **网络**：`sar -n TCP,ETCP 1` 看 TCP 重传计数。重传增加表示可能的网络问题（如不可靠链接）或服务器过载而丢弃包[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)。这是错误指标（E）的一个典型表现。重传记录在 retrans/s，持续不为零说明网络存在问题。常见误读是认为重传只由网络问题引起；实际上服务器过载导致丢包也会产生重传。
 
-**示意算例**：一台 8 核机器，`vmstat 1` 连续 10 次采样，r 在 16–20 之间，即除了在运行的 8 个，还有约 8–12 个在排队，CPU 饱和。接下来用 mpstat 看各核利用率，如果第 2 核和第 4 核接近 100% 而其他核 20% 以下，这说明存在单线程瓶颈，应该查代码中频繁使用这两个核的部分。如果所有核都被均匀地用满，说明应用真的需要这些计算资源，要么优化算法要么加机器。
+**示意算例**：一台 8 核机器，`vmstat 1` 连续 10 次采样，r 在 16–20 之间，即除了在运行的 8 个，还有约 8–12 个在排队，CPU 饱和；再用 mpstat 确认所有核都被均匀地用满，说明应用真的需要这些计算资源，要么优化算法要么加机器。如果 r 并不高，但 mpstat 显示单个核接近 100% 而其他核大多空闲，则说明存在单线程瓶颈，应该查代码中跑在那个热核上的逻辑（若有两个核同时接近 100% 而其余空闲，对应的是两线程或少数线程瓶颈，或进程被绑核，而非单线程瓶颈）。
 
 ![USE 落到 Linux：每个资源看哪个数](assets/04-troubleshooting/fig-04.svg)
 
@@ -240,7 +240,7 @@ Google SRE 书定义的黄金信号为四个[[9]](https://sre.google/sre-book/mo
 
 **Rate（请求速率）**：记录每秒入站的请求数。在 Prometheus 中，这通常是一个计数器 `http_requests_total`，用 PromQL `rate(http_requests_total[5m])` 计算 5 分钟内的平均速率。这个指标回答"系统在处理多少流量"。速率的变化本身不一定有问题，但速率的突然下降可能表示上游熔断或某个依赖故障了，这是第一时间的告警信号。埋点时为不同的端点或服务分别计数，这样可以看出哪个具体的接口流量变化，而不是混在一起的总数。比如对电商系统，要分别记录 `/order/create`、`/item/list`、`/cart/add` 的速率，能快速定位到哪个功能模块出问题了。
 
-**Errors（错误率）**：记录每秒失败的请求数。在埋点时，需要分别统计不同类型的错误，比如 `http_requests_total{status="5xx"}`、`http_requests_total{status="4xx"}` 等。计算错误率时用 `rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m])`，即 5xx 错误占全部请求的比例。这个指标直接表明有多少请求失败了。常见的做法是设置一个错误率阈值告警，比如 5 分钟内错误率超过 0.1% 就告警。错误率的优点是容易解释：突增往往指向真实的问题。除了 HTTP 状态码外，也要记录应用层的业务错误（比如"库存不足"返回成功但业务上是失败），这样才能全面理解错误情况。
+**Errors（错误率）**：记录每秒失败的请求数。在埋点时，需要分别统计不同类型的错误，比如 `http_requests_total{status="5xx"}`、`http_requests_total{status="4xx"}` 等。计算错误率时用 `sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))`，先用 `sum` 聚合掉 `status` 标签，再求 5xx 错误占全部请求的比例。这个指标直接表明有多少请求失败了。常见的做法是设置一个错误率阈值告警，比如 5 分钟内错误率超过 0.1% 就告警。错误率的优点是容易解释：突增往往指向真实的问题。除了 HTTP 状态码外，也要记录应用层的业务错误（比如"库存不足"返回成功但业务上是失败），这样才能全面理解错误情况。
 
 **Duration（延迟分布）**：记录每个请求的完成时间。跨实例的百分位聚合用直方图而不是摘要。在 Prometheus 中用 `histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))`来计算 p99 延迟。这里 `le` 是直方图的桶边界（bucket edge），`sum by (le)` 保留桶的维度以支持百分位计算。埋点时定义合理的桶边界，比如 1ms、10ms、100ms、1s 等，覆盖预期的延迟范围。这个指标回答"成功的请求要花多长时间"。分布式系统中 p99 或 p95 比平均值更能说明问题（见第 7 章）——平均值掩盖了尾部的慢请求。
 
@@ -278,19 +278,19 @@ Netflix 团队推荐的十条标准命令是[[8]](https://www.brendangregg.com/A
 
 **`mpstat -P ALL 1`**：看每个 CPU 核心的利用率（CPU0、CPU1 等）。所有核都被均匀地用满说明应用在消耗这些计算资源。单个 CPU 特别热而其他 CPU 闲着表示单线程瓶颈[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)，优化那部分代码或改用并行处理。
 
-**`pidstat 1`**：看各进程的 CPU 使用（%CPU）、I/O 读写（kB_rd/s、kB_wr/s）。这里可以找到哪个进程在消耗 CPU 或进行磁盘 I/O。结合上面的 vmstat，如果 vmstat 显示 wa 很高但 pidstat 中没有哪个进程的 kB_wr/s 特别大，说明 I/O 可能是后台的系统进程（比如内存回写）导致的。
+**`pidstat 1`**：按每秒滚动输出各进程的 CPU 使用（%CPU），能找出哪个进程在消耗 CPU；如果要看各进程的磁盘 I/O 读写（kB_rd/s、kB_wr/s），需要加 `-d` 参数运行 `pidstat -d 1`。结合上面的 vmstat，如果 vmstat 显示 wa 很高但 `pidstat -d 1` 中没有哪个进程的 kB_wr/s 特别大，说明 I/O 可能是后台的系统进程（比如内存回写）导致的。
 
 **`iostat -xz 1`**：看每个磁盘设备的 I/O 情况。await 是平均 I/O 时间（毫秒）[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)，高 await 说明设备响应慢。avgqu-sz 是平均队列长度，大于 1 可能表示设备饱和[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)，说明有请求在排队。%util 是利用率，超过 60% 通常性能变差[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)。这三个指标一起判断磁盘是否成为瓶颈。
 
-**`free -m`**：显示内存使用情况（单位 MB）。看 available 列（实际可用的内存）是否充足。如果可用内存很少，可能会触发内存压力、导致 swap 或 OOM kill。这是资源利用率（U）的检查。
+**`free -m`**：显示内存使用情况（单位 MiB，即按 1024² 字节换算）。看 available 列（实际可用的内存）是否充足。如果可用内存很少，可能会触发内存压力、导致 swap 或 OOM kill。这是资源利用率（U）的检查。
 
 **`sar -n DEV 1`**：看每个网卡的流量（RX kB/s、TX kB/s）。这是网络的利用率（U）检查，能看到总吞吐有没有接近网卡限制（比如千兆网卡限制是 125 MB/s）。
 
-**`sar -n TCP,ETCP 1`**：看 TCP 重传计数（retrans/s）和建立连接失败（attemptfails/s）。重传增加表示网络问题或过载[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)，是网络的错误指标（E）。
+**`sar -n TCP,ETCP 1`**：看 TCP 重传计数（retrans/s）和建立连接失败（atmptf/s）。重传增加表示网络问题或过载[[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)，是网络的错误指标（E）。
 
 **`top`**：看各进程的 CPU、内存占比，整体复核前面采样的结果。这是对整体情况的一个汇总快照，确认是否有进程在过度消耗资源。
 
-### 6.3 示意输出与解读
+### 6.3 【示意】输出与解读
 
 **示意：CPU 和 I/O 同时吃紧**。以下是一台 8 核 Linux 机器在遭遇 CPU 饱和和磁盘 I/O 时的示意输出（示意输出，作者构造，不代表真实数据）：
 
@@ -319,7 +319,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 **进程状态**：
 - **b = 1–2**：1–2 个进程阻塞在不可中断 I/O，对应磁盘 I/O 压力。这时这些进程无法被中断，只能等磁盘完成。
 
-**综合判断**：这个机器既有 CPU 饱和（r > 核数，摘句 [[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)），又有 I/O 瓶颈（wa 高、bi/bo 高）。要进一步诊断，需要看 iostat 确认磁盘饱和程度（await 多高、avgqu-sz 是否 > 1），看 pidstat 确定哪个进程在读写磁盘。可能是某个应用的磁盘扫描导致 I/O 堆积，进而 CPU 在等待，形成了双重瓶颈。接下来的诊断应该查 pidstat，看哪个进程的 kB_wr/s 或 kB_rd/s 最高；再看 iostat，确认磁盘的 await 和 avgqu-sz 是否确实反映了问题。
+**综合判断**：这个机器既有 CPU 饱和（r > 核数，摘句 [[8]](https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf)），又有 I/O 瓶颈（wa 高、bi/bo 高）。要进一步诊断，需要看 iostat 确认磁盘饱和程度（await 多高、avgqu-sz 是否 > 1），用 `pidstat -d 1` 确定哪个进程在读写磁盘。可能是某个应用的磁盘扫描导致 I/O 堆积，进而 CPU 在等待，形成了双重瓶颈。接下来的诊断应该查 `pidstat -d 1`，看哪个进程的 kB_wr/s 或 kB_rd/s 最高；再看 iostat，确认磁盘的 await 和 avgqu-sz 是否确实反映了问题。
 
 ### 6.4 60 秒之后做什么
 
@@ -347,7 +347,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 
 想象一个在线服务，单台机器上每 100 个请求中有 1 个会延迟 1 秒，其余都在 100 毫秒以内完成。这个系统的平均延迟看起来不错。但若一个用户请求需要从 100 台机器并行收集结果，计算会改变：
 
-假设每台机器都是独立的，慢的概率是 0.01，那么所有 100 台都快的概率是 $`0.99^{100} = 0.366`$，所以至少有一台慢的概率是 $`1 - 0.99^{100} = 63.4\%`$ [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。近两个用户中就有一个会遭遇 1 秒的延迟。扇出架构的用户体验由最慢的那个分片决定，不再是平均情况。
+假设每台机器都是独立的，慢的概率是 0.01，那么所有 100 台都快的概率是 $`0.99^{100} = 0.366`$，所以至少有一台慢的概率是 $`1 - 0.99^{100} = 63.4\%`$ [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。超过六成（接近三分之二）的用户请求会遭遇 1 秒的延迟。扇出架构的用户体验由最慢的那个分片决定，不再是平均情况。
 
 扇出更大的系统会更凸显这个问题。假设单台机器每 10,000 个请求中只有 1 个超过 1 秒（0.01% 的概率），包含 2,000 台服务器的服务在单个用户请求中会看到大约 $`1 - (1 - 10^{-4})^{2000} = 18.1\%`$ 的请求超过 1 秒 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。五分之一的用户请求变慢，从边界情况升级为常规事件。
 
@@ -364,7 +364,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 
 ### 7.2 分布的另一端：99 分位里的 99 分位
 
-Google 的一项搜索服务的实测数据体现了这种隐藏性。所有请求完成的 99 分位延迟是 140 毫秒，95% 的请求完成的 99 分位延迟是 70 毫秒，最慢 5% 的请求占了延迟的一半时间 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。
+Google 一项大扇出真实服务（根服务器经中间层扇出到大量叶子服务器）的实测数据体现了这种隐藏性。所有叶子请求完成的 99 分位延迟是 140 毫秒，95% 的叶子请求完成的 99 分位延迟是 70 毫秒，等最慢那 5% 的叶子请求占了整个 99 分位延迟的一半时间 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。
 
 这说明了两件事。第一，从用户视角看，你不能用单机的 p99 来推断分布式服务的用户体验。第二，尾部有多层结构：有 p99、p99.9、p99.99，每一层都可能隐藏新的高延迟。
 
@@ -392,7 +392,7 @@ Google 的一项搜索服务的实测数据体现了这种隐藏性。所有请�
 
 **第二，把长计算任务拆成短片段。** Google 搜索系统用这个办法防止少数计算密集型查询挤占大量并发廉价查询的时间 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。把一个 100 毫秒的操作分成 10 个 10 毫秒的操作，这样快的请求有机会在中间被调度执行，不用等整个操作完成。这个办法的代价是增加了代码复杂度和开销（上下文切换），但收益是整体 p99 的改善。
 
-**第三，同步后台活动。** 与其让每台机器独立地随机执行垃圾回收，不如在集群层面同步这些活动。在每台机器上都执行一次垃圾回收，受到影响的交互请求同时多了一点，但总的来说是峰值降低了——用一次比较大的卡顿替换掉多个随机的小卡顿 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。对排障的提示是：如果一组机器的卡顿在时间上对齐，先查是不是有意同步的后台任务，再查共享依赖。
+**第三，同步后台活动。** 与其让每台机器独立地随机执行垃圾回收，不如在集群层面同步这些活动。同步触发后，所有机器在同一个短窗口内同时执行后台任务，只拖慢落在这个短窗口里的交互请求；如果不做同步，总有几台机器正在跑后台任务，大扇出下几乎所有请求的尾延迟都会被拉长 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。对排障的提示是：如果一组机器的卡顿在时间上对齐，先查是不是有意同步的后台任务，再查共享依赖。
 
 排障时一个常见的误区是试图彻底消除尾延迟。在共享环境里，延迟变异的来源太多，消不干净。论文给的方向是在承认尾延迟存在的前提下做容错，例如对冲请求，并指出这类技术能让利用率提高而尾巴不拉长，省掉为压尾巴而过度配置的机器 [[5]](https://www.barroso.org/publications/TheTailAtScale.pdf)。对冲请求的代价和预算见 [SRE-02](./02-slo-math.md) 第 5 章。
 
@@ -424,21 +424,21 @@ Prometheus 的做法是每个应用实例暴露一个 `_bucket` 序列（桶的�
 
 ### 8.2 wrk2 的改进：从应该发出的时刻计算延迟
 
-Gil Tene 的 wrk2 工具解决了这个问题。它采用恒定吞吐率的发送模式，每隔固定时间发一个请求，即使前一个请求还没返回也继续发。从每个请求理想发送时刻开始计算延迟，而不是从实际发出的时刻 [[6]](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)。
+Gil Tene 的 wrk2 工具解决了这个问题。它采用恒定吞吐率模式，并在响应变慢导致后续请求推迟发出时，仍从每个请求按恒定速率本应发出的时刻（而非实际发送时刻）起算延迟 [[6]](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)。
 
 例如，设定每秒 100 个请求的速率，wrk2 会算好第 1 个请求在 0 毫秒发，第 2 个在 10 毫秒发，第 3 个在 20 毫秒发。如果服务从第 0 毫秒起卡住，第 2 个请求到 1000 毫秒才拿到响应，wrk2 从 10 毫秒（它应该发出的时刻）开始计时，记下 1000 − 10 = 990 毫秒。
 
 这样做的结果是压测数据会包含那些被闭环工具忽略的高延迟样本。p99 数字会更接近真实，特别是在系统有明显波动的情况下。
 
-### 8.3 一个具体对比（示意数字）
+### 8.3 【示意】一个具体对比
 
 用数字说明这个差异。假设压测 100 秒，每 10 毫秒发一个请求（总共 10,000 个请求），服务在第 50 秒卡住了 1 秒钟。
 
-**闭环工具的情况**：工具在第 50 秒开始等待响应。在这 1 秒的卡顿期间，工具没有发送新请求，只是在等。所以总样本数只有 9,901 个（本应 10,000 个，漏掉了 1 秒内应发的 100 个）。其中 9,900 个都在 10 毫秒（服务正常工作时的响应时间），只有 1 个在 1,000 毫秒（卡顿时的响应）。计算 p99.9：排在后 0.1% 的样本是后面的 10 个，其中大部分都是 10 毫秒，所以 p99.9 = 10 毫秒。超过 100 毫秒的样本只有 0.01%（1 个出 9,901 个）。工具的结论是"你的 p99.9 很好"，这个数字完全掩盖了问题。
+**闭环工具的情况**：工具在第 50 秒开始等待响应。在这 1 秒的卡顿期间，工具没有发送新请求，只是在等。所以总样本数只有 9,901 个（本应 10,000 个，1 秒卡顿期间除在途那 1 个外，漏掉了其余 99 个应发请求）。其中 9,900 个都在 10 毫秒（服务正常工作时的响应时间），只有 1 个在 1,000 毫秒（卡顿时的响应）。计算 p99.9：排在后 0.1% 的样本是后面的 10 个，其中大部分都是 10 毫秒，所以 p99.9 = 10 毫秒。超过 100 毫秒的样本只有 0.01%（1 个出 9,901 个）。工具的结论是"你的 p99.9 很好"，这个数字完全掩盖了问题。
 
 **wrk2 的情况**：wrk2 不管实际有没有响应，坚持按理想发送时刻计算延迟。这 100 个"本应发出但被延迟"的请求，计算从理想发送时刻到实际收到响应的时间。以卡顿开始为 0 毫秒，示意模型里卡顿在 1,000 毫秒结束、所有积压请求随即返回：0 毫秒应发的请求记 1,000 毫秒，第 500 毫秒应发的记 500 毫秒，第 990 毫秒应发的记 10 毫秒。最终统计 10,000 个样本，分布是：9,900 个在 10 ms，100 个从 1,000 ms 每隔 10 ms 递减到 10 ms，其中 90 个超过 100 ms。p99 是 10 毫秒（前 9,900 个），p99.5 = 510 毫秒，p99.9 = 910 毫秒，超过 100 毫秒的样本占 0.90%。问题显露出来了。
 
-**具体数字对比（使用 calc/w1_04.py 的结果）**：
+**按上述示意模型算出的数字对比**：
 
 ```
 闭环工具：9901 样本，p99 10 ms，>100ms 占 0.01%
@@ -487,7 +487,7 @@ Off-CPU 分析看的是线程离开 CPU 的时间和当时的调用栈 [[12]](ht
 
 排障时用什么工具？系统上有好几种选择，各有优缺点。
 
-**perf_events** 是 Linux 本身的工具，支持硬件事件（CPU 周期、缓存未命中、分支预测失败）的采样，也支持软件事件（函数调用、系统调用、上下文切换）的追踪 [[13]](https://www.brendangregg.com/perf.html)。它是 on-CPU 火焰图的基础。优点是轻量级，系统自带，不需要额外安装。缺点是界面不太友好，需要写几个命令才能生成可用的输出。
+**perf_events** 是 Linux 本身的工具，支持硬件事件（CPU 周期、缓存未命中、分支预测失败）和软件事件（上下文切换、缺页中断、CPU 迁移）的采样，也能通过内核跟踪点与动态探针追踪系统调用和函数调用 [[13]](https://www.brendangregg.com/perf.html)。它是 on-CPU 火焰图的基础。优点是轻量级，系统自带，不需要额外安装。缺点是界面不太友好，需要写几个命令才能生成可用的输出。
 
 **BCC**（BPF 编译集合）是一套基于 eBPF 技术的内核追踪工具包 [[14]](https://raw.githubusercontent.com/iovisor/bcc/master/README.md)。eBPF 让你可以在内核里安全地运行追踪程序，记录细粒度的事件，比如每次函数调用、每次磁盘 I/O、每次网络连接建立。优点是功能强大，可以追踪内核和应用层的事件。缺点是需要安装，而且写追踪脚本需要一点编程知识。
 
@@ -546,7 +546,7 @@ Kubernetes 里，request 和 limit 的用途不同[[17]](https://kubernetes.io/d
 
 只写 limit、不写 request，并且没有准入机制补默认值时，Kubernetes 会把 limit 复制成 request[[17]](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)。这个容器在调度时就按 limit 占位。反过来只写 request、不写 limit，容器就没有自己的上限，节点资源紧张时只能靠节点级的驱逐（见 10.3）。
 
-节点上的 request 总和或 limit 总和允许超过节点容量[[17]](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)。多个容器争 CPU 时，request 大的分到的 CPU 时间多[[17]](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)，这是按比例分，不设绝对上限。由此看，request 决定争抢时的份额，limit 决定不争抢时也越不过去的那条线，两者各自对应一类"慢"。
+调度器会保证节点上已调度容器的 request 总和不超过节点容量，但所有容器的 limit 总和允许超过节点容量（即超卖）[[17]](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)。多个容器争 CPU 时，request 大的分到的 CPU 时间多[[17]](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)，这是按比例分，不设绝对上限。由此看，request 决定争抢时的份额，limit 决定不争抢时也越不过去的那条线，两者各自对应一类"慢"。
 
 | 配置 | 调度时 | 争抢时 | 用到头时 |
 |---|---|---|---|
@@ -575,20 +575,21 @@ CPU limit 是硬上限[[17]](https://kubernetes.io/docs/concepts/configuration/m
 
 ### 10.4 CrashLoopBackOff 的退避会把问题拖长
 
-容器反复崩溃时，kubelet 的重启延迟从 10 秒开始，每次翻倍，默认上限 5 分钟[[20]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这样避免一秒钟拉起几十次、每次都立即失败。
+容器首次崩溃时，kubelet 会立即尝试重启；之后反复崩溃才会进入指数退避，重启延迟从 10 秒开始每次翻倍，默认上限 5 分钟（300 秒）[[20]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这样避免一秒钟拉起几十次、每次都立即失败。
 
-退避本身会改变现象的样子。累计等待时间按示意算：
+退避本身会改变现象的样子。假设容器拉起后立即崩溃，累计等待时间按示意算：
 
 | 第几次重启 | 本次等待 | 累计等待 |
 |---|---|---|
-| 1 | 10 s | 10 s |
-| 2 | 20 s | 30 s |
-| 3 | 40 s | 70 s |
-| 4 | 80 s | 150 s |
-| 5 | 160 s | 310 s |
-| 6 | 300 s（上限） | 610 s |
+| 1 | 0 s（立即） | 0 s |
+| 2 | 10 s | 10 s |
+| 3 | 20 s | 30 s |
+| 4 | 40 s | 70 s |
+| 5 | 80 s | 150 s |
+| 6 | 160 s | 310 s |
+| 7 | 300 s（上限） | 610 s |
 
-5 分钟内最多看到 4 次重启，10 分钟内只有 5 次。restartCount 涨得慢，看起来像"启动慢"或"偶尔重启"，其实每次都在失败。
+5 分钟内最多看到 5 次重启，10 分钟内最多看到 6 次。restartCount 涨得慢，看起来像"启动慢"或"偶尔重启"，其实每次都在失败。
 
 ### 10.5 三条检查命令
 
@@ -779,7 +780,7 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 
 [2] Brendan Gregg. "The USE Method". ongoing [https://www.brendangregg.com/usemethod.html](https://www.brendangregg.com/usemethod.html)
 
-[3] Tom Wilkie. "The RED Method: How to instrument your services". Grafana Blog, 2018 [https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)
+[3] Julie Dam (reporting Tom Wilkie's talk). "The RED Method: How to Instrument Your Services". Grafana Blog, 2018 [https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)
 
 [4] Brendan Gregg. "Performance Analysis Methodology". ongoing [https://www.brendangregg.com/methodology.html](https://www.brendangregg.com/methodology.html)
 
@@ -809,7 +810,7 @@ Richard Cook 在《How Complex Systems Fail》里写道，事后把事故归到�
 
 [17] Kubernetes. "Resource Management for Pods and Containers". kubernetes.io, v1.37 [https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
-[18] Linux Kernel Documentation. CPU Bandwidth Control [https://docs.kernel.org/scheduler/sched-bwc.html](https://docs.kernel.org/scheduler/sched-bwc.html)
+[18] Linux Kernel Documentation. CFS Bandwidth Control [https://docs.kernel.org/scheduler/sched-bwc.html](https://docs.kernel.org/scheduler/sched-bwc.html)
 
 [19] Kubernetes Documentation. Node-pressure Eviction [https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
 
