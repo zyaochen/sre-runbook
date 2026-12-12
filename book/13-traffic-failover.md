@@ -8,11 +8,11 @@
 
 ## 导读 · 先给结论
 
-- **切流是事故时最快见效的止损手段，但每一层的生效时间和失效方式都不同**。DNS 要等 TTL 过期，且并非所有解析器都遵守权威服务器设定的 TTL [[1]](https://sre.google/sre-book/load-balancing-frontend/) [[1]](https://sre.google/sre-book/load-balancing-frontend/)；Anycast 让流量自动流向最近的数据中心 [[2]](https://blog.cloudflare.com/a-brief-anycast-primer/)，但长连接会遭遇难以预料的中断 [[3]](https://datatracker.ietf.org/doc/html/rfc4786)；L7 通过 lame duck 状态在 1–2 个 RTT 内通知客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。
+- **切流是事故时最快见效的止损手段，但每一层的生效时间和失效方式都不同**。DNS 要等 TTL 过期，且并非所有解析器都遵守权威服务器设定的 TTL [[1]](https://sre.google/sre-book/load-balancing-frontend/)；Anycast 让流量自动流向最近的数据中心 [[2]](https://blog.cloudflare.com/a-brief-anycast-primer/)，但长连接会遭遇难以预料的中断 [[3]](https://datatracker.ietf.org/doc/html/rfc4786)；L7 通过 lame duck 状态在 1–2 个 RTT 内通知客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。
 - **请求的成本差异决定了负载均衡的方式**。Google 的生产服务里最贵的请求 CPU 成本可达最便宜的 1000 倍以上 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)；简单轮询会让最忙和最闲的后端 CPU 相差 2 倍 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)，加权轮询明显缩小了差距 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。
 - **健康检查要聚合判断，要防全体误判**。Route 53 汇总全球检查器的结果，超过 18% 报告健康时才认为端点健康 [[5]](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)；不健康的后端回错误比正常处理还快，会被客户端不断轰炸 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。
 - **切走之前先确认目的地有容量，切流工具本身不要依赖控制面**。示意：三个可用区平时各跑 60%，疏散一个，剩下两个就到 90%，AWS 的做法是三个可用区时总容量超配 50% [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)；AWS 2021 年 12 月 Route 53 API 受损 7 小时，但已有的 DNS 记录和应答不受影响 [[7]](https://aws.amazon.com/message/12721/)。
-- **入口层的配置错误会一起把服务撤掉**。Meta 2021 年 10 月一条评估骨干容量的命令断开了所有全球连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，所有站点都判定自己不健康并撤销 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，全球解析器的查询涨到平时的 30 倍 [[9]](https://blog.cloudflare.com/october-2021-facebook-outage/)。
+- **入口层的配置错误会一起把服务撤掉**。Meta 2021 年 10 月一条评估骨干容量的命令断开了全球骨干网的所有连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，各接入站点都判定自己不健康并撤销 DNS 的 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，全球解析器的查询涨到平时的 30 倍 [[9]](https://blog.cloudflare.com/october-2021-facebook-outage/)。
 
 本篇讲"闭环"里最常用的执行动作：把流量从坏的副本挪到好的副本。SRE-07 讲过先止损的决策，这里给出每一层的机制、时间和局限。SRE-14 会讲为什么数据最难跟着切。
 
@@ -30,7 +30,7 @@ Anycast 让切流的决定权交给了网络路由。把同一个服务地址在
 
 L4 负载均衡只关心连接，不管请求的轻重。Google 的 Maglev 通过一致性哈希和连接追踪来减少故障对面向连接协议的冲击 [[10]](https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf)。连接追踪用一个固定大小的哈希表，把五元组映射到后端 [[10]](https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf)；后端列表变化时，同一条连接的所有包仍然去往同一个地方。Maglev 单机能用小包打满 10Gbps [[10]](https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf)，用原生 Linux 网络栈时的吞吐不到内核旁路的 30% [[10]](https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf)。
 
-L7 负载均衡看的是请求。后端通过 lame duck 状态通知客户端停止发送请求，该信息通过周期性的健康检查在 1 到 2 个 RTT 内传播到所有客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)——最快的一层。
+L7 负载均衡看的是请求。后端进入 lame duck 状态后会向活跃客户端广播通知停发新请求，非活跃客户端则通过周期性 UDP 健康检查获知，该信息通常在 1 到 2 个 RTT 内传播到所有客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)——最快的一层。
 
 从 DNS 到 L7，一次切换能挪动的范围越来越小，粒度越来越细，生效也越来越快。四层放在一张表里：
 
@@ -59,11 +59,11 @@ DNS 记录的 TTL（生存时间）决定了递归解析器要等多久才会重
 
 但还有一个致命问题：并非所有解析器都遵守 TTL [[1]](https://sre.google/sre-book/load-balancing-frontend/)。不守规则的解析器会把记录缓存得比 TTL 更久，客户端和操作系统也可能自己再缓存一层。即使把 TTL 设得很短，仍然会有一部分用户继续用旧记录。DNS 切流的时间由三部分组成：检测延迟（从后端故障到判定为不健康的时间）+ TTL（守规则的缓存过期时间）+ 不守规则的解析器的"任意行为"。最后这一项没有上限。
 
-用示意数字算一下真实的时间成本。假设健康检查每 30 秒探测一次后端，连续 3 次失败才判定为不健康，检测要 90 秒。如果 TTL 设成 300 秒，遵守规则的客户端要 390 秒（6 分钟半）才会收到变更并切过来。如果把 TTL 改成 60 秒，时间缩短到 150 秒（2.5 分钟）。如果把健康检查改成每 10 秒一次、TTL 60 秒，时间是 90 秒（1.5 分钟）。这三个数都只算了守规则的那部分。不守 TTL 的解析器没有上限，它们背后的用户多久切过来，只能在真实切换时看旧地址上的流量多久降到零。
+用示意数字算一下最慢的时间上限。假设健康检查每 30 秒探测一次后端，连续 3 次失败才判定为不健康，检测最慢要 90 秒。如果 TTL 设成 300 秒，遵守规则的客户端最慢要 390 秒（6 分钟半）才会收到变更并切过来。如果把 TTL 改成 60 秒，上限缩短到 150 秒（2.5 分钟）。如果把健康检查改成每 10 秒一次、TTL 60 秒，上限是 90 秒（1.5 分钟）。这三个数都只算了守规则的那部分。不守 TTL 的解析器没有上限，它们背后的用户多久切过来，只能在真实切换时看旧地址上的流量多久降到零。
 
 ![DNS 切流的时间 = 检测时间 + TTL，不守 TTL 的客户端没有上限](assets/13-traffic-failover/fig-02.svg)
 
-DNS 的缓存机制也能加快恢复。如果所有解析器都实现了负缓存（缓存"不存在"的域名或资源记录的信息），就可以省掉互联网上相当大比例的 DNS 流量 [[11]](https://www.rfc-editor.org/rfc/rfc2308)。Serve-stale 机制让递归解析器无法联系权威服务器时，仍然能用已过期但相关的缓存数据来生成答案 [[12]](https://www.rfc-editor.org/rfc/rfc8767)——这能提高 DNS 对权威服务器故障的容灾能力。这也说明 TTL 有另一面：权威服务器自己不可用时，TTL 越短，缓存越早过期，用户越早解析不出地址；serve-stale 正是为这种情况准备的。TTL 定多短，要同时考虑「切流要多快」和「权威服务器坏了能撑多久」。
+DNS 的缓存机制也能降低流量压力并提升容灾能力。如果所有解析器都实现了负缓存（缓存"不存在"的域名或资源记录的信息），就可以省掉互联网上相当大比例的 DNS 流量 [[11]](https://www.rfc-editor.org/rfc/rfc2308)。Serve-stale 机制让递归解析器无法联系权威服务器时，仍然能用已过期但相关的缓存数据来生成答案 [[12]](https://www.rfc-editor.org/rfc/rfc8767)——这能提高 DNS 对权威服务器故障的容灾能力。这也说明 TTL 有另一面：权威服务器自己不可用时，TTL 越短，缓存越早过期，用户越早解析不出地址；serve-stale 正是为这种情况准备的。TTL 定多短，要同时考虑「切流要多快」和「权威服务器坏了能撑多久」。
 
 DNS 应答还要放得进 RFC 1035 定义的 512 字节 UDP 包限制 [[1]](https://sre.google/sre-book/load-balancing-frontend/)。这限制了单个应答能返回的 IP 地址数量。所以 DNS 适合把用户分到几个区域入口，不适合在一个区域里挑具体的机器，后者交给 L4 和 L7。
 
@@ -83,13 +83,13 @@ Anycast 是在两个或更多分散的地理位置把同一个服务地址提供
 
 更糟糕的是：Anycast 和自动健康判断绑在一起时。Meta 的 DNS 服务设计有一个逻辑：当 DNS 服务器自己连不上任何数据中心时，就撤销 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。单看一个站点，这个逻辑没错：连不上后端，就不该再吸收流量。可网络发生全局故障时，所有站点会在同一时刻得出同一个结论。
 
-2021 年 10 月 4 日就发生过这样的事。Meta 的骨干网团队在做例行维护，执行了一条旨在评估全局骨干容量的命令。这条命令意外地断开了全球骨干网的所有连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。所有 Meta 的数据中心突然都无法互相通信。每个数据中心的 DNS 服务器发现自己连不上任何其他地方，于是每一个都按照设计逻辑撤销了自己的 BGP 通告。结果是：全球都无法解析 Meta 的域名 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
+2021 年 10 月 4 日就发生过这样的事。Meta 的骨干网团队在做例行维护，执行了一条旨在评估全局骨干容量的命令。这条命令意外地断开了全球骨干网的所有连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。所有 Meta 的数据中心突然都无法互相通信。位于各个小型接入站点的权威 DNS 服务器发现自己连不上数据中心，于是每一个都按照设计逻辑撤销了自己的 BGP 通告。结果是：全球都无法解析 Meta 的域名 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
 解析不出地址的客户端和应用开始反复重试。Cloudflare 观察到，它的公共解析器收到的 Facebook 相关查询涨到了平时的 30 倍 [[9]](https://blog.cloudflare.com/october-2021-facebook-outage/)。这就是本篇说的「全体误判」：每个站点单独看都合理的判断，在全局故障时同时触发，合起来把整个服务撤掉了。
 
 ![一条命令断开骨干网，各站点按设计撤销通告，全球解析失败](assets/13-traffic-failover/fig-03.svg)
 
-Cloudflare 2020 年 7 月 17 日的事故是同一类问题的另一面：路由把流量送错了地方。先是纽瓦克（EWR）与芝加哥（ORD）之间的骨干链路出了问题 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，引起亚特兰大（ATL）与华盛顿特区（IAD）之间的骨干拥塞 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。为了缓解拥塞，工程师想把亚特兰大的部分路由从骨干网撤掉，一行改动却开始把所有 BGP 路由泄漏进骨干网 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，骨干网上的全部流量都被送往亚特兰大 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。21:12 到 21:39 这 27 分钟里，亚特兰大吸引了来自骨干各处的流量 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，路由器很快被压垮，连在骨干上的站点随之失败 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。停用亚特兰大路由器后，流量在 21:39 恢复正常，21:47 前服务全部恢复 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。复盘里写的正确改法，是停用整条 term，而不是删掉其中的 prefix-list 条件 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，一行之差，含义从「不发这些路由」变成了「什么都发」。
+Cloudflare 2020 年 7 月 17 日的事故是同一类问题的另一面：路由把流量送错了地方。先是纽瓦克（EWR）与芝加哥（ORD）之间的骨干链路出了问题 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，引起亚特兰大（ATL）与华盛顿特区（IAD）之间的骨干拥塞 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。为了缓解拥塞，工程师想把亚特兰大的部分路由从骨干网撤掉，一行改动却开始把所有 BGP 路由泄漏进骨干网 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，骨干网上的全部流量都被送往亚特兰大 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。21:12 到 21:39 UTC 这 27 分钟里，亚特兰大吸引了来自骨干各处的流量 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，路由器很快被压垮，连在骨干上的站点随之失败 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。停用亚特兰大路由器后，流量在 21:39 UTC 开始恢复正常，21:47 UTC 前边缘服务恢复（核心数据中心随后因拥塞丢失部分日志，至 22:10 UTC 含日志与指标在内完全恢复）[[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。复盘里写的正确改法，是停用整条 term，而不是停用其中的 prefix-list 条件 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，一行之差，含义从「不发这些路由」变成了「什么都发」。
 
 两起事故的入口都是 BGP，教训各有一条。Meta 的那条是：自动撤销通告要有全局下限，比如任何时刻至少保留若干个站点的通告，或者一次最多撤掉一定比例的容量，超过就停下来等人确认（建议）。Cloudflare 的那条是：改路由策略和改代码一样要有评审和分步生效，一条会影响整个骨干的改动，先在一台路由器上看效果。两条加起来，是 SRE-09 讲的变更护栏在网络入口上的样子。
 
@@ -97,7 +97,7 @@ Anycast 把切流交给路由，快，但长连接会断，所有站点也可能
 
 ## 第 4 章 · L4 负载均衡：一致性哈希让后端变化少打断连接
 
-L4 负载均衡工作在网络层，每到达一个包就做一次转发决策；不知道这个包属于哪个请求、请求的成本是多少，只看五元组（源 IP、源端口、目的 IP、目的端口、协议）来决定送给哪个后端。这就是问题所在：后端列表变化时，哈希映射也变化，同一连接的包可能被送到不同的后端，状态丢失导致连接重置。
+L4 负载均衡工作在传输层（按网络层与传输层包头转发），每到达一个包就做一次转发决策；不知道这个包属于哪个请求、请求的成本是多少，只看五元组（源 IP、源端口、目的 IP、目的端口、协议）来决定送给哪个后端。这就是问题所在：后端列表变化时，哈希映射也变化，同一连接的包可能被送到不同的后端，状态丢失导致连接重置。
 
 Google 的 Maglev 负载均衡器通过两个技术来减少这种打断。第一个是一致性哈希，早在 1997 年就提出了 [[1]](https://sre.google/sre-book/load-balancing-frontend/)：后端的加减时，映射保持相对稳定，避免大量键重组。用示意数字看效果：10 台后端，用 hash mod N 选后端，去掉 1 台，N 从 10 变成 9，算下来约 90% 的键要换后端，可其中只有 10% 本来就在被去掉的那台上，其余 80% 是被白白挪走的。一致性哈希在理想情况下只挪被去掉那台上的 10%，剩下 90% 的连接继续去原来的后端。
 
@@ -119,7 +119,7 @@ Maglev 本身是怎么部署的呢？网络路由器用 ECMP（等成本多路�
 
 取模映射几乎把所有键都挪一遍，而且后端越多挪得越彻底；一致性哈希挪动的只有被去掉那台的份额，后端越多越少。这个差别在切流时最明显：疏散一批后端、扩容一批后端，都是后端列表在变。取模映射下每变一次，大部分长连接都要重连一遍，重连本身又是一波流量冲击。
 
-L4 负载均衡有两种回包方式。最常见的是负载均衡器看到客户端和后端的所有包；还有一种叫 Direct Server Response (DSR)，后端可以直接回复给客户端 [[1]](https://sre.google/sre-book/load-balancing-frontend/)。当请求很小、回复很大时（比如下载文件），DSR 能减少流经负载均衡器的流量。但 DSR 有个代价：如果后端用 GRE 或其他隧道封装来告诉它"我是代表某个 VIP 回包的"，每个包多 24 字节的开销 [[1]](https://sre.google/sre-book/load-balancing-frontend/)，MTU 是 1500 时就只剩 1476 字节给真实数据，可能触发分片。能不能用 DSR，要看回复和请求的大小比，以及网络路径上能不能放大 MTU 来避开分片。
+L4 负载均衡有两种回包方式。最常见的是负载均衡器看到客户端和后端的所有包；还有一种叫 Direct Server Response (DSR)，后端可以直接回复给客户端 [[1]](https://sre.google/sre-book/load-balancing-frontend/)。当请求很小、回复很大时（比如下载文件），DSR 能减少流经负载均衡器的流量。但跨二层规模化部署 DSR 时常用隧道封装，这有个代价：网络负载均衡器转发入站包给后端时，用 IPv4+GRE 等外层包头封装原包，每个包多 24 字节开销 [[1]](https://sre.google/sre-book/load-balancing-frontend/)（后端拆掉外层封装后以 VIP 直接回包给客户端），MTU 是 1500 时留给内层 IP 包的空间就只剩 1476 字节，可能触发分片。能不能用 DSR，要看回复和请求的大小比，以及网络路径上能不能放大 MTU 来避开分片。
 
 L4 按连接分配，不看请求。连接上跑的请求成本相近时这没问题；成本差得远时，连接数均匀不等于负载均匀，L7 负载均衡解决的就是这个问题（第 5 章）。
 
@@ -157,7 +157,7 @@ L7 负载均衡能看懂请求，所以能按请求分配，还能把后端报�
 
 L4 和 L7 都需要实现这个流程。后端进程收到 SIGTERM 信号后进入 lame duck 状态，这是一个标志告诉客户端"我要关了，不要给我新请求"。Google SRE 书描述的关闭步骤从调度器向后端发送 SIGTERM 开始 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)，后端进入 lame duck，客户端把请求逐步挪走，在途请求完成后进程再退出。
 
-信息怎么传到客户端？客户端本来就在定期给后端做健康检查，后端进入 lame duck 后在应答里说明，客户端据此停发新请求。这个信息通常在 1 到 2 个 RTT 内传到所有客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。RTT 在同一个数据中心内很短（示意：1 毫秒量级），所以 lame duck 是四层切流里最快的一层。客户端收到不健康信号后就停止向这个后端发新请求，只等在途的请求完成。
+信息怎么传到客户端？在 Google 的 RPC 实现里，后端进入 lame duck 后会直接向所有活跃客户端广播这一状态，没有活跃 TCP 连接的非活跃客户端则通过定期 UDP 健康检查获知。这个信息通常在 1 到 2 个 RTT 内传到所有客户端 [[4]](https://sre.google/sre-book/load-balancing-datacenter/)。RTT 在同一个数据中心内很短（示意：1 毫秒量级），所以 lame duck 是四层切流里最快的一层。客户端收到不健康信号后就停止向这个后端发新请求，只等在途的请求完成。
 
 ### 6.2 Kubernetes 的三阶段流程
 
@@ -173,7 +173,7 @@ Kubernetes 里没有 lame duck 这个词，同样的事分给了几个机制。
 
 ![实例下线三步：先摘流量，再等在途请求，最后退出](assets/13-traffic-failover/fig-06.svg)
 
-有一个特殊情况：如果容器配置了 startup 探针，那么 liveness 和 readiness 探针在 startup 成功前不会执行 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这保证了应用有完整的初始化时间，不会因为启动慢而被误判为不健康，提前摘掉流量。
+有一个特殊情况：如果容器配置了 startup 探针，那么 liveness 和 readiness 探针在 startup 成功前不会执行 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这保证了启动慢的应用有完整的初始化时间，不会在初始化完成前就被 liveness 探针误判为不健康而重启。
 
 ### 6.3 网关和代理的健康检查
 
@@ -201,7 +201,7 @@ Kubernetes 里没有 lame duck 这个词，同样的事分给了几个机制。
 
 第三个常见情况是有状态的连接处理。某些协议（比如数据库连接、长轮询）会在一个连接上维持状态。readiness 失败摘掉流量后，新连接不会进来，但老连接还会继续交互。这类连接不会因为 endpoint 摘了就自己结束，要由应用在收到 SIGTERM 后主动通知对端（比如 HTTP/2 的 GOAWAY）或在操作边界上关闭，否则只能等宽限期到了被强杀。
 
-第四个是没有考虑网络延迟。health check 的失败信号能在 1-2 个 RTT 内传到客户端，但这只是通知时间，不是客户端停止发请求的时间。客户端收到通知后还需要时间来关闭连接池中的连接、切换到新的后端。所以 preStop 的睡眠时间要加上这个延迟。
+第四个是没有考虑传播延迟。主动广播式的 lame duck 能在 1 到 2 个 RTT 内通知活跃客户端，但常规周期性健康检查要等探测间隔与失败阈值，Kubernetes 的端点摘除还要经控制面同步到各节点转发规则和代理，往往需要数秒。客户端或代理收到摘除信号后还需要时间停止向旧后端发新请求，所以 preStop 的睡眠时间要覆盖这段传播延迟。
 
 ### 6.6 验证优雅摘除的有效性
 
@@ -252,7 +252,7 @@ Kubernetes 的 readiness 探针也有同样的盲点。它由 Pod 所在节点�
 
 ### 7.5 Kubernetes 中的健康检查机制
 
-Kubernetes 里的健康检查分为几类。Liveness 探针（存活探针）决定容器是否还活着；readiness 探针（就绪探针）决定容器是否准备好接收流量；startup 探针（启动探针）决定容器是否完成了初始化。当配置了 startup 探针时，Kubernetes 在它成功之前不会执行 liveness 和 readiness 探针 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，给应用程序时间完成初始化。这个分离很重要，因为如果在启动阶段就执行 readiness 探针，可能导致 Pod 在还没初始化好时就被判定为不就绪，然后反复重启。
+Kubernetes 里的健康检查分为几类。Liveness 探针（存活探针）决定容器是否还活着；readiness 探针（就绪探针）决定容器是否准备好接收流量；startup 探针（启动探针）决定容器是否完成了初始化。当配置了 startup 探针时，Kubernetes 在它成功之前不会执行 liveness 和 readiness 探针 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，给应用程序时间完成初始化。这个分离很重要，因为如果在启动阶段就执行 liveness 探针，可能导致容器在还没初始化好时就被判定为不存活而反复重启（readiness 探针失败只会把它移出 Service 端点，不会触发重启）。
 
 Readiness 探针返回失败时，EndpointSlice 控制器会立即从所有匹配的 Service 的 EndpointSlices 中删除该 Pod 的 IP 地址 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，停止向该 Pod 发送流量。所以探针的失败阈值决定了摘除有多敏感：阈值太低，一次瞬时抖动就摘；阈值太高，真坏了要等好几个周期。示意：每 10 秒探一次、连续 3 次失败才判不就绪，检测就要约 30 秒。
 
@@ -268,7 +268,7 @@ Readiness 探针返回失败时，EndpointSlice 控制器会立即从所有匹�
 
 ### 8.1 静态稳定与过配策略
 
-AWS 的设计理念叫"静态稳定"：数据面在控制面受损时保持现有状态继续工作，不需要启动新资源或依赖健康检查的反应式调整 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。做到这一点的办法是超配：事先放好多余的容量，单个故障域坏了，剩下的资源仍然能处理全部流量。要点在「不依赖反应」：故障发生时扩容依赖的控制面可能也受了影响，所以不能指望那一刻再扩。
+AWS 的设计理念叫"静态稳定"：依赖受损时系统仍按既有状态继续工作，不需要在故障当下启动新资源或做控制面变更 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。做到这一点的办法是超配：事先放好多余的容量，单个故障域坏了，剩下的资源仍然能处理全部流量。要点在「不依赖反应」：故障发生时扩容依赖的控制面可能也受了影响，所以不能指望那一刻再扩。
 
 超配多少？AWS 的例子是：三个可用区时超配 50% [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。每个可用区按峰值的 50% 备容量，三个合起来 150%；平时峰值时每个可用区的利用率是 66.7%，丢掉一个，剩下两个各接 50%，利用率正好 100%。也就是说，按这个比例超配，疏散后已经没有余量，再来一个突发就要靠降级。
 
@@ -312,17 +312,17 @@ Slack 在设计可用区隔离架构时，定下了明确的目标：在 5 分�
 
 下面读三起发生在入口层的公开事故，每起只看两个问题：判断是怎么错的，切流的手段在故障时还能不能用。
 
-### 9.1 Meta 2021-10-04：一条命令，全球解析失败
+### 9.1 【公开事故】Meta 2021-10-04：一条命令，全球解析失败
 
 2021 年 10 月 4 日，Facebook（现在的 Meta）全球中断，第 3 章从 Anycast 的角度讲过一遍，这里看判断这一层。触发是一次例行维护里的一条命令，本意是评估全球骨干网的可用容量，结果断开了所有数据中心之间的连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
-把一次骨干网故障放大成全球不可达的，是一条自动判断。Meta 的 DNS 服务器有一个设计：当自己连不上数据中心时，会撤销那个数据中心的 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。单个站点这样做是对的。可整个骨干网都断掉时，每个站点都同时判断自己连不上其他地方，于是每个站点都按这个逻辑做出同一个动作：撤销 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。结果是全球都解析不到 Meta 的域名 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
+把一次骨干网故障放大成全球不可达的，是一条自动判断。Meta 的权威 DNS 服务器运行在各个小型接入站点，有一个设计：当自己连不上数据中心时，会撤销自己（DNS 服务器前缀）的 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。单个站点这样做是对的。可整个骨干网都断掉时，每个接入站点都同时判断自己连不上数据中心，于是每一个都按这个逻辑做出同一个动作：撤销 DNS 的 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。结果是全球都解析不到 Meta 的域名 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
 解析不到地址的客户端开始反复重试，Cloudflare 的公共解析器收到的相关查询涨到平时的 30 倍 [[9]](https://blog.cloudflare.com/october-2021-facebook-outage/)。故障从一家的服务外溢到了公共解析器上。
 
 用第 7 章的话说，这是一次没有下限的全体误判：每个站点的判断依据是同一个信号（能不能连上数据中心），这个信号一坏，所有站点一起得出「我不健康」的结论。
 
-### 9.2 AWS US-East-1 2021-12-07：控制面被压垮
+### 9.2 【公开事故】AWS US-East-1 2021-12-07：控制面被压垮
 
 2021 年 12 月 7 日，AWS us-east-1 区域出了一次持续大半天的事故。它的特点是：已有的 DNS 记录照常工作，修改记录的 API 却用不了。
 
@@ -336,13 +336,13 @@ Slack 在设计可用区隔离架构时，定下了明确的目标：在 5 分�
 
 这起事故还有一个细节：拥塞同时影响了运维团队的实时监控数据，削弱了他们找到拥塞源头的能力 [[7]](https://aws.amazon.com/message/12721/)。切流工具和观测工具都和故障共用了同一段网络。设计切流方案时，要把每一步标成数据面操作还是控制面操作，控制面操作要有一条在控制面不可用时也能走的路。
 
-### 9.3 Cloudflare 2020-07-17：骨干网配置错误
+### 9.3 【公开事故】Cloudflare 2020-07-17：骨干网配置错误
 
-第 3 章讲过这起事故的经过：为了缓解一段骨干拥塞 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，一次改动把所有骨干流量引到了亚特兰大，21:12 到 21:39 亚特兰大吸入了骨干各处的流量 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，停用亚特兰大路由器后服务在 21:47 前恢复 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。故障持续 27 分钟，全网流量下降约 50%，只影响部分地区，没有波及整个网络 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。用这两个问题看，切流的手段本身成了故障源：那次改动正是一次手工切流，想把流量从拥塞的链路上挪开。止损也是切流，停用一台路由器，让其余站点接住流量，这一步之所以快，是因为其余站点有容量、停用路由器不依赖已经坏掉的骨干。
+第 3 章讲过这起事故的经过：为了缓解一段骨干拥塞 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，一次改动把所有骨干流量引到了亚特兰大，21:12 到 21:39 UTC 亚特兰大吸入了骨干各处的流量 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，停用亚特兰大路由器后边缘服务在 21:47 UTC 前恢复（核心日志与指标至 22:10 UTC 完全恢复）[[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。故障持续 27 分钟，全网流量下降约 50%，只影响部分地区，没有波及整个网络 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。用这两个问题看，切流的手段本身成了故障源：那次改动正是一次手工切流，想把流量从拥塞的链路上挪开。止损也是切流，停用一台路由器，让其余站点接住流量，这一步之所以快，是因为其余站点有容量、停用路由器不依赖已经坏掉的骨干。
 
 三起事故放在一起：Meta 是判断错了，所有站点一起撤；AWS 是判断没错，改切流配置的工具用不了；Cloudflare 是切流的动作本身出了错。三起事故的持续时间从 27 分钟到大半天，都远长于各层切流机制的生效时间（秒到分钟）。慢的不是机制，是判断、工具和改动这些围着机制的环节。
 
-![三起入口事故：数据面撑得住，依赖控制面的动作做不了](assets/13-traffic-failover/fig-09.svg)
+![三起入口事故：判断失误、配置出错或控制面受损都会拖慢止损](assets/13-traffic-failover/fig-09.svg)
 
 所以切流要记的度量表不止「每层多快生效」，还要记每条切流路径依赖什么、上次演练是什么时候、实测用了多久，第 10 章就把这些收成一张表。
 
@@ -403,7 +403,7 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 | **轮询分发成本差 1000 倍的请求** | 有些后端 CPU 饱和，另一些只用 20%，错误率开始上升 | 最贵请求的 CPU 成本可达最便宜的 1000 倍以上[[4]](https://sre.google/sre-book/load-balancing-datacenter/)；简单轮询导致最忙和最闲的后端 CPU 相差 2 倍[[4]](https://sre.google/sre-book/load-balancing-datacenter/)；最少负载轮询在大型服务上效果也差不多[[4]](https://sre.google/sre-book/load-balancing-datacenter/) | 改用加权轮转，按后端的实际 CPU 能力加权，显著缩小了最忙和最闲任务之间的差距[[4]](https://sre.google/sre-book/load-balancing-datacenter/) |
 | **按在途请求数分流，不把错误算进去** | 一个故障后端返回错误比处理正常请求还快，客户端误以为它可用，向它送去大量流量 | 不健康的后端返回错误可能比处理请求更快，客户端会误以为它可用而送去大量流量（sinkholing）[[4]](https://sre.google/sre-book/load-balancing-datacenter/) | 把错误也算作活跃请求，让快速失败的后端看起来是满载的[[4]](https://sre.google/sre-book/load-balancing-datacenter/)；健康检查同时检查返回的状态码 |
 | **所有站点按同一信号自动撤销 Anycast 通告** | 整个骨干网配置错误或一条主干链路断掉，每个站点都判断自己不健康，同时撤销 BGP 通告，公共解析器收到的相关查询涨到平时的 30 倍[[9]](https://blog.cloudflare.com/october-2021-facebook-outage/) | Meta 2021 年的设计是"DNS 服务器自己连不上数据中心时撤销通告"[[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，这是有意的保护机制；但在全局故障时，所有站点都依据同一个失败的网络信号，做出了同样的"合理"决策，结果是全体失败[[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) | 自动撤销要有全局下限（示意：至少保留两个站点的通告、一次最多撤三分之一），超过下限就停下来等人确认 |
-| **先下线再摘流量** | 实例关闭后仍有请求打进来，导致"连接被重置"或超时，客户端重试，错误率尖峰 | 优雅关闭的三步顺序是（1）停止接新请求（进入 lame duck 或 readiness 失败[[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)[[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)）（2）等在途请求完成（3）才退出；顺序反了会丢请求 | 优雅摘除的编排要先通知客户端停止发送，再关闭；preStop hook 和 readiness probe 要在应用真正停止监听之前运行 |
+| **先下线再摘流量** | 实例关闭后仍有请求打进来，导致"连接被重置"或超时，客户端重试，错误率尖峰 | 优雅关闭的三步顺序是（1）停止接新请求（进入 lame duck [[4]](https://sre.google/sre-book/load-balancing-datacenter/) 或 readiness 失败 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)）（2）等在途请求完成（3）才退出；顺序反了会丢请求 | 优雅摘除的编排要先通知客户端停止发送，再关闭；preStop hook 和 readiness probe 要在应用真正停止监听之前运行 |
 | **切流前不核对目的地余量** | 切走一个可用区后，剩下两个很快过载，一处故障变成两处 | 第 8 章的算式：三个可用区各 70% 时疏散一个，剩下两个到 105%；切流工具只管把流量挪走，不检查接收方接不接得住 | 切流前用第 8 章的算式核对目的地余量；不够时先降级或先扩容，或者只切一部分 |
 | **切流工具依赖控制面，故障时也做不了** | AWS 2021-12 事故，Route 53 API 坏了 7 小时；即使"已有的 DNS 记录和应答不受影响"[[7]](https://aws.amazon.com/message/12721/)，新的切流操作完全没法做 | 切流工具本身通常也需要控制面来推送新配置；控制面和用户服务故障时，这条路也堵了 | 故障转移只用数据面操作，数据面的可用性设计目标通常高于控制面[[20]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)；例如事先配好、由健康检查自动触发的 DNS 故障转移[[20]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)。度量表里标出每条路径依赖控制面还是数据面 |
 
@@ -468,7 +468,7 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 
 ## 已知局限与修订记录
 
-1. **厂商论文和文档的数字**：Maglev 的吞吐、Route 53 的健康检查阈值和间隔、Azure Front Door 的节点规模来自各自的论文或文档，以本文核对时的版本为准。
+1. **厂商论文和文档的数字**：Maglev 的吞吐、Route 53 的健康检查阈值和间隔来自各自的论文或文档，以本文核对时的版本为准。
 2. **算例是示意**：DNS 切流的生效时间、哈希重映射比例和疏散后的利用率都按示意参数算出；不守 TTL 的解析器占多大比例，本文没有找到可靠的公开测量，所以没有给数。
 3. **公开事故只看报告写了什么**：Meta、Cloudflare、AWS 事故的时间线取自官方报告，报告没写的内部细节本文不推测。
 4. **Kubernetes 参数以版本为准**：Pod 终止流程、preStop 和宽限期的行为取自本文核对时的 Kubernetes 文档，照做前查所用版本。
@@ -482,7 +482,7 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 
 [1] Piotr Lewandowski. Load Balancing at the Frontend. Google SRE Book (2017) [https://sre.google/sre-book/load-balancing-frontend/](https://sre.google/sre-book/load-balancing-frontend/)
 
-[2] Cloudflare. A Brief Anycast Primer. Cloudflare Blog [https://blog.cloudflare.com/a-brief-anycast-primer/](https://blog.cloudflare.com/a-brief-anycast-primer/)
+[2] Matthew Prince. A Brief Primer on Anycast. Cloudflare Blog (2011) [https://blog.cloudflare.com/a-brief-anycast-primer/](https://blog.cloudflare.com/a-brief-anycast-primer/)
 
 [3] Abley & Lindqvist. Operation of Anycast Services. RFC 4786 (2006) [https://datatracker.ietf.org/doc/html/rfc4786](https://datatracker.ietf.org/doc/html/rfc4786)
 
@@ -490,19 +490,19 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 
 [5] AWS. How Amazon Route 53 determines whether a health check is healthy. Route 53 Developer Guide (2024) [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html)
 
-[6] AWS Builders' Library. Static Stability using Availability Zones (2024) [https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
+[6] Mike Furr. Static stability using Availability Zones. AWS Builders' Library (2019) [https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
 
 [7] AWS. Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region (2021) [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
 
-[8] Meta. Outage Details. Meta Engineering (2021) [https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
+[8] Santosh Janardhan. More details about the October 4 outage. Engineering at Meta (2021) [https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
 
-[9] Cloudflare. Understanding Facebook's October 2021 Outage. Cloudflare Blog (2021) [https://blog.cloudflare.com/october-2021-facebook-outage/](https://blog.cloudflare.com/october-2021-facebook-outage/)
+[9] Celso Martinho & Tom Strickx. Understanding how Facebook disappeared from the Internet. Cloudflare Blog (2021) [https://blog.cloudflare.com/october-2021-facebook-outage/](https://blog.cloudflare.com/october-2021-facebook-outage/)
 
 [10] Eisenbud et al. Maglev: A Fast and Reliable Software Network Load Balancer. NSDI 16 (2016) [https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf](https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf)
 
 [11] M. Andrews. Negative Caching of DNS Queries. RFC 2308 (1998) [https://www.rfc-editor.org/rfc/rfc2308](https://www.rfc-editor.org/rfc/rfc2308)
 
-[12] IETF. Serving Stale DNS Data for Resiliency. RFC 8767 (2020) [https://www.rfc-editor.org/rfc/rfc8767](https://www.rfc-editor.org/rfc/rfc8767)
+[12] D. Lawrence, W. Kumari & P. Sood. Serving Stale Data to Improve DNS Resiliency. RFC 8767 (2020) [https://www.rfc-editor.org/rfc/rfc8767](https://www.rfc-editor.org/rfc/rfc8767)
 
 [13] Cloudflare. Cloudflare outage on July 17, 2020. Cloudflare Blog (2020) [https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)
 
@@ -514,11 +514,11 @@ DNS 那一行的目标按第 2 章的算式写：健康检查 30 秒一次、连
 
 [17] AWS. Types of Amazon Route 53 health checks. Route 53 Developer Guide (2024) [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html)
 
-[18] Google Cloud. HTTPS Load Balancing. Google Cloud Documentation (2024) [https://docs.cloud.google.com/load-balancing/docs/https](https://docs.cloud.google.com/load-balancing/docs/https)
+[18] Google Cloud. External Application Load Balancer overview. Google Cloud Documentation [https://docs.cloud.google.com/load-balancing/docs/https](https://docs.cloud.google.com/load-balancing/docs/https)
 
 [19] Microsoft. Azure Front Door Overview. Microsoft Learn (2024) [https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview)
 
-[20] AWS Whitepapers [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
+[20] AWS. Disaster Recovery of Workloads on AWS: Recovery in the Cloud. AWS Well-Architected Framework [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
 
 ---
 
