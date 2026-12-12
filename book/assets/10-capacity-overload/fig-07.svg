@@ -23,5 +23,5 @@
 <text x="656" y="274.1" font-size="14" fill="#1F2329" data-role="card-body">成功处理 700 个请求</text>
 <circle cx="636" cy="297.2" r="3" fill="#646A73"/>
 <text x="656" y="302.1" font-size="14" fill="#1F2329" data-role="card-body">goodput = 700 req/s</text>
-<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Amazon Builders' Library, Using load shedding to avoid overload</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）；Amazon Builders' Library, Using load shedding to avoid overload</text>
 </svg>
