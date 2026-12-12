@@ -9,16 +9,16 @@
 <line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
-<text x="394.3" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">执行了什么</text>
-<text x="790.6" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">后果</text>
+<text x="372.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">执行了什么</text>
+<text x="746.7" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">后果</text>
 <text x="58" y="221.1" font-size="14" fill="#1F2329">GitLab 2017</text>
-<text x="394.3" y="221.1" font-size="14" fill="#1F2329">删掉了主库的数据目录</text>
-<text x="790.6" y="221.1" font-size="14" fill="#1F2329">停机约 18 小时</text>
+<text x="372.4" y="221.1" font-size="14" fill="#1F2329">删掉了主库的数据目录</text>
+<text x="746.7" y="221.1" font-size="14" fill="#1F2329">停机约 18 小时</text>
 <text x="58" y="263.1" font-size="14" fill="#D83931" font-weight="bold">Diskerase</text>
-<text x="394.3" y="263.1" font-size="14" fill="#1F2329">把空集当成「全部」去擦盘</text>
-<text x="790.6" y="263.1" font-size="14" fill="#1F2329">CDN 全部机器的磁盘被擦</text>
+<text x="372.4" y="263.1" font-size="14" fill="#1F2329">把空集当成「全部」去擦盘</text>
+<text x="746.7" y="263.1" font-size="14" fill="#1F2329">CDN 全部机器的磁盘被擦</text>
 <text x="58" y="305.1" font-size="14" fill="#1F2329">DynamoDB 2025</text>
-<text x="394.3" y="305.1" font-size="14" fill="#1F2329">旧的 DNS 计划覆盖新计划</text>
-<text x="790.6" y="305.1" font-size="14" fill="#1F2329">新实例启动失败到 13:50</text>
+<text x="372.4" y="305.1" font-size="14" fill="#1F2329">旧的 DNS 计划覆盖新计划</text>
+<text x="746.7" y="305.1" font-size="14" fill="#1F2329">启动失败至 10:36，13:50 全恢复</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：GitLab；Google SRE 书第 7 章；AWS 事故报告</text>
 </svg>

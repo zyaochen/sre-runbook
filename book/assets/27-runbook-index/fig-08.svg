@@ -10,19 +10,19 @@
 <line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
-<text x="386.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">保护动作或依赖</text>
-<text x="791.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">时长</text>
+<text x="380.3" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">保护动作或依赖</text>
+<text x="779.3" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">时长</text>
 <text x="58" y="204.3" font-size="14" fill="#1F2329">DynamoDB 2015</text>
-<text x="386.6" y="204.3" font-size="14" fill="#1F2329">取不到成员信息就自停、重试</text>
-<text x="791.9" y="204.3" font-size="14" fill="#1F2329">错误率约 55%，273 分钟</text>
+<text x="380.3" y="204.3" font-size="14" fill="#1F2329">取不到成员信息就自停、重试</text>
+<text x="779.3" y="204.3" font-size="14" fill="#1F2329">错误率约 55%，273 分钟</text>
 <text x="58" y="246.3" font-size="14" fill="#1F2329">Kinesis 2020</text>
-<text x="386.6" y="246.3" font-size="14" fill="#1F2329">加容量，线程数超过系统上限</text>
-<text x="791.9" y="246.3" font-size="14" fill="#1F2329">17 小时 8 分钟</text>
+<text x="380.3" y="246.3" font-size="14" fill="#1F2329">加容量，线程数超过系统上限</text>
+<text x="779.3" y="246.3" font-size="14" fill="#1F2329">17 小时 8 分钟</text>
 <text x="58" y="288.3" font-size="14" fill="#D83931" font-weight="bold">Slack 2021</text>
-<text x="386.6" y="288.3" font-size="14" fill="#1F2329">按 CPU 缩容，扩容撞上上限</text>
-<text x="791.9" y="288.3" font-size="14" fill="#1F2329">223 分钟</text>
+<text x="380.3" y="288.3" font-size="14" fill="#1F2329">按 CPU 缩容，扩容撞上上限</text>
+<text x="779.3" y="288.3" font-size="14" fill="#1F2329">6:57 至 10:40（223 分钟）</text>
 <text x="58" y="330.3" font-size="14" fill="#1F2329">Roblox 2021</text>
-<text x="386.6" y="330.3" font-size="14" fill="#1F2329">一个 Consul 多种用途</text>
-<text x="791.9" y="330.3" font-size="14" fill="#1F2329">73 小时</text>
+<text x="380.3" y="330.3" font-size="14" fill="#1F2329">一个 Consul 多种用途</text>
+<text x="779.3" y="330.3" font-size="14" fill="#1F2329">73 小时</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS、Slack、Roblox 事故报告</text>
 </svg>
