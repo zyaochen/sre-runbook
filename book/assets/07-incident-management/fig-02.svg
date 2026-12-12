@@ -57,5 +57,5 @@
 <text x="582.3" y="481.9" font-size="14" fill="#1F2329">每 30–60 分钟</text>
 <text x="776.3" y="481.9" font-size="14" fill="#1F2329">每小时或按需</text>
 <text x="969.3" y="481.9" font-size="14" fill="#1F2329">无需实时更新</text>
-<text x="40" y="538" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.14；PagerDuty Incident Response</text>
+<text x="40" y="538" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.14；PagerDuty Incident Response；具体响应频率与分工为本文建议</text>
 </svg>

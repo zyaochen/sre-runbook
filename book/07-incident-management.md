@@ -14,7 +14,7 @@
 
 - **解决事故分两个阶段：先止损、再找根因** [[3]](https://sre.google/workbook/incident-response/)。止损的目的是在最短时间内停止用户可见的中断，根因修复可以缓一缓。Cloudflare 2019 年的 WAF 事故在 13:42 部署，14:07 全局关停 WAF，14:09 恢复，总共中断 27 分钟 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；根因修好、WAF 重新启用是 14:52 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)，距流量恢复又过了 43 分钟，从部署算起共 70 分钟。用户感受到的中断是前 27 分钟，后 43 分钟的根因修复没有让用户继续等。
 
-- **通报渠道不能依赖正在坏的系统** [[1]](https://sre.google/sre-book/managing-incidents/)。2017 年 S3 事故中，AWS 的服务健康面板依赖 S3，直到 11:37（事故开始后 2 小时）都无法更新 [[5]](https://aws.amazon.com/message/41926/)；结果 AWS 花了两小时才能告诉客户"我们知道出问题了"，改用 Twitter 和横幅通报 [[5]](https://aws.amazon.com/message/41926/)。通报系统要比你正在修的系统更可靠——这是关键的一条。
+- **通报渠道不能依赖正在坏的系统** [[1]](https://sre.google/sre-book/managing-incidents/)。2017 年 S3 事故中，AWS 服务健康面板的管理控制台依赖 S3，直到 11:37 AM PST（事故开始后 2 小时）都无法更新各服务状态 [[5]](https://aws.amazon.com/message/41926/)；期间 AWS 只能改用 Twitter 和面板横幅通报状态 [[5]](https://aws.amazon.com/message/41926/)。通报系统要比你正在修的系统更可靠——这是关键的一条。
 
 - **MTTR 适合描述，不适合当考核** [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。即使什么都没改，也有 19% 的概率看到半小时以上的改善 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)；一年的事故样本也只能可靠看出 5.3% 以上的变化 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。这说明事故时长的分布远比人们想象的复杂——尾部的超长事故会明显拉高平均值，小样本下的随机波动足以抵消真实的改进。
 
@@ -50,7 +50,7 @@
 
 ### 1.3 事故管理的一句话使命
 
-事故管理存在的唯一目的是把事故时间尽量缩短。这个"缩短"靠消除协调的浪费，而非通过最快的技术解法——技术排查需要时间，这个省不了。
+事故管理的首要目标是限制业务中断、尽快恢复正常运营，同时保留排查根因所需的证据 [[1]](https://sre.google/sre-book/managing-incidents/)。这个"缩短"靠消除协调的浪费，而非通过最快的技术解法——技术排查需要时间，这个省不了。
 
 浪费来自四个地方：(1) 重复工作（三人都查日志互不知道）；(2) 冲突（变更相互干扰）；(3) 等待（沟通链断）；(4) 信任丧失（客户无通报）。框架的每个角色、每条规则都指向消除这些浪费。
 
@@ -86,7 +86,7 @@
 
 事故等级衡量的是响应的规模和紧急程度。等级决定了多少资源要投入、多频繁地更新外部沟通、维持多久的全员待命状态。PagerDuty 的公开定义是这样的：
 
-**SEV-1**：需要公开通报和行政团队协作的严重问题 [[7]](https://response.pagerduty.com/before/severity_levels/)。代表最高优先级，所有手头工作都要放下。全球大范围用户完全无法使用、或核心功能完全不可用。CEO 可能需要接到这个电话。
+**SEV-1**：需要公开通报和高管团队协作的严重问题 [[7]](https://response.pagerduty.com/before/severity_levels/)。代表最高优先级，所有手头工作都要放下。全球大范围用户完全无法使用、或核心功能完全不可用。CEO 可能需要接到这个电话。
 
 **SEV-2**：严重的系统问题，主动影响许多客户使用产品的能力 [[7]](https://response.pagerduty.com/before/severity_levels/)。需启动完整事故应对，吸引所有必要的资源。大部分客户能感受到，但可能是区域性、或某个功能受限。
 
@@ -151,11 +151,11 @@ IC 应在每个机会都考虑下一步行动和备选方案，避免卡在无�
 
 PagerDuty IC 在做决策时应问"有强烈反对意见吗？"而非"大家都同意吗？" [[2]](https://response.pagerduty.com/training/incident_commander/)。这两个问法会导致不同的讨论节奏：前者能快速收敛，后者容易陷入无谓的讨论。如果问"都同意吗"，会陷入一个没完没了的讨论——有人可能想更多信息，有人可能想补充意见，有人可能还在思考——但事故里没有时间。问"有强烈反对吗"则不同：如果没人反对，就是共识，马上执行；如果有人反对，他会说出来，IC 可以快速评估这个反对是否改变决策、还是应该冒这个风险继续推进。这个决策方式要快得多。
 
-另一个点是派活要点名到人 [[2]](https://response.pagerduty.com/training/incident_commander/)。不要说"能不能有人查一下日志"，这会导致所有人都在等别人先动、都觉得"反正别人也在查"，结果没人真的去查。要说"Bob，请查一下 web app 机器上的高延迟，5 分钟内报结果"，这样责任清晰、时间限制清晰，Bob 知道自己被指名了，其他人也知道这个任务已经有人接了。
+另一个点是派活要点名到人 [[2]](https://response.pagerduty.com/training/incident_commander/)。不要说"能不能有人查一下日志"，这会导致所有人都在等别人先动、都觉得"反正别人也在查"，结果没人真的去查。要说"Bob，请查一下 web app 机器上的高延迟，3 分钟内报结果"，这样责任清晰、时间限制清晰，Bob 知道自己被指名了，其他人也知道这个任务已经有人接了。
 
 ### 3.5 指挥系统的来历
 
-事故指挥系统（Incident Command System, ICS）源于消防员在 1968 年建立的野火应急管理框架 [[3]](https://sre.google/workbook/incident-response/)。这个概念足够清晰，消防、军队、医院急诊、IT 运维都用同一套框架 [[3]](https://sre.google/workbook/incident-response/)。完整的 ICS 可能超出团队的需求，团队可以根据实际选择重点关注的部分 [[3]](https://sre.google/workbook/incident-response/)。技术团队通常只用核心的五个角色（IC、Ops、Comms、Planning、Scribe）。
+事故指挥系统（Incident Command System, ICS）源于消防员在 1968 年建立的野火应急管理框架 [[3]](https://sre.google/workbook/incident-response/)。基于这一模型在野火应急中的成功，技术组织随后将其引入计算机与系统故障响应 [[3]](https://sre.google/workbook/incident-response/)。完整的 ICS 可能超出团队的需求，团队可以根据实际选择重点关注的部分 [[3]](https://sre.google/workbook/incident-response/)。技术团队通常只用核心的五个角色（IC、Ops、Comms、Planning、Scribe）。
 
 指挥官只指挥不操作，所有信息汇总后由指挥官决策，只有运维负责人改系统。
 
@@ -194,11 +194,11 @@ PagerDuty IC 在做决策时应问"有强烈反对意见吗？"而非"大家都�
 这些动作最大的区别是**是否需要事先建好**。部署和配置回滚通常是自动化部署系统内置的功能，大多数团队都有。功能开关也需要事先在代码中埋好，否则临时加开关需要编码、测试、部署，这已经用掉了宝贵的时间。但流量排空、限流、扩容等操作往往需要事先规划、配置、甚至演练过。事故中临时写脚本做这些操作风险很高：一条写得太激进的限流规则，可能把「部分用户不可用」变成「全部用户不可用」。
 止损动作的副作用有的是暂时的（恢复后就消失），有的是长期的（切掉功能后用户体验永久下降直到功能重新启用）。指挥官按这个优先级选择：首先选择能立即撤回、副作用只在止损期间存在的动作（比如部署回滚、关闭新功能）；其次选择副作用明确、可接受、时间有限的动作（比如排空一个故障可用区的流量）；最后才考虑副作用长期的动作（比如删除某些数据以加快恢复）。
 
-### 4.3 Cloudflare 2019 年：止损的威力
+### 4.3 【公开事故】Cloudflare 2019 年：止损的威力
 
 Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力。这天 13:42，一次自动部署把新的 WAF 规则推到全球 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。规则包含一个性能灾难：复杂的正则表达式引发灾难性回溯。3 分钟后第一条告警发出 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)，CPU 全网接近 100% [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
-此时团队面临选择：修复正则表达式（需 1–2 小时），或立即全局关停 WAF。14:02，团队决定用"global terminate"——内置机制，全球瞬间禁用单个组件 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。14:07 执行，14:09 恢复，中断总共 27 分钟 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。服务恢复后继续排查，14:52 重新启用 WAF [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
+此时团队面临选择：等正则表达式修好，还是立即全局关停 WAF。14:02，团队提议启用"global terminate"——内置机制，可在全球禁用单个组件 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。因认证系统随故障受阻，团队经备用通道绕行后于 14:07 执行，14:09 恢复，中断总共 27 分钟 [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。服务恢复后继续排查，14:52 重新启用 WAF [[4]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
 时间对比：发现到关停 22 分钟，关停到恢复 2 分钟，恢复到修复 43 分钟。若选择等修复，27 分钟可能变成数小时。Cloudflare 能这样处置，因为"global terminate"是事先建好的、可靠的、全球有效的工具。
 
@@ -208,7 +208,7 @@ Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力�
 
 这个框架下，回滚部署、关闭功能开关、排空故障区域都是可以接受的止损动作，因为它们副作用明确且有限期。而删除整个数据库备份来"加快恢复"就不是可接受的止损动作，因为这是一个不可逆的决定，后果严重。
 
-从 Workbook 的建议来看，一个高效的做法是：浏览过去 12 个月的复盘报告，看看"如果当时有这个工具就好了"这类想法有哪些 [[3]](https://sre.google/workbook/incident-response/)。这些想法往往指向了易达成的止损工具：比如一个功能开关、一条告警规则、一个限流配置、一个降级方案。在日常变更管理中定期检查这些工具，确保它们还在、还能用、权限没变、自动化没有退化。如果一个工具在上一个事故时帮过忙，下一个类似的事故来时它就能继续帮忙。这样做的另一个好处是，让指挥官在事故时能更自信地做决策——知道"关闭这个开关我试过，能用"，而不是"我想关这个开关但不确定会发生什么"。
+从 Workbook 的建议来看，一个高效的做法是：浏览历史复盘报告，找出事后回看本应派上用场的止损手段和工具 [[3]](https://sre.google/workbook/incident-response/)。这些想法往往指向了易达成的止损工具：比如一个功能开关、一条告警规则、一个限流配置、一个降级方案。在日常变更管理中定期检查这些工具，确保它们还在、还能用、权限没变、自动化没有退化。如果一个工具在上一个事故时帮过忙，下一个类似的事故来时它就能继续帮忙。这样做的另一个好处是，让指挥官在事故时能更自信地做决策——知道"关闭这个开关我试过，能用"，而不是"我想关这个开关但不确定会发生什么"。
 
 止损和找根因可以由不同的人在不同的时间做。指挥官要判断的是现在该止损还是继续排查，先选能撤回的动作把用户受到的伤害停下来。
 
@@ -259,9 +259,9 @@ Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力�
 
 选择指挥所时有几个标准：(1) 可靠性足够高，能在自己正在修的东西故障时还能用；(2) 支持实时通讯和协作，不能是异步的（比如邮件）；(3) 权限清晰，所有参与者都能访问；(4) 团队平时就在用，事故时不用学习新工具。Slack 或 Teams 等工具都可以，但要确保它们不依赖你正在修的核心系统。有些大型组织甚至为事故准备了专用的通讯基础设施——比如完全独立的 IRC 服务器或私有通讯系统，确保即使主要的通讯系统故障也不影响。
 
-现实中常见的反例。2017 年 2 月 28 日，AWS S3 事故中，工程师在 9:37 执行了一条命令，本意是移除 S3 计费子系统的几个服务器以做维护 [[5]](https://aws.amazon.com/message/41926/)。但误操作导致移除了过多服务器，S3 大规模不可用。AWS 的服务健康面板（SHD）本身依赖 S3 存储元数据。从事故开始到 11:37 AM PST，长达 2 小时，AWS 无法在 SHD 上更新各个服务的状态 [[5]](https://aws.amazon.com/message/41926/)。在这 2 小时里，用户完全不知道出了什么问题，只看到各个服务在面板上都是绿色或者根本无法刷新。造成的结果是用户开始怀疑 AWS，甚至有人以为是自己的问题；媒体开始报道，社交媒体上的讨论升级。AWS 被迫用 Twitter 账号 @AWSCloud 和 SHD 上的横幅文字来通报状态 [[5]](https://aws.amazon.com/message/41926/)——这是一种被动的沟通方式。
+现实中常见的反例。2017 年 2 月 28 日，AWS S3 事故中，工程师在 9:37 执行了一条命令，本意是移除 S3 计费子系统的几个服务器以做维护 [[5]](https://aws.amazon.com/message/41926/)。但误操作导致移除了过多服务器，S3 大规模不可用。AWS 服务健康面板（SHD）的管理控制台本身依赖 S3。从事故开始到 11:37 AM PST，长达 2 小时，AWS 无法在 SHD 上更新各个服务的状态 [[5]](https://aws.amazon.com/message/41926/)。期间 AWS 只能改用 Twitter 账号 @AWSCloud 和 SHD 上的横幅文字来通报状态，直到管理控制台恢复更新 [[5]](https://aws.amazon.com/message/41926/)。事后 AWS 将 SHD 管理控制台改造为跨多区域运行 [[5]](https://aws.amazon.com/message/41926/)。
 
-类似的困境在 2021 年 1 月 Slack 事故中重演，这次更复杂。网络问题引发级联故障，导致仪表板和告警服务都不可用 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。工程师无法看到图表、无法查告警，只能登录生产实例直接排查 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。期间自动化缩容系统还在运行（因为没人禁用它），它看到实例负载下降（因为有些实例宕机了），就自动回收实例，直接切断工程师的 SSH 会话 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。好几个工程师正在排查问题，突然被踢出去，失去了现场。团队被迫禁用自动缩容来保住容量和现场 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
+类似的困境在 2021 年 1 月 Slack 事故中重演，这次更复杂。网络问题引发级联故障，导致仪表板和告警服务都不可用 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。虽然指标后端、日志和命令行工具仍可直接查询，但效率远不如仪表板，多名工程师转而登录生产实例直接排查 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。期间网络退化使 Web 层工作线程大量等待后端响应、CPU 利用率下降，触发了自动缩容（另有部分实例因连不上后端被判不健康并替换），回收实例时直接切断了多名排查工程师的 SSH 会话 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。团队被迫禁用自动缩容，以保住排查现场和服务容量 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 
 这两个事故都指向同一个教训：事故时能用的工具往往是最简陋的。你不能指望能用图表、能用自动化、能用复杂的诊断工具——因为这些工具本身可能依赖了故障系统。事故时的沟通和诊断要用最基础的、最独立的工具。
 
@@ -269,15 +269,15 @@ Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力�
 
 ![通报渠道和排障工具都不能依赖正在坏的系统](assets/07-incident-management/fig-07.svg)
 
-**对外沟通**同样有陷阱。Atlassian 2022 年事故中，请求删除的团队和执行删除的团队之间存在沟通断层 [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。请求方认为"我标记为删除"，执行方认为"这个数据需要保留"，结果大量用户数据被删除。事后 Atlassian 的改进包括编写大规模事故沟通 playbook [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage) 和"几小时内发布公开通报"的承诺 [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。疑虑时就发公开通报 [[9]](https://response.pagerduty.com/during/during_an_incident/)——这样比隐瞒可能导致的信任丧失代价更小。
+**对外沟通**同样有陷阱。Atlassian 2022 年事故中，请求删除的团队和执行删除的团队之间存在沟通断层 [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。请求方原本要清理已弃用的独立应用（Insight – Asset Management），却提供了整个云站点的 ID 而非应用 ID；删除接口同时接受两类 ID 且没有确认提示，导致 775 家客户的 883 个站点被误删、部分客户中断最长 14 天 [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。事后 Atlassian 的改进包括编写大规模事故沟通 playbook [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage) 和"几小时内发布公开通报"的承诺 [[11]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。疑虑时就发公开通报 [[9]](https://response.pagerduty.com/during/during_an_incident/)——这样比隐瞒可能导致的信任丧失代价更小。
 
 **通话礼仪**也很重要，尤其在紧张的事故通话中。参与者应该在安静环境中加入通话，麦克风默认静音直到有话要说 [[13]](https://response.pagerduty.com/before/call_etiquette/)。加入时报出姓名和所属系统，这样所有人都清楚知道谁代表什么系统 [[13]](https://response.pagerduty.com/before/call_etiquette/)。这些看起来很基础的东西，但在事故紧张时刻，清晰的沟通往往是区分有序响应和混乱自救的分界线。有个团队的复盘里提到，他们甚至讨论过事故通话中"谁可以说话"的规则——给不同角色不同的发言优先级，确保指挥官和运维能被听到，而不是所有 50 个参与者都在同时说话。对内对外的沟通也要分开：内部沟通（指挥官和团队之间）的目标是快速、准确地交换信息；对外沟通（给客户和公众）的目标是建立信任、说明影响范围和预期恢复时间。两者的节奏、术语、详细程度都不同，不能混淆。
 
 | 事故 | 什么跟着坏了 | 后果 | 后来怎么做 |
 |---|---|---|---|
-| AWS S3 2017 | 状态面板依赖 S3 存储 | 2 小时无法更新状态，用户无法了解情况 | 用 Twitter 和横幅通报 |
-| Slack 2021-01-04 | 仪表板和告警不可用；自动化系统还在运行 | 工程师登录实例排查，缩容系统切断 SSH 会话 | 禁用自动缩容；保住现场 |
-| Atlassian 2022 | 请求方与执行方沟通断层 | 删除范围远超预期，大量用户数据丢失 | 沟通 playbook；承诺几小时内公开通报 |
+| AWS S3 2017 | SHD 管理控制台依赖 S3 | 2 小时无法更新各服务状态 | 期间改用 Twitter 和横幅通报；控制台改多区域 |
+| Slack 2021-01-04 | 仪表板和告警不可用；自动缩容仍在运行 | 工程师登录实例排查，缩容系统切断 SSH 会话 | 禁用自动缩容；保住现场与容量 |
+| Atlassian 2022 | 请求方与执行方沟通断层（传错站点 ID） | 883 个站点被误删，775 家客户中断最长 14 天（数据丢失上限 5 分钟） | 沟通 playbook；承诺几小时内公开通报 |
 
 这个表格提醒我们，紧急时刻能用的通道往往选择有限——不总是最好的、最舒适的选项，只能用最可靠的、不依赖故障系统的选项。备用通道要在平时就定好、演练过，事故时就不用临时找"还能用什么通讯方式"。有些团队甚至印了一份小卡片，列出事故时的指挥所、沟通渠道、值班人员联系方式，贴在每个工程师的工位上。这样做的好处是，就算互联网全断、Slack 瘫痪，新人也能找到正确的沟通渠道。
 
@@ -289,7 +289,7 @@ Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力�
 
 正常运营时，系统是按照一定的顺序启动的，各个依赖也都已经就位。事故恢复时不同：系统部件在各种不确定的状态下，可能有些服务还没完全恢复、有些数据还在同步、有些队列在积压。快速把所有东西打开，会面临一个悖论：流量回来太快可能冲垮刚刚恢复的系统，导致第二次事故；但等数据同步完全也要花时间。是优先保证数据一致性还是优先恢复用户能访问，这个选择没有绝对的"正确"答案，但一定要明确写进预案里，让值班工程师不用临时决策。
 
-### 7.1 GitHub 2018：数据优先，降级 24 小时
+### 7.1 【公开事故】GitHub 2018：数据优先，降级 24 小时
 
 2018 年 10 月，GitHub 两个站点之间的连接中断后 43 秒就恢复了，但这次短暂中断引发了一连串事件，最终造成 24 小时 11 分钟的服务降级[[14]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。GitHub 的策略是把数据完整性放在站点可用性和恢复时间之前[[14]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
 
@@ -297,17 +297,17 @@ Cloudflare 2019 年 7 月 2 日的 WAF 事故清楚地展示了止损的威力�
 
 由此看，“数据优先还是速度优先”最好在事故前就写进预案。报告里写的是事故中的取舍，没有说这条原则是否事先成文；但对读者的团队来说，事先写下来，值班的人就不用在压力下临时判断。
 
-### 7.2 GitLab 2017：没有备份时的困境
+### 7.2 【公开事故】GitLab 2017：没有备份时的困境
 
 GitLab 在 2017 年 1 月 31 日遭遇数据库故障。调查后发现问题更严重：备份也不工作。数据库服务器上没有启用 Azure 磁盘快照，定期的 pg_dump 备份也没在运行——原因是备份脚本用的是 pg_dump 9.2，而数据库已经升级到 PostgreSQL 9.6，大版本不一致导致备份只报错然后无声地失败[[15]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。
 
-找不到有效备份时，恢复的选择只有两个。一个是用 6 小时前的 LVM 快照恢复数据库，代价是丢失近 24 小时的数据——用户在这 24 小时里创建的项目、评论、用户账户都会不见。另一个是继续尝试修复损坏的数据库，时间会更长。GitLab 选择了前者，停机约 18 小时，丢失了约 5000 个项目、5000 条评论和 700 个新用户账户[[15]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。
+常规备份全部失效后，可用的只有两份原本用于预发环境的 LVM 快照：一份是每天自动生成的、距故障近 24 小时的快照，另一份是工程师在故障前约 6 小时（17:20 UTC）手动生成的快照 [[15]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。为了尽量少丢数据，GitLab 选择用 6 小时前的快照恢复，避免了丢失近 24 小时数据；从预发库拷回生产耗时约 18 小时，最终丢失了 17:20 至 00:00 UTC 之间约 6 小时的数据库变更——约 5,000 个项目、5,000 条评论和 700 个新用户账户 [[15]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。
 
 这个案例展示了什么时候数据完整性和恢复速度的权衡会变成灾难：当没有多个恢复选项时。如果备份是有效的，GitLab 至少有个明确的恢复路径可选。这次故障后 GitLab 加强的不仅是数据库维护，还在复盘中特别提到了备份验证的重要性——定期验证备份能还原，不要只验证备份能生成。
 
-### 7.3 Meta 2021-10-04：分批重启防二次冲击
+### 7.3 【公开事故】Meta 2021-10-04：分批重启防二次冲击
 
-Meta 在 2021 年 10 月 4 日经历了一场骨干网配置变更故障。根因是一次有错的配置变更[[16]](https://engineering.fb.com/2021/10/04/networking-traffic/outage/)，这个变更断掉了数据中心间的通信。当主用和备用网络都断掉时，工程师进不了机房做操作，派人到现场去手工重启。这花了额外的时间等待安全门禁流程[[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
+Meta 在 2021 年 10 月 4 日经历了一场骨干网配置变更故障。根因是一次有错的配置变更[[16]](https://engineering.fb.com/2021/10/04/networking-traffic/outage/)，这个变更断掉了数据中心间的通信。当主网络和带外网络访问同时中断后，工程师无法远程操作，只能派人赶赴数据中心现场排查并重启系统；由于机房与硬件具备严格的物理和系统安全设计，启用安全接入流程耗费了额外时间 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
 关键的决策点出现在恢复阶段。一旦服务重新启动，来自全球的请求会瞬间涌回，这个流量激增本身可能引发新一轮的崩溃——级联故障。Meta 的应对是分批重启，而不是一次性把所有服务打开。因为他们长期进行"storm"演练，知道如何分阶段恢复流量[[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。虽然这次故障前他们从未演练过全球骨干网完全下线的场景，但分批恢复的原理是通用的，所以能在真实事故中用上。
 
@@ -340,7 +340,7 @@ Meta 在 2021 年 10 月 4 日经历了一场骨干网配置变更故障。根�
 
 把一个完整事故从发生到完全平息，时间线可以分成几段，每一段的改进手段不同。这个分段的方式也直接决定了怎么有效地分析"这次事故我们哪一段做得不够好"。
 
-### 8.1 Fastly 2021-06-08：分段时间线
+### 8.1 【公开事故】Fastly 2021-06-08：分段时间线
 
 Fastly 在 2021 年 6 月 8 日经历的事故是一个很好的分段案例。时间线如下：
 
@@ -404,19 +404,19 @@ MTTR（Mean Time To Repair，平均恢复时间）是事故管理里最常见的
 
 ### 9.1 即使改进真的有效，MTTR 也可能看起来没改
 
-有一个经典的模拟研究做过这个实验。作者创建了模拟数据，故意让产品改进是有效的，然后统计从这个模拟改进中看到的 MTTR 变化。结果很出人意料：**即使改进总是有效，三组数据里分别有 38%、40%、20% 的模拟中 MTTR 的改进无法被检测到**[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。这说明 MTTR 的波动率太大，很容易掩盖真实的改进。
+有一项基于真实事故数据的蒙特卡洛模拟研究做过这个实验。作者收集了三家互联网组织的公开事故状态页数据，在模拟中假设每次事故时长都固定缩短 10%，再抽样统计 MTTR 的变化。结果很出人意料：**即使改进在每次事故上都生效，三组数据里分别有 38%、40%、20% 的模拟中 MTTR 差值落到零以下（看起来反而变差）**[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。这说明 MTTR 的波动率太大，很容易掩盖真实的改进。
 
 这个现象的根本原因是事故时长的分布不是正态分布。多数事故很短（比如几分钟），但偶尔会有特别长的事故（比如几小时），这些长事故对平均值的贡献是不成比例的。如果样本量小、或者哪个月碰巧发生了一个特别长的事故，就会导致这个月的平均值偏高，掩盖了其他地方的改进。
 
 ### 9.2 即使什么都没改，也有 19% 的概率看起来改进了
 
-反过来的问题更糟糕：**即使团队什么都没改，也有 19% 的概率看起来 MTTR 改进了半小时或更多**[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。这叫虚假改进信号。团队可能因为看到 MTTR 下降就认为自己的改进有效，实际上这只是随机波动。
+反过来的问题更糟糕：**即使团队什么都没改，以三组数据中的第一组为例，也有 19% 的概率看起来 MTTR 改进了半小时或更多（其余两组分别为 23% 和 10%）**[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。这叫虚假改进信号。团队可能因为看到 MTTR 下降就认为自己的改进有效，实际上这只是随机波动。
 
 从统计学角度，MTTR 的置信区间有多宽就说明了这个问题的严重程度。按 Google 2019 年真实事故数据统计：
 
 - 只看最严重的事故，按季度窗口，MTTR 的 90% 置信区间是 ±35%[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。同样的团队、同样的流程，只是因为事故发生的月份不同，MTTR 可能随机波动 ±35%。
-- 看所有显著事故（非内部事件），还是按季度窗口，置信区间是 ±11%[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。
-- 扩大到整年窗口、看所有显著事故，置信区间收窄到 ±5.3% 到 +5.4%[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。
+- 看所有显著事故（往往不是用户可见的，包含内部事件），还是按季度窗口，置信区间是 ±11%[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。
+- 扩大到整年窗口、看所有显著事故，置信区间收窄到 −5.3% 到 +5.4%[[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。
 
 **一年的事故样本，MTTR 才能可靠检测出 5.3% 以上的变化**。这样的置信区间宽度决定了如果用 MTTR 作为季度或年度考核目标，实际上是在赌运气而不是在衡量真实进展。
 
@@ -471,7 +471,7 @@ MTTR 可以描述一次或一批事故用了多久，但一年的样本也只能
 
 具体怎么做呢？一个变更发布时，指定一个工程师作为发布的"指挥"，负责追踪整个变更的进度、判断什么时候出现了问题、什么时候可以继续往下推进。这个人不必是最高级的工程师，可以轮流从团队里挑；必须有清晰的决策权——什么时候回滚不需要问别人。运维或部署工程师执行实际的部署命令，不受其他人直接指挥。做完发布后进行一个 5 分钟的小复盘：发生了什么、决策过程如何、哪里做得好、哪里需要改进。这样做的结果是团队成员在日常的每一次发布里都在无形中操练指挥的流程。
 
-Google 的建议是：事故管理技能在不常用的情况下会快速退化 [[1]](https://sre.google/sre-book/managing-incidents/)。所以要轮流让不同团队成员当指挥官 [[1]](https://sre.google/sre-book/managing-incidents/)。即使是每班 1–2 个小事故的团队，也要确保每个人都有机会在指挥官的位置上待过，不然真实事故里原则就会被抛开 [[1]](https://sre.google/sre-book/managing-incidents/)。每个人都当过指挥官，才会理解为什么指挥官不能同时动手改系统、为什么要分清楚谁对外说话、为什么重大决策要问"有强烈反对吗"而不是等大家都点头。这些东西光靠培训讲不明白，只有自己当过一次、感受到了协调的难度，才会理解为什么要这样分工。
+Google 的建议是：事故管理技能在不常用的情况下会快速退化 [[1]](https://sre.google/sre-book/managing-incidents/)。所以要轮换角色，避免总由同一个人当指挥官，让每位团队成员都熟悉各个岗位 [[1]](https://sre.google/sre-book/managing-incidents/)。每个人都当过指挥官，才会理解为什么指挥官不能同时动手改系统、为什么要分清楚谁对外说话、为什么重大决策要问"有强烈反对吗"而不是等大家都点头。这些东西光靠培训讲不明白，只有自己当过一次、感受到了协调的难度，才会理解为什么要这样分工。
 
 ### 10.2 演练的三个层次
 
@@ -479,7 +479,7 @@ Google 的建议是：事故管理技能在不常用的情况下会快速退化 
 
 第二层是"工具准备"：确认每个在事故里需要的工具都能用，链接都是对的。例如告警通知送到哪个 Slack 频道，这个频道的历史记录有多久，查日志的 Kibana 链接是什么，实时事故文档放在哪个共享文档上。许多事故会在这一步发现问题：比如通报的 Twitter 账号权限快要过期了，或者关键告警的 playbook 链接已经是 404。
 
-第三层是"压测演练"。Google 用"storm 演练"的名字，指的是针对特定故障场景的预演。在演练中，团队尽可能真实地模拟某一类故障——比如整个可用区宕机、或者主数据库无法写入——然后按最坏情况来应对，包括打电话通知相关人员、准备对外通报的文案、真的执行 kill switch 或回滚等等。演练之后团队成员会更清楚自己在这类故障中要做什么、当前的流程里有什么漏洞。Meta 在 2021 年的全球骨干网中断事故中，提到他们长期进行过 storm 演练，这让他们对恢复有准备；但他们承认从未演练过骨干网全断这种规模的事故，所以这一次就有没有准备的部分 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。这个例子说明，演练能缩小响应时间（从几小时降到几十分钟）、提高响应质量。
+第三层是"压测演练"。Google 称之为 DiRT（Disaster Recovery Testing，容灾测试）[[3]](https://sre.google/workbook/incident-response/)，Meta 称之为"storm"演练 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，指的都是针对特定故障场景的实战预演。在演练中，团队尽可能真实地模拟某一类故障——比如单个服务、机房或整个区域下线——然后按真实故障流程应对。演练之后团队成员会更清楚自己在这类故障中要做什么、当前的流程里有什么漏洞。Meta 在 2021 年的全球骨干网中断事故中，提到他们长期进行过 storm 演练，这让他们对逐步拉回流量有准备；但他们承认从未演练过骨干网全断这种规模的事故，所以这一次就有没有准备的部分 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。这个例子说明，演练能缩小响应时间（从几小时降到几十分钟）、提高响应质量。
 
 ### 10.3 PagerDuty 的持续完善
 
@@ -505,11 +505,11 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 |---|---|---|
 | 迟迟不宣布或试图瞒报 | 没早宣布事故导致团队缺少工具和流程应对 [[3]](https://sre.google/workbook/incident-response/) | 宁可早宣布、找到简单修复再关掉 [[1]](https://sre.google/sre-book/managing-incidents/)；用三个明确的判据（需要第二个团队参与、用户可见、一小时未解决）来做决策 [[1]](https://sre.google/sre-book/managing-incidents/) |
 | 指挥官自己动手排查或操作系统 | IC 一旦陷入技术细节，就无法看全大局；一个人既要指挥又要操作，就会成为瓶颈；决策变成了这一个人的技术能力而不是团队的集体决策 | IC 专职指挥，不看图、不查日志、不做操作 [[2]](https://response.pagerduty.com/training/incident_commander/)；决策用"有强烈反对吗"而不是"都同意吗" [[2]](https://response.pagerduty.com/training/incident_commander/) |
-| 多人同时改系统或试图并行处理多个止损动作 | 改动之间互相干扰、难以追溯谁改了什么、一次止损的副作用导致第二个问题 [[17, 25]](https://sre.google/sre-book/managing-incidents/) | 只有运维负责人改系统，其他人通过 IC 传达意见 [[1]](https://sre.google/sre-book/managing-incidents/)；止损动作逐个执行而不是并行 |
+| 多人同时改系统或试图并行处理多个止损动作 | 改动之间互相干扰、难以追溯谁改了什么、一次止损的副作用导致第二个问题 [[1]](https://sre.google/sre-book/managing-incidents/) | 只有运维负责人改系统，其他人通过 IC 传达意见 [[1]](https://sre.google/sre-book/managing-incidents/)；止损动作逐个执行而不是并行 |
 | 事故中途讨论或改变事故等级 | 讨论会消耗 IC 和团队的注意力；从 SEV-2 升级成 SEV-1 意味着流程要改变、可能会手忙脚乱 [[2]](https://response.pagerduty.com/training/incident_commander/) | 事故中按最高可能的等级处理，仅在复盘时调整；定级拿不准就往高定 [[7]](https://response.pagerduty.com/before/severity_levels/) |
-| 通报渠道依赖正在故障的系统 | 2017 年 S3 事故中 AWS 的状态面板依赖 S3，直到事故后两小时都无法更新 [[5]](https://aws.amazon.com/message/41926/)；2021 年 Slack 事故中仪表盘和告警都不可用，工程师只能登进生产实例排查 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/) | 用不依赖故障系统的通道（Twitter、横幅、邮件、短信）；确保事故工作间和实时文档的通道是可靠的 [[1]](https://sre.google/sre-book/managing-incidents/) |
+| 通报渠道依赖正在故障的系统 | 2017 年 S3 事故中 AWS 状态面板管理控制台依赖 S3，直到事故后两小时都无法更新各服务状态 [[5]](https://aws.amazon.com/message/41926/)；2021 年 Slack 事故中仪表盘和告警都不可用，多名工程师转而登进生产实例排查 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/) | 用不依赖故障系统的通道（Twitter、横幅、邮件、短信）；确保事故工作间和实时文档的通道是可靠的 [[1]](https://sre.google/sre-book/managing-incidents/) |
 | 一次性把全部流量打开或一次性启动所有服务 | 积压的请求激增可能导致新一轮的资源耗尽或数据库过载，二次崩溃；2021 年 Meta 事故中他们意识到了这一点，所以分批打开 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) | 恢复本身也是一个变更，要分批、逐步恢复；每一步后要观察关键指标确认没有新问题 [[14]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
-| 用 MTTR 作为季度或年度考核目标 | 即使什么都没改，一年的样本里也有 19% 的概率看到半小时以上的"改善" [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)；年度窗口的置信区间达 ±5.3%，改用中位数也无法改善这个问题 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) | 用过程指标：宣布是否及时、角色是否到位、通报是否按节奏、复盘行动项闭环；MTTR 只用来描述和分段分析，不考核 |
+| 用 MTTR 作为季度或年度考核目标 | 即使什么都没改，受测样本（如 Company A 一年体量）里也有 19% 的概率看到半小时以上的"改善" [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)；Google 2019 年全部显著事故年度窗口的 90% 置信区间为 −5.3% 到 +5.4%，改用中位数也无法解决波动问题 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) | 用过程指标：宣布是否及时、角色是否到位、通报是否按节奏、复盘行动项闭环；MTTR 只用来描述和分段分析，不考核 |
 | 止损工具在事故中临时写 | 事故时间紧张，临时写脚本会引入新的 bug；演练时就能发现这个缺口，事先把工具建好 | 事先建好可在事故中触发的 kill switch、功能开关、排空脚本等；演练后从复盘里提取缺失的工具 [[3]](https://sre.google/workbook/incident-response/) |
 
 事故管理的边界条件同样重要。
@@ -562,7 +562,7 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 - [ ] IC 需要下班或交班时，前 IC 要明确说给后 IC："你现在是事故指挥官，我离线了"，等后 IC 确认收到后再离线；不要含糊其辞 [[1]](https://sre.google/sre-book/managing-incidents/)；判定：频道留有新旧 IC 双向确认交接的消息记录
 - [ ] 事故结束的标准很明确：用户面向的功能恢复、验证指标回到绿色、已执行所有止损动作的回滚或永久修复、已通知所有相关方，然后 IC 宣布"事故结束，请各位复盘见"；SEV-1 在 3 个日历日内、SEV-2 在 5 个工作日内安排复盘会 [[20]](https://response.pagerduty.com/after/post_mortem_process/)；判定：发出结案通知且复盘会日历邀请已在时限内发出
 
-这份清单的设计目标是让一个新入职或长时间没值班的工程师收到告警后，能在 30 分钟内完成事故宣布、角色分工、第一波止损、以及初步沟通。真实的事故往往会更复杂，但这份清单覆盖了基本框架。用这份清单练过几次，团队成员就会在事故时本能地去做这些事。每起重大事故（SEV-2/1）都要跟进一份复盘 [[20]](https://response.pagerduty.com/after/post_mortem_process/），总结这次响应中做对了什么、可以改进什么。
+这份清单的设计目标是让一个新入职或长时间没值班的工程师收到告警后，能在 30 分钟内完成事故宣布、角色分工、第一波止损、以及初步沟通。真实的事故往往会更复杂，但这份清单覆盖了基本框架。用这份清单练过几次，团队成员就会在事故时本能地去做这些事。每起重大事故（SEV-2/1）都要跟进一份复盘 [[20]](https://response.pagerduty.com/after/post_mortem_process/)，总结这次响应中做对了什么、可以改进什么。
 
 
 ## 延伸阅读
@@ -590,7 +590,7 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 
 [2] PagerDuty. Incident Commander Training. PagerDuty Incident Response Guide [https://response.pagerduty.com/training/incident_commander/](https://response.pagerduty.com/training/incident_commander/)
 
-[3] Google. Site Reliability Workbook, Ch.9 Incident Response (2020) [https://sre.google/workbook/incident-response/](https://sre.google/workbook/incident-response/)
+[3] Google. The Site Reliability Workbook, Ch.9 Incident Response (2018) [https://sre.google/workbook/incident-response/](https://sre.google/workbook/incident-response/)
 
 [4] John Graham-Cumming. Details of the Cloudflare outage on July 2, 2019. Cloudflare Blog (2019) [https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)
 

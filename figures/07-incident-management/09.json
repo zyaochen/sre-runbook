@@ -26,8 +26,8 @@
         {
           "start": 40,
           "end": 49,
-          "text": "恢复",
-          "tone": "good"
+          "text": "定位→开始恢复",
+          "tone": "extra"
         },
         {
           "start": 49,
