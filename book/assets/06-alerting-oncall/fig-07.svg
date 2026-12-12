@@ -2,40 +2,41 @@
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Alertmanager 先合并再发送</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">去重 → 分组 → 抑制 → 静默 → 路由 → 接收端</text>
-<rect x="40" y="163.2" width="140" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="60" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">去重</text>
-<text x="60" y="233.1" font-size="14" fill="#646A73">同一告警</text>
-<text x="60" y="255.1" font-size="14" fill="#646A73">多副本</text>
-<rect x="236" y="163.2" width="140" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="256" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">分组</text>
-<text x="256" y="233.1" font-size="14" fill="#646A73">group_wait</text>
-<text x="256" y="255.1" font-size="14" fill="#646A73">30 秒</text>
-<rect x="432" y="163.2" width="140" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="452" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">重复提醒</text>
-<text x="452" y="233.1" font-size="14" fill="#646A73">group_interv</text>
-<text x="452" y="255.1" font-size="14" fill="#646A73">al</text>
-<text x="452" y="277.1" font-size="14" fill="#646A73">5 分钟</text>
-<rect x="628" y="163.2" width="140" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="648" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">抑制</text>
-<text x="648" y="233.1" font-size="14" fill="#646A73">压住从属</text>
-<text x="648" y="255.1" font-size="14" fill="#646A73">告警</text>
-<rect x="824" y="163.2" width="140" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="844" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">静默</text>
-<text x="844" y="233.1" font-size="14" fill="#646A73">临时禁用</text>
-<text x="844" y="255.1" font-size="14" fill="#646A73">到期自解</text>
-<rect x="1020" y="163.2" width="140" height="140" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
-<text x="1040" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">路由</text>
-<text x="1040" y="233.1" font-size="14" fill="#646A73">发往目标</text>
-<text x="1040" y="255.1" font-size="14" fill="#646A73">接收端</text>
-<polyline points="186,233.2 220,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
-<polygon points="220,227.2 230,233.2 220,239.2" fill="#8F959E"/>
-<polyline points="382,233.2 416,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
-<polygon points="416,227.2 426,233.2 416,239.2" fill="#8F959E"/>
-<polyline points="578,233.2 612,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
-<polygon points="612,227.2 622,233.2 612,239.2" fill="#8F959E"/>
-<polyline points="774,233.2 808,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
-<polygon points="808,227.2 818,233.2 808,239.2" fill="#8F959E"/>
-<polyline points="970,233.2 1004,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
-<polygon points="1004,227.2 1014,233.2 1004,239.2" fill="#8F959E"/>
+<rect x="40" y="154.4" width="140" height="162" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">去重</text>
+<text x="60" y="224.3" font-size="14" fill="#646A73">同一告警</text>
+<text x="60" y="246.3" font-size="14" fill="#646A73">多副本</text>
+<rect x="236" y="154.4" width="140" height="162" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="256" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">分组</text>
+<text x="256" y="224.3" font-size="14" fill="#646A73">group_wait</text>
+<text x="256" y="246.3" font-size="14" fill="#646A73">30 秒</text>
+<rect x="432" y="154.4" width="140" height="162" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">组内更新</text>
+<text x="452" y="224.3" font-size="14" fill="#646A73">group_interv</text>
+<text x="452" y="246.3" font-size="14" fill="#646A73">al 5 分钟</text>
+<text x="452" y="268.3" font-size="14" fill="#646A73">repeat_inter</text>
+<text x="452" y="290.3" font-size="14" fill="#646A73">val 4 小时</text>
+<rect x="628" y="154.4" width="140" height="162" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="648" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">抑制</text>
+<text x="648" y="224.3" font-size="14" fill="#646A73">压住从属</text>
+<text x="648" y="246.3" font-size="14" fill="#646A73">告警</text>
+<rect x="824" y="154.4" width="140" height="162" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="844" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">静默</text>
+<text x="844" y="224.3" font-size="14" fill="#646A73">临时禁用</text>
+<text x="844" y="246.3" font-size="14" fill="#646A73">到期自解</text>
+<rect x="1020" y="154.4" width="140" height="162" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="1040" y="194.7" font-size="18" fill="#1F2329" font-weight="bold">路由</text>
+<text x="1040" y="224.3" font-size="14" fill="#646A73">发往目标</text>
+<text x="1040" y="246.3" font-size="14" fill="#646A73">接收端</text>
+<polyline points="186,235.4 220,235.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="220,229.4 230,235.4 220,241.4" fill="#8F959E"/>
+<polyline points="382,235.4 416,235.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,229.4 426,235.4 416,241.4" fill="#8F959E"/>
+<polyline points="578,235.4 612,235.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="612,229.4 622,235.4 612,241.4" fill="#8F959E"/>
+<polyline points="774,235.4 808,235.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,229.4 818,235.4 808,241.4" fill="#8F959E"/>
+<polyline points="970,235.4 1004,235.4" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1004,229.4 1014,235.4 1004,241.4" fill="#8F959E"/>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Prometheus docs, Alertmanager</text>
 </svg>

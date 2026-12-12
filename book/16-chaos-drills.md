@@ -11,7 +11,7 @@
 - **没演练过的目标只是假设**。SRE 书记录过一次演练：计划在一百个数据库里只阻断一个测试库，好找出对它的隐藏依赖；几分钟内，大量依赖服务报告内外部用户访问不了关键系统[[1]](https://sre.google/sre-book/emergency-response/)。回滚流程没在测试环境测过，有缺陷，延长了故障；之后的规定是大规模演练前必须彻底测试回滚[[1]](https://sre.google/sre-book/emergency-response/)。
 - **混沌工程是实验，不是随机破坏**。先定义稳定状态，假设它在对照组和实验组都保持，引入反映真实事件的变量（服务器崩溃、硬盘故障、网络断开），再找两组之间的差异[[2]](https://principlesofchaos.org/)。稳定状态越难被扰动，对系统行为的信心越强[[2]](https://principlesofchaos.org/)。
 - **在生产里做，但先控制爆炸半径**。测试环境永远复现不了生产的全部，例如合成客户端和真实客户端的差别[[3]](https://arxiv.org/pdf/1702.05843)。Netflix 的 ChAP 示例只让 1% 的活跃用户进实验组，另取 1% 做对照[[4]](https://arxiv.org/pdf/1905.04648)；AWS FIS 用 CloudWatch 告警做中止条件，指标越过阈值就停[[5]](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html)。
-- **人和流程要单独练**。Google 的 DiRT 在规定时段里计划并执行真实和虚构的故障，检验相关团队的响应，规则之一是所有测试都要有回退计划[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)；SRE 书说，事先想清楚并写成手册，MTTR 大约是临场应对的三分之一[[7]](https://sre.google/sre-book/)。
+- **人和流程要单独练**。Google 的 DiRT 在规定时段里计划并执行真实和虚构的故障，检验相关团队的响应，规则之一是所有测试都要有回退计划[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)；SRE 书说，事先想清楚并写成手册，MTTR 大约是临场应对的三分之一[[7]](https://sre.google/sre-book/introduction/)。
 - **故障注入也能找正确性 bug**。一项研究分析了 5 个系统的 198 个用户报告故障：92% 的灾难性故障源于对非致命错误的处理不当，其中 58% 本可被对错误处理代码的简单测试发现；几乎所有故障在 3 个节点内就能复现[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。
 
 SRE-11～15 写下了目标（RTO/RPO、容灾等级）和手段（多活、切流、副本、依赖护栏）。这些行在演练之前都只是设计值。本篇讲怎么把它们一条条验证成实测的现状：用什么方法、在哪做、影响多少用户、什么时候停、谁来评审、结果记在哪。演练记录是 SRE-17 做可靠性度量时最直接的输入。
@@ -20,7 +20,7 @@ SRE-11～15 写下了目标（RTO/RPO、容灾等级）和手段（多活、切�
 
 ## 第 1 章 · 没演练过的目标只是假设
 
-### 1.1 一次没测回滚的演练
+### 1.1 【公开事故】一次没测回滚的演练
 
 SRE 书第 13 章讲应急响应，第一个案例就是演练引发的事故。Google 对灾难和应急测试采取主动的做法：SRE 破坏自己的系统，观察它们怎么失败，再做改动来提高可靠性、防止故障重现[[1]](https://sre.google/sre-book/emergency-response/)。多数时候，这些受控故障按计划进行，目标系统和依赖系统的表现大致符合预期[[1]](https://sre.google/sre-book/emergency-response/)。那一次不是。
 
@@ -176,7 +176,7 @@ ChAP 在中止的快慢上下过功夫。为了更快拿到能说明客户是否
 这里有两条推论：
 
 - **中止和结论用两套检验**。中止要快、可以粗；结论要准，可以等实验跑完再算。把两件事混在一个阈值里，要么停得太慢，要么误停太多。
-- **中止指标的数据管道本身是依赖**。如果中止指标走的是分钟级聚合的监控，中止就快不过监控的延迟；如果监控和被注入的系统共用基础设施，注入可能连中止信号一起打掉。这和 SRE-15 第 9 章 Slack 事故里“看板也依赖 provision-service”是同一类问题。
+- **中止指标的数据管道本身是依赖**。如果中止指标走的是分钟级聚合的监控，中止就快不过监控的延迟；如果监控和被注入的系统共用基础设施，注入可能连中止信号一起打掉。这和 SRE-15 第 9 章 Slack 事故里“看板和告警与后端数据库不在同一 VPC、依赖同一批 Transit Gateway”是同一类问题。
 
 ### 4.3 中止要多快：一个示意
 
@@ -245,9 +245,9 @@ Monocle 不是随机挑依赖，它给每个依赖打一个关键程度分，用
 | 重试系数 | 1 + 配置的重试次数 |
 | 关联的交互数 | RPC 客户端算包住它的 Hystrix 命令数，反之亦然 |
 
-每个实验的优先级再乘两项：安全分（安全 +1，不安全 −1）和实验权重（失败 3，延迟 2，延迟导致失败 1），然后按优先级顺序运行[[4]](https://arxiv.org/pdf/1905.04648)。
+每个实验的优先级再乘两项：安全分（安全 +1，不安全 −1）和实验权重（失败 3，延迟 2，延迟导致失败 1），然后按优先级顺序只运行得分为正的实验[[4]](https://arxiv.org/pdf/1905.04648)。
 
-算一个示意。依赖 A 是 Hystrix 命令，30% 的入站请求会触发它，配了 2 次重试，关联 2 个 RPC 客户端：$`100 \times 1000 \times 3 \times 2 = 600{,}000`$；失败实验乘 3 得 1,800,000，延迟实验乘 2 得 1,200,000。依赖 B 是 RPC 客户端，5% 的请求触发，不重试，关联 1 个：$`1 \times 100 \times 1 \times 1 = 100`$，失败实验得 300。依赖 C 只被 0.05% 的请求触发，占比档为 0，乘积为 0，推论是排在最后。
+算一个示意。依赖 A 是 Hystrix 命令，30% 的入站请求会触发它，配了 2 次重试，关联 2 个 RPC 客户端：$`100 \times 1000 \times 3 \times 2 = 600{,}000`$；失败实验乘 3 得 1,800,000，延迟实验乘 2 得 1,200,000。依赖 B 是 RPC 客户端，5% 的请求触发，不重试，关联 1 个：$`1 \times 100 \times 1 \times 1 = 100`$，失败实验得 300。依赖 C 只被 0.05% 的请求触发，占比档为 0，乘积为 0；按 Monocle 只运行正分实验的规则，该实验不会被运行。
 
 这个公式的价值不在具体系数，而在它把三件事放进了排序：流量占比（影响面）、重试次数（SRE-15 讲的放大），以及实验是否安全。重试系数进了关键程度，说明配了重试的依赖被认为更危险，这和 SRE-15 第 3 章的结论一致。
 
@@ -394,7 +394,7 @@ Google Cloud 的博客对主持人（DM）的要求更具体[[6]](https://cloud.
 
 ### 8.2 为什么有效：手册加练习
 
-SRE 书引言里有一个常被引用的比例：需要人介入时，事先想清楚最佳做法并记录在手册里，比起临场应对，MTTR 大约改善 3 倍；万能的英雄式值班工程师也能把事情做成，但有手册、练过的值班工程师做得好得多[[7]](https://sre.google/sre-book/)。
+SRE 书引言里有一个常被引用的比例：需要人介入时，事先想清楚最佳做法并记录在手册里，比起临场应对，MTTR 大约改善 3 倍；万能的英雄式值班工程师也能把事情做成，但有手册、练过的值班工程师做得好得多[[7]](https://sre.google/sre-book/introduction/)。
 
 按 3 倍示意：临场应对 60 分钟的故障，有手册约 20 分钟；90 分钟的约 30 分钟。这是 SRE 书给的整体比例，不是某次测量，示意值只用来说明量级。
 
@@ -529,7 +529,7 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 | **只在测试环境演练就宣布达标** | 表上写着达标，生产出事时路径不同 | 测试环境永远复现不了生产的全部[[3]](https://arxiv.org/pdf/1702.05843) | 预发验证演练本身，生产小比例验证系统；表上注明实测在哪个环境 |
 | **演练只做一次** | 结论过期，新的变更让路径失效 | 系统在变，过去实验的信心随时间降低[[3]](https://arxiv.org/pdf/1702.05843) | 自动化持续运行；表上的实测值带日期，过期就重测 |
 | **设计者自己评审安全性** | 范围和影响被低估 | DiRT 要求测试由协调团队之外的跨职能团队评审批准[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents) | 评审人和设计人分开；小团队至少由不参与设计的人签字 |
-| **只练系统不练人** | 系统演练都通过，真实事故里值班者第一次见这种故障 | 有手册、练过的值班工程师比临场应对好得多[[7]](https://sre.google/sre-book/) | 每周 Wheel of Misfortune[[20]](https://sre.google/sre-book/accelerating-sre-on-call/)，game day 让负责生产的同一批人参加[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) |
+| **只练系统不练人** | 系统演练都通过，真实事故里值班者第一次见这种故障 | 有手册、练过的值班工程师比临场应对好得多[[7]](https://sre.google/sre-book/introduction/) | 每周 Wheel of Misfortune[[20]](https://sre.google/sre-book/accelerating-sre-on-call/)，game day 让负责生产的同一批人参加[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) |
 | **只做可用性演练，不测错误处理和正确性** | 可用性指标正常，数据已经丢了或错了 | 92% 的灾难性故障源于非致命错误处理不当，58% 简单测试就能发现[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf) | 在测试里对错误分支注入错误；数据面按不变式做 Jepsen 式测试 |
 | **发现不进行动项，不复测** | 同一个弱点在下一次演练或真实事故里再出现 | 没有把经验教训并入恢复流程是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 发现进 SRE-08 的行动项，关闭的判定是复测通过 |
 | **把演练的问题算到团队头上** | 下一次没人愿意暴露真问题 | 因故障或 bug 责怪团队是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 演练发现按无责复盘处理（SRE-08） |
@@ -614,7 +614,7 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 
 [6] Google Cloud Blog. Shrinking the time to mitigate production incidents—CRE life lessons [https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)
 
-[7] Google. Site Reliability Engineering, Ch.13 Emergency Response (2016) [https://sre.google/sre-book/](https://sre.google/sre-book/)
+[7] Google. Site Reliability Engineering, Ch.1 Introduction (2016) [https://sre.google/sre-book/introduction/](https://sre.google/sre-book/introduction/)
 
 [8] Yuan et al. Simple Testing Can Prevent Most Critical Failures. OSDI 2014 [https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)
 
@@ -640,7 +640,7 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 
 [19] Google. Chapter 8 On-Call. Site Reliability Workbook (2018) [https://sre.google/workbook/on-call/](https://sre.google/workbook/on-call/)
 
-[20] Google. Chapter 28 Accelerating SREs to On-Call. Site Reliability Engineering (2016) [https://sre.google/sre-book/accelerating-sre-on-call/](https://sre.google/sre-book/accelerating-sre-on-call/)
+[20] Google. Chapter 28: Accelerating SREs to On-Call and Beyond. Site Reliability Engineering (2016) [https://sre.google/sre-book/accelerating-sre-on-call/](https://sre.google/sre-book/accelerating-sre-on-call/)
 
 [21] Kyle Kingsbury. Jepsen Analyses. jepsen.io [https://jepsen.io/analyses](https://jepsen.io/analyses)
 

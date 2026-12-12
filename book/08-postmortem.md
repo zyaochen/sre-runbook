@@ -12,7 +12,7 @@
 - **无责的前提是假设每个人都出于善意、用当时掌握的信息做了正确的事** [[1]](https://sre.google/sre-book/postmortem-culture/)；归咎个人会造成负面文化 [[3]](https://dora.dev/capabilities/generative-organizational-culture/)，工程师怕被指责就不说话 [[4]](https://postmortems.pagerduty.com/culture/blameless/)。
 - **后见之明是事故调查的主要障碍** [[5]](https://how.complexsystems.fail/)；把事故归到单一"根因"是错的 [[5]](https://how.complexsystems.fail/)。77% 的故障要多个事件组合才触发 [[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)，所以问"怎么发生的"比追问"为什么"得到的条件更多——能描述让事件发生的条件，而不是落到"是谁" [[7]](https://www.kitchensoap.com/2014/11/14/the-infinite-hows-or-the-dangers-of-the-five-whys/)。
 - **行动项要有负责人和追踪编号** [[2]](https://sre.google/workbook/postmortem-culture/)、有可验证的结束状态 [[2]](https://sre.google/workbook/postmortem-culture/)，针对系统而不是针对人 [[2]](https://sre.google/workbook/postmortem-culture/)；只奖励写复盘、不奖励关闭行动项，会积压一堆没关的复盘 [[2]](https://sre.google/workbook/postmortem-culture/)。
-- **读公开事故报告，看触发、扩散、止损、恢复四段**：GitHub 2018 年两地网络只断了 43 秒，引发的连锁反应造成 24 小时 11 分钟的服务降级 [[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；Microsoft Teams 152 起高等级事故里近 80% 不靠改代码或配置就缓解了 [[9]](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf)。
+- **读公开事故报告，看触发、扩散、止损、恢复四段**：GitHub 2018 年美东网络枢纽与主机房之间只断了 43 秒，引发的连锁反应造成 24 小时 11 分钟的服务降级 [[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；Microsoft Teams 152 起高等级事故里近 80% 不靠改代码或配置就缓解了 [[9]](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf)。
 
 本篇补齐"闭环"的最后一段：事故结束时，差距只是停止扩大，还没有收回来；复盘是把暴露的条件变成有负责人、可验证、被追踪关闭的系统改动。
 
@@ -54,7 +54,7 @@
 
 ### 1.3 事故结束的三个时刻
 
-在同一起事故里，"事故被认定为结束""用户影响停止""系统回到事故前状态"是三个不同的时刻。Google 卫星事故的复盘记录了这个区分：从边缘重新承担 50% 流量用了约 36 小时，回到正常流量分布又用了 12 小时 [[2]](https://sre.google/workbook/postmortem-culture/)（合计约 48 小时，示意）。
+在同一起事故里，"事故被认定为结束""用户影响停止""系统回到事故前状态"是三个不同的时刻。Google 卫星节点误擦除事故的复盘记录了这个区分：从边缘重新承担 50% 流量用了约 36 小时，回到正常流量分布又用了 12 小时，流量团队全员连续重建了约 48 小时 [[2]](https://sre.google/workbook/postmortem-culture/)。
 
 具体来说，时间线可能是这样的（示意）：
 - **事故触发**（T+0）：某个时刻系统出现异常。例如数据库查询超时、服务崩溃、流量异常等。
@@ -192,7 +192,7 @@ Paul Reed 的反方观点是：无责复盘是神话，因为归责倾向是进�
 
 ### 4.4 对抗后见之明的组织实践
 
-对抗后见之明偏差也有组织层面的做法。指定一个唱反调的人，在调查中提出质疑，这样能识别出调查中被遗漏的角度 [[4]](https://postmortems.pagerduty.com/culture/blameless/)。或请别的团队的人来随便提问，他们不了解上下文，反而能问出内部人忽略的问题 [[4]](https://postmortems.pagerduty.com/culture/blameless/)。
+对抗后见之明偏差在调查顺序上有专门做法：从事故发生前的时点按时间正向推演，用「事前视角」还原决策，而不是从结果倒推 [[4]](https://postmortems.pagerduty.com/culture/blameless/)。同时，为了对抗调查中常见的确认偏差，也可以指定一个唱反调的人提出反面观点，或请其他团队的人来随便提问，暴露团队习以为常的盲区 [[4]](https://postmortems.pagerduty.com/culture/blameless/)。
 
 核心的想法是承认后见之明存在，而不是假装它不存在。把这个偏差写进复盘流程里：评审时明确检查是否有"这在当时看来不合理"的说法；在事故参与者之间分享"当时我们掌握的信息是什么"的背景。这样即使无法完全消除后见之明，也能减少它对结论的污染。
 
@@ -427,7 +427,7 @@ Google SRE 定义复盘必备的内容：影响、缓解和解决动作、根因
 
 所以 AWS 的改法是把工具改成更慢地移除容量，并在会让子系统低于最低容量时拒绝移除[[15]](https://aws.amazon.com/message/41926/)。这才是有效的行动项：改的是工具的行为规则，不是操作员的操作规程。工具改好了，即使是急匆匆的操作，或者参数输错了，系统都会拒绝。工程师再也不用依赖"这次我要更仔细"来预防同样的错误。这个改进还降低了操作员的心理负担。之前每次执行删除操作都像在走钢丝，工具有了安全边界后，操作员可以更自信、更快速地完成日常运维工作。
 
-预防和缓解是两类不同的行动项。有的行动项是"下次事故少一点"的缓解性措施，有的是"这类事故再也别发生"的预防性措施。缓解性措施可能是"给这个操作加一个双人审批流"或"在控制面板上加一个确认对话框"；预防性措施是"重新架构这个模块，使得这种故障模式根本不可能发生"。两种都需要，但级别不同。缓解措施便宜、快，但不消除这种故障模式；预防措施贵、慢，做成以后同一类事故不再发生。好的复盘既包含立竿见影的缓解（本周做完），也包含根本性的预防（下季度完成）。这样可以满足两个需求：管理层看到"我们在立即行动"，工程师看到"我们在从根本上改"。好复盘会明确写出"你想知道什么，会提出什么行动来防止这次停机再次发生？"[[2]](https://sre.google/workbook/postmortem-culture/)。Google 示例复盘的行动项表就按类型标记（mitigate / prevent），并有负责人和 bug 编号、状态列[[12]](https://sre.google/sre-book/example-postmortem/)。
+预防和缓解是两类不同的行动项。有的行动项是"下次事故少一点"的缓解性措施，有的是"这类事故再也别发生"的预防性措施。缓解性措施可能是"给这个操作加一个双人审批流"或"在控制面板上加一个确认对话框"；预防性措施是"重新架构这个模块，使得这种故障模式根本不可能发生"。两种都需要，但级别不同。缓解措施便宜、快，但不消除这种故障模式；预防措施贵、慢，做成以后同一类事故不再发生。好的复盘既包含立竿见影的缓解（本周做完），也包含根本性的预防（下季度完成）。这样可以满足两个需求：管理层看到"我们在立即行动"，工程师看到"我们在从根本上改"。SRE Workbook 在引入案例时提示写复盘的人先问自己："作为复盘撰写者，你想弄清什么，会提出什么行动来防止这次停机再次发生？"[[2]](https://sre.google/workbook/postmortem-culture/)。Google 示例复盘的行动项表就按类型标记（mitigate / prevent），并有负责人和 bug 编号、状态列[[12]](https://sre.google/sre-book/example-postmortem/)。
 
 从组织的角度，AWS 和 Google 都把这个环节写进了架构评审流程。AWS Well-Architected 框架的做法是审查影响用户的事件，识别促成因素和预防行动项[[16]](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_testing_resiliency_rca_resiliency.html)，过程要无责[[16]](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_testing_resiliency_rca_resiliency.html)。这样做把复盘变成了质量保证的一部分，而不仅是事后的记录——新功能上线前，质量评审就会问"这会不会引入类似 BUG-12345 的问题？"。
 
@@ -501,9 +501,9 @@ Google 在这方面走得更远。他们的做法包括：每月新闻通讯里�
 
 复盘分析的目的是认出哪些条件最容易引发故障。Google 2010–2017 年的停机研究显示，二进制推送占 37%、配置推送占 31%，这两个触发因素占了超过三分之二[[17]](https://sre.google/workbook/postmortem-analysis/)。同期的根因类别前三名是：软件缺陷 41.35%、开发流程缺陷 20.23%、复杂系统行为 16.90%[[17]](https://sre.google/workbook/postmortem-analysis/)。故障集中在可预测的若干条源头——变更、错误处理、系统交互，而不是随机分布。Dan Luu 搜索公开的全球停机复盘报告，大约一半由配置变更引起[[14]](https://danluu.com/postmortem-lessons/)，这是一次非系统的检索，但数字说明复盘分享的价值：从别人的故障里读出自己系统的风险。
 
-为什么要读别人的故障报告？第一，自己系统还没遇到的故障场景，别人可能已经踩过坑。配置变更引发的故障占了一半，但你的系统架构里可能配置变更的风险很低，反而灰色故障（第 11 章会讲）是高风险。读多个案例能帮你识别自己系统的盲点。第二，同一个故障源（比如"值班工程师操作出错"）的解决办法可能完全不同。AWS 的解决办法是给工具加防护，GitHub 是明确设计决策的优先级，GitLab 是修复备份链条，Atlassian 是加强环境一致性。这些都是针对"同一个触发"的不同应对，取决于系统的特点和约束。
+为什么要读别人的故障报告？第一，自己系统还没遇到的故障场景，别人可能已经踩过坑。配置变更引发的故障占了一半，但你的系统架构里可能配置变更的风险很低，反而灰色故障（第 11 章会讲）是高风险。读多个案例能帮你识别自己系统的盲点。第二，同一个故障源（比如"值班工程师操作出错"）的解决办法可能完全不同。AWS 的解决办法是给工具加防护，GitHub 是限制 Orchestrator 跨区域自动切主并推进多机房主动架构，GitLab 是修复并监控备份链条，Atlassian 是全面推行软删除并自动化多站点灾备恢复。这些都是针对"同一个触发"的不同应对，取决于系统的特点和约束。
 
-四个公开案例用相同的框架看，每起事故的触发都很小（一个参数输错、43 秒的网络中断、一行版本号不对、一份 ID 列表），但扩散和恢复的时长占了总时长的大头。值得学的是：当触发发生时，系统怎么放大了它，又用了什么办法把它收回来。
+四个公开案例用相同的框架看，每起事故的触发都很小（一个参数输错、43 秒的链路断连、一次误删生产主库目录的操作、一份填错类型的 ID 列表），但扩散和恢复的时长占了总时长的大头。值得学的是：当触发发生时，系统怎么放大了它，又用了什么办法把它收回来。
 
 ### 读公开事故的三个常见误区
 
@@ -513,23 +513,23 @@ Google 在这方面走得更远。他们的做法包括：每月新闻通讯里�
 
 第三个误区是觉得"这些厂商技术这么强，问题都这么复杂，我们没办法"。实际上这些案例里的触发都很简单——参数输错、网络断 43 秒、版本号不对、ID 列表错。复杂的是系统对小问题的放大效应和恢复难度。你的系统可能也有同样的放大效应，只是还没有经历过那个触发条件。读别人的故障可以在更便宜的时候（别人掉过的坑）识别出自己系统的风险。
 
-### 10.1 AWS S3 2017 年：参数输错放大成 4 小时中断
+### 10.1 【公开事故】AWS S3 2017 年：参数输错放大成 4 小时中断
 
 2017 年 2 月 28 日上午 9:37 PST，一名有授权的 S3 工程师按既定 playbook 执行命令，本意是移除 S3 计费子系统的少量服务器[[15]](https://aws.amazon.com/message/41926/)。这是每天都在做的常规操作。但命令的一个参数输错了，导致移除的服务器数量比预期多[[15]](https://aws.amazon.com/message/41926/)。AWS 对这个问题的诊断是：所用工具允许过多容量被过快移除[[15]](https://aws.amazon.com/message/41926/)。这句话里隐含着一个假设——如果工具有防护措施，参数错误就不会导致大规模故障。
 
 下午 1:18 PST，index 子系统完全恢复，GET、LIST、DELETE 操作恢复正常[[15]](https://aws.amazon.com/message/41926/)。再过 36 分钟，1:54 PST，placement 子系统完成恢复[[15]](https://aws.amazon.com/message/41926/)。从 9:37 到 13:54（下午 1:54），合计约 4 小时 17 分钟。
 
-AWS 的行动项是两个：把工具改成更慢地移除容量，并在操作会让任何子系统低于最低容量时拒绝执行[[15]](https://aws.amazon.com/message/41926/)。这是系统防护，而不是"让工程师操作时更仔细"。工程师已经很仔细了——问题出在工具允许什么。
+AWS 对涉事容量移除工具做了两点改动：把工具改成更慢地移除容量，并在操作会让任何子系统低于最低容量时拒绝执行[[15]](https://aws.amazon.com/message/41926/)（复盘同时还列出了审计其他运维工具、加快索引子系统分片以及将 SHD 管理台迁往多区域运行等整改）。这是系统防护，而不是"让工程师操作时更仔细"。工程师已经很仔细了——问题出在工具允许什么。
 
-### 10.2 GitHub 2018 年：43 秒网络中断引发 24 小时降级
+### 10.2 【公开事故】GitHub 2018 年：43 秒网络中断引发 24 小时降级
 
-2018 年 10 月 21 日，两个地理位置的数据中心之间的网络连接中断。故障的持续时间很短——43 秒就恢复了[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。但这 43 秒触发的连锁反应导致 24 小时 11 分钟的服务降级[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。按比例算，87,060 秒的中断源自 43 秒的网络问题，放大倍数约 2,000 倍。
+2018 年 10 月 21 日，例行更换故障 100G 光设备时，GitHub 美东网络枢纽与美东主机房之间的网络连接中断。故障的持续时间很短——43 秒就恢复了[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。但这 43 秒触发的连锁反应导致 24 小时 11 分钟的服务降级[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。按比例算，87,060 秒的中断源自 43 秒的网络问题，放大倍数约 2,000 倍。
 
 GitHub 的复盘里有一个显著的设计决策：在恢复过程中，他们把数据完整性放在站点可用性和恢复时间之前[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。意思是，即使能更快地恢复服务，如果代价是可能丢失或重复处理数据，他们也不这样做。为此他们在处理积压数据期间一直把服务状态保持为红色，让用户明确知道故障还在继续，而不是让用户在自以为恢复的系统上看到错误[[8]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
 
 这个案例展示了两个选择之间的权衡：快速恢复 vs 完整恢复。大多数系统都需要考虑这个决策，GitHub 的复盘把决策过程透明地写了出来。
 
-### 10.3 GitLab 2017 年：备份链条的三个失效点
+### 10.3 【公开事故】GitLab 2017 年：备份链条的三个失效点
 
 2017 年 1 月 31 日，GitLab.com 停机约 18 小时[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。故障的起点是一个数据库操作，但导致停机这么长是因为备份链条的多处失效。
 
@@ -537,7 +537,7 @@ GitHub 的复盘里有一个显著的设计决策：在恢复过程中，他们�
 
 为什么 pg_dump 备份失效了？因为备份脚本用的是 PostgreSQL 9.2 版本的工具，而数据库已经升级到 9.6[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。这个版本号不匹配看似一个小细节，但在关键时刻就是夺命的不兼容。估计的数据丢失量——5,000 个项目、5,000 条评论、700 个新用户账号[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)——就是这个链条断裂的代价。
 
-### 10.4 Atlassian 2022 年：两个团队的沟通断层
+### 10.4 【公开事故】Atlassian 2022 年：两个团队的沟通断层
 
 2022 年 4 月 5 日 07:38–08:01 UTC，Atlassian 执行了一个删除操作。883 个站点（代表 775 个客户）被立即删除[[19]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。部分客户停机最长达 14 天，直到 4 月 18 日才全部恢复[[19]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。
 
@@ -545,9 +545,9 @@ GitHub 的复盘里有一个显著的设计决策：在恢复过程中，他们�
 
 ![四起公开事故：触发很小，扩散和恢复才是大头](assets/08-postmortem/fig-09.svg)
 
-四起事故共同点：每一起都从很小的触发开始（参数错、网络抖动 43 秒、版本号不对、ID 列表不全），每一起都用了 4 小时到 14 天来止损和恢复。触发本身占比微乎其微，大头是系统的放大效应和恢复的难度。读别人的复盘时值得学的部分是后两段——止损用了什么工具，恢复时怎么权衡。这些决定会直接映射回你自己系统该怎么设计。
+四起事故共同点：每一起都从很小的触发开始（参数输错、链路断连 43 秒、误删生产主库目录、传入错误类型的 ID 列表），每一起都用了 4 小时到 14 天来止损和恢复。触发本身占比微乎其微，大头是系统的放大效应和恢复的难度。读别人的复盘时值得学的部分是后两段——止损用了什么工具，恢复时怎么权衡。这些决定会直接映射回你自己系统该怎么设计。
 
-四起事故的触发都很小：一个输错的参数、43 秒的网络中断、一个版本号、一份 ID 列表。拉开差距的是扩散和恢复，而事后的改动都落在系统和流程上：工具加防护、明确优先级、修备份工具链、加删除校验，没有一条是「下次小心」。
+四起事故的触发都很小：一个输错的参数、43 秒的链路断连、一次误删目录操作、一份填错类型的 ID 列表。拉开差距的是扩散和恢复，而事后的改动都落在系统和流程上：工具加防护、限制跨区自动切主、修备份工具链、推行软删除与批量恢复自动化，没有一条是「下次小心」。
 
 ## 第 11 章 · 研究数据能说明什么，不能说明什么
 
@@ -555,11 +555,11 @@ GitHub 的复盘里有一个显著的设计决策：在恢复过程中，他们�
 
 ### 11.1 Yuan 等（2014）：为什么 92% 的灾难性故障来自错误处理
 
-Yuan 等人的论文基于 5 个开源分布式系统（Cassandra、HBase、HDFS、MapReduce、Redis），分析了 17,216 条故障记录，采样了 198 条并识别出 48 条灾难性故障[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。采样的关键是"灾难性"的定义——那些导致某项核心功能完全不可用的故障。
+Yuan 等人的论文基于 5 个开源分布式系统（Cassandra、HBase、HDFS、MapReduce、Redis），分析了 17,216 条故障记录，采样了 198 条并识别出 48 条灾难性故障[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。论文对"灾难性"（catastrophic）的定义是：影响全部或绝大多数用户（而非仅影响一小部分用户）的故障。
 
-他们的第一个核心发现是：92% 的灾难性故障来自对显式信号的非致命错误的不当处理[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。错误处理不当分为三类：忽视显式错误、过度捕获异常后导致系统中止、错误处理代码里只留了一句「待修复」的注释[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。代码已经知道出错了（显式信号），但应对方式是错的。系统有容错机制，但容错机制本身就有漏洞。
+他们的第一个核心发现是：92% 的灾难性故障来自对显式信号的非致命错误的不当处理[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。其中 35% 的灾难性故障属于不依赖系统专有知识就能查出的三类低级错误处理失误：忽视显式错误（25%）、过度捕获异常后直接中止系统（8%）、错误处理代码里只留了一句「TODO / FIXME」注释（2%）[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)；另有 23% 属于系统相关的错误处理缺陷，但靠错误处理分支的 100% 语句覆盖测试即可暴露[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。代码已经知道出错了（显式信号），但应对方式是错的。系统有容错机制，但容错机制本身就有漏洞。
 
-第二个发现直接影响测试投入的方向：77%（153 条）的采样故障可以通过单元测试复现，各系统范围在 58% 到 87% 之间[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。三分之二以上的灾难性故障在开发流程里可以被捕获，前提是有对应的测试用例。第三个发现是：74% 的故障是确定性的，几乎所有故障都能在不超过 3 个节点的配置上保证复现[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。故障在给定输入和状态下必然出现，而不是量子不确定的"有时出现有时不出现"。
+第二个发现直接影响测试投入的方向：77%（153 / 198 条）的采样故障可以通过单元测试复现，各系统范围在 58% 到 87% 之间[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。就 48 条灾难性故障而言，论文指出其中 58%（35% 的低级错误加 23% 可由语句覆盖暴露的错误）只需对错误处理代码做简单测试或静态检查即可在上线前捕获[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。第三个发现是：74% 的故障是确定性的，几乎所有故障都能在不超过 3 个节点的配置上保证复现[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。故障在给定输入和状态下必然出现，而不是量子不确定的"有时出现有时不出现"。
 
 补充的一点：生产系统的错误日志通常包含足够的错误和触发事件信息，可以用来诊断和复现故障[[6]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。日志就在那儿，问题是有没有人去读它、读的时候有没有问对问题。
 
@@ -574,7 +574,7 @@ Yuan 等人的论文基于 5 个开源分布式系统（Cassandra、HBase、HDFS
 
 下图把这七类排在一起。
 
-![Teams 152 起事故：近八成不靠改代码就缓解](assets/08-postmortem/fig-10.svg)
+![Teams 152 起事故：近八成不靠改代码或配置就缓解](assets/08-postmortem/fig-10.svg)
 
 由此看，事故现场最常用的止损手段是撤回和绕开：回滚加基础设施变更就占了 43.5%（22.4% + 21.1%），代码修复只占 7.9%。这和 SRE-07 讲的“先止损，再找根因”对得上：根因可能在代码里，止损却很少靠改代码。复盘时把“当时用了哪种止损手段、花了多久才想到”单独写一栏，比只写根因更能看出工具缺在哪里。
 
@@ -592,7 +592,7 @@ Yuan 等人的论文基于 5 个开源分布式系统（Cassandra、HBase、HDFS
 
 ### 11.4 这些数据的边界与正确的用法
 
-Yuan 的研究覆盖的是开源分布式系统在公开 issue 跟踪系统里的故障报告，这意味着数据来自开源社区发现的问题，而不是商用系统一线遇到的所有故障。HBase 和 HDFS 的用户场景相对明确（批处理、离线计算），Cassandra 是另一个领域。这些系统的故障模式不能直接类比到你正在运维的系统，除非你的系统也是相同类型。但一个可转移的启示是：92% 的灾难性故障来自错误处理不当，这个链条里的三个常见问题（忽视错误信号、过度捕获异常、处理器里只留了待办注释）在任何系统里都可能存在。如果你的代码库里也有这三类问题，那用来自 Yuan 研究的测试策略（查找单元测试无法复现的故障，往往指向这三类错误）就是有意义的。
+Yuan 的研究覆盖的是开源分布式系统在公开 issue 跟踪系统里的故障报告，这意味着数据来自开源社区发现的问题，而不是商用系统一线遇到的所有故障。HBase 和 HDFS 的用户场景相对明确（批处理、离线计算），Cassandra 是另一个领域。这些系统的故障模式不能直接类比到你正在运维的系统，除非你的系统也是相同类型。但一个可转移的启示是：92% 的灾难性故障来自错误处理不当，这个链条里的三个常见问题（忽视错误信号、过度捕获异常、处理器里只留了待办注释）在任何系统里都可能存在。如果你的代码库里也有这三类问题，那采用 Yuan 研究中提出的手段——用静态分析工具（如论文的 Aspirator）扫描三类低级错误处理失误，并对错误处理路径补齐单元测试和语句覆盖——就是有意义的。
 
 Teams 的数据是一个商用服务在 12 个月内的采样，代表了一个特定的系统架构和运维流程。60% 的事故来自非代码问题这个观察，对于云平台上的多租户 SaaS 服务是真的，但对于单机应用或嵌入式系统，根因分布可能完全不同。Teams 研究暴露的一个通用问题是有效的——无监控的事故里 70% 是代码 bug，说明代码变更的回归本身就难以监控。对任何做持续发布的系统，监控不到代码问题的原因是回归本身在一条你没想到的路径上，而不是监控工具不好。
 
@@ -690,7 +690,7 @@ Teams 的数据是一个商用服务在 12 个月内的采样，代表了一个�
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Google. Site Reliability Engineering, Ch.15 Postmortem Culture (2017) [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
+[1] Google. Site Reliability Engineering, Ch.15 Postmortem Culture: Learning from Failure (2016) [https://sre.google/sre-book/postmortem-culture/](https://sre.google/sre-book/postmortem-culture/)
 
 [2] Google. SRE Workbook, Ch.10 Postmortem Culture (2018) [https://sre.google/workbook/postmortem-culture/](https://sre.google/workbook/postmortem-culture/)
 
@@ -716,7 +716,7 @@ Teams 的数据是一个商用服务在 12 个月内的采样，代表了一个�
 
 [13] Jeli / PagerDuty. The Howie Guide to Post-Incident Investigations [https://www.jeli.io/howie-the-post-incident-guide](https://www.jeli.io/howie-the-post-incident-guide)
 
-[14] Luu, Dan. Lessons learned from reading postmortems. danluu.com [https://danluu.com/postmortem-lessons/](https://danluu.com/postmortem-lessons/)
+[14] Luu, Dan. Reading postmortems. danluu.com [https://danluu.com/postmortem-lessons/](https://danluu.com/postmortem-lessons/)
 
 [15] Amazon Web Services. Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region (2017) [https://aws.amazon.com/message/41926/](https://aws.amazon.com/message/41926/)
 

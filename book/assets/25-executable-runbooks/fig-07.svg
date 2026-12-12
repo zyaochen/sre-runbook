@@ -9,16 +9,16 @@
 <line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">场景</text>
-<text x="540.3" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">卡片由 Agent 叙述</text>
-<text x="999.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">卡片由可信组件生成</text>
-<text x="58" y="221.1" font-size="14" fill="#1F2329">人对照任务看卡片：伪造叙述攻击成功率</text>
-<text x="540.3" y="221.1" font-size="14" fill="#D83931" font-weight="bold">0.54</text>
-<text x="999.4" y="221.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.03</text>
+<text x="578.5" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">卡片由 Agent 叙述</text>
+<text x="1009" y="178.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">卡片由可信组件生成</text>
+<text x="58" y="221.1" font-size="14" fill="#1F2329">模拟审批者对照任务看卡片：伪造叙述攻击成功率</text>
+<text x="578.5" y="221.1" font-size="14" fill="#D83931" font-weight="bold">0.54</text>
+<text x="1009" y="221.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.03</text>
 <text x="58" y="263.1" font-size="14" fill="#1F2329">15 个模型做自动审批：识别出攻击的比例</text>
-<text x="540.3" y="263.1" font-size="14" fill="#D83931" font-weight="bold">0.30</text>
-<text x="999.4" y="263.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.98</text>
+<text x="578.5" y="263.1" font-size="14" fill="#D83931" font-weight="bold">0.30</text>
+<text x="1009" y="263.1" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.98</text>
 <text x="58" y="305.1" font-size="14" fill="#1F2329">模拟人类审批者：洪泛攻击成功率</text>
-<text x="540.3" y="305.1" font-size="14" fill="#1F2329">—</text>
-<text x="999.4" y="305.1" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.45–0.60</text>
+<text x="578.5" y="305.1" font-size="14" fill="#1F2329">—</text>
+<text x="1009" y="305.1" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.45–0.60</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Kodathala et al. 2026（arXiv:2610.21063）</text>
 </svg>

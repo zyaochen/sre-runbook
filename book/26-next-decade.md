@@ -11,7 +11,7 @@
 - **十年前的约定还成立**。Google SRE 书给所有 SRE 的运维工作设了 50% 的上限，并说这个上限只是上界，团队最终应该几乎只做开发，因为服务基本上能自己运行和修复；书里的原话是要「automatic」的系统，不只是「automated」的系统[[1]](https://sre.google/sre-book/introduction/)。
 - **AI 已经进了日常工作流**。DORA 2025 的调查里，90% 的技术从业者在工作中使用 AI[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)；Stack Overflow 2025 的调查里，51% 的专业开发者每天使用 AI 工具[[3]](https://survey.stackoverflow.co/2025)。
 - **信任没有跟上**。同一份 Stack Overflow 调查里，不信任 AI 工具准确性的人比信任的人多，按问卷选项合计是 45.7% 对 32.7%，表示高度信任的只有 3.1%[[3]](https://survey.stackoverflow.co/2025)。
-- **个人觉得快了，交付的系统不一定更好**。DORA 2024 的估计是，AI 采用每增加 25%，软件交付吞吐量下降 1.5%，交付不稳定性上升 7.2%[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)。
+- **个人觉得快了，交付的系统不一定更好**。DORA 2024 的估计是，AI 采用每增加 25%，软件交付吞吐量下降 1.5%，交付不稳定性上升 7.2%；到 DORA 2025，AI 采用与交付吞吐量的关系已转为正向，但交付不稳定性仍然上升[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)。
 - **成本转到了评审上**。一家中型软件企业要求工程师借助 AI 把 PR 数翻倍，第十个月才达到目标；代价落在代码评审上，每个评审人的负荷翻了一倍，几个月内自动评审的覆盖面超过了人工评审[[4]](https://arxiv.org/pdf/2607.01904)。
 - **产出上去了，能力不一定跟着上去**。一项 52 人的随机实验里，用 AI 学一个新库的组，测验分数低 15.4%，完成时间没有统计意义上的加速[[5]](https://arxiv.org/html/2601.20245)。
 - **AI 的收益取决于组织的地基**。DORA 2025 把 AI 定位为放大器，放大高绩效组织的长处，也放大挣扎中的组织的问题[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)；它列出七项能力，包括清晰传达的 AI 立场、小批量工作、AI 可访问的内部数据和高质量的内部平台[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)。
@@ -118,7 +118,7 @@ DORA 2025 的报告回顾了 2024 年的结论：AI 带来了许多有希望的�
 
 ![采用越多，交付不稳定性上升得比吞吐量下降快](assets/26-next-decade/fig-04.svg)
 
-DORA 2025 的解释是，采用会被组织的系统限制和约束[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)。这一点第 8 章再展开。
+在 DORA 2025 当年的新数据里，AI 采用与软件交付吞吐量的关系已转为正向，但交付不稳定性仍然随采用上升；报告的解释是，AI 的效果受限于底层的组织系统、流程与文化[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)。这一点第 8 章再展开。
 
 ### 3.2 METR：觉得快了 20%，实际慢了 19%
 
@@ -184,7 +184,7 @@ SRE 本来就不靠感受做判断，靠 SLI 和 SLO。AI 带来的效率也按�
 
 只看「PR 数翻倍」而不看这几栏，等于只记了目标栏，没有记现状栏。
 
-评审负荷翻倍对一个人的一周有多大影响，可以算一下（示意，本文推算）。假设每个变更平均要认真看 20 分钟，一个评审人每周看 14 个变更，是 4.7 小时，占 40 小时工作周的 11.7%；翻倍到 28 个，是 9.3 小时，占 23.3%。第 1 章说运维工作的上限是 50%，单是评审一项就吃掉了将近一半的额度；如果评审被当作「开发工作」不计入运维，报表上的运维占比不会变，人却多出了一天多的工作。
+评审负荷翻倍对一个人的一周有多大影响，可以算一下（示意，本文推算）。假设每个变更平均要认真看 20 分钟，一个评审人每周看 14 个变更，是 4.7 小时，占 40 小时工作周的 11.7%；翻倍到 28 个，是 9.3 小时，占 23.3%。第 1 章说运维工作的上限是 50%，单是评审一项就吃掉了将近一半的额度；如果评审被当作「开发工作」不计入运维，报表上的运维占比不会变，人却比翻倍前多出半天多（4.7 小时）、单评审一项就占掉一天多（9.3 小时）的工作。
 
 ### 4.4 心理成本也是成本
 
@@ -408,7 +408,7 @@ AI 时代新加的一类故障源，是模型本身的行为会变。2023 年的
 
 ### 9.4 简单仍是可靠性的代价
 
-SRE 书讲简洁性的一章开头说，可靠性的代价是追求极致的简洁[[25]](https://sre.google/sre-book/simplicity/)；结尾又重复了一遍：软件的简洁是可靠性的前提[[25]](https://sre.google/sre-book/simplicity/)。
+SRE 书讲简洁性的一章开头引用 C.A.R. Hoare 的话说，可靠性的代价是追求极致的简洁[[25]](https://sre.google/sre-book/simplicity/)；结尾又重复了一遍：软件的简洁是可靠性的前提[[25]](https://sre.google/sre-book/simplicity/)。
 
 Agent 让系统更容易变复杂（推论）：写代码和配置的成本下降了，删代码和简化设计的动力不一定跟着上升。每一个新加的 Agent、工具、知识库都是一个要维护的组件。判断要不要加一个 Agent，可以先问 SRE-25 第 2 章的问题：这一步能不能写成固定流程。
 
@@ -435,7 +435,7 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 
 这四行和 SLO 一样，要有负责的人、度量的口径和复查的周期。
 
-### 10.2 一张示意的复查表
+### 10.2 【示意】一张示意的复查表
 
 下面是一个虚构的 8 人 SRE 团队，引入 Agent 一年后的季度复查（全部为示意数字）：
 
@@ -446,7 +446,7 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 | 只经自动评审 | 低风险变更的 61%，高风险变更为 0 |
 | 能力练习 | 8 人里 5 人本季度手工排过障；上一次关掉 Agent 的演练在 4 个月前 |
 | Agent 掉下来的事 | 本季度交还 17 次，2 次接手超过 30 分钟 |
-| 差距 | 评审等待时长翻了三倍；3 人一个季度没有手工排障 |
+| 差距 | 评审等待时长涨到原来的三倍；3 人一个季度没有手工排障 |
 | 闭环 | 高风险变更限制批量；下月安排一次关掉 Agent 的演练，3 人各值一次手工班 |
 
 读这张表的方法和读 SLO 一样：运维占比 42% 在 50% 以内，单看这一行是健康的；但评审等待时长从 3 小时到 9 小时，人均评审量从 14 到 26，说明省下来的时间有一部分转成了评审（示意）。3 个人一个季度没有手工排障，是能力上的差距，要在下一次 AI 帮不上忙的事故之前补上。
@@ -577,7 +577,7 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 
 [14] Adam Alami, Elda Paja, Abhishek Tiwari. The Psychological Costs of Artificial Intelligence Adoption in Software Engineering. arXiv:2609.03456, 2026 [https://arxiv.org/pdf/2609.03456](https://arxiv.org/pdf/2609.03456)
 
-[15] AI and jobs. A review of theory, estimates, and evidence. arXiv:2509.15265, 2025 [https://arxiv.org/html/2509.15265v1](https://arxiv.org/html/2509.15265v1)
+[15] R. Maria del Rio-Chanona, Ekkehard Ernst, Rossana Merola, Daniel Samaan, Ole Teutloff. AI and jobs. A review of theory, estimates, and evidence. arXiv:2509.15265, 2025 [https://arxiv.org/html/2509.15265v1](https://arxiv.org/html/2509.15265v1)
 
 [16] Chris Jones. Effective Troubleshooting. Site Reliability Engineering, Ch.12, 2016 [https://sre.google/sre-book/effective-troubleshooting/](https://sre.google/sre-book/effective-troubleshooting/)
 

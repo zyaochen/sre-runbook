@@ -21,7 +21,7 @@
     },
     {
       "when": "2012",
-      "title": "Knight Capital 45 分钟亏损 4.6 亿美元",
+      "title": "Knight Capital 开盘 45 分钟致亏损超 4.6 亿美元",
       "tone": "risk"
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "when": "2024",
-      "title": "CrowdStrike 78 分钟故障，850 万台受影响",
+      "title": "CrowdStrike 缺陷更新 78 分钟后回滚，影响约 850 万台",
       "tone": "risk"
     },
     {

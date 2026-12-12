@@ -26,8 +26,8 @@
     ],
     [
       "Google Cloud",
-      "元数据 preempted 改为 TRUE",
-      "按实际间隔算"
+      "元数据 preempted=TRUE；默认 0 秒 + 最长 30 秒关机期，可设 120 秒",
+      "默认来不及，设 120 秒来得及"
     ]
   ],
   "source": "来源：AWS、Azure、Google Cloud Spot 文档；本文推算"

@@ -12,8 +12,9 @@
 <text x="295.2" y="255.1" font-size="14" fill="#646A73">（正确）</text>
 <rect x="510.4" y="163.2" width="179.2" height="140" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
 <text x="530.4" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">空集 = 全部</text>
-<text x="530.4" y="233.1" font-size="14" fill="#646A73">几乎所有机房的机器</text>
-<text x="530.4" y="255.1" font-size="14" fill="#646A73">被送去擦盘</text>
+<text x="530.4" y="233.1" font-size="14" fill="#646A73">几乎所有托管机房的</text>
+<text x="530.4" y="255.1" font-size="14" fill="#646A73">机器</text>
+<text x="530.4" y="277.1" font-size="14" fill="#646A73">被送去擦盘</text>
 <rect x="745.6" y="163.2" width="179.2" height="140" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
 <text x="765.6" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">几分钟</text>
 <text x="765.6" y="233.1" font-size="14" fill="#646A73">CDN 全部机器</text>

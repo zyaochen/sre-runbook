@@ -9,20 +9,20 @@
 <line x1="41" y1="237.2" x2="1159" y2="237.2" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="279.2" x2="1159" y2="279.2" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">层级</text>
-<text x="220.8" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">存放位置</text>
-<text x="495.6" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">保留期</text>
-<text x="802.4" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">防什么</text>
+<text x="233" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">存放位置</text>
+<text x="520" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">保留期</text>
+<text x="790.2" y="178.2" font-size="14" fill="#1F2329" font-weight="bold">防什么</text>
 <text x="58" y="221.1" font-size="14" fill="#1F2329">第一层</text>
-<text x="220.8" y="221.1" font-size="14" fill="#1F2329">本地快照、时间点恢复</text>
-<text x="495.6" y="221.1" font-size="14" fill="#1F2329">几天（参考 24 小时起步）</text>
-<text x="802.4" y="221.1" font-size="14" fill="#1F2329">刚发生的误删、坏更新</text>
+<text x="233" y="221.1" font-size="14" fill="#1F2329">本地快照、时间点恢复</text>
+<text x="520" y="221.1" font-size="14" fill="#1F2329">几小时到个位数天</text>
+<text x="790.2" y="221.1" font-size="14" fill="#1F2329">刚发生的误删、坏更新</text>
 <text x="58" y="263.1" font-size="14" fill="#1F2329">第二层</text>
-<text x="220.8" y="263.1" font-size="14" fill="#1F2329">本地分布式存储</text>
-<text x="495.6" y="263.1" font-size="14" fill="#1F2329">个位数到低十位数天</text>
-<text x="802.4" y="263.1" font-size="14" fill="#1F2329">应用 bug 悄悄写坏的数据</text>
+<text x="233" y="263.1" font-size="14" fill="#1F2329">本地分布式存储</text>
+<text x="520" y="263.1" font-size="14" fill="#1F2329">个位数到低十位数天</text>
+<text x="790.2" y="263.1" font-size="14" fill="#1F2329">应用 bug 悄悄写坏的数据</text>
 <text x="58" y="305.1" font-size="14" fill="#1F2329">第三层</text>
-<text x="220.8" y="305.1" font-size="14" fill="#1F2329">近线、异地、离线</text>
-<text x="495.6" y="305.1" font-size="14" fill="#1F2329">按月计，留有余量</text>
-<text x="802.4" y="305.1" font-size="14" fill="#1F2329">低级损坏、迟发现的删除、整站灾难</text>
+<text x="233" y="305.1" font-size="14" fill="#1F2329">近线、异地、离线</text>
+<text x="520" y="305.1" font-size="14" fill="#1F2329">按月计，留有余量</text>
+<text x="790.2" y="305.1" font-size="14" fill="#1F2329">低级损坏、迟发现的删除、整站灾难</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Book Ch.26 Data Integrity</text>
 </svg>

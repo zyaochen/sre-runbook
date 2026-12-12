@@ -26,7 +26,7 @@
 <text x="394.6" y="295.9" font-size="14" fill="#1F2329">客户端</text>
 <text x="686.4" y="295.9" font-size="14" fill="#1F2329">后端拒绝率高时本地减量，K = 2</text>
 <text x="58" y="337.9" font-size="14" fill="#1F2329">按客户配额</text>
-<text x="394.6" y="337.9" font-size="14" fill="#1F2329">客户端</text>
+<text x="394.6" y="337.9" font-size="14" fill="#1F2329">服务端</text>
 <text x="686.4" y="337.9" font-size="14" fill="#1F2329">每个租户配额上限，超过被拒</text>
 <text x="58" y="379.9" font-size="14" fill="#1F2329">重试预算</text>
 <text x="394.6" y="379.9" font-size="14" fill="#1F2329">全链路</text>

@@ -38,13 +38,13 @@
 
 ### 1.1 容量规划要量什么
 
-Google SRE 书把容量规划拆成几个必做的步骤 [[7]](https://sre.google/sre-book/introduction/)。
+Google SRE 书第 1 章把与容量相关的工作分为需求预测与容量规划、扩容交付（Provisioning）以及效率与性能三块 [[7]](https://sre.google/sre-book/introduction/)。
 
-第一步是需求预测，分两种。有机增长来自产品被自然采用、用户用得更多；非有机增长来自功能发布、营销活动这类业务事件 [[7]](https://sre.google/sre-book/introduction/)。两种都要预测：有机增长是长期的平缓上升，非有机增长往往是短期尖峰。有机预测的时间跨度要超过采购周期 [[7]](https://sre.google/sre-book/introduction/)，否则等预测出缺口，机器已经来不及到货。
+首先是需求预测与容量规划，原书列出三项必做步骤：一是时间跨度超过采购周期的有机增长预测（来自产品自然采用、长期平缓上升），二是纳入非有机增长（功能发布、营销活动等短期尖峰），三是定期压测以把原始资源换算成业务容量 [[7]](https://sre.google/sre-book/introduction/)。预测窗口短于采购周期，等发现缺口时机器已经来不及到货。
 
-第二步是理解资源消耗。资源使用是需求、容量和软件效率的函数 [[7]](https://sre.google/sre-book/introduction/)。要少用资源，可以降需求（灰度、降级），可以提效率（改算法、改缓存），也可以加单位吞吐（换更快的硬件）。改进服务性能本身就是在加容量 [[7]](https://sre.google/sre-book/introduction/)，所以性能优化和容量规划是同一个抽屉里的工具。
+其次是理解资源消耗与效率。资源使用是需求、容量和软件效率的函数 [[7]](https://sre.google/sre-book/introduction/)。要少用资源，可以降需求（灰度、降级），可以提效率（改算法、改缓存），也可以加单位吞吐（换更快的硬件）。改进服务性能本身就是在加容量 [[7]](https://sre.google/sre-book/introduction/)，所以性能优化和容量规划是同一个抽屉里的工具。
 
-第三步是加容量。加容量通常要启动新实例或新站点，改配置文件、负载均衡和网络，再验证新容量的表现确实达标 [[7]](https://sre.google/sre-book/introduction/)。这一串都是变更，带着 [SRE-09](./09-change-management.md) 讲的全部风险，要在低峰期做，做完要确认新资源真的接到了流量。
+再者是加容量（扩容交付）。加容量通常要启动新实例或新站点，改配置文件、负载均衡和网络，再验证新容量的表现确实达标 [[7]](https://sre.google/sre-book/introduction/)。这一串都是变更，带着 [SRE-09](./09-change-management.md) 讲的全部风险，要在低峰期做，做完要确认新资源真的接到了流量。
 
 ### 1.2 容量表的栏目
 
@@ -82,7 +82,7 @@ Google SRE 书把容量规划拆成几个必做的步骤 [[7]](https://sre.googl
 
 ### 1.5 容量规划的四个常见错误
 
-**只看平均值。** 假设区域 A 平均 50,000 QPS，按平均配 50 核。实际分布可能是一半时间 40,000、三成时间 60,000、两成时间 100,000（示意），超过 50,000 的时间占一半，这一半时间都在过载。要按峰值或高分位数规划。
+**只看平均值。** 假设区域 A 平均 50,000 QPS，按平均配 50 核。实际分布可能是一半时间 24,000、三成时间 60,000、两成时间 100,000（示意），超过 50,000 的时间占一半，这一半时间都在过载。要按峰值或高分位数规划。
 
 **只说吞吐不说延迟。** 「这个服务容量是 100 万 QPS」这句话不完整，没有说是在什么延迟目标下测的。第 3 章会看到，同一组机器，允许的延迟越低，能安全承载的利用率就越低。
 
@@ -94,7 +94,7 @@ Google SRE 书把容量规划拆成几个必做的步骤 [[7]](https://sre.googl
 
 ## 第 2 章 · 用资源而不是 QPS 来量容量
 
-Google SRE 书里说，他们是吃过亏才知道的：按「每秒请求数」或请求的静态特征（比如请求读多少个 key）建模容量，效果很差 [[2]](https://sre.google/sre-book/handling-overload/)。不同请求的资源消耗差异很大，同一个请求的成本也会随代码改动、缓存热度和时间变化 [[2]](https://sre.google/sre-book/handling-overload/)。
+Google SRE 书里说，他们是吃过亏才知道的：按「每秒请求数」或请求的静态特征（比如请求读多少个 key）建模容量，效果很差 [[2]](https://sre.google/sre-book/handling-overload/)。不同请求的资源消耗差异很大，同一个请求的成本也会随调用方代码、软件版本和时段变化 [[2]](https://sre.google/sre-book/handling-overload/)。
 
 更好的办法是直接按可用资源量来量容量，比如「这个服务分配了 500 个 CPU 核和 1 TB 内存」[[2]](https://sre.google/sre-book/handling-overload/)。请求的成本用归一化的 CPU 时间来表示，并考虑不同 CPU 架构的性能差异；大多数情况下，单用 CPU 消耗做规划信号效果就不错 [[2]](https://sre.google/sre-book/handling-overload/)。
 
@@ -102,7 +102,7 @@ QPS 本身说明不了资源消耗。同样 1,000 QPS 的两个服务，一个�
 
 ### 2.1 按资源计价的配额
 
-Google 的例子：一个后端服务全球分配了 10,000 个 CPU，按客户设上限，Gmail 最多可以消耗 4,000 CPU 秒/秒，Calendar 4,000，Android 3,000，Google+ 2,000，其他客户合计 500 [[2]](https://sre.google/sre-book/handling-overload/)。这些上限加起来是 13,500，超过 10,000，因为各客户不会同时打满上限 [[2]](https://sre.google/sre-book/handling-overload/)。
+Google 的例子：一个后端服务全球分配了 10,000 个 CPU，按客户设上限，Gmail 最多可以消耗 4,000 CPU 秒/秒，Calendar 4,000，Android 3,000，Google+ 2,000，其余每个客户最多 500 [[2]](https://sre.google/sre-book/handling-overload/)。仅前四个客户的上限加起来就已达到 13,000、超过 10,000，因为所有客户不太可能同时打满上限 [[2]](https://sre.google/sre-book/handling-overload/)。
 
 按资源计价有两个好处。客户不再说「我要 10 万 QPS」这种无法换算成成本的话，要的就是 CPU 秒。基础设施方可以超卖：配额总和超过实际总量，靠的是超限即拒绝，一个客户打满配额时被拒的是它自己的请求，压不垮其他客户。
 
@@ -192,7 +192,7 @@ E[T] = \frac{1}{\mu - \lambda} = \frac{1}{\mu(1 - \rho)} = \frac{S}{1 - \rho}
 
 ### 3.3 模型的边界
 
-上面的数字建立在指数分布的假设上。真实系统的到达和服务时间都不是指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)，对真实系统做这种简化可能得出很不准确的性能估计，进而做出糟糕的设计 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。所以表里的毫秒数不能直接拿去定阈值，真实数字要靠压测和生产监控拟合（第 9 章）。
+上面的数字建立在指数分布的假设上。真实系统的到达和服务时间并不总是服从指数分布（尤其在任务服务需求高度波动或存在相关性时）[[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)，对工作负载做过于简化的假设可能得出很不准确的性能估计，进而做出糟糕的设计 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。所以表里的毫秒数不能直接拿去定阈值，真实数字要靠压测和生产监控拟合（第 9 章）。
 
 能带走的是形状：利用率越接近 1，延迟越陡，这个定性结论对几乎所有排队系统都成立。另一个有用的结论是，CPU 速度和到达率同时翻倍，平均响应时间一般会减半 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)：扩容改变的不只是能扛多少请求，也改变了延迟。
 
@@ -224,7 +224,7 @@ E[T] = \frac{1}{\mu - \lambda} = \frac{1}{\mu(1 - \rho)} = \frac{S}{1 - \rho}
 
 当服务分布在多个地理区域时，故障域从单个实例升级到整个区域。假设一个区域包含多个数据中心和冗余设施，要能承受其中一个完全故障。
 
-这时的约束是：平时每个区域的利用率不能超过 (r−1)/r，其中 r 是区域数。公式背后的逻辑是区域均衡分摊流量，丢掉一个区域后，剩余 r−1 个区域各承担全部流量。
+这时的约束是：平时每个区域的利用率不能超过 (r−1)/r，其中 r 是区域数。公式背后的逻辑是区域均衡分摊流量，丢掉一个区域后，剩余 r−1 个区域共同承担全部流量、各自满载。
 
 具体数字（示意，按各区域容量相等、流量均分计算）：
 - 2 个区域：每个最多 50%。丢一个后，剩余 1 个满载 → $`\frac{2-1}{2} = 50\%`$
@@ -239,7 +239,7 @@ E[T] = \frac{1}{\mu - \lambda} = \frac{1}{\mu(1 - \rho)} = \frac{S}{1 - \rho}
 
 这个约束仅当各区域的容量相等、故障不相关、流量能够快速平衡时才精确成立。如果某个区域的容量比其他区域大（比如某区域的机器性能更好或数量更多），或者流量无法立刻重新路由（因为连接或状态的原因），实际的可容纳利用率会更低。
 
-### 4.3 Google 的级联故障案例
+### 4.3 【示意】两集群故障转移引发的级联过载
 
 Google SRE 书用一个两集群的例子讲区域级故障 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。集群 A 的前端平时处理 1,000 QPS；集群 B 故障后，发往 A 的请求涨到 1,200 QPS [[4]](https://sre.google/sre-book/addressing-cascading-failures/)，只多了 20%。A 的前端扛不住 1,200 QPS，资源耗尽，开始崩溃、错过截止时间 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)，成功处理的速率跌落，故障可能波及全局 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
 
@@ -274,7 +274,7 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 3. 在途请求增多会耗尽内存、活跃线程数、文件描述符等资源。
 4. 资源耗尽进一步降低吞吐，更多请求堆积。
 
-在 Java 服务中，这个循环特别凶险。高负载下 CPU 不足导致请求完成变慢，RAM 占用增加，垃圾回收（GC）增加。而 GC 本身消耗 CPU，导致可用 CPU 进一步降低 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。这被称为"GC 死螺旋"——一旦启动就很难跳出。如果 GC 参数不当（比如堆大小设置过大或回收策略过于激进），高负载时可能会耗尽全部可用 CPU 进行垃圾回收，甚至使新请求无法开始处理 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
+在 Java 服务中，这个循环特别凶险。高负载下 CPU 不足导致请求完成变慢，RAM 占用增加，垃圾回收（GC）增加。而 GC 本身消耗 CPU，导致可用 CPU 进一步降低 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。这被称为"GC 死螺旋"——一旦启动就很难跳出。如果 GC 参数调优不当，在预期内的高负载下前端就可能因 GC 耗尽 CPU，进而拖慢请求完成、推高内存占用并进一步加剧 GC [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
 
 缓存系统也会加剧这个循环 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。缓存大小减小（因为内存压力）会导致缓存条目减少和命中率下降。更多请求落到后端，进一步加重过载。这形成了另一个正反馈：后端过载 → 内存紧张 → 缓存被挤压 → 缓存命中率下降 → 对后端的请求增加 → 过载加重。
 
@@ -344,7 +344,7 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 
 如果线程池有 100 个线程，队列最多 50 条待处理请求。超过这个限度的新请求直接拒绝。这样上游会收到明确的信号：服务器已经过载，客户端可以立刻退避，不再继续投递。
 
-在实践中，队列长度的具体上限还要根据请求的平均处理时间来调整。如果一个请求平均处理 10 ms，队列 50 条时，最坏情况下新到达的请求需要等待 500 ms。如果超过这个时间客户端就会超时，那么队列上限可能需要更激进地减小（比如 20 条，对应 200 ms 等待）。反过来，如果请求处理很快（比如 1 ms），或者客户端超时时间很宽松（比如 10 秒），队列上限可以适当增大。原则是：队列长度乘以平均处理时间，要远小于客户端的超时时间。
+在实践中，队列长度的具体上限还要结合线程池大小和请求的平均处理时间来调整：线程池有 c 个线程、单请求平均处理时间 S 时，满队列的排队等待时间约为（队列长度 ÷ c）× S（仅单线程 c = 1 时才等于队列长度 × S）。接上例，100 个线程、每请求平均处理 10 ms，队列 50 条时平均排队仅约 5 ms；若队列放宽到线程数的 10 倍（1,000 条），满队列排队就会拉长到约 100 ms。如果客户端超时很紧，或者并发线程数很少，就需要把队列上限压得更低；反之可以适当放宽。原则是：（队列长度 ÷ 线程池大小）乘以平均处理时间，要远小于客户端的超时时间。
 
 实时系统有时需要接近 LIFO（后进先出）的行为 [[11]](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/)。新请求往往比旧请求更重要（比如用户的最新操作），或旧请求已经接近超时（再处理也没用）。传统 FIFO 队列可能会处理那些已经快超时的旧请求，浪费资源。要实现 LIFO 或优先级队列，需要在请求调度时加额外逻辑，这会增加实现的复杂性。
 
@@ -352,7 +352,7 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 
 不同请求的重要性不同。Google 的做法是给每个请求附加一个重要性标签，分为四档 [[2]](https://sre.google/sre-book/handling-overload/)。最高档 CRITICAL_PLUS 留给失败会造成严重用户可见影响的请求。
 
-过载时，系统优先拒绝低重要性请求，保护高重要性请求。服务应为所有预期的 CRITICAL 和 CRITICAL_PLUS 流量准备足够容量 [[2]](https://sre.google/sre-book/handling-overload/)，即这些请求永远不应该因容量而被拒绝。
+过载时，系统优先拒绝低重要性请求，保护高重要性请求。服务应为所有预期的 CRITICAL 和 CRITICAL_PLUS 流量准备足够容量 [[2]](https://sre.google/sre-book/handling-overload/)；只有在更低重要性的流量已全部丢弃且负载仍超过可用容量时，才会拒绝这两档请求 [[2]](https://sre.google/sre-book/handling-overload/)。
 
 ### 6.5 拒绝的成本
 
@@ -422,7 +422,7 @@ Google 的实践是倾向用 2 倍的乘数 [[2]](https://sre.google/sre-book/ha
 
 ### 7.4 过载防线总览
 
-从客户端到服务端，过载防护有多道防线协同。客户端的节流和配额是第一道，让问题在源头就被遏制；服务端的队列限制、按重要性卸载是第二、三道，兜住漏网之鱼；再往上是重试预算，限制失败请求的放大。
+从客户端到服务端，过载防护有多道防线协同。客户端自适应节流是第一道，让问题在源头就被遏制；服务端的按客户配额、队列限制和按重要性卸载依次兜住漏网之鱼；再配合全链路的重试预算，限制失败请求的放大。
 
 ![过载防线从服务端到客户端共六道](assets/10-capacity-overload/fig-08.svg)
 
@@ -450,11 +450,11 @@ $$\left\lceil 4 \times \frac{90}{60} \right\rceil = \lceil 6 \rceil = 6$$
 
 需要扩到 6 副本。验证：`python3 -c "import math; print(math.ceil(4 * 90 / 60))"`。
 
-但 HPA 还有容忍度机制来防止抖动。如果当前值与目标值的比值足够接近 1（默认容忍度 0.1 以内），HPA 就跳过扩缩动作 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)。比如当前 64% 目标 60%，比值 64/60 ≈ 1.067，偏离不到 0.1，不扩容（示意）。容忍度从 Kubernetes v1.33 起可以按扩、缩分别配置，默认仍是 10% [[14]](https://kubernetes.io/blog/2025/04/28/kubernetes-v1-33-hpa-configurable-tolerance/)。
+但 HPA 还有容忍度机制来防止抖动。如果当前值与目标值的比值足够接近 1（默认容忍度 0.1 以内），HPA 就跳过扩缩动作 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)。比如当前 64% 目标 60%，比值 64/60 ≈ 1.067，偏离不到 0.1，不扩容（示意）。容忍度从 Kubernetes v1.33 起作为 Alpha 特性引入（需开启 HPAConfigurableTolerance 特性门控，至 v1.37 稳定），支持按扩、缩分别配置，默认仍是 10% [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)[[14]](https://kubernetes.io/blog/2025/04/28/kubernetes-v1-33-hpa-configurable-tolerance/)。
 
-缩容还有稳定窗口保护。缩容的稳定窗口默认 300 秒 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，意思是即使指标满足缩容条件，也要等 300 秒后才真正执行，以防止频繁抖动。扩容通常没有这么长的窗口。
+缩容还有稳定窗口保护。缩容的稳定窗口默认 300 秒 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，意思是 HPA 会回顾过去 300 秒内计算出的全部期望副本数并取最大值（滚动最大），直到旧的高推荐值滑出窗口才会缩容，以防止频繁抖动。扩容通常没有这么长的窗口。
 
-再看缩容（示意）：4 副本、目标 60%，当前 59% 时比值 59/60 ≈ 0.983，仍在容忍度内，不动；当前降到 50% 时比值约 0.833，低于 0.9，算出 ⌈4 × 50/60⌉ = 4，副本数还是 4；要降到 45% 以下，⌈4 × 45/60⌉ = 3 才会少一个副本，而且这个结果要在 300 秒窗口里持续成立才执行。容忍度挡住小抖动，稳定窗口挡住来回摆动。
+再看缩容（示意）：4 副本、目标 60%，当前 59% 时比值 59/60 ≈ 0.983，仍在容忍度内，不动；当前降到 50% 时比值约 0.833，低于 0.9，算出 ⌈4 × 50/60⌉ = 4，副本数还是 4；要降到 45% 及以下，⌈4 × 45/60⌉ = 3 才会少一个副本，而且这个结果要在 300 秒窗口里持续成立才执行。容忍度挡住小抖动，稳定窗口挡住来回摆动。
 
 这些参数在 YAML 中配置如下：
 
@@ -500,7 +500,7 @@ HPA 控制器默认每 15 秒运行一次 [[13]](https://kubernetes.io/docs/conc
 
 ### 8.2 Google 的自动配置系统 Autopilot
 
-Google 的 Autopilot 更进一步，不仅调整副本数，还自动配置每个 Pod 的资源请求。自动配置后，工作的资源余量降至 23%，而手工配置工作为 46% [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。
+Google 运行在 Borg 上的 Autopilot 更进一步，不仅调整作业的并发任务数，还自动配置每个任务的 CPU 和内存上限（limit）。自动配置后，作业的资源余量（limit 与实际用量之差）降至 23%，而手工配置作业为 46% [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。
 
 这个差异来自于自动系统能更精准地跟踪实际使用，不必像人工那样为了安全而留出过多余量。Autopilot 还减少了严重受 OOM 影响的工作数量，降低因子为 10 倍 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。在 Google 整体的机队资源中，Autopilot 配置的工作占比超过 48% [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。
 
@@ -543,7 +543,7 @@ Google 内部的 Borg 集群管理系统通过超售（overcommitment）和机�
 | 尖峰测试（Spike）| 流量突然翻倍，系统能活下来吗？| 基础流量 → 瞬间高流量 → 回落 |
 | 断点测试（Breakpoint）| 系统的真实容量上限是多少？| 逐步加压，找到失效点 |
 
-各类型针对不同的风险。烟雾测试最快，只需几秒，用来检验压测脚本本身是否正常。平均负载测试用来获得正常运行的基准数据。压力测试找出故障点。浸泡测试检查资源泄漏（内存、连接、文件描述符）。尖峰测试验证系统对突发的恢复能力。断点测试找出理论容量。
+各类型针对不同的风险。烟雾测试最快，只需几秒，用来检验压测脚本本身是否正常。平均负载测试用来获得正常运行的基准数据。压力测试找出故障点。浸泡测试检查资源泄漏（内存、连接、文件描述符）。尖峰测试验证系统对突发的恢复能力。断点测试找出系统的真实容量上限。
 
 一个完整的压测计划示意（作者整理）：
 
@@ -608,7 +608,7 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 | 丢一个故障域后 | 剩余故障域的利用率推算 | 90% |
 | 配额使用率 | 连接数上限、云 API 配额 | 2,800 / 3,000 |
 | 上次压测 | 日期和结果 | 断点在理论容量的 85% |
-| 预测偏差 | 本月实际与预测之比 | −4% |
+| 预测偏差 | 本月实际相对预测的偏差率（(实际 − 预测) ÷ 预测） | −4% |
 
 月报的用途是按紧张程度排出故障域和资源，最先触线的那一项决定整体容量。不同故障域分开列，才能看到这种不均。
 
@@ -662,7 +662,7 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 ### 11.2 边界与限制
 
-**M/M/1 的数字是示意。** 真实系统的到达和服务时间都不是指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的闭环压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
+**M/M/1 的数字是示意。** 真实系统的到达和服务时间并不总是服从指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的闭环压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
 
 **Kraken、Autopilot、Borg 的数字是各自系统的自报。** Facebook 给 Kraken 定的目标是让前端集群跑在理论容量的 93% 且低于预设的延迟阈值 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，压测上限从约 70% 提到 90% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)；这建立在持续的真实流量压测和多年的流量管理积累上，没有这些就照搬 93%，等于去掉了所有余量。Autopilot 让严重受 OOM 影响的作业减少到十分之一 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)，前提是它的资源预测足够准。
 
@@ -682,7 +682,7 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 - [ ] 列出关键资源：CPU、内存、网络、磁盘、连接数、配额，哪个最先接近上限。用近几个月的监控趋势确认，不凭感觉。判定：标出最先触顶的第一瓶颈资源及近三个月水位曲线。
 - [ ] 分解请求组合：按请求类型统计 QPS 和每请求 CPU 时间，例如「80% 查询、每个 10 ms CPU；20% 写入、每个 50 ms CPU」。判定：容量表列出主要请求类型的流量占比与单次资源消耗。
-- [ ] 算单位吞吐：上例加权平均每请求 0.8 × 10 + 0.2 × 50 = 18 ms CPU，一个核每秒约 1000 ÷ 18 ≈ 55 个请求，100 个核约 5,500 QPS。这是理论值，用压测校正。判定：同时记下理论单核吞吐与压测校正后的实测值。
+- [ ] 算单位吞吐：上例加权平均每请求 0.8 × 10 + 0.2 × 50 = 18 ms CPU，一个核每秒约 1000 ÷ 18 ≈ 56 个请求，100 个核约 5,556 QPS。这是理论值，用压测校正。判定：同时记下理论单核吞吐与压测校正后的实测值。
 - [ ] 做需求预测：有机增长按历史趋势外推，例如月增 2%，一年后约为现在的 1.02¹² ≈ 1.27 倍；非有机增长（发布、营销）从业务方拿到书面计划，预测跨度超过采购周期 [[7]](https://sre.google/sre-book/introduction/)。判定：预测窗口覆盖扩容交付周期且附业务活动书面输入。
 - [ ] 把以上写进容量表（10.1 的栏目）。判定：容量表栏目齐全且归入团队共享文档库。
 

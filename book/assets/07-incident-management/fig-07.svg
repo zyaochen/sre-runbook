@@ -1,32 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">通报渠道和排障工具都不能依赖正在坏的系统</text>
-<rect x="40" y="110.4" width="1120" height="230" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
-<rect x="41" y="111.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
-<rect x="41" y="142.4" width="1118" height="12" fill="#F5F6F7"/>
-<line x1="40" y1="154.4" x2="1160" y2="154.4" stroke="#DEE0E3" stroke-width="1"/>
-<line x1="41" y1="216.4" x2="1159" y2="216.4" stroke="#EFF0F1" stroke-width="1"/>
-<line x1="41" y1="278.4" x2="1159" y2="278.4" stroke="#EFF0F1" stroke-width="1"/>
-<text x="58" y="137.4" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
-<text x="232.2" y="137.4" font-size="14" fill="#1F2329" font-weight="bold">什么跟着坏了</text>
-<text x="544.6" y="137.4" font-size="14" fill="#1F2329" font-weight="bold">后果</text>
-<text x="883.1" y="137.4" font-size="14" fill="#1F2329" font-weight="bold">后来怎么做</text>
-<text x="58" y="190.3" font-size="14" fill="#1F2329">AWS S3 2017</text>
-<text x="232.2" y="190.3" font-size="14" fill="#1F2329">状态面板依赖 S3 存储</text>
-<text x="544.6" y="179.3" font-size="14" fill="#1F2329">2 小时无法更新状态，用户无法了解</text>
-<text x="544.6" y="201.3" font-size="14" fill="#1F2329">情况</text>
-<text x="883.1" y="190.3" font-size="14" fill="#1F2329">用 Twitter 和横幅通报</text>
-<text x="58" y="241.3" font-size="14" fill="#1F2329">Slack</text>
-<text x="58" y="263.3" font-size="14" fill="#1F2329">2021-01-04</text>
-<text x="232.2" y="241.3" font-size="14" fill="#1F2329">仪表板和告警不可用；自动化系统还</text>
-<text x="232.2" y="263.3" font-size="14" fill="#1F2329">在运行</text>
-<text x="544.6" y="241.3" font-size="14" fill="#1F2329">工程师登录实例排查，缩容系统切断</text>
-<text x="544.6" y="263.3" font-size="14" fill="#1F2329">SSH 会话</text>
-<text x="883.1" y="252.3" font-size="14" fill="#1F2329">禁用自动缩容；保住现场</text>
-<text x="58" y="314.3" font-size="14" fill="#1F2329">Atlassian 2022</text>
-<text x="232.2" y="314.3" font-size="14" fill="#1F2329">请求方与执行方沟通断层</text>
-<text x="544.6" y="314.3" font-size="14" fill="#1F2329">删除范围远超预期，大量用户数据丢失</text>
-<text x="883.1" y="303.3" font-size="14" fill="#1F2329">沟通 playbook；承诺几小时内公</text>
-<text x="883.1" y="325.3" font-size="14" fill="#1F2329">开通报</text>
+<rect x="40" y="101.6" width="1120" height="252" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="102.6" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="133.6" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="145.6" x2="1160" y2="145.6" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="207.6" x2="1159" y2="207.6" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="291.6" x2="1159" y2="291.6" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="128.6" font-size="14" fill="#1F2329" font-weight="bold">事故</text>
+<text x="204.5" y="128.6" font-size="14" fill="#1F2329" font-weight="bold">什么跟着坏了</text>
+<text x="459.5" y="128.6" font-size="14" fill="#1F2329" font-weight="bold">后果</text>
+<text x="889.4" y="128.6" font-size="14" fill="#1F2329" font-weight="bold">后来怎么做</text>
+<text x="58" y="170.5" font-size="14" fill="#1F2329">AWS S3</text>
+<text x="58" y="192.5" font-size="14" fill="#1F2329">2017</text>
+<text x="204.5" y="181.5" font-size="14" fill="#1F2329">SHD 管理控制台依赖 S3</text>
+<text x="459.5" y="181.5" font-size="14" fill="#1F2329">2 小时无法更新各服务状态</text>
+<text x="889.4" y="170.5" font-size="14" fill="#1F2329">期间用 Twitter 和横幅通报；</text>
+<text x="889.4" y="192.5" font-size="14" fill="#1F2329">控制台改多区域</text>
+<text x="58" y="232.5" font-size="14" fill="#1F2329">Slack</text>
+<text x="58" y="254.5" font-size="14" fill="#1F2329">2021-01-0</text>
+<text x="58" y="276.5" font-size="14" fill="#1F2329">4</text>
+<text x="204.5" y="243.5" font-size="14" fill="#1F2329">仪表板和告警不可用；自动</text>
+<text x="204.5" y="265.5" font-size="14" fill="#1F2329">缩容仍在运行</text>
+<text x="459.5" y="254.5" font-size="14" fill="#1F2329">工程师登录实例排查，缩容系统切断 SSH 会话</text>
+<text x="889.4" y="254.5" font-size="14" fill="#1F2329">禁用自动缩容；保住现场与容量</text>
+<text x="58" y="316.5" font-size="14" fill="#1F2329">Atlassian</text>
+<text x="58" y="338.5" font-size="14" fill="#1F2329">2022</text>
+<text x="204.5" y="316.5" font-size="14" fill="#1F2329">请求方与执行方沟通断层</text>
+<text x="204.5" y="338.5" font-size="14" fill="#1F2329">（传错站点 ID）</text>
+<text x="459.5" y="316.5" font-size="14" fill="#1F2329">883 个站点被误删，775 家客户中断最长 14 天</text>
+<text x="459.5" y="338.5" font-size="14" fill="#1F2329">（数据丢失上限 5 分钟）</text>
+<text x="889.4" y="316.5" font-size="14" fill="#1F2329">沟通 playbook；承诺几小时内</text>
+<text x="889.4" y="338.5" font-size="14" fill="#1F2329">公开通报</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS；Slack Engineering；Atlassian</text>
 </svg>

@@ -3,23 +3,23 @@
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Slack 2021-01-04：依赖变慢让 CPU 下降，扩缩容反而缩掉 web 层</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Transit Gateway 过载导致丢包、延迟增大；web 层线程在等待，CPU 利用率下降，自动缩容系统据此缩掉实例，扩缩容本身也成了被压垮的依赖</text>
 <text x="90" y="192.4" font-size="14" fill="#1F2329" text-anchor="end">放大</text>
-<rect x="105" y="170.4" width="308.5" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
-<text x="259.3" y="191.9" font-size="13" fill="#D83931" text-anchor="middle">06:57 成功率 99% → 缩容 → 加 1,200 台开坏</text>
+<rect x="105" y="170.4" width="295.2" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="252.6" y="191.9" font-size="13" fill="#D83931" text-anchor="middle">06:57 成功率 99% → 缩容 → 加 1,200 台开坏</text>
 <text x="90" y="236.4" font-size="14" fill="#1F2329" text-anchor="end">恢复</text>
-<rect x="415.5" y="214.4" width="236.9" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
-<text x="534" y="235.9" font-size="13" fill="#D46B08" text-anchor="middle">08:15 provision 恢复</text>
-<rect x="654.4" y="214.4" width="336.4" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
-<text x="822.6" y="235.9" font-size="13" fill="#2EA121" text-anchor="middle">09:15 降级 → 10:40 恢复</text>
-<polyline points="104,266.4 1009.8,266.4" fill="none" stroke="#8F959E" stroke-width="1.5"/>
-<polygon points="1009.8,260.4 1019.8,266.4 1009.8,272.4" fill="#8F959E"/>
+<rect x="402.2" y="214.4" width="226.6" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="515.5" y="235.9" font-size="13" fill="#D46B08" text-anchor="middle">08:15 provision 恢复</text>
+<rect x="630.8" y="214.4" width="321.9" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="791.7" y="235.9" font-size="13" fill="#2EA121" text-anchor="middle">09:15 降级 → 10:40 恢复</text>
+<polyline points="104,266.4 971.7,266.4" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="971.7,260.4 981.7,266.4 971.7,272.4" fill="#8F959E"/>
 <line x1="104" y1="262.4" x2="104" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
 <text x="104" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">0</text>
-<line x1="414.5" y1="262.4" x2="414.5" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
-<text x="414.5" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">78</text>
-<line x1="653.4" y1="262.4" x2="653.4" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
-<text x="653.4" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">138</text>
-<line x1="991.8" y1="262.4" x2="991.8" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
-<text x="991.8" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">223</text>
-<text x="1027.8" y="270.9" font-size="12" fill="#646A73">分钟（从 06:57 起）</text>
+<line x1="401.2" y1="262.4" x2="401.2" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="401.2" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">78</text>
+<line x1="629.8" y1="262.4" x2="629.8" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="629.8" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">138</text>
+<line x1="953.7" y1="262.4" x2="953.7" y2="266.4" stroke="#8F959E" stroke-width="1.5"/>
+<text x="953.7" y="286.4" font-size="12" fill="#646A73" text-anchor="middle">223</text>
+<text x="989.7" y="270.9" font-size="12" fill="#646A73">分钟（自 06:57 观测点起）</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Slack Engineering (2021)</text>
 </svg>

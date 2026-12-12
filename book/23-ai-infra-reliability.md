@@ -89,13 +89,13 @@ SRE-03 讲过串联系统的可用率是各部分的乘积。同步作业是一�
 | 1024 | 256 | 7.63% | 27.71% | 77.40% |
 | 4096 | 1024 | 约 0 | 0.59% | 35.90% |
 
-4096 芯片的切片在 99.9% 下，所有主机同时在线的概率也只有 35.90%（本文推算）。连线固定的拓扑里，切片是一块物理上相连的区域，坏一台主机，整块就用不了；OCS 能动态重配互连拓扑[[10]](https://arxiv.org/pdf/2304.01433)，把坏的单元绕过去，用别处的备用主机补上，论文说它让 4096 节点的超算在 1000 台主机各有 0.1% 到 1.0% 时间不可用的情况下仍然可用[[10]](https://arxiv.org/pdf/2304.01433)。
+4096 芯片的切片在 99.9% 下，所有主机同时在线的概率也只有 35.90%（本文推算）。连线固定的拓扑里，切片是一块物理上相连的区域，坏一台主机，整块就用不了；OCS 能动态重配互连拓扑[[10]](https://arxiv.org/pdf/2304.01433)，把坏的单元绕过去，用别处的备用主机补上，论文说它让 4096 颗芯片（论文称 node）的超算在约 1000 台主机各有 0.1% 到 1.0% 时间不可用的情况下仍然可用[[10]](https://arxiv.org/pdf/2304.01433)。
 
 ![同步作业的可用率是连乘：主机越多，全部在线的概率越低](assets/23-ai-infra-reliability/fig-03.svg)
 
 ### 2.4 备件要单独算一行
 
-绕过故障要有地方可绕。TPU v4 论文举的例子是：在 4000 个节点上用 3000 个，留 25% 当备件，goodput 是 75%；只用 2000 个，留 50%，goodput 是 50%，所以 4000 个节点上实际排不下两个 2000 节点的切片[[10]](https://arxiv.org/pdf/2304.01433)。
+绕过故障要有地方可绕。TPU v4 论文举的例子是：在 4K 颗芯片（论文简称 4k nodes）上用 3K 颗，留 25% 当备件，goodput 是 75%；只用 2K 颗，留 50%，goodput 是 50%，所以 4K 芯片上实际排不下两个 2K 芯片的切片[[10]](https://arxiv.org/pdf/2304.01433)。
 
 这是 SRE-03 讲的冗余的加法：要扛住单点故障，就要多买一份。区别在于，在线服务的冗余是同时在干活的副本，训练集群的备件在作业运行时多半闲着，等着替换坏掉的主机（推论）。备件占多少，和前面算出的 MTTF、换一台主机要多久一起定，写进容量那一栏。
 
@@ -230,7 +230,7 @@ Meta 研究集群的论文把设计原则写得很清楚。ML 作业是成组调
 
 健康检查是告警的一种，SRE-06 讲的两个要求在这里都适用。
 
-**覆盖**。检查的信号会互相重叠：PCIe 故障说明 GPU 不可访问，即使 GPU 自己没有报对应的 XID；这种情况在 RSC-1 的日志里占 57%，在 RSC-2 占 37%；最极端的兜底是 NODE_FAIL，节点对自己身上的检查都没有响应时，由 Slurm 心跳发现[[1]](https://arxiv.org/pdf/2410.21680)。一个检查漏了，另一个重叠的检查有机会接住[[1]](https://arxiv.org/pdf/2410.21680)。
+**覆盖**。检查的信号会互相重叠：PCIe 故障说明 GPU 不可访问，即使 GPU 自己没有报对应的 XID；在记录到的 PCIe 错误里，没有伴随对应 XID 79 事件的比例在 RSC-1 是 57%，在 RSC-2 是 37%；最极端的兜底是 NODE_FAIL，节点对自己身上的检查都没有响应时，由 Slurm 心跳发现[[1]](https://arxiv.org/pdf/2410.21680)。一个检查漏了，另一个重叠的检查有机会接住[[1]](https://arxiv.org/pdf/2410.21680)。
 
 **误报**。检查调成低误报：校准到成功完成的作业里，不到 1% 遇到过健康检查失败[[1]](https://arxiv.org/pdf/2410.21680)。误报在这里的代价很具体：一次误报摘掉一个节点，上面的作业要重启，丢掉的是几千卡乘以几十分钟（推论）。
 
@@ -256,7 +256,7 @@ DistServe 的论文用一个例子说明推理服务的容量为什么不能只�
 
 ![同一张 A100：混跑时 goodput 1.6 请求/秒，两阶段分开后 5.6 和 10](assets/23-ai-infra-reliability/fig-08.svg)
 
-两阶段互相干扰的机制，其他论文也有描述。vLLM 的连续批处理允许不同请求的 prefill 和 decoding 在同一轮迭代里一起调度[[14]](https://arxiv.org/pdf/2608.15171)；每批的最大 token 数调大，prefill 的效率高了，对 decoding 的干扰也大了，调小则相反[[14]](https://arxiv.org/pdf/2608.15171)。一批请求的延迟不只取决于批大小，还取决于批里最长的那个输出[[15]](https://arxiv.org/pdf/2407.05347)。
+两阶段互相干扰的机制，其他论文也有描述。vLLM 的连续批处理允许不同请求的 prefill 和 decoding 在同一轮迭代里一起调度[[14]](https://arxiv.org/pdf/2608.15171)；每批的最大 token 数调大，prefill 的效率高了，对 decoding 的干扰也大了，调小则相反[[14]](https://arxiv.org/pdf/2608.15171)。一批请求的延迟不只取决于批大小，还取决于批里最长的输入和输出[[15]](https://arxiv.org/pdf/2407.05347)。
 
 ### 6.2 请求的成本差得很远
 
@@ -264,7 +264,7 @@ SRE-10 引过 Google SRE 书的教训：按「每秒请求数」给容量建模�
 
 所以 goodput 要带着负载的形状一起报（建议）：哪类应用、输入和输出长度的分布、TTFT 和 TPOT 各自的目标。换一种负载，同一套集群的 goodput 可以完全不同。压测的负载要按生产的长度分布回放，而不是用固定长度的合成请求（建议）。
 
-### 6.3 从 goodput 算卡数
+### 6.3 【示意】从 goodput 算卡数
 
 goodput 可以直接用来算容量。下面是一个示意：假设某服务高峰 200 请求/秒，负载和 DistServe 的例子相同，每卡 goodput 1.6 请求/秒，需要 125 张卡；如果要在三个可用区里丢掉一个时仍守住目标，按 SRE-13 的静态稳定再乘 1.5，是 188 张（本文推算，示意）。
 
@@ -323,7 +323,7 @@ Mooncake 的论文把原则写成一句话：过载时，一个请求如果不�
 
 过载时卸载要在 prefill 之前做，同一次过载实验里被拒请求少了 14.2%；卸载判断用的信号有滞后，会让负载来回振荡，要按预测的负载判断，并把拒绝数记进容量栏。
 
-## 第 8 章 · 全站停了 4 小时 22 分钟，起因是一次遥测推送
+## 第 8 章 · 【公开事故】全站停了 4 小时 22 分钟，起因是一次遥测推送
 
 ### 8.1 时间线
 
@@ -393,17 +393,17 @@ LLM 系列的 LLM-07 从模型服务的使用方读过这次事故，结论是�
 
 ## 第 9 章 · 不报错的故障：回答质量单独记一栏
 
-### 9.1 三个缺陷，一个月
+### 9.1 【公开事故】三个缺陷，一个月
 
 Anthropic 在 2025 年 9 月 17 日发布了一份复盘，讲 8 月到 9 月间三个让回答质量下降的基础设施缺陷[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。按平台方关心的变更和检测重排一遍：
 
-1. **上下文窗口路由错误**。8 月 5 日引入，影响约 0.8% 的 Sonnet 4 请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。8 月 29 日一次例行的负载均衡调整，意外增加了被路由到 100 万上下文服务器的短上下文请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)；8 月 31 日最严重的一小时，16% 的 Sonnet 4 请求受影响[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。这段时间里发过请求的 Claude Code 用户，约 30% 至少有一条消息被错误路由[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。路由是粘性的，部分用户受影响更严重[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。9 月 4 日部署修复[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。
+1. **上下文窗口路由错误**。8 月 5 日引入，影响约 0.8% 的 Sonnet 4 请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。8 月 29 日一次例行的负载均衡调整，意外增加了被路由到 100 万上下文服务器的短上下文请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)；8 月 31 日最严重的一小时，16% 的 Sonnet 4 请求受影响[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。这段时间里发过请求的 Claude Code 用户，约 30% 至少有一条消息被错误路由[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。路由是粘性的，部分用户受影响更严重[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。9 月 4 日开始部署修复，9 月 16 日完成第一方平台和 Vertex AI 的全量推送，9 月 18 日完成 AWS Bedrock 的推送[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。
 2. **输出损坏**。8 月 25 日，一项错误配置部署到 Claude API 的 TPU 服务器，导致 token 生成出错[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)：英文提示下出现泰文或中文字符，或者代码里出现明显的语法错误[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。影响 8 月 25 日到 28 日的 Opus 4.1 和 Opus 4 请求，以及 8 月 25 日到 9 月 2 日的 Sonnet 4 请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)，9 月 2 日回滚[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。
 3. **近似 top-k 的编译器缺陷**。8 月 25 日部署的一段改进 token 选择的代码，触发了近似 top-k 操作里更深的缺陷，这个操作是快速找出最高概率 token 的性能优化[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)；它是 XLA:TPU 编译器的一个潜在缺陷，确认影响 Haiku 3.5，也可能影响部分 Sonnet 4 和 Opus 3 的请求[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。Haiku 3.5 在 9 月 4 日回滚[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)，Opus 3 在 9 月 12 日回滚[[7]](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)。
 
-第一个缺陷从引入到修复是 30 天，影响比例在一次常规调整后放大了 20 倍（本文复算）。
+第一个缺陷从引入到开始部署修复隔了 30 天（全量推送完成于 9 月 16 日至 18 日，即第 42 至 44 天），影响比例在一次常规调整后放大了 20 倍（本文复算）。
 
-![三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日修复](assets/23-ai-infra-reliability/fig-11.svg)
+![三个缺陷交替出现：路由错误 8 月 5 日引入、9 月 4 日开始部署修复](assets/23-ai-infra-reliability/fig-11.svg)
 
 LLM-07 第 6 章从使用方的角度讲过这次事故和使用方的四层质量防线。
 
@@ -447,7 +447,7 @@ SRE-10 讲的容量规划，前提是资源可以按需买到。GPU 不总是这
 
 这类容量和 SRE-22 讲的 Spot 正好相反：Spot 便宜但随时可能收回，预留的容量在预留期内稳定，到期一定收回（推论）。
 
-### 10.2 预留多长，按 ETTR 倒推
+### 10.2 【示意】预留多长，按 ETTR 倒推
 
 一个训练作业要预留的日历天数，等于它需要的有效训练天数除以 ETTR。下面算一个示意：作业需要 50 天的有效训练，按 Capacity Blocks 的递增规则取整（本文推算）：
 
@@ -489,7 +489,7 @@ GPU 的容量是按天预留、到期收回的，预留长度按 ETTR 的悲观�
 | 控制面依赖（各栏共用） | 数据面在控制面不可用时能撑多久 | DNS、服务发现、调度对控制面的依赖清单 | 演练实测的撑住时间 | 应急访问通道；分阶段推送看控制面负载 | 第 8 章 |
 | 容量（各栏共用） | 预留长度、备件比例、队列配额 | 预留到期日、备件占用、各类作业的排队时间 | 按 ETTR 悲观值倒推的缺口 | 续订、提效、调配额；机房电力 | 第 2、10 章 |
 
-### 11.2 一张示意的表
+### 11.2 【示意】一张表
 
 下面是一个虚构的平台：一个 4096 卡的训练集群，加一组推理服务（全部为示意数字，读法来自前文的算例）。
 
@@ -646,7 +646,7 @@ GPU 的容量是按天预留、到期收回的，预留长度按 ETTR 的悲观�
 
 [5] Qin et al. Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving. arXiv:2407.00079 (2024) [https://arxiv.org/pdf/2407.00079](https://arxiv.org/pdf/2407.00079)
 
-[6] OpenAI. API, ChatGPT & Sora Facing Issues: Postmortem of the December 11, 2024 incident. status.openai.com (2024) [https://status.openai.com/incidents/ctrsv3lwd797](https://status.openai.com/incidents/ctrsv3lwd797)
+[6] OpenAI. API, ChatGPT & Sora Facing Issues. status.openai.com (2024) [https://status.openai.com/incidents/ctrsv3lwd797](https://status.openai.com/incidents/ctrsv3lwd797)
 
 [7] Anthropic. A postmortem of three recent issues. anthropic.com (2025) [https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)
 
@@ -662,7 +662,7 @@ GPU 的容量是按天预留、到期收回的，预留长度按 ETTR 的悲观�
 
 [13] NVIDIA. Data Center GPU Manager (DCGM) Documentation [https://docs.nvidia.com/datacenter/dcgm/latest/](https://docs.nvidia.com/datacenter/dcgm/latest/)
 
-[14] Sämann et al. P-PAS: Prefill-Pressure Adaptive Scheduling for Long-Context LLM Serving. arXiv:2608.15171 (2026) [https://arxiv.org/pdf/2608.15171](https://arxiv.org/pdf/2608.15171)
+[14] Sämann. P-PAS: Prefill-Pressure Adaptive Scheduling for Long-Context LLM Serving. arXiv:2608.15171 (2026) [https://arxiv.org/pdf/2608.15171](https://arxiv.org/pdf/2608.15171)
 
 [15] Yang et al. A Queueing Theoretic Perspective on Low-Latency LLM Inference with Variable Token Length. arXiv:2407.05347 (2024) [https://arxiv.org/pdf/2407.05347](https://arxiv.org/pdf/2407.05347)
 

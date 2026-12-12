@@ -9,7 +9,7 @@
 ## 导读 · 先给结论
 
 - **配置进版本库是老做法**。SRE 书写 Google 的发布工程时说，各种配置管理方案的共同点，是把配置存进主代码仓库，并强制严格的代码评审[[1]](https://sre.google/sre-book/release-engineering/)。它也写了这种做法的副作用：签入的配置和运行中的配置可能不一致，因为作业要更新才会读到变更[[1]](https://sre.google/sre-book/release-engineering/)。「一切即代码」要解决的，正是这个不一致。
-- **IaC 的核心是 state**。Terraform 在任何操作之前先刷新，用真实的基础设施更新 state[[2]](https://developer.hashicorp.com/terraform/language/state)；所有可能写 state 的操作都会自动加锁[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。计划就是期望和实际的差，评审计划就是评审差距。
+- **IaC 的核心是 state**。Terraform 在任何操作之前先刷新，用真实的基础设施更新 state[[2]](https://developer.hashicorp.com/terraform/language/state)；只要所用 backend 支持，所有可能写 state 的操作都会自动加锁[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。计划就是期望和实际的差，评审计划就是评审差距。
 - **GitOps 把 apply 交给控制循环**。OpenGitOps 的第四条原则是：软件代理持续观察系统的实际状态，并尝试应用期望状态[[4]](https://opengitops.dev)。但默认的同步策略相当保守：Argo CD 的自动同步默认不删除 Git 里已经不存在的资源[[5]](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)。
 - **策略引擎站在每个请求的路上**。准入 webhook 的 failurePolicy 默认是 Fail，失败即拒绝[[6]](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)。策略写进了准入，策略引擎就成了集群的一个依赖。
 - **平台不会自动带来稳定**。DORA 2024 的研究发现，使用内部开发者平台的团队，吞吐量比不用的低约 8%[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)，变更稳定性低 14%[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)。
@@ -85,7 +85,7 @@ terraform plan 不带 -out 参数运行时，产生的是一个推测性计划�
 
 ### 2.4 锁：同一时刻只有一个执行者
 
-两个人同时对同一份 state 执行 apply，结果是不可预测的。Terraform 的 state 锁在所有可能写 state 的操作上自动发生[[3]](https://developer.hashicorp.com/terraform/language/state/locking)；加锁失败时，Terraform 不会继续[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。大多数命令可以用 -lock=false 关掉锁，但官方不推荐[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。
+两个人同时对同一份 state 执行 apply，结果是不可预测的。只要所用的 backend 支持锁（并非所有 backend 都支持），Terraform 的 state 锁就会在所有可能写 state 的操作上自动发生[[3]](https://developer.hashicorp.com/terraform/language/state/locking)；加锁失败时，Terraform 不会继续[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。大多数命令可以用 -lock=false 关掉锁，但官方不推荐[[3]](https://developer.hashicorp.com/terraform/language/state/locking)。
 
 锁对应 SRE-18 讲过的一件事：控制循环可靠，前提是同一个对象只有一个控制器在管。两个执行者管同一份 state，就像两个控制器管同一组 Pod，它们会互相覆盖对方的结果（推论）。
 
@@ -212,7 +212,7 @@ Open Policy Agent（OPA）的设计把策略决策和策略执行解耦[[20]](ht
 
 | 引擎 | 写法 | 动作 | 出处 |
 |---|---|---|---|
-| Gatekeeper | ConstraintTemplate 和 Constraint | 校验：评估资源，可以 deny、warn、dry-run，不改变资源；变更：在准入时修改匹配的资源，在校验之前执行 | [[22]](https://open-policy-agent.github.io/gatekeeper/website/docs/) |
+| Gatekeeper | 校验用 ConstraintTemplate 和 Constraint；变更用 Assign / AssignMetadata / ModifySet / AssignImage 等 mutator 资源 | 校验：评估资源，可以 deny、warn、dry-run，不改变资源；变更：在准入时修改匹配的资源，在校验之前执行 | [[22]](https://open-policy-agent.github.io/gatekeeper/website/docs/) |
 | Kyverno | YAML 和 CEL | 作为准入控制器执行，也可以作为 CLI 扫描器；策略可以作用于任意 JSON，包括 Terraform 资源 | [[23]](https://kyverno.io/docs/)[[24]](https://kyverno.io/docs/introduction/) |
 | ValidatingAdmissionPolicy | CEL 表达式 | Kubernetes 内置，用 CEL 校验准入请求 | [[25]](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/) |
 | PodSecurity | 内置的安全级别 | 取代了旧的 PodSecurityPolicy 准入控制器 | [[26]](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) |
@@ -239,7 +239,7 @@ Kubernetes 有两种准入 webhook：变更型和校验型。变更型先被调�
 
 webhook 调用的默认超时是 10 秒，文档鼓励给 webhook 设一个短的超时[[6]](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)。最佳实践文档更具体：准入 webhook 应当尽快完成评估，通常是毫秒级，因为它会增加 API 请求的延迟[[32]](https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/)。
 
-把顺序和超时放在一起算（本文推算）：3 个变更型 webhook 全部超时、失败策略都是放行时，一个请求要等 3 × 10 = 30 秒才被放行；5 个就是 50 秒。失败策略是拒绝时，第一个超时就在 10 秒处拒绝。前一种情况，API server 上的每个写请求都慢了几十秒；后一种情况，写请求全部失败。
+把顺序和超时放在一起算（本文推算）：3 个变更型 webhook 全部超时、失败策略都是放行时，一个请求要等 3 × 10 = 30 秒才被放行；5 个就是 50 秒。失败策略是拒绝时，第一个超时就在 10 秒处拒绝。前一种情况，匹配这些 webhook 的每个写请求都慢了几十秒；后一种情况，匹配的写请求全部失败。
 
 ### 7.2 failurePolicy：失败时放行还是拒绝
 
@@ -296,11 +296,11 @@ CNCF 应用交付 TAG 的平台白皮书给了一个定义：云原生计算的�
 
 ### 8.3 平台怎样度量
 
-白皮书建议从几类指标看平台的影响。第一类是用户满意度和生产力：不少平台首先追求的是改善用户体验以提高生产力[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)，指标包括活跃用户和留存、净推荐值（NPS）之类的满意度调查[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。另一类是组织效率。
+白皮书建议从三类指标看平台的影响。第一类是用户满意度和生产力：不少平台首先追求的是改善用户体验以提高生产力[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)，指标包括活跃用户和留存、净推荐值（NPS）之类的满意度调查[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。第二类是组织效率；第三类是产品与特性交付，直接采用 DORA 的部署频率、变更前置时间、故障恢复时间和变更失败率[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。
 
 CNCF 还有一份平台工程成熟度模型，把平台的投入分成四级：第一级「临时」，投入是自愿的或临时的，个别能力为常用或关键功能提供共同的基础[[35]](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)；第二级「运营化」，有专门的团队，分配了持续的人和预算[[35]](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)；第三级「可扩展」，把平台当产品，对内部平台的投入和对外产品一样，按它预期给客户带来的价值决定[[35]](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)；第四级「优化」，平台团队在基本能力之外，找办法提高整个组织的效率和效果[[35]](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)。
 
-这些指标里没有可靠性。这一篇要补的一列是（建议）：平台本身的可用性（流水线、GitOps 代理、策略引擎各自的 SLO），以及经过平台的变更的失败率，和不经过平台的变更比。第 9 章的研究数据说明，这一列不能省。
+白皮书的交付指标里已经列了故障恢复时间和变更失败率，但没有单独拆分平台本身的可用性，也没有把变更失败率按走平台与不走平台分开对照。这一篇要补的一列是（建议）：平台组件各自的 SLO（流水线、GitOps 代理、策略引擎），以及经过平台的变更失败率与不经过平台的对照。第 9 章的研究数据说明，这一列不能省。
 
 ## 第 9 章 · 平台的证据：DORA 的负面信号和 J 曲线
 
@@ -317,7 +317,7 @@ DORA 2024 年的报告专门研究了平台工程。总体结论是：平台工�
 
 DORA 的平台工程能力页汇总了之后的研究。到 2025 年，采用几乎普及：90% 的组织报告使用内部开发者平台，76% 建立了专门的平台团队[[36]](https://dora.dev/capabilities/platform-engineering/)。2024 年的研究还指出，开发者能独立完成任务、不依赖某个使能团队时，团队和个人层面的生产力都提高了 5%[[36]](https://dora.dev/capabilities/platform-engineering/)。
 
-关于 J 曲线，能力页的描述和 2024 年报告不太一样：平台工程往往遵循 J 曲线，组织可能先看到绩效提升，随着复杂度上升出现下降，平台成熟后才恢复并稳定在更高的水平[[36]](https://dora.dev/capabilities/platform-engineering/)。2024 年的报告说的是先降后升[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)，能力页说的是先升、再降、再升[[36]](https://dora.dev/capabilities/platform-engineering/)。两种描述都承认平台会经历一段绩效下降，区别在下降出现的时间。
+关于 J 曲线，DORA 内部有两种表述：能力页写平台工程往往遵循 J 曲线，组织可能先看到绩效提升，随着复杂度上升出现下降，平台成熟后才恢复并稳定在更高的水平[[36]](https://dora.dev/capabilities/platform-engineering/)；2024 年报告的平台工程章本身也写了「先升、再降、再恢复」[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)，但在后面的转型章节又把 J 曲线概括成「先降后升」[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)。两种表述都承认平台会经历一段绩效下降，区别在下降出现的时间。
 
 2025 年研究的核心主题是：AI 是放大器，放大组织已有的长处，也放大它的问题[[36]](https://dora.dev/capabilities/platform-engineering/)。平台质量高时，AI 采用对组织绩效的影响变得强且正面[[36]](https://dora.dev/capabilities/platform-engineering/)。SRE-24、SRE-25 讲 Agent 进入运维时会再回到这一点：Agent 能做什么，很大程度上取决于它站在一个什么样的平台上。
 
@@ -333,7 +333,7 @@ DORA 的平台工程能力页汇总了之后的研究。到 2025 年，采用几
 
 平台、模板、策略都是为了让变更走一条被保护的路。
 
-## 第 10 章 · GCVE：一个留空的参数和一条例外路径
+## 第 10 章 · 【公开事故】GCVE：一个留空的参数和一条例外路径
 
 ### 10.1 经过
 
@@ -362,7 +362,7 @@ DORA 的平台工程能力页汇总了之后的研究。到 2025 年，采用几
 
 ### 10.3 整改
 
-Google Cloud 列出的整改之一，是弃用触发这一连串事件的内部工具[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)；这一环节现在完全自动化，由客户通过界面控制，即使需要特定的容量管理也一样[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。说明里还说，Google Cloud 的服务按需要组合使用软删除、提前通知和人工介入作为保护措施[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。
+Google Cloud 列出的防范措施之一，是弃用触发这一连串事件的内部工具（该容量管理内部工具其实已在 2023 年第四季度弃用并完全自动化）[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)；这一环节现在完全自动化，由客户通过界面控制，即使需要特定的容量管理也一样[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。说明里还说，Google Cloud 的服务按需要组合使用软删除、提前通知和人工介入作为保护措施[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。
 
 弃用例外工具、把那一步变成自动化的标准路径，正是第 8 章说的把例外路径收回黄金路径。对可靠性来说（推论），这次事故提醒的是：度量表上要有一列「哪些变更不走标准路径」，而且这一列要有到期日。例外流程开通的东西，一年以后还在运行，它当初的每一个参数也还在生效。
 
@@ -393,7 +393,7 @@ Google Cloud 列出的整改之一，是弃用触发这一连串事件的内部�
 | 例外路径 | 不走标准路径的变更和资源；批准人；到期日 | 第 3、8、10 章 |
 | 平台变更失败率 | 走平台和不走平台的变更，各自的失败率 | 第 9 章 |
 
-### 11.2 一张示意的度量表
+### 11.2 【示意】一张度量表
 
 下面是一个虚构环境的几行（全部为示意数字）：
 
@@ -509,13 +509,13 @@ SRE-17 把差距定义为目标和现状的差，用错误预算表示。代码�
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Google. Site Reliability Engineering: Chapter 25 Release Engineering (2016) [https://sre.google/sre-book/release-engineering/](https://sre.google/sre-book/release-engineering/)
+[1] Google. Site Reliability Engineering: Chapter 8 Release Engineering (2016) [https://sre.google/sre-book/release-engineering/](https://sre.google/sre-book/release-engineering/)
 
 [2] HashiCorp. Terraform State Documentation (2025) [https://developer.hashicorp.com/terraform/language/state](https://developer.hashicorp.com/terraform/language/state)
 
 [3] HashiCorp. Terraform State Locking Documentation (2025) [https://developer.hashicorp.com/terraform/language/state/locking](https://developer.hashicorp.com/terraform/language/state/locking)
 
-[4] OpenGitOps. GitOps Principles v1.0.0 (2025) [https://opengitops.dev](https://opengitops.dev)
+[4] OpenGitOps. GitOps Principles v1.0.0 (2021) [https://opengitops.dev](https://opengitops.dev)
 
 [5] Argo CD Documentation (2025) [https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
@@ -551,7 +551,7 @@ SRE-17 把差距定义为目标和现状的差，用错误预算表示。代码�
 
 [21] Open Policy Agent. Philosophy. openpolicyagent.org, 2026 [https://www.openpolicyagent.org/docs/latest/philosophy/](https://www.openpolicyagent.org/docs/latest/philosophy/)
 
-[22] Gatekeeper. How to use Gatekeeper. open-policy-agent.github.io, 2026 [https://open-policy-agent.github.io/gatekeeper/website/docs/](https://open-policy-agent.github.io/gatekeeper/website/docs/)
+[22] Gatekeeper. Introduction. open-policy-agent.github.io, 2026 [https://open-policy-agent.github.io/gatekeeper/website/docs/](https://open-policy-agent.github.io/gatekeeper/website/docs/)
 
 [23] Kyverno. Introduction. kyverno.io, 2026 [https://kyverno.io/docs/](https://kyverno.io/docs/)
 
@@ -573,7 +573,7 @@ SRE-17 把差距定义为目标和现状的差，用错误预算表示。代码�
 
 [32] Kubernetes 文档 Admission Webhook Good Practices [https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/](https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/)
 
-[33] CNCF TAG App Delivery. Platforms White Paper. tag-app-delivery.cncf.io, 2026 [https://tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
+[33] CNCF TAG App Delivery. CNCF Platforms White Paper. tag-app-delivery.cncf.io (2023) [https://tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
 
 [34] Backstage. What is Backstage. backstage.io (2026) [https://backstage.io/docs/overview/what-is-backstage](https://backstage.io/docs/overview/what-is-backstage)
 

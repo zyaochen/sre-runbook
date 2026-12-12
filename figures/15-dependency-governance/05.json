@@ -1,7 +1,7 @@
 {
   "type": "table",
   "title": "令牌桶：失败率越过约 9% 后，重试会自己停下",
-  "subtitle": "gRPC 令牌桶配置：maxTokens=10、tokenRatio=0.1；失败率低于 9% 时重试照常，高于时令牌自动下降导致重试暂停",
+  "subtitle": "gRPC 令牌桶配置：maxTokens=10、tokenRatio=0.1；失败率低于约 9.09% 时重试照常，高于时令牌自动下降导致重试暂停",
   "source": "来源：gRPC 文档；本文推算",
   "columns": [
     "失败率",

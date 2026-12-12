@@ -29,7 +29,7 @@
     ],
     [
       "会话存储（Redis）",
-      "异步；min-lag 10",
+      "异步；min-replicas-max-lag 10",
       "约 10 秒的写",
       "Sentinel 多数派",
       "主 AZ a，从 AZ b",

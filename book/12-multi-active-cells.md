@@ -24,7 +24,7 @@
 
 ### 1.1 四种形态的对照
 
-有状态服务需要单一的主节点或 leader 来协调工作[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。故障时有两条路：一是从事先准备好的备选里选出新 leader，这叫主备；另一条是让多个副本同时处理流量，坏一个由其他的顶上。后一条路又按粒度分成三种：实例分布在一个区域的多个可用区，叫多可用区；按客户或分区键把整套系统切成互不共享的副本，叫 cell 或 stamp；跨地理区域、每个区域都能处理所有请求，叫多活（Azure 把这种形态叫 geode）。
+部分有状态服务（如主从关系数据库）需要单一的主节点或 leader 来协调工作[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。故障时有两条路：一是从事先准备好的备选里选出新 leader，这叫主备；另一条是让多个副本同时处理流量，坏一个由其他的顶上。后一条路又按粒度分成三种：实例分布在一个区域的多个可用区，叫多可用区；按客户或分区键把整套系统切成互不共享的副本，叫 cell 或 stamp；跨地理区域、每个区域都能处理所有请求，叫多活（Azure 把这种形态叫 geode）。
 
 这四种形态在故障时采取的动作完全不同。主备需要**切换**：检测主节点坏了、选新 leader、客户端重连，每一段都要时间；多可用区**无动作**：流量已经均匀分散，负载均衡器看到坏的实例就自动移走流量；cell 需要**隔离**：一个 cell 坏了，其他 cell 继续工作，不需要动作；多活需要**切流**：监控发现一个区域有问题，把新流量转向其他区域，但已在途的请求仍会受影响，所以还是有短期抖动。
 
@@ -42,9 +42,9 @@
 
 2 个可用区：每个平时 50% 利用率（总 200 单位），超配 100%。一个坏了，另一个要从 50 单位吃满到 100 单位，满载运行，爆炸半径 50%。这个部署在某些边际场景下还会用，比如对成本很敏感的系统。
 
-3 个可用区：每个平时 66.7% 利用率（150 单位总容量 ÷ 3），超配 50%。一个坏了，两个各承载 50 单位（总 100），仍各有 100 − 50 = 50 单位富余，可以吸收瞬间流量尖刺。爆炸半径 33.3%。这是最常见的部署，AWS 的建议就是这个。
+3 个可用区：每个容量 50 单位（总容量 150 单位），超配 50%，平时峰值利用率 66.7%（100 ÷ 150）。一个坏了，剩下两个各承载 50 单位（总 100），刚好达到 100% 满载，没有富余容量再接突发。爆炸半径 33.3%。这是最常见的部署，AWS 的建议就是这个。
 
-4 个可用区：每个平时 75% 利用率（总 133.3 单位），超配 33%。一个坏了，三个各承载 33.3 单位，爆炸半径 25%。5 个可用区超配 25%，6 个超配 20%。公式就是 (r−1)/r，其中 r 是可用区数。
+4 个可用区：每个平时 75% 利用率（总 133.3 单位），超配约 33.3%。一个坏了，三个各承载 33.3 单位，爆炸半径 25%。5 个可用区超配 25%，6 个超配 20%。其中平时峰值利用率是 (r−1)/r，超配比例是 1/(r−1)（r 为可用区数）。
 
 从公式看，可用区越多，超配比例越低，平时利用率越高。但能用几个可用区取决于所在区域有几个，跨可用区的流量和运维也有成本；AWS 文章里举的例子是三个可用区、超配 50% [[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。
 
@@ -76,7 +76,7 @@ Dynamo 的应对是让每个对象都跨多个数据中心复制，这样整个�
 
 ### 2.1 有状态服务的主节点选举
 
-有状态服务（如数据库）需要单一的主节点或 leader 来协调所有读写[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。故障时，系统从备用候选中选出新 leader[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)，而不是临时启动一个替代节点。为什么？因为替代节点可能不知道主节点丢掉的最后一条写，也可能没做过数据回收，拉起来之后容易出问题。备用候选是提前准备好的、跟主节点保持同步的副本，拿过来就能用。
+部分有状态服务（如主从关系数据库）需要单一的主节点或 leader 来协调工作，所有写入都发往主节点[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。故障时，系统从备用候选中选出新 leader[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)，而不是临时启动一个替代节点。为什么？因为替代节点可能不知道主节点丢掉的最后一条写，也可能没做过数据回收，拉起来之后容易出问题。备用候选是提前准备好的、跟主节点保持同步的副本，拿过来就能用。
 
 有状态的主备往往要求主节点和备选候选在同一个可用区内吗？不一定。理想情况是主和备在不同的可用区，这样一个可用区的故障不会同时丧失主和备。但实际中，有些系统为了降低主备间的复制延迟，会把它们放在同一个可用区或机柜。这种部署在遇到可用区级故障时会很被动。
 
@@ -196,7 +196,7 @@ cell 的核心理念是**不再每个可用区或区域只跑一套栈，而是�
 
 这样做的直接好处是隔离：cell 限制了**未预见问题或故障的影响范围**[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)。假设某个服务有个内存泄漏的 bug，导致进程逐渐变慢，最后 OOM 被杀死。在单一栈架构下，这个 bug 会影响全部用户。在 cell 架构下，这个 bug 在一个 cell 内表现为容量下降，其他 cell 继续正常工作，受影响的只是被路由到这个 cell 的用户。
 
-这个做法在公开事故报告里出现得很早。2017-02-28 us-east-1 的 S3 事故里，一条输错参数的命令移除了过多服务器，index 子系统要整体重启，从 9:37 一直到 13:18 才恢复 GET、LIST、DELETE[[9]](https://aws.amazon.com/message/41926/)。AWS 在总结里列的改进措施中，最重要的一条就是**把服务切成称为 cell 的小分区**[[9]](https://aws.amazon.com/message/41926/)：一个分区要重启时，影响的只是这个分区，重启的时间也随分区大小一起缩短。同一份报告还提到，工具被改成更慢地移除容量，并在会让子系统低于最低容量时拒绝执行，这一条放到 SRE-09 讲变更护栏时更合适。
+这个做法在公开事故报告里出现得很早。2017-02-28 us-east-1 的 S3 事故里，一条输错参数的命令移除了过多服务器，index 和 placement 两个子系统都要整体重启，9:37 AM PST 出事，12:26 PM PST 开始恢复部分 GET、LIST、DELETE，直到 1:18 PM PST 才完全恢复（PUT 在 1:54 PM PST 恢复）[[9]](https://aws.amazon.com/message/41926/)。AWS 在总结里提到，快速恢复最重要的既有做法之一就是**把服务切成称为 cell 的小分区**，并将原定当年晚些时候对 index 子系统的进一步分区提前立即启动[[9]](https://aws.amazon.com/message/41926/)：一个分区要重启时，影响的只是这个分区，重启的时间也随分区大小一起缩短。同一份报告还提到，工具被改成更慢地移除容量，并在会让子系统低于最低容量时拒绝执行，这一条放到 SRE-09 讲变更护栏时更合适。
 
 ### 4.2 Deployment Stamp：cell 的具体形态
 
@@ -236,9 +236,9 @@ cell 架构的隔离效果取决于 cell 间有多"独立"。理想情况是每�
 
 ### 5.1 路由层的角色与制约
 
-路由层是 cell 之间**唯一共享的组件**[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)，所以它**不能采用和 cell 一样的隔离策略**[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)。一旦路由层出问题，全部 cell 都会受影响。所以路由层的设计和测试要格外严。
+路由层是 cell 之间**共享的组件**[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)，所以它**不能采用和 cell 一样的隔离策略**[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)。一旦路由层出问题，全部 cell 都会受影响。所以路由层的设计和测试要格外严。
 
-路由层的职责就是把请求映射到正确的 cell。最简单的映射是租户 ID（或用户 ID、账户 ID），通过某个哈希函数或一致性哈希确定这个租户应该去哪个 cell[[10]](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)。一个具体的做法是由 API 管理层查租户到 stamp 的映射，再动态设置后端 URL[[10]](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)。
+路由层的职责就是把请求映射到正确的 cell。最简单的映射是租户 ID（或用户 ID、账户 ID），通过某个哈希函数[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html)或一致性哈希[[11]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-partition.html)确定这个租户应该去哪个 cell。一个具体的做法是由 API 管理层查租户到 stamp 的映射，再动态设置后端 URL[[10]](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)。
 
 更复杂的场景是全局入口需要处理多区域的流量。这时候需要先用源组（origin groups）和健康探测来发现各区域的 API 网关是否健康，再用路由策略把流量分发[[10]](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)。这样的设计也暴露了一个风险：如果跨区域的流量路由设计得太复杂，本来想通过 cell 隔离的初衷就打折扣了。
 
@@ -262,9 +262,9 @@ cell 架构的隔离效果取决于 cell 间有多"独立"。理想情况是每�
 
 在地理上分散的 geode 架构（第 7 章讲）中，要更加谨慎。每个 geode 的配置必须一致[[5]](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)，否则跨 geode 的一致性问题会加倍复杂。这里的「一致」指的是最终状态一致：分波发布期间各 geode 版本不同是有意为之，但发布结束后不能留下长期漂移的 geode，否则这个 geode 接到另一个区域切过来的流量时，跑的是没人验证过的组合。
 
-![路由层是所有 cell 唯一共享的部分](assets/12-multi-active-cells/fig-05.svg)
+![路由层是所有 cell 共享的入口层](assets/12-multi-active-cells/fig-05.svg)
 
-路由层是 cell 架构里唯一能一次伤到所有 cell 的部分，所以它只做查表和转发，映射数据少且变化慢，控制面坏了照样能用旧映射工作。路由层定下来，剩下的问题是 cell 切多大、切多少个。
+路由层是 cell 架构里数据面上直接影响所有 cell 的共享部分，所以它只做查表和转发，映射数据少且变化慢，控制面坏了照样能用旧映射工作。路由层定下来，剩下的问题是 cell 切多大、切多少个。
 
 ## 第 6 章 · cell 的大小、数量与 shuffle sharding
 
@@ -372,7 +372,7 @@ Apache Cassandra 也属于这一类，它是完整的多主复制[[16]](https://
 
 Amazon 的 Dynamo 是第二条路的典型：为了让写永不被拒绝，把冲突解决的复杂度推到读[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。分布式系统里，Dynamo 在网络分区期间继续允许读写，之后通过冲突解决机制修复不一致[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。向量时钟记录版本间的因果关系[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)，这样系统能区分出"两个版本有先后关系"还是"两个版本是并发的"。
 
-Dynamo 用两个技术处理故障时的可用性。一是松散法定人数（sloppy quorum）：不坚持严格的法定人数，而是对前 N 个健康节点读写，它们可能不在原偏好列表中[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。二是提示切换（hinted handoff）：临时故障不导致读写失败[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。反熵用 Merkle 树进行，快速检测副本间的不一致[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。读请求等待 R 个响应，可从偏好列表前 N 个可达节点选取[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。
+Dynamo 用两个技术处理故障时的可用性。一是松散法定人数（sloppy quorum）：不坚持严格的法定人数，而是对偏好列表中的前 N 个健康节点读写，它们可能不是顺着一致性哈希环遇到的前 N 个节点[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。二是提示切换（hinted handoff）：临时故障不导致读写失败[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。反熵用 Merkle 树进行，快速检测副本间的不一致[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。读请求等待 R 个响应，可从偏好列表前 N 个可达节点选取[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)。
 
 ### 8.2 冲突的解决规则
 
@@ -386,7 +386,7 @@ LWW 会悄悄丢掉一个写。对用户偏好这样的数据影响不大，用�
 
 冲突的概率取决于三个因素：复制延迟、写入频率和键的热度。用示意数字算一下：两个区域、复制延迟 1 秒，单个键在每个区域每秒写入 0.001、0.01 或 0.1 次。用泊松过程模型，另一区域在延迟窗口内也写同一键的概率是 P = 1 − e^(−λL)，其中 λ 是写入率，L 是延迟窗口。
 
-这个概率是「东京的一次写撞上伦敦同一个键的写」的概率，乘上东京每小时的写次数，就是这个键每小时撞几次。
+这个概率是「东京的一次写撞上伦敦在延迟窗口内同一个键的写」的概率，乘上东京每小时的写次数，就是按单向（东京侧写入撞上伦敦尚未同步的写入）计每小时撞几次；若把两区对称的双向冲突都合计，每小时冲突次数翻倍、平均间隔减半。
 
 | 每区域写入率 | 每小时写次数 | 单次写的冲突概率 | 每小时冲突次数 | 平均多久撞一次 |
 |---|---|---|---|---|
@@ -410,7 +410,7 @@ LWW 会悄悄丢掉一个写。对用户偏好这样的数据影响不大，用�
 
 选多活数据库时，CAP 和 BASE 是常见的讨论框架：CAP 说分布式系统不能同时拥有一致性、可用性和分区容错[[19]](https://sre.google/sre-book/managing-critical-state/)，BASE 讲基本可用、软状态和最终一致[[19]](https://sre.google/sre-book/managing-critical-state/)。框架说明了取舍的方向，一个具体实现在分区时到底保住了什么，要靠测出来。
 
-Jepsen 2013 年测 Kafka 是个例子。Kafka 的 leader 维护一个同步副本集，里面是追上了 leader 日志并在确认新写入的节点[[20]](https://aphyr.com/posts/293-jepsen-kafka)；当时的文档说 f 个节点能容忍 f−1 个故障[[20]](https://aphyr.com/posts/293-jepsen-kafka)。测试里同步副本集缩到只剩 leader，leader 再被隔离，分区期间确认过的写入丢了一半[[20]](https://aphyr.com/posts/293-jepsen-kafka)。每一步都符合文档描述的机制，合起来就违反了「已确认的写不丢」这个大家默认的保证。
+Jepsen 2013 年测 Kafka 0.8 预发布版是个例子。Kafka 的 leader 维护一个同步副本集，里面是追上了 leader 日志并在确认新写入的节点[[20]](https://aphyr.com/posts/293-jepsen-kafka)；当时的文档说 f 个节点能容忍 f−1 个故障[[20]](https://aphyr.com/posts/293-jepsen-kafka)。测试里同步副本集缩到只剩 leader，leader 再被隔离，整轮测试确认过的写入丢了一半多（987 条丢 520 条，即分区期间确认过的写入全部丢失）[[20]](https://aphyr.com/posts/293-jepsen-kafka)。每一步都符合文档描述的机制，合起来就违反了「已确认的写不丢」这个大家默认的保证。
 
 SRE-14 会讲更多这类测试，包括 etcd 和 Redis。对多活系统，度量表里写的「能扛区域故障」要有一次演练记录撑着，SRE-16 讲怎么做。
 
@@ -515,13 +515,13 @@ cell 那一行的「丢一个后」写的是「不迁移」，因为 cell 里的
 | 反模式 | 现象 | 原因 | 改法 |
 |---|---|---|---|
 | 主备从不演练切换 | 故障时切换失败或超时 | 切换是系统里最少走的代码路径[[8]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) | 定期演练；记录每次实测用时；按实测值而不是设计值去对 RTO |
-| 故障时才扩容 | 故障后系统过载，恢复慢甚至二次故障 | 依赖故障发生时的反应式扩容，而不是事先放好[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) | 提前规划容量，按 (r−1)/r 算好每个单元的资源[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) |
+| 故障时才扩容 | 故障后系统过载，恢复慢甚至二次故障 | 依赖故障发生时的反应式扩容，而不是事先放好[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) | 提前规划容量，每个可用区按峰值的 1/(r−1) 预留资源（平时峰值利用率不超过 (r−1)/r，三个可用区即超配 50%[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)） |
 | 健康检查当成灰故障的防线 | 部分请求失败，负载均衡器照常转发 | 软件 bug 这类灰故障，负载均衡器的健康检查看不到[[2]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) | 用 cell 把未预见的故障限制在一个 cell 内[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/)；用户侧的错误率和延迟做排流判断，像 Slack 那样由人判断、由工具快速执行[[4]](https://slack.engineering/slacks-migration-to-a-cellular-architecture/) |
 | cell 之间共享数据库或配置 | 一个 cell 的故障连累所有 cell | 共享的东西坏了，所有 cell 一起坏 | 把配置做成 cell 本地的或无状态的；数据库要按 cell 分片或异步复制到本地副本[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/) |
 | 运维工具一次动多个 cell | 一个小的部署变更或配置调试把多个 cell 打坏 | 工具没有感知 cell，或者人员操作没有纪律[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/) | 运维工具改造成按 cell 操作；部署和配置变更走自动化流程，每次限定范围[[3]](https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems/) |
 | 路由层承载业务逻辑 | 路由层变复杂，难以水平扩展；业务变更时路由也要改 | 路由层是所有 cell 的共享部分，越复杂就越容易成为全系统故障源[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) | 路由层只做映射（租户 → cell）和负载均衡，业务逻辑放在 cell 内[[7]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-routing.html) |
 | 多活用 LWW 存余额 | 余额和库存对不上，没有报错 | LWW（最后写者胜）会默默丢掉一个写操作，对可覆盖的数据还行，对计数和钱不行[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) | 避免冲突：余额按账户归属到唯一的区域或 cell，所有写都发到那里；或用应用级冲突解决[[6]](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) |
-| 只看厂商的保证，不看独立测试 | 分区时丢了已确认的写 | 厂商的可用性数字是厂商口径；Jepsen 测 Kafka 时，分区期间确认过的写丢了一半[[20]](https://aphyr.com/posts/293-jepsen-kafka) | 找独立团队（如 Jepsen）的测试报告；对关键存储自己做分区演练 |
+| 只看厂商的保证，不看独立测试 | 分区时丢了已确认的写 | 厂商的可用性数字是厂商口径；Jepsen 测 Kafka 0.8 预发布版时，整轮确认过的写丢了一半多（分区期间确认过的写全部丢失）[[20]](https://aphyr.com/posts/293-jepsen-kafka) | 找独立团队（如 Jepsen）的测试报告；对关键存储自己做分区演练 |
 
 **边界**：
 

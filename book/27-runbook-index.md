@@ -12,8 +12,8 @@
 - **26 起公开事故，按触发方式分五类**。有日期的事故从 2012 年 Knight Capital 开盘 45 分钟发出 400 多万笔订单、亏损超过 4.6 亿美元[[1]](https://www.sec.gov/newsroom/press-releases/2013-222)，到 2025 年 11 月 Cloudflare 的特征文件翻倍以后全网故障 5 小时 46 分钟[[2]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **触发都很小**。一个输错的参数让 S3 中断约 4 小时 17 分钟[[3]](https://aws.amazon.com/message/41926/)；43 秒的断网引出 GitHub 24 小时 11 分钟的降级[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；一个留空的参数让一个私有云在一年后被删除[[5]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。
 - **快通道绕过了灰度**。CrowdStrike 的内容更新 78 分钟影响了约 850 万台 Windows 设备[[6]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)[[7]](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)；Google Cloud 的代码按区域发布了，触发缺陷的策略数据却在几秒内复制到全球[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。
-- **保护动作同时触发**。Meta 的每个 DNS 站点连不上数据中心时撤销 BGP 通告，骨干网全断时所有站点同时撤，全球解析失败[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；DynamoDB 的存储服务器取不到成员信息就重试并暂停服务，错误率最终稳定在约 55%[[10]](https://aws.amazon.com/message/5467D2/)。
-- **观测系统和故障在一起**。AWS 2021 年 12 月的事故里，监控走的内部网络正是拥塞的网络[[11]](https://aws.amazon.com/message/12721/)；Slack 2021 年 1 月的事故里，看板服务开不出新实例，工程师没有看板可用[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
+- **保护动作同时触发**。Meta 的每个 DNS 站点连不上数据中心时撤销自身前缀的 BGP 通告，骨干网全断时所有站点同时撤，全球解析失败[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；DynamoDB 的存储服务器取不到成员信息就重试并暂停服务，错误率最终稳定在约 55%[[10]](https://aws.amazon.com/message/5467D2/)。
+- **观测系统和故障在一起**。AWS 2021 年 12 月的事故里，监控走的内部网络正是拥塞的网络[[11]](https://aws.amazon.com/message/12721/)；Slack 2021 年 1 月的事故里，看板和告警服务跨 VPC 依赖过载的 Transit Gateway 而失效，随后又因 provision-service 过载开不出新实例，工程师没有看板可用[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 - **自动化把错误集中**。一次机架退役自动化把空集当成「全部」，几分钟内擦掉了 CDN 全部机器的磁盘[[13]](https://sre.google/sre-book/automation-at-google/)。
 
 SRE-01 到 SRE-26 讲的是同一件事：目标、现状、差距、闭环，执行闭环的从人变成平台和控制器，再变成 Agent 加人签字。这一卷不再引入新的内容，只把前 26 篇里能照着做的部分和能拿来对照的部分收拢：清单是写下来的闭环规则，事故是别人已经发生的差距。
@@ -31,7 +31,7 @@ SRE-01 到 SRE-26 讲的是同一件事：目标、现状、差距、闭环，�
 | 云原生 | SRE-18 至 SRE-22 | 5 | 99 | 19.8 |
 | AI 时代 | SRE-23 至 SRE-26 | 4 | 111 | 27.8 |
 
-AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项以上（本文统计）。最长的一份是 SRE-23 的 GPU 集群和推理服务评审，35 项。这和那几篇讲的内容一致：Agent 和 AI 基础设施都是新的组件，所需的检查项更多，能直接沿用的经验更少。
+AI 时代的四份清单平均每份 27.8 项（精确值 27.75 项），比前三个阶段多出近 8 项（比云原生阶段高 7.95 项，本文统计）。最长的一份是 SRE-23 的 GPU 集群和推理服务评审，35 项。这和那几篇讲的内容一致：Agent 和 AI 基础设施都是新的组件，所需的检查项更多，能直接沿用的经验更少。
 
 ![26 份清单按阶段分布，AI 时代每份最长](assets/27-runbook-index/fig-01.svg)
 
@@ -66,7 +66,7 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 | 时机 | 先翻 | 再翻 |
 |---|---|---|
-| 新服务上线前 | SRE-02 第一份 SLO、SRE-05 可观测性、SRE-06 告警和值班 | SRE-03 故障域、SRE-10 容量、SRE-18 上 K8s |
+| 新服务上线前 | SRE-02 第一份 SLO、SRE-05 可观测性、SRE-06 告警和值班 | SRE-03 故障域、SRE-10 容量、SRE-18 上 K8s、SRE-21 可观测管道 |
 | 每一次变更前后 | SRE-09 变更上线 | SRE-20 IaC 和 GitOps、SRE-19 网关和网格 |
 | 被叫起来以后 | SRE-07 前 30 分钟、SRE-04 线上排障 | SRE-13 区域切流 |
 | 事故关闭以后 | SRE-08 复盘与行动项 | SRE-16 把这次事故改成演练题 |
@@ -141,31 +141,31 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 ![26 起公开事故，按触发方式分成五类](assets/27-runbook-index/fig-04.svg)
 
-### 4.1 Knight Capital，2012 年 8 月 1 日
+### 4.1 【公开事故】Knight Capital，2012 年 8 月 1 日
 
 2005 年，Knight 把自动股票路由器里的一段代码移到了更靠前的位置，使路由器的一个功能失效，但这个功能一直留在路由器里[[1]](https://www.sec.gov/newsroom/press-releases/2013-222)。2012 年 7 月下旬，Knight 在同一个路由器上部署新代码时出了错，符合新计划的订单触发了那个失效的功能[[1]](https://www.sec.gov/newsroom/press-releases/2013-222)。8 月 1 日开盘后的 45 分钟里，路由器为了成交 212 笔客户订单，向市场发出了 400 多万笔订单，Knight 最终亏损超过 4.6 亿美元[[1]](https://www.sec.gov/newsroom/press-releases/2013-222)。开盘前，一个内部系统发出了 97 封指出错误的自动邮件，这些邮件不是按告警设计的，当天没有人据此行动[[1]](https://www.sec.gov/newsroom/press-releases/2013-222)。
 
 放大点：失效的代码从 2005 年一直留到 2012 年，部署出错没有被发现，指出错误的邮件不是告警。对应清单：SRE-09 的变更上线清单、SRE-01 分工体检里的「新代码路径有一键关闭的开关」。原篇：SRE-01 第 10.1 节。
 
-### 4.2 AWS S3，2017 年 2 月 28 日
+### 4.2 【公开事故】AWS S3，2017 年 2 月 28 日
 
 上午 9:37（太平洋时间），一名有授权的工程师按既定 playbook 执行命令，本意是移除 S3 计费子系统的少量服务器，一个参数输错了，移除的服务器比预期多[[3]](https://aws.amazon.com/message/41926/)。AWS 的诊断是，所用工具允许过多容量被过快移除[[3]](https://aws.amazon.com/message/41926/)。从 9:37 到 13:54 placement 子系统恢复，约 4 小时 17 分钟（SRE-08 复算）。AWS 的服务健康面板本身依赖 S3，直到 11:37 都无法更新[[3]](https://aws.amazon.com/message/41926/)。
 
 放大点：工具没有限速，也没有「低于最低容量就拒绝」的检查；通报渠道依赖正在坏的系统。行动项正是这两条：让工具更慢地移除容量，在会让子系统低于最低容量时拒绝执行[[3]](https://aws.amazon.com/message/41926/)。对应清单：SRE-24 自动修复部分的限速、SRE-07 的「事故工作间不依赖正在故障的系统」。原篇：SRE-07 第 4.4 节、SRE-08 第 10.1 节。
 
-### 4.3 Atlassian，2022 年 4 月 5 日
+### 4.3 【公开事故】Atlassian，2022 年 4 月 5 日
 
 07:38 到 08:01（UTC），Atlassian 执行了一个删除操作，883 个站点（代表 775 个客户）被立即删除，部分客户停机最长达 14 天，到 4 月 18 日才全部恢复[[14]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。触发原因是请求删除的团队和执行删除的团队之间的沟通断层[[14]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)；脚本在预发环境测过，但那些 ID 在预发不存在，测试发现不了输入有错[[14]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)。
 
 放大点：两个团队对要删的对象理解不一致，测试环境里没有生产的那些对象，删除立即生效。对应清单：SRE-09 的「确认变更的批量」、SRE-08 的行动项追踪。原篇：SRE-08 第 10.4 节。
 
-### 4.4 Datadog，2023 年 3 月 8 日
+### 4.4 【公开事故】Datadog，2023 年 3 月 8 日
 
-06:00（UTC），一个 systemd 的安全更新自动装到了一批虚拟机上，systemd-networkd 重启时删除了容器网络插件 Cilium 管理的路由[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。故障影响了 US1、EU1、US3、US4、US5 五个区域的所有服务，到 06:31 离线的节点已经多到客户能看到[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)，3 月 9 日 08:58 全部恢复，共 26 小时 55 分钟（SRE-18 复算）。更新本来按区域、按集群逐级发布，但基础操作系统镜像开着一个遗留的安全更新通道，让这个更新绕过了逐级发布[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。
+06:00（UTC），一个 systemd 的安全更新自动装到了一批虚拟机上，systemd-networkd 重启时删除了容器网络插件 Cilium 管理的路由[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。故障从 06:03（UTC）开始，影响了 US1、EU1、US3、US4、US5 五个区域的所有服务，到 06:31 离线的节点已经多到客户能看到[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)，3 月 9 日 08:58 全部恢复，共 26 小时 55 分钟（SRE-18 复算）。更新本来按区域、按集群逐级发布，但基础操作系统镜像开着一个遗留的安全更新通道，让这个更新绕过了逐级发布[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。
 
 放大点：变更走了控制器之外的路，五个区域在「同一个镜像、同一个更新通道」上是同一个故障域。对应清单：SRE-18 的「控制面和旁路」、SRE-03 的共因故障评估。原篇：SRE-18 第 10 章。
 
-### 4.5 OpenAI，2024 年 12 月 11 日
+### 4.5 【公开事故】OpenAI，2024 年 12 月 11 日
 
 太平洋时间 15:16 到 19:38，OpenAI 的全部服务严重降级或不可用，起因是一次在全机群推送新遥测服务的内部变更[[16]](https://status.openai.com/incidents/ctrsv3lwd797)。变更在 14:51 到 15:20 推到所有集群，告警在 15:13 触发，比客户受影响早 3 分钟；从 15:16 到 19:38 所有集群恢复，共 262 分钟（SRE-23 复算）[[16]](https://status.openai.com/incidents/ctrsv3lwd797)。
 
@@ -185,49 +185,49 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 ## 第 5 章 · 配置和数据推送：走的通道比代码快
 
-### 5.1 Cloudflare，2019 年 7 月 2 日
+### 5.1 【公开事故】Cloudflare，2019 年 7 月 2 日
 
 13:42，一次自动部署把新的 WAF 规则推到全球，规则里一个复杂的正则表达式引发灾难性回溯，CPU 全网接近 100%[[17]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。团队没有等修复正则，用事先建好的「global terminate」全球关停 WAF：14:07 执行，14:09 恢复，中断共 27 分钟[[17]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
 放大点：规则几秒内推到全球。缩短中断的是一个事先建好、全球有效的关停开关。对应清单：SRE-09 的分阶段发布、SRE-07 的先止损。原篇：SRE-07 第 4.3 节、SRE-09 第 8 章。
 
-### 5.2 Cloudflare，2020 年 7 月 17 日
+### 5.2 【公开事故】Cloudflare，2020 年 7 月 17 日
 
 为了缓解一段骨干网拥塞，一次改动把所有骨干流量引到了亚特兰大，21:12 到 21:39 亚特兰大吸入了骨干各处的流量，路由器被压垮[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)；停用亚特兰大的路由器后，服务在 21:47 前恢复[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。故障持续 27 分钟，全网流量下降约 50%；由于骨干网的架构，影响只落在部分地区，没有波及整个网络[[18]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。
 
 放大点：切流的改动本身成了故障源。对应清单：SRE-13 的区域切流清单、SRE-19 的配置评审。原篇：SRE-13 第 9.3 节。
 
-### 5.3 Fastly，2021 年 6 月 8 日
+### 5.3 【公开事故】Fastly，2021 年 6 月 8 日
 
 故障 09:47（UTC）开始，09:48 被监控识别，09:58 首次对外通报，10:27 工程团队定位到触发问题的客户配置，12:35 事故缓解[[19]](https://www.fastly.com/blog/summary-of-june-8-outage)。从开始到缓解共 168 分钟，其中检测 1 分钟、定位 40 分钟（SRE-07 复算）。
 
 放大点：报告的时间线没有展开放大的过程，SRE-07 也没有替它补原因。这起事故在全书里的用处是时间线：分段看，检测快，长的是定位和收尾。对应清单：SRE-07 的前 30 分钟、SRE-04 的线上排障。原篇：SRE-07 第 8.1 节。
 
-### 5.4 Cloudflare，2022 年 6 月 21 日
+### 5.4 【公开事故】Cloudflare，2022 年 6 月 21 日
 
 一次网络配置变更在 06:27（UTC）引发故障[[20]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。受影响的 19 个数据中心只占 Cloudflare 网络的 4%，却影响了 50% 的请求[[20]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。变更做了分步部署，但分步策略直到最后一步才包含这类数据中心，前面几步验证的都不是这类站点[[20]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。配置里一个 term 的重排让一条拒绝规则提前执行，BGP 前缀被撤销，依赖这些前缀的内部负载均衡随之失效[[20]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。07:42 全部恢复正常[[20]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
 放大点：灰度的顺序没有覆盖最关键的站点。对应清单：SRE-09 的灰度、SRE-03 的爆炸半径。原篇：SRE-03 第 9.4 节。
 
-### 5.5 Google Cloud VMware Engine，2023 年初开通，2024 年删除
+### 5.5 【公开事故】Google Cloud VMware Engine，2023 年初开通，2024 年删除
 
 2023 年初，Google 的运维人员走例外流程，用一个内部工具为一个客户开通了一个 GCVE 私有云；开通时一个输入参数留空，系统给它赋了一个当时无人知晓的默认值：固定一年的期限[[5]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。一年期满，这个私有云被删除，因为不是客户发起的删除，没有发出客户通知[[5]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。存放在 Google Cloud Storage 里的备份没有受影响，和第三方备份软件一起对快速恢复起了关键作用[[5]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。
 
 放大点：开通走的是例外流程，留空的参数有一个没人知道的默认值，一年后才生效。对应清单：SRE-20 的「平台和例外路径」、SRE-11 的数据保护。原篇：SRE-20 第 10 章。
 
-### 5.6 CrowdStrike，2024 年 7 月 19 日
+### 5.6 【公开事故】CrowdStrike，2024 年 7 月 19 日
 
 04:09（UTC），CrowdStrike 给 Windows 传感器推送了一次内容配置更新；05:27，这次更新的缺陷被回滚，前后 78 分钟[[6]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。微软估计这次更新影响了约 850 万台 Windows 设备，不到全部 Windows 机器的百分之一[[7]](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)。CrowdStrike 列出的改进项之一是对快速响应内容采用分阶段部署，从金丝雀开始[[6]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)，说明事故时这类内容没有走分阶段发布。
 
 放大点：内容更新走的是比代码更快的通道。对应清单：SRE-01 体检里的「代码、配置、内容和策略数据都算变更」、SRE-09。原篇：SRE-01 第 10.2 节。
 
-### 5.7 Google Cloud Service Control，2025 年 6 月 12 日
+### 5.7 【公开事故】Google Cloud Service Control，2025 年 6 月 12 日
 
 5 月 29 日，Service Control 增加了一项配额策略检查，代码按区域逐个上线，但出问题的代码路径需要一次策略变更才会触发，上线过程中从没被执行过[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。6 月 12 日，一条带空白字段的策略数据写入，几秒内复制到全球，各区域读到它，空指针让二进制崩溃并循环重启[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。10 分钟内定位根因，40 分钟内红按钮部署完成；事故从 10:49 持续到 13:49（太平洋时间），共 3 小时[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。大区域恢复更慢，因为任务重启时没有随机指数退避，对底层依赖造成了惊群[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。
 
-放大点：代码分阶段了，数据没有；红按钮没有功能开关保护；恢复没有退避。对应清单：SRE-01 的变更护栏、SRE-15 的重试和退避。原篇：SRE-01 第 10.3 节、SRE-22 第 4.1 节。
+放大点：代码分阶段了，数据没有；新增代码路径没有错误处理和功能开关保护；恢复没有退避。对应清单：SRE-01 的变更护栏、SRE-15 的重试和退避。原篇：SRE-01 第 10.3 节、SRE-22 第 4.1 节。
 
-### 5.8 Cloudflare，2025 年 11 月 18 日
+### 5.8 【公开事故】Cloudflare，2025 年 11 月 18 日
 
 一次数据库权限变更让特征文件出现重复条目，文件翻倍后超过读取方的大小上限，被传播到所有机器，导致全网故障[[2]](https://blog.cloudflare.com/18-november-2025-outage/)。故障起初被误判为大规模 DDoS 攻击，从 11:20 持续到 17:06（UTC），共 5 小时 46 分钟（SRE-09 复算）。故障期间延迟升高的一个原因，是调试和可观测系统消耗了大量 CPU[[2]](https://blog.cloudflare.com/18-november-2025-outage/)。
 
@@ -250,37 +250,37 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 ## 第 6 章 · 网络与物理故障域：判断和切换把一个域的故障放大
 
-### 6.1 GitHub，2018 年 10 月 21 日
+### 6.1 【公开事故】GitHub，2018 年 10 月 21 日
 
 美东网络枢纽和美东主数据中心之间断了网，连接 43 秒就恢复了，这 43 秒却引出一连串事件，造成 24 小时 11 分钟的服务降级[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。断网期间数据库主库被切到美西，东岸有几秒钟的写入还没复制到西岸；最终没有用户数据丢失，但这几秒的写入需要人工数据对账[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。备份每 4 小时一次、存在公有云，恢复数 TB 的备份数据花了几个小时[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。GitHub 的选择是把数据完整性放在站点可用性和恢复时间之前[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
 
 放大点：自动切换在 43 秒的抖动里做了一个难以撤回的决定；恢复的时长由备份的位置和大小决定。对应清单：SRE-14 的「判定与切换」、SRE-11 的恢复演练。原篇：SRE-07 第 7.1 节、SRE-11 第 9 章、SRE-14 第 1.2 节。
 
-### 6.2 Google Cloud 网络，2019 年 6 月 2 日
+### 6.2 【公开事故】Google Cloud 网络，2019 年 6 月 2 日
 
-一次网络拥塞同时影响了 us-central1、us-east1、us-east4、us-west2、northamerica-northeast1 和 southamerica-east1 的实例，拥塞的链路集中在美国中部和东部之间[[21]](https://status.cloud.google.com/incident/cloud-networking/19009)。SRE-22 按报告记的时段是 11:45 到 15:40（太平洋时间），3 小时 55 分钟。
+一次网络拥塞同时影响了 us-central1、us-east1、us-east4、us-west2、northamerica-northeast1 和 southamerica-east1 的实例，拥塞的链路集中在美国中部和东部之间[[21]](https://status.cloud.google.com/incident/cloud-networking/19009)。SRE-22 按报告记的时段是 11:45 到 16:10 全面恢复（太平洋时间），按区域持续 3 小时 19 分钟至 4 小时 25 分钟（265 分钟）。
 
 放大点：故障的范围是多个区域，多可用区部署挡不住。对应清单：SRE-22 的「多区域和多云」、SRE-11 的区域级 RTO。原篇：SRE-22 第 2 章。
 
-### 6.3 Meta，2021 年 10 月 4 日
+### 6.3 【公开事故】Meta，2021 年 10 月 4 日
 
-例行维护里的一条命令，本意是评估全球骨干网的可用容量，结果断开了所有数据中心之间的连接[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。Meta 的 DNS 服务器连不上数据中心时会撤销 BGP 通告；整个骨干网都断掉时，每个站点都同时做了这个动作，全球都解析不到 Meta 的域名[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。解析失败的客户端反复重试，Cloudflare 公共解析器收到的相关查询涨到平时的 30 倍[[22]](https://blog.cloudflare.com/october-2021-facebook-outage/)。工程师进机房要走安全门禁流程，恢复时按长期演练过的「storm」做法分批重启，防止流量一次涌回[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
+例行维护里的一条命令，本意是评估全球骨干网的可用容量，结果断开了所有数据中心之间的连接[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。Meta 的权威 DNS 服务器运行在小型接入站点，连不上数据中心时会撤销自身前缀的 BGP 通告；整个骨干网都断掉时，每个站点都同时做了这个动作，全球都解析不到 Meta 的域名[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。解析失败的客户端反复重试，Cloudflare 公共解析器收到的相关查询涨到平时的 30 倍[[22]](https://blog.cloudflare.com/october-2021-facebook-outage/)。工程师进机房要走安全门禁流程，恢复时按长期演练过的「storm」做法分批重启，防止流量一次涌回[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
 放大点：单个站点正确的保护动作，在所有站点同时触发时成了全局故障；远程管理通道和生产网络一起断了。对应清单：SRE-13 的「切之前：确认问题」、SRE-07 的分批恢复、SRE-16 的演练。原篇：SRE-07 第 7.3 节、SRE-13 第 9.1 节。
 
-### 6.4 AWS us-east-1，2021 年 12 月 7 日
+### 6.4 【公开事故】AWS us-east-1，2021 年 12 月 7 日
 
 上午 7:30（太平洋时间），主网络里一个服务的自动扩容活动，触发了内部网络中大量客户端的意外行为，连接数激增，压垮了内部网络和主网络之间的网络设备[[11]](https://aws.amazon.com/message/12721/)。拥塞立即影响了运维团队的实时监控数据[[11]](https://aws.amazon.com/message/12721/)。EC2 API 从 7:33 开始错误率升高，RDS、EMR、Workspaces 的客户无法创建新资源，支持中心创建工单从 7:33 到 14:25 受影响[[11]](https://aws.amazon.com/message/12721/)。SRE-13 记的 Route 53 API 从 7:30 到 14:30 受损 7 小时，已有的记录和解析不受影响；SRE-22 按报告记的时段是 7:30 到 14:22 网络设备全部恢复，6 小时 52 分钟。
 
 放大点：监控、控制面和支持渠道都依赖出问题的内部网络；跑着的东西没事，新建的东西建不出来。对应清单：SRE-21 的「观测系统自己的可靠性」、SRE-13 的「切流路径的控制面状态」、SRE-22 的依赖评审。原篇：SRE-13 第 9.2 节、SRE-21 第 9.1 节、SRE-22 第 3.2 节。
 
-### 6.5 Azure WAN，2023 年 1 月 25 日
+### 6.5 【公开事故】Azure WAN，2023 年 1 月 25 日
 
 客户连接多个 Azure 区域里的资源时遇到长延迟或超时，Microsoft 365 等服务也受影响[[23]](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)。SRE-22 按报告记的时段是 07:08 到 12:43（UTC），5 小时 35 分钟。
 
 放大点：广域网是多个区域共用的层。对应清单：SRE-22 的多区域评审、SRE-03 的共因故障。原篇：SRE-22 第 2 章。
 
-### 6.6 Google Cloud europe-west9，2023 年 4 月 25 日
+### 6.6 【公开事故】Google Cloud europe-west9，2023 年 4 月 25 日
 
 巴黎区域一个数据中心的冷却系统水管漏水，随后电池室起火，火灾用了近 16 小时才扑灭[[24]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。时间线上，16:46 漏水，17:31 工程师收到告警，18:37 决定预防性断电这个集群[[24]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)；从故障开始到决定行动用了 111 分钟（SRE-11 复算）。
 
@@ -289,7 +289,7 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 | 事故 | 坏的是哪一层 | 放大点 | 时长 | 对应清单 |
 |---|---|---|---|---|
 | GitHub 2018 | 两个站点间的网络 | 43 秒内的自动切换 | 24 小时 11 分钟 | SRE-14、SRE-11 |
-| Google Cloud 2019 | 区域间网络 | 多个区域同时受影响 | 3 小时 55 分钟 | SRE-22、SRE-11 |
+| Google Cloud 2019 | 区域间网络 | 多个区域同时受影响 | 按区域 3 小时 19 分钟至 4 小时 25 分钟 | SRE-22、SRE-11 |
 | Meta 2021 | 骨干网 | 所有站点同时撤销通告 | 全球解析失败 | SRE-13、SRE-07 |
 | AWS 2021 | 内部网络 | 监控和控制面共用这张网 | 6 小时 52 分钟 | SRE-21、SRE-13 |
 | Azure 2023 | 广域网 | 多个区域共用的层 | 5 小时 35 分钟 | SRE-22、SRE-03 |
@@ -301,25 +301,25 @@ AI 时代的四份清单平均每份 27.8 项，比前三个阶段多出 8 项�
 
 ## 第 7 章 · 依赖、容量与亚稳态：每台机器的保护动作同时触发
 
-### 7.1 DynamoDB，2015 年 9 月 20 日
+### 7.1 【公开事故】DynamoDB，2015 年 9 月 20 日
 
 DynamoDB 的存储服务器要从元数据服务取自己负责哪些分区的成员信息，规定时间内取不到就重试，并暂时停止接受请求[[10]](https://aws.amazon.com/message/5467D2/)。事故前几个月，客户快速采用了全局二级索引，成员信息因此变大；一次短暂的网络抖动后，大量存储服务器同时请求这些变大的成员信息，处理变慢，超过时限[[10]](https://aws.amazon.com/message/5467D2/)。到凌晨 2:37，客户请求的错误率超过过去 3 年的任何水平，最终稳定在约 55%；到 7:10 降到大多数客户能恢复正常的水平[[10]](https://aws.amazon.com/message/5467D2/)，共 273 分钟（SRE-14 复算）。
 
 放大点：单台服务器的自停是保护，所有服务器同时自停、同时重试，就成了亚稳态故障。对应清单：SRE-15 的重试和隔离、SRE-14 的「缓存与元数据」。原篇：SRE-14 第 10.1 节。
 
-### 7.2 AWS Kinesis，2020 年 11 月 25 日
+### 7.2 【公开事故】AWS Kinesis，2020 年 11 月 25 日
 
 AWS 给 Kinesis 的前端集群加容量，新加的容量让集群里所有服务器的线程数超过了操作系统配置的上限，缓存构建无法完成，前端没法把请求路由到后端[[25]](https://aws.amazon.com/message/11201/)。故障没有停在 Kinesis：Cognito、CloudWatch、Lambda 都受了影响[[25]](https://aws.amazon.com/message/11201/)。SRE-22 按报告记的时段是 5:15 第一批告警到 22:23 恢复正常，17 小时 8 分钟。
 
 放大点：扩容这个本来用来解决容量问题的动作撞上了一个没人记下的上限；下游服务把 Kinesis 当成了硬依赖。对应清单：SRE-10 的「列出关键资源，找出最先接近上限的一个」、SRE-22 的依赖评审。原篇：SRE-22 第 3.1 节。
 
-### 7.3 Slack，2021 年 1 月 4 日
+### 7.3 【公开事故】Slack，2021 年 1 月 4 日
 
-Slack 的一个 AWS Transit Gateway 过载，丢包让 web 层调用后端的延迟升高，web 层的资源被占满；到 6:57（美西时间），消息发送的成功率是 99%，平时在 99.999% 以上[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。等待让 CPU 利用率下降，触发了自动缩容；随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器，开机器的 provision-service 撞上了 Linux 打开文件数的上限和一项 AWS 配额[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师没有监控看板可用，因为 provision-service 过载，开不出新的看板服务实例[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。从 6:57 到 10:40 网络恢复正常，共 223 分钟（SRE-15 复算）。
+Slack 的一个 AWS Transit Gateway 过载：6:57（美西时间）时 Slack 仍在线，消息发送成功率降至 99%，平时在 99.999% 以上；随后 7:00 整点小高峰叠加丢包，web 层调用后端的延迟升高、资源被占满[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。线程等待让 CPU 利用率下降，触发了自动缩容；随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器，开机器的 provision-service 撞上了 Linux 打开文件数的上限和一项 AWS 配额[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师没有监控看板可用：看板与告警服务与后端数据库不在同一 VPC、依赖过载的 Transit Gateway 而先失效（指标后端仍可直接查询），随后又因 provision-service 过载开不出新的看板服务实例[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。复盘未给出事故确切开始时刻，从 6:57 这一观测点到 10:40 网络恢复正常共 223 分钟（SRE-15 复算）。
 
 放大点：依赖变慢让 CPU 下降，扩缩容系统读反了信号；扩容本身也是一个依赖；看板和扩容共用同一个开机器的服务。对应清单：SRE-15 的依赖护栏、SRE-18 的扩缩、SRE-05 的「监控系统本身的监控」。原篇：SRE-15 第 9.1 节、SRE-07 第 4.4 节。
 
-### 7.4 Roblox，2021 年 10 月 28 日
+### 7.4 【公开事故】Roblox，2021 年 10 月 28 日
 
 故障从 10 月 28 日开始，10 月 31 日完全恢复，持续 73 小时[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。Roblox 用同一个 Consul 集群做服务发现、健康检查、会话锁和 KV 存储；在异常高的读写负载下启用了 Consul 一个较新的 streaming 特性，导致过度争用，负载还触发了 BoltDB 的一个病态性能问题[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。遥测系统和 Consul 之间有循环依赖，Consul 不健康时，本可以帮他们找到问题的遥测数据也没有了[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。
 
@@ -329,7 +329,7 @@ Slack 的一个 AWS Transit Gateway 过载，丢包让 web 层调用后端的延
 |---|---|---|---|---|
 | DynamoDB 2015 | 取不到成员信息就自停、重试 | 所有服务器同时做 | 错误率约 55%，273 分钟 | SRE-15、SRE-14 |
 | Kinesis 2020 | 加容量 | 线程数超过系统上限 | 17 小时 8 分钟 | SRE-10、SRE-22 |
-| Slack 2021 | 按 CPU 自动缩容、扩容 | 信号读反；扩容撞上上限 | 223 分钟 | SRE-15、SRE-18 |
+| Slack 2021 | 按 CPU 自动缩容、扩容 | 信号读反；扩容撞上上限 | 6:57 观测点至 10:40（223 分钟） | SRE-15、SRE-18 |
 | Roblox 2021 | 一个 Consul 多种用途 | 遥测循环依赖 | 73 小时 | SRE-15、SRE-21 |
 
 ![依赖、容量与亚稳态：保护动作同时触发，扩容撞上没记下的上限](assets/27-runbook-index/fig-08.svg)
@@ -338,21 +338,21 @@ Slack 的一个 AWS Transit Gateway 过载，丢包让 web 层调用后端的延
 
 ## 第 8 章 · 数据与自动化：执行以后很难撤回
 
-### 8.1 GitLab.com，2017 年 1 月 31 日
+### 8.1 【公开事故】GitLab.com，2017 年 1 月 31 日
 
 起因是一次修复复制的操作：本该删除从库的数据目录，结果删掉了主库的[[27]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。备份链条多处失效：数据库服务器没有启用磁盘快照，定期的 pg_dump 备份也没在工作，因为备份脚本用的是 9.2 版本的工具，而数据库已经升级到 9.6[[27]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。最后靠一份为压测临时拍的 LVM 快照恢复，丢失了 17:20 到 00:00（UTC）之间的数据库修改，估计约 5,000 个项目、5,000 条评论和 700 个新用户账号，停机约 18 小时[[27]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。
 
 放大点：备份失败是无声的，没有人验证过恢复；救场的是一份为别的目的做的拷贝。对应清单：SRE-11 的「恢复演练」、SRE-14 的「复制与 RPO」。原篇：SRE-07 第 7.2 节、SRE-08 第 10.3 节、SRE-11 第 9 章。
 
-### 8.2 Diskerase，Google SRE 书记录的自动化事故
+### 8.2 【公开事故】Diskerase，Google SRE 书记录的自动化事故
 
 Google 的机架退役流程里有一步叫 Diskerase，擦除机器的磁盘。一次退役自动化在 Diskerase 成功之后失败，重跑时算出还需要擦盘的机器集合是空集，而这段代码把空集解释为「全部」[[13]](https://sre.google/sre-book/automation-at-google/)。几分钟之内，Diskerase 擦掉了 CDN 全部机器的磁盘；团队用了将近两天重装机器，又用了几周审计自动化，加入限速在内的合理性检查，并把退役流程改成幂等[[13]](https://sre.google/sre-book/automation-at-google/)。SRE 书没有给出这起事故的日期。
 
 放大点：一个合法的边界值触发了错误，执行得太快，人没有时间介入。对应清单：SRE-24 的「自动修复」、SRE-25 的「工具与权限」。原篇：SRE-24 第 5.3 节。
 
-### 8.3 DynamoDB，2025 年 10 月 19 日
+### 8.3 【公开事故】DynamoDB，2025 年 10 月 19 日
 
-10 月 19 日 23:48 起（太平洋时间），us-east-1 的 DynamoDB API 错误率升高；起因是自动化 DNS 管理系统里一个潜在的竞态条件，让区域端点的 DNS 记录变成了空记录，自动化无法自行修复[[28]](https://aws.amazon.com/message/101925/)。一个延迟的 DNS Enactor 检查过「这份计划比已经应用的新」，可是处理拖得太久，写入时检查已经过时，旧计划覆盖了新计划，另一个 Enactor 的清理流程随后删掉了这份旧计划[[28]](https://aws.amazon.com/message/101925/)。02:25 恢复全部 DNS 信息[[28]](https://aws.amazon.com/message/101925/)，从 23:48 算起 157 分钟（SRE-14 复算）。DynamoDB 恢复以后，EC2 的一个内部管理组件进入拥塞崩溃，新实例的启动失败一直持续到 13:50[[28]](https://aws.amazon.com/message/101925/)。
+10 月 19 日 23:48 起（太平洋时间），us-east-1 的 DynamoDB API 错误率升高；起因是自动化 DNS 管理系统里一个潜在的竞态条件，让区域端点的 DNS 记录变成了空记录，自动化无法自行修复[[28]](https://aws.amazon.com/message/101925/)。一个延迟的 DNS Enactor 检查过「这份计划比已经应用的新」，可是处理拖得太久，写入时检查已经过时，旧计划覆盖了新计划，另一个 Enactor 的清理流程随后删掉了这份旧计划[[28]](https://aws.amazon.com/message/101925/)。02:25 恢复全部 DNS 信息[[28]](https://aws.amazon.com/message/101925/)，从 23:48 算起 157 分钟（SRE-14 复算）。DynamoDB 恢复以后，EC2 的内部管理组件 DWFM 进入拥塞崩溃，随后 Network Manager 网络状态积压使新实例启动失败持续到 10:36；10:37 起陆续可启动但部分新实例仍有连通性问题，直到 13:50 全部 EC2 API 与新实例启动才恢复正常[[28]](https://aws.amazon.com/message/101925/)。
 
 放大点：检查和执行之间状态变了；自动化留下的错误状态它自己修不了；一个服务恢复后，依赖它的管理组件又在恢复中崩溃。对应清单：SRE-14 的「判定与切换」、SRE-22 的依赖评审、SRE-25 的「步骤之间有检查」。原篇：SRE-14 第 10.2 节、SRE-22 第 3.2 节。
 
@@ -360,7 +360,7 @@ Google 的机架退役流程里有一步叫 Diskerase，擦除机器的磁盘。
 |---|---|---|---|---|
 | GitLab 2017 | 删掉了主库的数据目录 | 备份无声失败，没验证过恢复 | 停机约 18 小时，丢失约 6 小时 40 分钟的修改 | SRE-11、SRE-14 |
 | Diskerase | 把空集当成「全部」去擦盘 | 执行太快，人来不及介入 | CDN 全部机器的磁盘被擦 | SRE-24、SRE-25 |
-| DynamoDB 2025 | 旧的 DNS 计划覆盖新计划 | 检查过时；自动化修不了 | 新实例启动失败到 13:50 | SRE-14、SRE-22 |
+| DynamoDB 2025 | 旧的 DNS 计划覆盖新计划 | 检查过时；自动化修不了 | 新实例启动失败至 10:36，13:50 全部恢复 | SRE-14、SRE-22 |
 
 ![数据与自动化：三起事故里，错误一执行就很难撤回](assets/27-runbook-index/fig-09.svg)
 
@@ -375,7 +375,7 @@ Google 的机架退役流程里有一步叫 Diskerase，擦除机器的磁盘。
 1. **触发很小**。一个输错的参数[[3]](https://aws.amazon.com/message/41926/)、43 秒的断网[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)、一份有误的 ID 列表[[14]](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage)、一个留空的参数[[5]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)、一个空集[[13]](https://sre.google/sre-book/automation-at-google/)。触发本身几乎无法完全杜绝，能控制的是一次操作最多能影响多少。
 2. **快通道绕过了灰度**。代码有分阶段发布，内容、配置、策略数据和操作系统更新走了更快的路[[6]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)[[15]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。灰度只覆盖了它覆盖的那条路。
 3. **保护动作同时触发**。撤销 BGP 通告[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)、自停并重试[[10]](https://aws.amazon.com/message/5467D2/)、按 CPU 缩容[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。每个单元单独看都对，同时做就成了全局故障。
-4. **观测和处置工具和故障在同一个故障域**。服务健康面板依赖 S3[[3]](https://aws.amazon.com/message/41926/)，监控走拥塞的内部网络[[11]](https://aws.amazon.com/message/12721/)，看板开不出实例[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，遥测和 Consul 循环依赖[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)，调试系统在故障时吃掉 CPU[[2]](https://blog.cloudflare.com/18-november-2025-outage/)。最需要看清的时候，看不清。
+4. **观测和处置工具和故障在同一个故障域**。服务健康面板依赖 S3[[3]](https://aws.amazon.com/message/41926/)，监控走拥塞的内部网络[[11]](https://aws.amazon.com/message/12721/)，看板跨 VPC 依赖过载的 Transit Gateway 而失效且开不出新实例[[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，遥测和 Consul 循环依赖[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)，调试系统在故障时吃掉 CPU[[2]](https://blog.cloudflare.com/18-november-2025-outage/)。最需要看清的时候，看不清。
 5. **恢复本身是一次冲击**。没有随机退避的重启造成惊群[[8]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)，Meta 靠分批重启避免流量一次涌回[[9]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，DynamoDB 恢复后 EC2 的管理组件又在拥塞中崩溃[[28]](https://aws.amazon.com/message/101925/)。
 6. **恢复没有被验证过**。备份无声失败了很久[[27]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)，恢复数 TB 的备份要几个小时[[4]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)，一个可用区的火灾近 16 小时才扑灭[[24]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。恢复要多久，只有演练过才知道。
 
@@ -507,7 +507,7 @@ SRE-16 讲过演练题要从没验证过的目标里挑，写成可证伪的假�
 
 [5] Google Cloud Blog, Details of Google Cloud GCVE incident (2024) [https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)
 
-[6] CrowdStrike. Preliminary Post Incident Review: Falcon Content Update for Windows Hosts (2024) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+[6] CrowdStrike. Preliminary Post Incident Review (PIR): Content Configuration Update Impacting the Falcon Sensor and the Windows Operating System (BSOD) (2024) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
 
 [7] David Weston (Microsoft). Helping our customers through the CrowdStrike outage. Official Microsoft Blog (2024) [https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
 
@@ -515,9 +515,9 @@ SRE-16 讲过演练题要从没验证过的目标里挑，写成可证伪的假�
 
 [9] Meta. More details about the October 4 outage. Engineering at Meta (2021) [https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
 
-[10] AWS. Summary of the Amazon DynamoDB Service Disruption (2015) [https://aws.amazon.com/message/5467D2/](https://aws.amazon.com/message/5467D2/)
+[10] AWS. Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region (2015) [https://aws.amazon.com/message/5467D2/](https://aws.amazon.com/message/5467D2/)
 
-[11] AWS. Post-Event Summary: December 7, 2021. AWS Official (2021) [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
+[11] AWS. Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region (2021) [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
 
 [12] Laura Nolan. Slack's Outage on January 4th 2021. Slack Engineering (2021) [https://slack.engineering/slacks-outage-on-january-4th-2021/](https://slack.engineering/slacks-outage-on-january-4th-2021/)
 
@@ -537,17 +537,17 @@ SRE-16 讲过演练题要从没验证过的目标里挑，写成可证伪的假�
 
 [20] Cloudflare. Cloudflare outage on June 21, 2022 [https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)
 
-[21] Google Cloud. Incident Summary: Networking issues in eastern USA. status.cloud.google.com (2019) [https://status.cloud.google.com/incident/cloud-networking/19009](https://status.cloud.google.com/incident/cloud-networking/19009)
+[21] Google Cloud. Google Cloud Networking Incident #19009. status.cloud.google.com (2019) [https://status.cloud.google.com/incident/cloud-networking/19009](https://status.cloud.google.com/incident/cloud-networking/19009)
 
-[22] Cloudflare. Understanding Facebook's October 2021 Outage. Cloudflare Blog (2021) [https://blog.cloudflare.com/october-2021-facebook-outage/](https://blog.cloudflare.com/october-2021-facebook-outage/)
+[22] Cloudflare. Understanding how Facebook disappeared from the Internet. Cloudflare Blog (2021) [https://blog.cloudflare.com/october-2021-facebook-outage/](https://blog.cloudflare.com/october-2021-facebook-outage/)
 
 [23] Microsoft Azure. Azure Incident History - Tracking ID: VSG1-B90. azure.status.microsoft (2023) [https://azure.status.microsoft/status/history/?trackingId=VSG1-B90](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)
 
-[24] Google Cloud. Incident Report: europe-west9 Service Disruption. Google Cloud Status (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
+[24] Google Cloud. Multiple Google Cloud services in the europe-west9-a zone are impacted. Google Cloud Service Health (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
 
 [25] Amazon Web Services. Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region. aws.amazon.com (2020) [https://aws.amazon.com/message/11201/](https://aws.amazon.com/message/11201/)
 
-[26] Roblox. Return to Service Oct 2021 Outage. postmortem.io (2022) [https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)
+[26] Daniel Sturman et al. Roblox Return to Service. Roblox / postmortem.io (2022) [https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)
 
 [27] GitLab. Postmortem of database outage of January 31. GitLab Blog (2017) [https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)
 

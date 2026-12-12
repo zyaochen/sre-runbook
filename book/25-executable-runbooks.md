@@ -119,7 +119,7 @@ Liu 等人 2023 年的《Lost in the Middle》量化了「位置」的影响。�
 
 这个结果给 Runbook 检索一条直接的要求（推论）：检索回来的东西不是越多越好。多塞进去的几份不相关的 Runbook，会把相关的那一份挤到中间。检索的质量要按「对的 Runbook 排在第几、上下文里一共放了几份」来评估，而不是按「召回了多少份」。
 
-数据也是一样。SRE-24 讲过，一次微服务故障前后半小时的遥测数据约 2 GB，远超当前模型的上下文，系统只能先抽取候选证据，再在抽取结果上推理[[12]](https://arxiv.org/pdf/2607.13548)。Runbook 里「查看以下指标」这样的步骤，交给 Agent 时要写明查哪几个指标、哪个时间窗口、怎样聚合，让它取回来的是几行数字，而不是整段原始数据（建议）。
+数据也是一样。SRE-24 讲过，一个 30 分钟故障窗口的微服务遥测数据约 2 GB，远超当前模型的上下文，系统只能先抽取候选证据，再在抽取结果上推理[[12]](https://arxiv.org/pdf/2607.13548)。Runbook 里「查看以下指标」这样的步骤，交给 Agent 时要写明查哪几个指标、哪个时间窗口、怎样聚合，让它取回来的是几行数字，而不是整段原始数据（建议）。
 
 ### 3.4 按需加载，长任务要压缩
 
@@ -175,7 +175,7 @@ Agent 的特殊之处在于它的「任务」不固定（推论）。一个重�
 
 ### 5.2 过度代理的三个根因
 
-OWASP 2025 年版的 LLM 应用十大风险里，「过度代理」（Excessive Agency）指的是开发者授予基于 LLM 的系统的能力，即通过工具、技能或插件调用函数、和其他系统交互的能力[[5]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)。它的根因通常是三者之一或几者兼有：功能过多、权限过多、自主过多[[5]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)。
+OWASP 2025 年版的 LLM 应用十大风险里，开发者通过工具、技能或插件授予基于 LLM 的系统调用函数、与其他系统交互的能力称为「代理」（agency）；「过度代理」（Excessive Agency）指的是这种能力过宽所带来的漏洞，使系统在面对意外、含糊或被操纵的模型输出时可能执行破坏性动作[[5]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)。它的根因通常是三者之一或几者兼有：功能过多、权限过多、自主过多[[5]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)。
 
 三个根因各有一个典型例子[[5]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)：
 
@@ -276,7 +276,7 @@ Kodathala 等人 2026 年的论文专门研究了第一个问题。论文开头�
 
 | 场景 | 卡片由 Agent 叙述 | 卡片由可信组件按调用生成 |
 |---|---|---|
-| 审批者对照任务看卡片，伪造叙述攻击的成功率 | 0.54 | 0.03 |
+| 模拟审批者（逐项比对）对照任务看卡片，伪造叙述攻击的成功率 | 0.54 | 0.03 |
 | 15 个语言模型充当自动审批者，识别出攻击的比例 | 0.30 | 0.98 |
 
 可信卡片的代价是自动审批者拒绝了 16% 无害的近似请求，作者说其中多数是实验材料里一个占位符造成的[[7]](https://arxiv.org/pdf/2610.21063)。论文也报告了没用的东西：手机这个第二设备，比起主机上一个可信的确认，没有带来可测的额外收益；用模拟的人类审批者时，洪泛攻击仍有 0.45 到 0.60 的成功率；审批拦不住策略本来就允许的效果[[7]](https://arxiv.org/pdf/2610.21063)。
@@ -390,14 +390,14 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 | 差距 | 经常失败或交给人的步骤；签字次数超出阈值的动作类型 | 第 8 章 |
 | 闭环 | 谁按执行记录改 Runbook；演练的周期和上次结果 | 第 9 章 |
 
-### 10.2 一张示意的度量表
+### 10.2 【示意】一张示意的度量表
 
 下面是一个虚构团队的一份 Runbook，处理「某服务错误率升高」这个告警（全部为示意数字）：
 
 | 项 | 度量表里的值 | 读法 |
 |---|---|---|
 | 目标 | 错误率 30 分钟内回到 SLO 以内；Agent 最多尝试 3 轮，超出交给值班的人 | 停止条件写进执行层（第 2.4 节） |
-| 结构 | 8 步：查最近变更、查依赖、回滚、扩容这 4 步是固定流程；判断属于哪种情况交给 Agent | 每步 2% 出错率时，8 步全程不出错约 85%；固定步骤用代码执行后，只剩判断那一步（第 2.3 节） |
+| 结构 | 8 步：查最近变更、查依赖、回滚、扩容等 7 步是固定流程；判断属于哪种情况这 1 步交给 Agent | 每步 2% 出错率时，8 步全程不出错约 85%；固定步骤用代码执行后，只剩判断那一步（第 2.3 节） |
 | 知识 | 检索最多放 3 份 Runbook 进上下文；指标只取 5 个、时间窗口 1 小时 | 对的那份要排在开头（第 3.3 节） |
 | 工具与权限 | 6 个工具；回滚一次最多 1 个服务、扩容最多到 2 倍 | 清单外的调用默认拒绝（第 5.3 节） |
 | 签字 | 回滚要签字，卡片由执行层生成；扩容在 2 倍以内不签 | 每班签字 2–3 次（第 7.3 节） |
@@ -519,7 +519,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.). Introduction. Site Reliability Engineering, 2016 [https://sre.google/sre-book/introduction/](https://sre.google/sre-book/introduction/)
+[1] Benjamin Treynor Sloss. Introduction. Site Reliability Engineering, Ch.1, 2016 [https://sre.google/sre-book/introduction/](https://sre.google/sre-book/introduction/)
 
 [2] Srihari Unnikrishnan et al. FixItFlow: Automated Troubleshooting Guide Generation from Cloud Incidents. arXiv:2607.13035, 2026 [https://arxiv.org/pdf/2607.13035](https://arxiv.org/pdf/2607.13035)
 
@@ -569,11 +569,11 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 
 [25] Kubernetes. Auditing [https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
 
-[26] SLSA. SLSA v1.0 Requirements [https://slsa.dev/spec/v1.0/requirements/](https://slsa.dev/spec/v1.0/requirements/)
+[26] SLSA. Producing artifacts (SLSA v1.0) [https://slsa.dev/spec/v1.0/requirements/](https://slsa.dev/spec/v1.0/requirements/)
 
 [27] Regulation (EU) 2024/1689 (AI Act), Article 14: Human oversight [https://aiact.annotated.nl/en/aiact/art/14/](https://aiact.annotated.nl/en/aiact/art/14/)
 
-[28] Google Cloud. Using SRE and disaster recovery testing principles in production. Google Cloud Blog [https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)
+[28] Jesus Climent. Shrinking the time to mitigate production incidents—CRE life lessons. Google Cloud Blog, 2019 [https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)
 
 ---
 

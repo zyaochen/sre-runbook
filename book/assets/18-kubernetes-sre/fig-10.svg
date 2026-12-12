@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
 <rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="25" fill="#1F2329" font-weight="bold" data-role="title">Datadog 2023-03-08：06:00 更新，06:31 客户可见，次日 08:58 全部恢复</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一个遗留的自动安全更新通道绕过了逐级发布，五个区域同时受影响；从 06:03 到恢复共 26 小时 55 分（本文复算）</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一个遗留的自动安全更新通道绕过了逐级发布，五个区域同时受影响；时间均为 UTC，从 06:03 到全部服务恢复共 26 小时 55 分（本文复算）</text>
 <line x1="40" y1="262" x2="1160" y2="262" stroke="#C9CDD4" stroke-width="2"/>
 <line x1="133.3" y1="254" x2="133.3" y2="234" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="40" y="128" width="300" height="106" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>

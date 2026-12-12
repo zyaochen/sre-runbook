@@ -9,41 +9,42 @@
 <line x1="41" y1="268" x2="1159" y2="268" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="330" x2="1159" y2="330" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="127" font-size="14" fill="#1F2329" font-weight="bold">存储</text>
-<text x="282.5" y="127" font-size="14" fill="#1F2329" font-weight="bold">复制方式</text>
-<text x="487.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">RPO 现状</text>
-<text x="634.4" y="127" font-size="14" fill="#1F2329" font-weight="bold">谁判定主已死</text>
-<text x="797.9" y="127" font-size="14" fill="#1F2329" font-weight="bold">副本摆放</text>
-<text x="972" y="127" font-size="14" fill="#1F2329" font-weight="bold">差距</text>
+<text x="263.8" y="127" font-size="14" fill="#1F2329" font-weight="bold">复制方式</text>
+<text x="545.4" y="127" font-size="14" fill="#1F2329" font-weight="bold">RPO 现状</text>
+<text x="679.7" y="127" font-size="14" fill="#1F2329" font-weight="bold">谁判定主已死</text>
+<text x="829.5" y="127" font-size="14" fill="#1F2329" font-weight="bold">副本摆放</text>
+<text x="989.2" y="127" font-size="14" fill="#1F2329" font-weight="bold">差距</text>
 <text x="58" y="168.9" font-size="14" fill="#1F2329">订单库</text>
 <text x="58" y="190.9" font-size="14" fill="#1F2329">（PostgreSQL）</text>
-<text x="282.5" y="168.9" font-size="14" fill="#1F2329">异步流复制，P99</text>
-<text x="282.5" y="190.9" font-size="14" fill="#1F2329">1 秒</text>
-<text x="487.9" y="179.9" font-size="14" fill="#1F2329">约 1 秒的写</text>
-<text x="634.4" y="179.9" font-size="14" fill="#1F2329">人工确认</text>
-<text x="797.9" y="168.9" font-size="14" fill="#1F2329">主 AZ a，从</text>
-<text x="797.9" y="190.9" font-size="14" fill="#1F2329">AZ b</text>
-<text x="972" y="179.9" font-size="14" fill="#1F2329">RPO 红；切换未测</text>
+<text x="263.8" y="179.9" font-size="14" fill="#1F2329">异步流复制，P99 1 秒</text>
+<text x="545.4" y="179.9" font-size="14" fill="#1F2329">约 1 秒的写</text>
+<text x="679.7" y="179.9" font-size="14" fill="#1F2329">人工确认</text>
+<text x="829.5" y="168.9" font-size="14" fill="#1F2329">主 AZ a，从</text>
+<text x="829.5" y="190.9" font-size="14" fill="#1F2329">AZ b</text>
+<text x="989.2" y="179.9" font-size="14" fill="#1F2329">RPO 红；切换未测</text>
 <text x="58" y="241.9" font-size="14" fill="#1F2329">配置存储（Raft）</text>
-<text x="282.5" y="241.9" font-size="14" fill="#1F2329">多数派 2/3</text>
-<text x="487.9" y="230.9" font-size="14" fill="#1F2329">0（协议保</text>
-<text x="487.9" y="252.9" font-size="14" fill="#1F2329">证）</text>
-<text x="634.4" y="241.9" font-size="14" fill="#1F2329">多数派投票</text>
-<text x="797.9" y="241.9" font-size="14" fill="#1F2329">每个 AZ 1 份</text>
-<text x="972" y="230.9" font-size="14" fill="#1F2329">坏 1 AZ 再坏 1 台</text>
-<text x="972" y="252.9" font-size="14" fill="#1F2329">停写</text>
+<text x="263.8" y="241.9" font-size="14" fill="#1F2329">多数派 2/3</text>
+<text x="545.4" y="230.9" font-size="14" fill="#1F2329">0（协议保</text>
+<text x="545.4" y="252.9" font-size="14" fill="#1F2329">证）</text>
+<text x="679.7" y="241.9" font-size="14" fill="#1F2329">多数派投票</text>
+<text x="829.5" y="241.9" font-size="14" fill="#1F2329">每个 AZ 1 份</text>
+<text x="989.2" y="230.9" font-size="14" fill="#1F2329">坏 1 AZ 再坏 1 台</text>
+<text x="989.2" y="252.9" font-size="14" fill="#1F2329">停写</text>
 <text x="58" y="303.9" font-size="14" fill="#1F2329">会话存储（Redis）</text>
-<text x="282.5" y="303.9" font-size="14" fill="#1F2329">异步；min-lag 10</text>
-<text x="487.9" y="303.9" font-size="14" fill="#1F2329">约 10 秒的写</text>
-<text x="634.4" y="292.9" font-size="14" fill="#1F2329">Sentinel 多</text>
-<text x="634.4" y="314.9" font-size="14" fill="#1F2329">数派</text>
-<text x="797.9" y="292.9" font-size="14" fill="#1F2329">主 AZ a，从</text>
-<text x="797.9" y="314.9" font-size="14" fill="#1F2329">AZ b</text>
-<text x="972" y="303.9" font-size="14" fill="#1F2329">切换未测</text>
+<text x="263.8" y="292.9" font-size="14" fill="#1F2329">异步；</text>
+<text x="263.8" y="314.9" font-size="14" fill="#1F2329">min-replicas-max-lag 10</text>
+<text x="545.4" y="292.9" font-size="14" fill="#1F2329">约 10 秒</text>
+<text x="545.4" y="314.9" font-size="14" fill="#1F2329">的写</text>
+<text x="679.7" y="292.9" font-size="14" fill="#1F2329">Sentinel 多</text>
+<text x="679.7" y="314.9" font-size="14" fill="#1F2329">数派</text>
+<text x="829.5" y="292.9" font-size="14" fill="#1F2329">主 AZ a，从</text>
+<text x="829.5" y="314.9" font-size="14" fill="#1F2329">AZ b</text>
+<text x="989.2" y="303.9" font-size="14" fill="#1F2329">切换未测</text>
 <text x="58" y="354.9" font-size="14" fill="#1F2329">商品详情缓存</text>
-<text x="282.5" y="354.9" font-size="14" fill="#1F2329">无复制</text>
-<text x="487.9" y="354.9" font-size="14" fill="#1F2329">不适用</text>
-<text x="634.4" y="354.9" font-size="14" fill="#1F2329">客户端判定</text>
-<text x="797.9" y="354.9" font-size="14" fill="#1F2329">3 AZ 均分</text>
-<text x="972" y="354.9" font-size="14" fill="#1F2329">数据库余量不够</text>
+<text x="263.8" y="354.9" font-size="14" fill="#1F2329">无复制</text>
+<text x="545.4" y="354.9" font-size="14" fill="#1F2329">不适用</text>
+<text x="679.7" y="354.9" font-size="14" fill="#1F2329">客户端判定</text>
+<text x="829.5" y="354.9" font-size="14" fill="#1F2329">3 AZ 均分</text>
+<text x="989.2" y="354.9" font-size="14" fill="#1F2329">数据库余量不够</text>
 <text x="40" y="410" font-size="12" fill="#646A73" data-role="source">来源：本文整理（示意）</text>
 </svg>

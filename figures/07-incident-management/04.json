@@ -8,13 +8,13 @@
         {
           "start": 0,
           "end": 25,
-          "text": "部署 → 决定全局关停",
+          "text": "部署 → 执行全局关停",
           "tone": "risk"
         },
         {
           "start": 25,
           "end": 27,
-          "text": "关停",
+          "text": "关停至恢复",
           "tone": "good",
           "emph": true
         },

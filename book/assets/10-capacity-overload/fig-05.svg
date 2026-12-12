@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">要扛住丢一个区域，三区域的平时水位不能超过 66.7%</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">水位线 = (r−1)/r，r 为区域数</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">多区域水位线 = (r−1)/r；单域 N+2 实例为 N/(N+2)</text>
 <rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
 <rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
 <rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
@@ -9,20 +9,20 @@
 <line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
-<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">区域数</text>
-<text x="421.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">丢一个后剩余</text>
-<text x="958.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">平时每区最多利用率</text>
-<text x="58" y="204.3" font-size="14" fill="#1F2329">2 个</text>
-<text x="421.9" y="204.3" font-size="14" fill="#1F2329">1 个满载</text>
-<text x="958.4" y="204.3" font-size="14" fill="#1F2329" text-anchor="middle">50%</text>
-<text x="58" y="246.3" font-size="14" fill="#1F2329">3 个</text>
-<text x="421.9" y="246.3" font-size="14" fill="#1F2329">2 个各满载</text>
-<text x="958.4" y="246.3" font-size="14" fill="#1F2329" text-anchor="middle">66.7%</text>
-<text x="58" y="288.3" font-size="14" fill="#1F2329">4 个</text>
-<text x="421.9" y="288.3" font-size="14" fill="#1F2329">3 个各满载</text>
-<text x="958.4" y="288.3" font-size="14" fill="#1F2329" text-anchor="middle">75%</text>
-<text x="58" y="330.3" font-size="14" fill="#1F2329">N+2（N=10）</text>
-<text x="421.9" y="330.3" font-size="14" fill="#1F2329">N 个各满载</text>
-<text x="958.4" y="330.3" font-size="14" fill="#1F2329" text-anchor="middle">83.3%</text>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">冗余形态</text>
+<text x="484.5" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">按冗余目标故障后剩余</text>
+<text x="999.2" y="161.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">平时最多利用率</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">2 个区域（丢 1 个）</text>
+<text x="484.5" y="204.3" font-size="14" fill="#1F2329">1 个满载</text>
+<text x="999.2" y="204.3" font-size="14" fill="#1F2329" text-anchor="middle">50%</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">3 个区域（丢 1 个）</text>
+<text x="484.5" y="246.3" font-size="14" fill="#1F2329">2 个各满载</text>
+<text x="999.2" y="246.3" font-size="14" fill="#1F2329" text-anchor="middle">66.7%</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">4 个区域（丢 1 个）</text>
+<text x="484.5" y="288.3" font-size="14" fill="#1F2329">3 个各满载</text>
+<text x="999.2" y="288.3" font-size="14" fill="#1F2329" text-anchor="middle">75%</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">N+2 实例（N=10，丢 2 个）</text>
+<text x="484.5" y="330.3" font-size="14" fill="#1F2329">10 个各满载</text>
+<text x="999.2" y="330.3" font-size="14" fill="#1F2329" text-anchor="middle">83.3%</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文算例（示意）</text>
 </svg>

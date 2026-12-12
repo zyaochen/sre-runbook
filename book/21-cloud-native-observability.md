@@ -9,7 +9,7 @@
 ## 导读 · 先给结论
 
 - **标准取代了私有探针，但成熟度不一样**。OpenTelemetry 的链路追踪规范已经完全稳定，有长期支持[[1]](https://opentelemetry.io/docs/specs/status/)；指标的 API 和协议稳定，SDK 是混合状态，仍在活跃开发[[1]](https://opentelemetry.io/docs/specs/status/)；Profiles 在规范状态页上，协议还处在 development 阶段[[1]](https://opentelemetry.io/docs/specs/status/)，概念页标的是 Alpha[[2]](https://opentelemetry.io/docs/concepts/signals/profiles/)。上了标准，不等于每种信号都能放心依赖。
-- **上下文靠一个头传下去**。OpenTelemetry 默认的传播器用 W3C TraceContext 规范定义的头[[3]](https://opentelemetry.io/docs/concepts/context-propagation/)。链路能不能串起来，取决于每一跳是否原样转发这个头。
+- **上下文靠一个头传下去**。OpenTelemetry 默认的传播器用 W3C TraceContext 规范定义的头[[3]](https://opentelemetry.io/docs/concepts/context-propagation/)。链路能不能串起来，取决于每一跳是否按规范传播这个头（透传节点原样转发，参与追踪的节点保留 trace-id 并更新 parent-id）。
 - **Collector 是数据面上的新依赖**。它提供一个厂商中立的实现来接收、处理和导出遥测数据，省去运行多套代理[[4]](https://opentelemetry.io/docs/collector/)；代价是所有信号都经过它，它的容量和失败模式要写进度量表。
 - **尾部采样是有状态的**。实现尾部采样的组件必须是能接收并存储大量数据的有状态系统[[5]](https://opentelemetry.io/docs/concepts/sampling/)；同一条链路的所有 span 必须被同一个 Collector 实例收到，采样决策才有效[[6]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md)。
 - **存储是三个数相乘**。Prometheus 给的容量估算式是：保留时长 × 每秒摄入的样本数 × 每个样本的字节数[[7]](https://prometheus.io/docs/prometheus/latest/storage/)。省钱就是动这三个数。
@@ -25,7 +25,7 @@ SRE-17 把现状的采集讲到了口径和粒度：在哪里量、按什么单�
 
 Dapper 的论文里有一个前提：Google 几乎所有的进程间通信，都建立在一个有 C++ 和 Java 绑定的 RPC 框架上[[9]](https://research.google.com/archive/papers/dapper-2010-1.pdf)。在这个框架里插一次桩，几乎所有的调用都能被追踪到。
 
-云原生的环境没有这个前提（推论）。一个请求可能经过 Go 写的网关、Java 写的业务服务、Python 写的模型服务和一个托管的消息队列，每一段用不同的库、由不同的团队维护。没有一个共同的框架可以插桩，只能约定一个共同的标准：数据长什么样、上下文怎样传、属性叫什么名字。OpenTelemetry 就是这个标准。它支持零代码、基于代码和基于库的几种插桩方式[[10]](https://opentelemetry.io/docs/)。
+云原生的环境没有这个前提（推论）。一个请求可能经过 Go 写的网关、Java 写的业务服务、Python 写的模型服务和一个托管的消息队列，每一段用不同的库、由不同的团队维护。没有一个共同的框架可以插桩，只能约定一个共同的标准：数据长什么样、上下文怎样传、属性叫什么名字。OpenTelemetry 就是这个标准。它支持零代码、基于代码和基于库的几种插桩方式[[10]](https://opentelemetry.io/docs/concepts/instrumentation/)。
 
 ### 1.2 稳定性按信号分
 
@@ -48,7 +48,7 @@ OTLP 规范描述的是遥测数据在数据源、Collector 这类中间节点�
 
 W3C Trace Context 的 traceparent 头有四个字段：version、trace-id、parent-id、trace-flags[[12]](https://www.w3.org/TR/trace-context/)。trace-flags 里的 sampled 标志让不同厂商之间可以传达「这条链路是否被记录」的决定[[12]](https://www.w3.org/TR/trace-context/)。全零的 trace-id 被视为无效值[[12]](https://www.w3.org/TR/trace-context/)。规范要求只做透传的服务不要分析版本号，而且要预期头的大小上限将来可能变大，只拒绝大得离谱的头[[12]](https://www.w3.org/TR/trace-context/)。
 
-最后一条对网关、代理和网格很重要（推论）：一个中间件如果丢掉了它不认识的头，或者按自己的规则改写了 traceparent，它之后的链路就断了。SRE-19 讲的网关和 sidecar 都在这条路上；评审时要确认每一跳都原样转发 traceparent 和 tracestate。
+最后一条对网关、代理和网格很重要（推论）：一个中间件如果丢掉了它不认识的头，或者不按规范擅自重置了 trace-id，它之后的链路就断了。SRE-19 讲的网关和 sidecar 都在这条路上；评审时要确认每一跳都按规范传播 traceparent 和 tracestate：不参与追踪的透传节点原样转发，参与追踪的节点保留 trace-id 并更新 parent-id。
 
 ### 1.4 名字要一样
 
@@ -56,15 +56,15 @@ W3C Trace Context 的 traceparent 头有四个字段：version、trace-id、pare
 
 ![OpenTelemetry 的稳定性按信号分：链路稳定，Profiles 仍在开发](assets/21-cloud-native-observability/fig-02.svg)
 
-标准统一了数据的形状和传法，链路能不能串起来，取决于每一跳是否原样转发那个头。数据从应用流到后端，还要经过一条管道：Collector。
+标准统一了数据的形状和传法，链路能不能串起来，取决于每一跳是否按规范传播那个头。数据从应用流到后端，还要经过一条管道：Collector。
 
 ## 第 2 章 · Collector 是数据面上的新依赖
 
 ### 2.1 管道的结构
 
-OpenTelemetry Collector 提供一个厂商中立的实现，用来接收、处理和导出遥测数据，免去运行、运维多套代理或采集器[[4]](https://opentelemetry.io/docs/collector/)。它由几类组件组成：接收器从各种来源和格式收集数据，处理器转换、过滤和丰富数据，导出器把数据发到后端[[4]](https://opentelemetry.io/docs/collector/)。一条管道里的接收器、处理器和导出器必须支持同一种数据类型，否则加载配置时报错[[14]](https://opentelemetry.io/docs/collector/architecture/)；多个接收器可以共享同一组处理器和导出器[[14]](https://opentelemetry.io/docs/collector/architecture/)。
+OpenTelemetry Collector 提供一个厂商中立的实现，用来接收、处理和导出遥测数据，免去运行、运维多套代理或采集器[[4]](https://opentelemetry.io/docs/collector/)。它由几类组件组成：接收器从一个或多个来源收集数据，处理器修改或转换数据（包括过滤、丢弃、重命名等），导出器把数据发到一个或多个后端[[15]](https://opentelemetry.io/docs/collector/configuration/)。一条管道里的接收器、处理器和导出器必须支持同一种数据类型，否则加载配置时报错[[14]](https://opentelemetry.io/docs/collector/architecture/)；多个接收器可以共享同一组处理器和导出器[[14]](https://opentelemetry.io/docs/collector/architecture/)。
 
-接入很容易：各语言默认的 OTLP 导出器假定本地有一个 Collector 端点，启动一个 Collector 就会自动开始接收数据[[4]](https://opentelemetry.io/docs/collector/)。OTLP 接收器的默认端点是 gRPC 4317、HTTP 4318[[15]](https://opentelemetry.io/docs/collector/configuration/)。批处理器支持按大小和按时间两种批处理[[16]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/main/processor/batchprocessor/README.md)。
+接入很容易：各语言默认的 OTLP 导出器假定本地有一个 Collector 端点，启动一个 Collector 就会自动开始接收数据[[4]](https://opentelemetry.io/docs/collector/)。OTLP 协议的默认端口是 gRPC 4317、HTTP 4318[[11]](https://opentelemetry.io/docs/specs/otlp/)。批处理器支持按大小和按时间两种批处理，但官方已于 2026 年 11 月 24 日将其对链路、指标、日志标记为废弃，多数管道推荐改用导出器级批处理（sending_queue.batch）或 queue_batch 处理器[[16]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/main/processor/batchprocessor/README.md)。
 
 ### 2.2 Collector 坏了会怎样
 
@@ -158,7 +158,7 @@ SIG Scalability 给控制面定了几条正式的 SLO（主编按原文核对）
 | SLI | 口径 | SLO |
 |---|---|---|
 | 单对象变更型 API 调用的延迟 | 每个（资源，动词）组合，按过去 5 分钟的 99 分位 | 每集群每天的 99 分位 ≤ 1 秒 |
-| 只读 API 调用的延迟 | 每个（资源，范围）组合，按过去 5 分钟的 99 分位 | 单个资源 ≤ 1 秒；命名空间或集群范围 ≤ 30 秒 |
+| 非流式只读 API 调用的延迟 | 每个（资源，范围）组合，按过去 5 分钟的 99 分位 | 每集群每天的 99 分位：单个资源 ≤ 1 秒；命名空间或集群范围 ≤ 30 秒 |
 | 无状态 Pod 的启动延迟 | 从 Pod 创建到所有容器启动并被 watch 观察到，不含拉镜像和 init 容器，按过去 5 分钟的 99 分位 | 每集群每天的 99 分位 ≤ 5 秒 |
 
 这几条可以直接搬进自己的度量表（建议）。它们的口径需要注意：Pod 启动延迟不含拉镜像，所以一个镜像很大的服务，即使控制面完全达标，扩容也可能慢得多。SRE-18 讲 HPA 时列的「从触发到新副本就绪」，要在这个 SLO 之外，加上拉镜像、应用启动和就绪探针的时间。
@@ -179,7 +179,7 @@ eBPF 是一种源自 Linux 内核的技术，可以在操作系统内核这样�
 
 eBPF 程序是事件驱动的，在内核或应用经过某个挂载点时运行[[23]](https://ebpf.io/what-is-ebpf/)。预定义的挂载点包括系统调用、函数入口和出口、内核跟踪点、网络事件等[[23]](https://ebpf.io/what-is-ebpf/)；没有合适的预定义挂载点时，可以用内核探针（kprobe）或用户探针（uprobe），几乎在内核或用户程序的任何位置挂上 eBPF 程序[[23]](https://ebpf.io/what-is-ebpf/)。程序之间、程序和用户空间之间，用 map 共享收集到的信息、保存状态[[23]](https://ebpf.io/what-is-ebpf/)。
 
-对可观测来说（推论），网络连接、系统调用、函数延迟这些数据，可以不改应用代码、不重启应用就拿到，而且对所有语言一视同仁。
+对可观测来说（推论），网络连接和系统调用这类内核边界数据可以不改应用代码、不重启应用就拿到，且对各语言一视同仁；但用户态函数延迟和调用栈解析仍受语言运行时差异影响。
 
 ### 5.2 安全模型
 
@@ -199,7 +199,7 @@ eBPF 程序是事件驱动的，在内核或应用经过某个挂载点时运行
 
 验证器保证的是程序不会弄坏内核，不保证程序的开销可以接受（推论）。一个挂在高频事件上的程序，每次事件都执行，单次开销再小，乘上事件的频率，也可能是明显的 CPU 消耗。
 
-权限也要写进度量表（推论）。能加载 eBPF 程序的进程，能看到节点上所有进程的系统调用和网络流量。给可观测代理 root 或 CAP_BPF，就给了它整个节点的可见性；它本身的供应链、升级和访问控制，要和节点上最敏感的组件同等对待。
+权限也要写进度量表（推论）。拿到加载追踪和网络 eBPF 探针所需权限的进程，能看到节点上所有进程的系统调用和网络流量。给可观测代理 root，或给它 CAP_BPF 搭配 CAP_PERFMON、CAP_NET_ADMIN 等能力，就给了它整个节点的可见性；它本身的供应链、升级和访问控制，要和节点上最敏感的组件同等对待。
 
 ![eBPF 的安全模型：权限、验证器、受限调用、只读内存层层把关](assets/21-cloud-native-observability/fig-06.svg)
 
@@ -219,7 +219,7 @@ Profiles 和其他信号关联起来才最有用。OpenTelemetry 的文档举了
 
 ### 6.2 开销分三级
 
-Brendan Gregg 把性能工具的开销大致分成三级：计数（事件发生时给一个整数加一）、采样（按时间间隔收集调用栈）、追踪（记录每一个事件），开销依次上升[[28]](https://www.brendangregg.com/perf.html)。他讲火焰图的来历时说过，函数级的追踪开销太高，会干扰被测的系统[[29]](https://www.brendangregg.com/flamegraphs.html)；要真正降低开销、生成更高级的汇总，就写 BPF 程序交给 perf 执行[[28]](https://www.brendangregg.com/perf.html)，在内核里做汇总，只把结果交给用户空间。
+Brendan Gregg 把性能工具的开销大致分成三级：计数（事件发生时给一个整数加一）、采样（从一部分事件中收集细节，例如指令指针或调用栈）、追踪（记录每一个事件），开销依次上升[[28]](https://www.brendangregg.com/perf.html)。他讲火焰图的来历时说过，函数级的追踪开销太高，会干扰被测的系统[[29]](https://www.brendangregg.com/flamegraphs.html)；要真正降低开销、生成更高级的汇总，就写 BPF 程序交给 perf 执行[[28]](https://www.brendangregg.com/perf.html)，在内核里做汇总，只把结果交给用户空间。
 
 这三级对应三种用法（推论）：
 
@@ -238,7 +238,7 @@ eBPF 看到的是内核和进程边界上发生的事。有几样东西它看不
 1. **业务语义**。eBPF 看到一个 HTTP 请求花了多长时间，但不知道这是哪个用户的哪笔订单。SRE-17 讲的按用户算的可用性，仍然要应用自己打标签。
 2. **加密的内容**。流量在网络层是加密的，要看请求内容，只能挂到加密库的用户态函数上，这依赖具体的库和版本。
 3. **跨进程的因果**。一个请求在进程里经过线程池、消息队列再出去，eBPF 不一定能把进来的请求和出去的调用对上，链路的上下文传播仍然要靠第 1 章的 traceparent。
-4. **运行环境的限制**。Beyla 要求 amd64 或 arm64 的 Linux 主机、满足要求的内核，以及 root 权限或一组特定的 Linux 能力[[30]](https://grafana.com/docs/beyla/latest/quickstart/)。托管的节点或无服务器的容器，往往不给这些权限。
+4. **运行环境的限制**。Beyla 要求 amd64 或 arm64 的 Linux 主机、满足要求的内核，以及 root 权限或一组特定的 Linux 能力[[30]](https://grafana.com/docs/beyla/latest/setup/standalone/)。托管的节点或无服务器的容器，往往不给这些权限。
 
 所以 eBPF 和 OpenTelemetry 的插桩是互补的：eBPF 给出不改代码就能拿到的覆盖，用来发现「哪里慢」；应用插桩给出业务语义和跨进程的因果，用来回答「慢的是谁、为什么」。
 
@@ -326,13 +326,13 @@ OpenTelemetry 的文档说，采样是降低可观测成本最有效的办法之
 
 ## 第 9 章 · 观测系统也会坏
 
-### 9.1 AWS 2021：监控和故障在同一个网络上
+### 9.1 【公开事故】AWS 2021：监控和故障在同一个网络上
 
 AWS 2021 年 12 月 us-east-1 的事故报告里有一段关于监控的描述。AWS 用一个内部网络承载一些基础服务，包括监控、内部 DNS、鉴权服务和部分 EC2 控制面[[8]](https://aws.amazon.com/message/12721/)。事故中，这个内部网络发生了拥塞；拥塞立即影响了内部运维团队的实时监控数据，削弱了他们找到拥塞来源并解决问题的能力[[8]](https://aws.amazon.com/message/12721/)。报告还说，监控数据对运维团队仍然不可见，他们只能在可见性降低的情况下继续处理[[8]](https://aws.amazon.com/message/12721/)。
 
 SRE-03 讲过相关故障：两样东西共享一个故障域，就会一起坏。这里的两样东西，是被观测的系统和观测系统（推论）。监控走的网络，正是出问题的网络，所以最需要监控的时候，监控不在。
 
-### 9.2 Cloudflare 2025：观测系统加重了故障
+### 9.2 【公开事故】Cloudflare 2025：观测系统加重了故障
 
 Cloudflare 2025 年 11 月 18 日的事故报告里，有一个细节和 SRE-09 关心的变更无关，和本篇有关：故障期间延迟升高的一个原因，是调试和可观测系统消耗了大量 CPU，它们会自动给未捕获的错误补充额外的调试信息[[34]](https://blog.cloudflare.com/18-november-2025-outage/)。
 
@@ -373,7 +373,7 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 | 列 | 写什么 | 出自 |
 |---|---|---|
 | 标准 | 信号在所用语言里的稳定性；是否用语义约定的名字 | 第 1 章 |
-| 上下文传播 | 每一跳是否原样转发 traceparent 和 tracestate | 第 1 章 |
+| 上下文传播 | 每一跳是否按规范传播 traceparent 和 tracestate（透传节点原样转发，参与节点保留 trace-id 并更新 parent-id） | 第 1 章 |
 | 管道部署 | 节点层、集中层各几个实例，分布在哪些故障域 | 第 2 章 |
 | 回压 | 应用侧导出器满了丢弃还是阻塞；丢弃计数 | 第 2 章 |
 | 尾部采样容量 | decision_wait、num_traces、实例数；按 traceID 路由；当前水位 | 第 3 章 |
@@ -385,7 +385,7 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 | 故障域独立 | 是否有一路监控走另一个故障域；托管服务商坏了的备用路径 | 第 9 章 |
 | 管道自己的 SLO | 数据新鲜度、丢弃率、Collector 水位 | 第 9 章 |
 
-### 10.2 一张示意的度量表
+### 10.2 【示意】一张度量表
 
 下面是一个虚构环境的几行（全部为示意数字，读法来自前文的默认值和算例）：
 
@@ -418,7 +418,7 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 | 反模式 | 现象 | 原因 | 改法 |
 |---|---|---|---|
 | 只看「用了 OpenTelemetry」 | 某种信号在某个语言里行为随版本变化 | 稳定性按信号、按语言分 | 查状态页，指标 SDK 升级前回归（第 1 章） |
-| 中间件改写或丢掉 traceparent | 链路在网关之后断开 | 透传不是默认行为 | 每一跳原样转发（第 1 章） |
+| 中间件丢掉 traceparent 或违规重置 trace-id | 链路在网关之后断开 | 规范传播不是所有中间件的默认行为 | 透传节点原样转发，参与节点按规范更新 parent-id（第 1 章） |
 | 应用侧导出器同步阻塞 | 后端一慢，应用跟着变慢 | 观测的回压传到了业务 | 异步、有界队列、满了丢弃并计数（第 2 章） |
 | 只部署一个集中的 Collector | 它一坏，所有服务的数据都断 | 管道成了单点 | 两层部署，集中层多实例跨故障域（第 2 章） |
 | 尾部采样不算容量 | 错误链路在做出决策之前被挤掉 | 缓冲区按 num_traces ÷ decision_wait 算上限 | 算实例数，先头部采样再尾部采样（第 3 章） |
@@ -450,7 +450,7 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 ### 12.1 标准和插桩
 
 - [ ] **信号的稳定性已查**：判定：表上每种信号写明在所用语言里的稳定性；Profiles 不进告警路径。
-- [ ] **上下文贯通**：判定：抽一条跨网关、跨网格、跨消息队列的请求，链路在每一跳都连着；中间件原样转发 traceparent 和 tracestate。
+- [ ] **上下文贯通**：判定：抽一条跨网关、跨网格、跨消息队列的请求，链路在每一跳都连着；透传中间件原样转发 traceparent 和 tracestate，参与追踪的节点保留 trace-id 并按规范更新 parent-id。
 - [ ] **名字统一**：判定：跨服务的 SLI 查询用的是语义约定的属性名，不需要逐个服务改写。
 
 ### 12.2 管道
@@ -526,7 +526,7 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 
 [9] Sigelman, Barroso et al. Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report (2010) [https://research.google.com/archive/papers/dapper-2010-1.pdf](https://research.google.com/archive/papers/dapper-2010-1.pdf)
 
-[10] OpenTelemetry. Documentation. opentelemetry.io, 2026 [https://opentelemetry.io/docs/](https://opentelemetry.io/docs/)
+[10] OpenTelemetry. Instrumentation. opentelemetry.io, 2026 [https://opentelemetry.io/docs/concepts/instrumentation/](https://opentelemetry.io/docs/concepts/instrumentation/)
 
 [11] OpenTelemetry. OTLP Specification. opentelemetry.io (2026) [https://opentelemetry.io/docs/specs/otlp/](https://opentelemetry.io/docs/specs/otlp/)
 
@@ -560,13 +560,13 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 
 [26] Grafana. Beyla Documentation. grafana.com (2026) [https://grafana.com/docs/beyla/latest/](https://grafana.com/docs/beyla/latest/)
 
-[27] Parca. What is profiling. www.parca.dev, 2025 [https://www.parca.dev/docs/overview/](https://www.parca.dev/docs/overview/)
+[27] Parca. Overview. www.parca.dev, 2025 [https://www.parca.dev/docs/overview/](https://www.parca.dev/docs/overview/)
 
-[28] Brendan Gregg. Linux Performance Analysis. brendangregg.com (2026) [https://www.brendangregg.com/perf.html](https://www.brendangregg.com/perf.html)
+[28] Brendan Gregg. Linux perf Examples. brendangregg.com (2026) [https://www.brendangregg.com/perf.html](https://www.brendangregg.com/perf.html)
 
 [29] Brendan Gregg. Flame Graphs. www.brendangregg.com, 2024 [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
 
-[30] Grafana. Beyla Quick Start. grafana.com/docs/beyla, 2025 [https://grafana.com/docs/beyla/latest/quickstart/](https://grafana.com/docs/beyla/latest/quickstart/)
+[30] Grafana. Run Beyla on a Linux host. grafana.com/docs/beyla, 2026 [https://grafana.com/docs/beyla/latest/setup/standalone/](https://grafana.com/docs/beyla/latest/setup/standalone/)
 
 [31] Prometheus Project. Configuration Reference. prometheus.io (2026) [https://prometheus.io/docs/prometheus/latest/configuration/configuration/](https://prometheus.io/docs/prometheus/latest/configuration/configuration/)
 

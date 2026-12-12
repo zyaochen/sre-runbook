@@ -8,8 +8,8 @@
 <text x="501.7" y="146.5" font-size="13" fill="#D83931" font-weight="bold">257分钟</text>
 <text x="289.7" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">Google Cloud 网络 2019</text>
 <rect x="303.7" y="170" width="856.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
-<rect x="303.7" y="170" width="173.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
-<text x="485.5" y="188.5" font-size="13" fill="#D83931" font-weight="bold">235分钟</text>
+<rect x="303.7" y="170" width="196" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="507.6" y="188.5" font-size="13" fill="#D83931" font-weight="bold">265分钟</text>
 <text x="289.7" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">AWS Kinesis 2020</text>
 <rect x="303.7" y="212" width="856.3" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
 <rect x="303.7" y="212" width="760.2" height="28" rx="4" fill="#F54A45" data-role="bar"/>

@@ -11,7 +11,7 @@
 - **扇出把小概率放大**。每台 1% 慢，扇出 100 台时 63.4% 的请求至少碰上一台慢的[[7]](https://www.barroso.org/publications/TheTailAtScale.pdf)；分位数不能取平均，两个 p99 的均值 510 毫秒，合并后的真实 p99 是 1,000 毫秒（SRE-05 算例）。
 - **利用率接近 1 时等待发散**。M/M/1 模型下响应时间是 $`S/(1-\rho)`$[[11]](https://www.win.tue.nl/~iadan/queueing.pdf)，10 毫秒的服务在 90% 利用率时平均 100 毫秒，99% 时 1,000 毫秒；三层各重试 3 次，下游最多收到 64 倍的尝试[[13]](https://sre.google/sre-book/addressing-cascading-failures/)。
 - **判定靠统计，样本量先算**。1% 金丝雀、基线错误率 0.1%，要检出升到 0.2%，按 90% 功效算要 23,127 个请求（SRE-09 算例）；零失败的 n 次试验只能说明失败率的 95% 上限约为 3/n[[21]](https://pubmed.ncbi.nlm.nih.gov/6827763/)。
-- **估计值带误差**。1% 采样下只剩 10 条的链路，计数的相对误差约 ±32%（SRE-05 算例）；每组 1,000 起事故，MTTR 缩短 10% 仍然落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。
+- **估计值带误差**。1% 采样下只剩 10 条的链路，计数的相对误差约 ±32%（SRE-05 算例）；两组共 1,000 起事故（每组 500 起），MTTR 缩短 10% 仍然落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)（按正态近似复算，每组 1,000 起时同样分辨不出，见 6.3 节）。
 - **容灾目标是加法和二项分布**。RTO 是检测、通知、决策、恢复四段之和；单成员 1% 不可用时，4 个成员丢多数派的概率是 3 个成员的约 2 倍，5 个成员低约 30 倍（SRE-14 算例）。
 
 ![可靠性算术分七组，每组一个最常见的误用](assets/28-reliability-arithmetic/fig-01.svg)
@@ -220,9 +220,9 @@ $$P_{\text{拒绝}} = \max\left(0, \frac{\text{requests} - K \times \text{accept
 
 $$z = \frac{\text{观测错误数} - \text{期望错误数}}{\sqrt{\text{期望错误数}}}$$
 
-错误数近似服从泊松分布，方差等于均值，所以用期望的平方根作标准差[[18]](https://sre.google/workbook/canarying-releases/)。SRE-09 的场景：总流量 10,000 QPS，金丝雀承载 1%（100 QPS），基线错误率 0.1%。新版本错误率 0.2% 时，1 分钟 6,000 个请求，期望 6 个错误、实际 12 个，z ≈ 2.45；10 分钟 z ≈ 7.75；30 分钟 z ≈ 13.4（本文推算，按同一公式）。z 随观察时长的平方根增长，时长翻 4 倍，z 翻 2 倍。
+错误数近似服从泊松分布，方差等于均值，所以用期望的平方根作标准差。SRE-09 的场景：总流量 10,000 QPS，金丝雀承载 1%（100 QPS），基线错误率 0.1%。新版本错误率 0.2% 时，1 分钟 6,000 个请求，期望 6 个错误、实际 12 个，z ≈ 2.45；10 分钟 z ≈ 7.75；30 分钟 z ≈ 13.4（本文推算，按同一公式）。z 随观察时长的平方根增长，时长翻 4 倍，z 翻 2 倍。
 
-两点前提。第一，把基线 0.1% 当成已知常数；实际要和同一时段的对照组比，见 5.2。第二，z 是期望值，单次观察会围着它波动。判定阈值取 z > 3（单侧 p ≈ 0.00135）时，期望 z 2.45 的回归被检出的概率只有约 29%（本文推算）：期望 z 接近阈值，等于抛硬币。
+两点前提。第一，把基线 0.1% 当成已知常数；实际要和同一时段的对照组比，见 5.2。第二，z 是期望值，单次观察会围着它波动。判定阈值取 z > 3（单侧 p ≈ 0.00135，即 1 分钟内至少 14 个错误）时，错误率翻倍到 0.2%（期望 12 个错误、期望 z 2.45）的回归被检出的概率按泊松分布只有约 32%（本文推算；若按零假设单位方差正态近似则为 29%）：期望 z 低于或接近阈值时，单次观察很难稳定检出。
 
 复算：`python3 tools/arith.py canary 6000 0.1 0.2`。
 
@@ -308,7 +308,7 @@ SRE-07 的算例：10 起事故的恢复时间是 5、8、12、15、20、30、45
 
 $$h = 1.645 \times \sigma \sqrt{\frac{2}{N}}$$
 
-Davidovič 的报告从同一批事故里反复随机抽两组、算 MTTR 之差，结论是即使有一千起事故，10% 的缩短仍落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。SRE-17 用报告里的一组数据做正态近似复算：均值 146 分钟、标准差 316 分钟，要分辨的 10% 是 14.6 分钟：
+Davidovič 的报告从同一批事故里反复随机抽两组、算 MTTR 之差，结论是即使两组共有一千起事故（每组 500 起），10% 的缩短仍落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。SRE-17 用报告里的一组数据做正态近似复算：均值 146 分钟、标准差 316 分钟，要分辨的 10% 是 14.6 分钟：
 
 | 每组事故数 N | 差的标准差 | 90% 区间半宽 |
 |---|---|---|
@@ -348,7 +348,7 @@ $$\text{最多丢失的写入} = \text{已确认写入速率} \times \text{切�
 
 ### 7.3 多数派可用率
 
-n 个成员的 Raft 集群可以容忍 (n − 1)/2 个故障[[25]](https://raft.github.io/raft.pdf)[[26]](https://etcd.io/docs/v3.5/faq/)。每个成员独立以概率 p 不可用时，多数派可用的概率是：
+n 个成员的 Raft 集群可以容忍 ⌊(n − 1)/2⌋ 个故障[[25]](https://raft.github.io/raft.pdf)[[26]](https://etcd.io/docs/v3.5/faq/)。每个成员独立以概率 p 不可用时，多数派可用的概率是：
 
 $$P(\text{多数派可用}) = \sum_{j=\lfloor n/2 \rfloor + 1}^{n} \binom{n}{j} (1-p)^{j} p^{\,n-j}$$
 
@@ -439,7 +439,7 @@ P(majority lost) = 0.000592
 | 把副本数当可用率的唯一来源 | 共因故障占 0.5% 时，两副本和三副本都停在约 99.5%（2.3 节） | 先拆故障域，再加副本；评审时写出副本之间共享什么 |
 | 把各实例的 p99 取平均 | 分位数不满足加法，510 毫秒对 1,000 毫秒（3.2 节） | 合并直方图桶再算分位数；区域之间按请求数加权或分开看 |
 | 用 M/M/1 的数值定水位线 | 真实服务不满足泊松到达和单服务台（4.2 节） | 只借形状，拐点用压测找；水位线按 (r − 1)/r 再留切换余量 |
-| 把期望 z 当判定结果 | 期望 z 2.45、阈值 3 时只有约 29% 的把握（5.1 节） | 先按样本量公式定时长，再看 z |
+| 把期望 z 当判定结果 | 期望 z 2.45、阈值 3 时按泊松分布只有约 32% 的把握（5.1 节） | 先按样本量公式定时长，再看 z |
 | 金丝雀看几十个指标、每个按 5% 判定 | 20 个指标至少一个误报的概率 64%（5.5 节） | 少数主指标参与自动回滚，其余只做提示；阈值收紧 |
 | 用误报率评价异常检测 | 检查次数乘误报率远大于真异常数（5.6 节） | 换算成每天的告警条数和真告警占比 |
 | 用 MTTR 的季度变化证明改进 | 每组 1,000 起事故仍分辨不出 10%（6.3 节） | 用中位数和分位数，换方差小的分段指标，或用演练控制变量 |
@@ -516,13 +516,13 @@ P(majority lost) = 0.000592
 
 [14] Marc Brooker. Fixing retries with token buckets and circuit breakers (2022) [https://brooker.co.za/blog/2022/02/28/retries.html](https://brooker.co.za/blog/2022/02/28/retries.html)
 
-[15] gRPC project. gRFC A6: Client Retries. GitHub (2016) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
+[15] gRPC project. gRFC A6: Client Retries (gRPC Retry Design). GitHub (2017) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
 
 [16] Google. Site Reliability Engineering, Ch.21 Handling Overload (2016) [https://sre.google/sre-book/handling-overload/](https://sre.google/sre-book/handling-overload/)
 
 [17] Argo CD 文档 FAQ [https://argo-cd.readthedocs.io/en/stable/faq/](https://argo-cd.readthedocs.io/en/stable/faq/)
 
-[18] Alec Warner, Štěpán Davidovič, et al. Canarying Releases. SRE Workbook, Google (2016) [https://sre.google/workbook/canarying-releases/](https://sre.google/workbook/canarying-releases/)
+[18] Alec Warner, Štěpán Davidovič, et al. Canarying Releases. The Site Reliability Workbook, Ch.16, Google (2018) [https://sre.google/workbook/canarying-releases/](https://sre.google/workbook/canarying-releases/)
 
 [19] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
 
@@ -534,7 +534,7 @@ P(majority lost) = 0.000592
 
 [23] Štěpán Davidovič. Incident Metrics in SRE: Critically Evaluating MTTR and Friends (2021) [https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)
 
-[24] AWS. Disaster Recovery of Workloads on AWS. AWS Whitepapers (2024) [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
+[24] AWS. Disaster Recovery of Workloads on AWS: Recovery in the Cloud. AWS Whitepapers (2022) [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
 
 [25] Diego Ongaro, John Ousterhout. In Search of an Understandable Consensus Algorithm (2014) [https://raft.github.io/raft.pdf](https://raft.github.io/raft.pdf)
 

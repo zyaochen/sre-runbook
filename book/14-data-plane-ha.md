@@ -30,7 +30,7 @@ SRE-11 定了 RPO 和 RTO 的目标，SRE-13 讲了流量怎么切走；本篇�
 
 SRE-13 讲的是故障时流量怎么改变指向，回答的是「请求去哪」。DNS 从一个区域的地址切到另一个区域，负载均衡把权重从一个可用区挪走，客户端从一台主机换到备用主机，按 SRE-13 的度量表，这些动作是秒级到分钟级的。流量是无状态的，切过去就完了。
 
-数据层要回答的是另一个问题：流量切过去之后，新接手的副本上有没有旧主已经确认过的全部写入。GitHub 2018 年 10 月 21 日的事故是一个直观的例子。美东网络枢纽和美东主数据中心之间断网 43 秒[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，期间数据库主库被切到了美西；东岸集群里有几秒钟的写入还没复制到西岸[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这几秒的写，在新主上不存在，在旧主上存在，两边都在往前走。最终没有用户数据丢失，但这几秒的写要人工核对[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，整个降级持续了 24 小时 11 分钟[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，SRE-11 从 RPO 的角度读过这起事故。
+数据层要回答的是另一个问题：流量切过去之后，新接手的副本上有没有旧主已经确认过的全部写入。GitHub 2018 年 10 月 21 日的事故是一个直观的例子。美东网络枢纽和美东主数据中心之间断网 43 秒[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，期间数据库主库被切到了美西；东岸集群里有几秒钟的写入还没复制到西岸[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这几秒的写，在新主上不存在，在旧主上存在；网络恢复后应用层立刻切向美西新主，两边各自有了对方没有的写入。最终没有用户数据丢失，但这几秒的写要人工核对[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，整个降级持续了 24 小时 11 分钟[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，SRE-11 从 RPO 的角度读过这起事故。
 
 这就是数据切不走的意思：流量的切换是一个指向的改变，数据的切换是一次「新主上的数据是否完整」的判断，判断错了，代价不是慢几分钟，而是丢写或分叉。
 
@@ -83,9 +83,9 @@ CAP 定理由 Fox 和 Brewer 在 2000 年左右提出，表述为一致性（Con
 
 这两个定理串起来的完整画面是：分区时在 CP 和 AP 中选，平时在强一致和低延迟中选。多数派复制在分区时选一致、平时付延迟；异步复制的主从平时选低延迟，代价是切换时那段丢写窗口。
 
-### 2.3 多数派提交的延迟示意
+### 2.3 【示意】多数派提交的延迟
 
-多数派共识系统的提交延迟取决于第 N/2 个最快的跟随者的响应时间。三副本需要 1 个跟随者确认，五副本需要 2 个跟随者确认。
+多数派共识系统的提交延迟取决于第 ⌊N/2⌋ 个最快的跟随者的响应时间。三副本需要 1 个跟随者确认，五副本需要 2 个跟随者确认。
 
 示意：三个副本放在一个区域里的三个可用区，往返按 1 毫秒量级算。每次写要等最快的那个跟随者确认，如果每次确认前还要落一次盘、一次小随机写 10 毫秒，提交就是 1 + 10 = 11 毫秒左右，这时瓶颈在磁盘，不在网络。
 
@@ -95,7 +95,7 @@ CAP 定理由 Fox 和 Brewer 在 2000 年左右提出，表述为一致性（Con
 
 另一个限制来自磁盘。SRE 书的估算是：小随机写要 10 毫秒量级时，共识操作的速率被限制在每秒约 100 次[[2]](https://sre.google/sre-book/managing-critical-state/)。生产上的系统靠批量提交和流水线绕过这个上限，但单个请求的提交延迟还是这个量级。
 
-![多数派提交的延迟由第 N/2 个最快的跟随者决定](assets/14-data-plane-ha/fig-02.svg)
+![多数派提交的延迟由第 ⌊N/2⌋ 个最快的跟随者决定](assets/14-data-plane-ha/fig-02.svg)
 
 
 ### 2.4 推论：副本越分散，扛的故障域越大，延迟的代价越高
@@ -131,7 +131,7 @@ Raft 对时序有一个重要的要求，即：广播时间 ≪ 选举超时 ≪
 
 ### 3.3 成员数与容错能力
 
-三个成员的集群可以容忍 1 个故障，五个可以容忍 2 个，七个可以容忍 3 个[[11]](https://etcd.io/docs/v3.5/faq/)。模式很清楚：n 个成员可以容忍 (n-1)/2 个故障。
+三个成员的集群可以容忍 1 个故障，五个可以容忍 2 个，七个可以容忍 3 个[[11]](https://etcd.io/docs/v3.5/faq/)。模式很清楚：n 个成员可以容忍 ⌊(n-1)/2⌋ 个故障。
 
 节点也不是越多越好。成员数加到偶数时，容错能力不增加[[11]](https://etcd.io/docs/v3.5/faq/)。比如 4 个成员要 3 个投票才能提交（多数派），和 3 个成员要 2 个投票一样，只能容忍 1 个故障。集群更大了，网络通信更多，可容忍的故障数却没变。
 
@@ -149,7 +149,7 @@ SRE 书的建议是跑 5 个副本，这样可以容忍 2 个故障，同时不�
 
 ### 3.4 已提交和未提交的边界
 
-多数派保证的是已提交的条目不会丢。但什么是已提交？在 Raft 里很明确：领导者把条目复制到多数派后就算提交。切主时，新领导者会从多数派的日志中选最新的，这个日志肯定包含所有已提交的条目。
+多数派保证的是已提交的条目不会丢。但什么是已提交？在 Raft 里很明确：领导者把条目复制到多数派后就算提交。切主时，Raft 的投票规则要求候选者自身日志至少与多数派一样新才能当选，因此新领导者当选那一刻就已经持有全部已提交的条目，无需从跟随者拉取日志。
 
 但没有提交的写在切主时可能会丢。比如一个写请求到达了领导者但还没复制到多数派，这时领导者崩溃了。新选出的领导者的日志可能不包含这个写。客户端没有收到 ack，所以应该重试。这就是为什么 SRE-15 讲的依赖治理很重要——客户端要能幂等重试。
 
@@ -217,7 +217,7 @@ Spanner 走的是共识路线。每个 spanserver 在每个 tablet 之上实现�
 
 份数和协议都对，摆法错了照样出事。2023 年 4 月 25 日 16:46（美西时间），Google Cloud europe-west9 区域一个数据中心的冷却水管漏水[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。这个区域由三栋冷却、供电、网络各自独立的楼组成[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，Google 内部有一套区域 Spanner，作为 IAM 和多个区域控制面的后端数据库[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。按设计，它应该在三栋楼里各有一个副本[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)；实际上副本没有在三栋楼之间正确分布，受影响的楼断电以后，它失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。区域 Spanner 在 4 月 26 日 12:47 恢复，依赖它的 IAM 到 14:42 才恢复[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从漏水算到 Spanner 恢复约 20 小时（复算 20.02 小时）。事后 Google 在逐个区域审计内部区域 Spanner 的分配，确认每个区域都满足故障隔离的要求[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 
-报告没有说副本具体怎么摆错的。用最简单的情形推一下：三份里有两份落在同一栋楼，这栋楼断电就只剩一份，三份要两份的多数派凑不齐（推论）。这起事故说明两件事。第一，「三副本」写在设计文档里，不代表三份真的在三个故障域里，摆放要单独核对，而且要定期核对，因为扩容、迁移都可能把它悄悄改掉。第二，一个区域里被 IAM 和多个控制面共用的存储，它的摆法错误会变成整个区域的故障，SRE-11 从 RTO 的角度读过这起事故。第 11 章的度量表里，副本摆放一栏要写到「每个故障域几份」。
+报告写明了具体摆错的方式：三个副本中有两个落在断电那栋楼的两个不同集群里，断电后只剩一个副本，凑不齐三份要两份的多数派[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。这起事故说明两件事。第一，「三副本」写在设计文档里，不代表三份真的在三个故障域里，摆放要单独核对，而且要定期核对，因为扩容、迁移都可能把它悄悄改掉。第二，一个区域里被 IAM 和多个控制面共用的存储，它的摆法错误会变成整个区域的故障，SRE-11 从 RTO 的角度读过这起事故。第 11 章的度量表里，副本摆放一栏要写到「每个故障域几份」。
 
 到这里讲的复制方式都有一个主或领导者，也都要回答「谁判定它死了」。Dynamo 式复制换了一个思路：不选主，每个节点都能写，冲突留到读的时候处理。
 
@@ -247,15 +247,15 @@ Cassandra 继承了这个思路。它是多主复制，每个分区复制到集�
 
 ## 第 7 章 · Redis 主从切换会丢写，哨兵的多数派也挡不住
 
-Redis 的复制是异步的，主库无法确认从库真的收到了某一次写[[3]](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)。平时从库就落后一点；到了切换的时候，被隔离的旧主在分区期间确认过的写，最后有没有人保留，全由这个特性决定。
+Redis 默认使用异步复制，主库不等从库确认就返回客户端；即使客户端用 WAIT 等待副本确认，故障转移时仍可能丢失已确认的写[[3]](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)。平时从库就落后一点；到了切换的时候，被隔离的旧主在分区期间确认过的写，最后有没有人保留，全由这个特性决定。
 
 ### 7.1 哨兵管的是谁来切，管不到旧主停不停写
 
-Redis Sentinel 在主库工作不正常时发起故障转移：提升一个从库，重新配置其他从库，并通知应用新主的地址[[20]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/index.html.md)。发起转移有一条多数派规则：只有多数 Sentinel 进程能互相通信时才会启动故障转移，少数派一侧不会[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)；Sentinel 之间说不上话、达不成一致，就永远不会执行转移[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)。这条规则防的是两边各自提升一个新主。
+Redis Sentinel 在主库工作不正常时发起故障转移：提升一个从库，重新配置其他从库，并通知应用新主的地址[[20]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/#sentinel-as-a-distributed-system)。发起转移有一条多数派规则：只有多数 Sentinel 进程能互相通信时才会启动故障转移，少数派一侧不会[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)；Sentinel 之间说不上话、达不成一致，就永远不会执行转移[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)。这条规则防的是两边各自提升一个新主。
 
 它防不到的是另一件事。示意：一主两从，三个 Sentinel 各跟一台 Redis 部署。网络分区把主库和它旁边的一个 Sentinel 隔到一边，两个从库和两个 Sentinel 在另一边。多数派那一边的两个 Sentinel 达成一致，提升其中一个从库做新主；少数派这边只有一个 Sentinel，什么也不做。问题在于旧主自己不知道发生了什么，和它在同一边的客户端继续往它写，它照常确认。这些写复制不出去，分区恢复以后，旧主被重新配置成新主的从库，它在分区期间确认的写被新主的数据覆盖。
 
-### 7.2 2013 年 Jepsen 的测试：分区期间 56% 的写丢失
+### 7.2 【公开事件·审计报告】2013 年 Jepsen 的测试：分区期间 56% 的写丢失
 
 Jepsen 在 2013 年 5 月 18 日发表了对当时 Redis Sentinel 的测试[[21]](https://aphyr.com/posts/283-jepsen-redis)。测试里，分区期间少数派一侧的节点仍然接受写入并立即确认，尽管它不可能把这些写复制到多数派一侧[[21]](https://aphyr.com/posts/283-jepsen-redis)；整个测试中 56% 的写丢失[[21]](https://aphyr.com/posts/283-jepsen-redis)。
 
@@ -273,7 +273,7 @@ Jepsen 在 2013 年 5 月 18 日发表了对当时 Redis Sentinel 的测试[[21]
 
 Redis Cluster 同样用异步复制，文档把它列为故障转移时丢写的首要原因[[22]](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)；文档还说明，即使用同步复制，Redis Cluster 也不实现强一致，在更复杂的故障下，没有收到写的从库仍可能被选为主[[22]](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)。原因在于它的选主不像第 3 章的 Raft 那样要求新领导者持有全部已提交的条目。
 
-Jepsen 同年测了 Kafka。当时的设计文档和博客声称「f 个节点可以容忍 f-1 个故障」[[23]](https://aphyr.com/posts/293-jepsen-kafka)，这比多数派强得多：多数派 f 个节点只能容忍不到一半。做到这一点的办法是允许 ISR 一直缩到只剩领导者自己[[23]](https://aphyr.com/posts/293-jepsen-kafka)。代价在分区时显现：测试中分区期间的写有一半丢失[[23]](https://aphyr.com/posts/293-jepsen-kafka)。这和第 4 章 acks=all 在 ISR 只剩一台时的行为是同一个问题，后来 Kafka 用 min.insync.replicas 给 ISR 设了下限。
+Jepsen 同年测了 Kafka。当时的设计文档和博客声称「f 个节点可以容忍 f-1 个故障」[[23]](https://aphyr.com/posts/293-jepsen-kafka)，这比多数派强得多：多数派 f 个节点只能容忍不到一半。做到这一点的办法是允许 ISR 一直缩到只剩领导者自己[[23]](https://aphyr.com/posts/293-jepsen-kafka)。代价在分区时显现：测试中全部已确认的写丢了一半以上（987 条丢 520 条，分区期间的写全部丢失）[[23]](https://aphyr.com/posts/293-jepsen-kafka)。这和第 4 章 acks=all 在 ISR 只剩一台时的行为是同一个问题，后来 Kafka 用 min.insync.replicas 给 ISR 设了下限。
 
 读独立测试要看年份和版本。2013 年的结论不能直接套到今天的 Redis 和 Kafka 上，后续版本修了什么，要去看对应版本的文档和修复说明；反过来，测试揭示的机制，比如异步复制加外部选主、ISR 可以缩到一台，只要配置允许，今天依然成立。所以第 11 章的度量表上要写复制参数和版本号。
 
@@ -283,7 +283,7 @@ Redis 常被当缓存用。缓存出问题的另一种方式和丢写无关：�
 
 缓存不是事实来源，丢了可以从数据库重建；但缓存是数据库容量的一部分。命中率掉下来的那一刻，没有命中的读全部落到数据库上，这个放大倍数决定了数据库会不会跟着倒。
 
-### 8.1 命中率从 95% 掉到 0，数据库负载翻 20 倍
+### 8.1 【示意】命中率从 95% 掉到 0，数据库负载翻 20 倍
 
 示意：每秒 10 万次读。命中率 99% 时，每秒 1,000 次到数据库；95% 时 5,000 次；80% 时 20,000 次；全冷（0%）时 100,000 次。从 95% 掉到 0，数据库的读从每秒 5,000 次涨到 100,000 次，是 20 倍。
 
@@ -295,7 +295,7 @@ Redis 常被当缓存用。缓存出问题的另一种方式和丢写无关：�
 
 Facebook 的 Memcache 部署每秒处理超过 10 亿次请求，存储数万亿个条目[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这个规模下，缓存未命中时的两个问题天天发生：陈旧写入，一个慢的客户端把旧值写回缓存，盖掉了新值；惊群，一个热 key 失效后，大量客户端同时去数据库查同一行。论文的 lease 机制同时解决这两个问题[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。按论文描述的机制，缓存未命中时，memcached 给客户端发一个 lease，只有持 lease 的客户端能把查到的值回填进缓存，其他客户端稍等再读。
 
-论文给了效果：没有 lease 时，缓存未命中让数据库查询峰值到每秒 17K 次；有了 lease，峰值是每秒 1.3K 次[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。复算：峰值降到约十三分之一（13.1 倍），降幅 92.4%。数据库按峰值配容量，所以论文把它记为一笔可观的效率收益[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这是论文那套负载下的测量值，换一个负载，倍数要自己测。
+论文对一组易发惊群的键统计了一周：没有 lease 时，缓存未命中让数据库查询峰值到每秒 17K 次；有了 lease，峰值是每秒 1.3K 次[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。复算：峰值降到约十三分之一（13.1 倍），降幅 92.4%。数据库按峰值配容量，所以论文把它记为一笔可观的效率收益[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这是论文那套负载下的测量值，换一个负载，倍数要自己测。
 
 ### 8.3 Gutter：用约 1% 的服务器接住故障机器的流量
 
@@ -315,7 +315,7 @@ Facebook 的 Memcache 部署每秒处理超过 10 亿次请求，存储数万亿
 
 ### 9.1 心跳加 STONITH 是常规做法，概念上不可靠
 
-SRE 书举过一个案例：一对数据库互相发心跳，一方超时没收到对方的心跳，就关掉对方（STONITH，「爆掉另一个节点的头」）再接管。书里说这是业内减少脑裂的标准做法，但概念上不可靠[[2]](https://sre.google/sre-book/managing-critical-state/)：选主是分布式异步共识问题的另一种说法，仅靠心跳无法正确解决[[2]](https://sre.google/sre-book/managing-critical-state/)。
+SRE 书举过一个案例：一对文件服务器互相发心跳，一方超时没收到对方的心跳，就关掉对方（STONITH，「爆掉另一个节点的头」）再接管。书里说这是业内减少脑裂的标准做法，但概念上不可靠[[2]](https://sre.google/sre-book/managing-critical-state/)：选主是分布式异步共识问题的另一种说法，仅靠心跳无法正确解决[[2]](https://sre.google/sre-book/managing-critical-state/)。
 
 原因在于心跳超时只说明「一段时间内没收到」，分不清对方是死了、慢了，还是中间的网络断了。网络断了的时候，两边都可能认为对方死了，都去关对方、都去接管；关机的指令本身也要走网络，未必能送到。
 
@@ -345,7 +345,7 @@ DynamoDB 的每个复制组用 Multi-Paxos 做选主和共识[[27]](https://www.
 
 ## 第 10 章 · 读公开事故和独立测试：出事的常是元数据和判定
 
-### 10.1 DynamoDB 2015：所有存储服务器同时向元数据服务要成员信息
+### 10.1 【公开事故】DynamoDB 2015：大量存储服务器同时向元数据服务要成员信息
 
 DynamoDB 的存储服务器要从一个元数据服务取自己负责哪些分区的成员信息（membership）。规定时间内取不到，它就重试，并暂时停止接受请求[[28]](https://aws.amazon.com/message/5467D2/)。单看一台服务器，这是对的：不确定自己该不该服务，就先停下。
 
@@ -353,7 +353,7 @@ DynamoDB 的存储服务器要从一个元数据服务取自己负责哪些分�
 
 改进之一是降低存储节点请求成员信息的速率，并延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)。推论：单台服务器的自停是保护措施，所有服务器同时自停、同时重试，就成了整个服务的故障，这正是 SRE-15 要讲的亚稳态故障。度量表上这一行要问：元数据服务能不能扛住全部客户端同时来要。
 
-### 10.2 DynamoDB 2025：检查和执行之间，状态变了
+### 10.2 【公开事故】DynamoDB 2025：检查和执行之间，状态变了
 
 2025 年 10 月 19 日 23:48 到 20 日 02:40（美西时间），北弗吉尼亚（us-east-1）区域的 DynamoDB API 错误率升高[[29]](https://aws.amazon.com/message/101925/)。起因是 DynamoDB 自动化 DNS 管理系统里一个潜在的竞态条件，它让区域端点的 DNS 记录变成了空记录，而且自动化无法自行修复[[29]](https://aws.amazon.com/message/101925/)。
 
@@ -365,7 +365,7 @@ DynamoDB 的存储服务器要从一个元数据服务取自己负责哪些分�
 
 推论：三个 Enactor 独立运行，防的是一个 Enactor 宕机；这次的问题是一个 Enactor 没宕，只是慢，它的检查和写入之间状态变了。这和第 9 章 GC 暂停后的旧主是同一个结构，只是换成了 DNS 计划。用版本号做条件写（只有当前版本仍是检查时看到的版本才写入），就是给 DNS 计划加了一个 fencing token。
 
-### 10.3 Jepsen MongoDB 4.2.6：读写两边要一起配
+### 10.3 【公开事件·审计报告】Jepsen MongoDB 4.2.6：读写两边要一起配
 
 Jepsen 测了 MongoDB 4.2.6，发现即使用最强的读关注和写关注，它也没有保住快照隔离，观察到了读偏斜、循环信息流、重复写入和内部一致性违反[[30]](https://jepsen.io/analyses/mongodb-4.2.6)。而且 snapshot 读关注只有和 majority 写关注一起用，才保证快照隔离，只读事务也一样[[30]](https://jepsen.io/analyses/mongodb-4.2.6)。
 
@@ -373,7 +373,7 @@ Jepsen 测了 MongoDB 4.2.6，发现即使用最强的读关注和写关注，�
 
 ### 10.4 三份材料的共同点
 
-DynamoDB 2015 出在元数据服务和所有服务器同时重试；DynamoDB 2025 出在自动化的检查和执行之间；MongoDB 的测试出在读写两侧的配置要配合。三处都不在复制算法本身，而在元数据、外围自动化和参数组合上。复制方式决定了理论上丢多少、切多快，这些外围环节决定了实际兑现多少。
+DynamoDB 2015 出在元数据服务和大量存储服务器同时重试；DynamoDB 2025 出在自动化的检查和执行之间；MongoDB 的测试出在读写两侧的配置要配合。三处都不在复制算法本身，而在元数据、外围自动化和参数组合上。复制方式决定了理论上丢多少、切多快，这些外围环节决定了实际兑现多少。
 
 ## 第 11 章 · 每个存储一行，写实测值
 
@@ -396,7 +396,7 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 副本摆放这一栏要写到故障域。europe-west9 那次，区域 Spanner 本该在三栋楼里各有一个副本，实际上没有正确分布，一栋楼断电就失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。只写「3 副本」，看不出这个问题。
 
-### 11.2 一份示意的数据面度量表
+### 11.2 【示意】一份数据面度量表
 
 下面的存储和数字都是示意，用来说明每一格怎么填：
 
@@ -434,7 +434,7 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 | **锁和租约不带 fencing token** | GC 暂停醒来的旧主带着过期的租约继续写，覆盖了新主的数据 | 持锁客户端暂停超过租约期又不知道，就可能做出不安全的修改[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | 每个写请求带单调递增的 token，由存储拒绝旧 token[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) |
 | **把独立测试的结论直接套到今天的版本** | 拿 2013 年的 56% 去评估今天的 Redis，或者以为测试过时了就不读 | 2013 年 Jepsen 测的是当时的 Redis Sentinel[[21]](https://aphyr.com/posts/283-jepsen-redis)；MongoDB 的结论只对 4.2.6 成立[[30]](https://jepsen.io/analyses/mongodb-4.2.6) | 度量表上写版本号；读对应版本的修复说明，揭示的机制用自己的演练再验一次 |
 | **缓存全冷时数据库没有容量** | 缓存集群重启后，数据库被打满，缓存也因为回填不上一直是冷的 | 命中率 95% 掉到 0，数据库的读是平时的 20 倍（第 8 章示意） | 容量度量表上单列「缓存全冷」一行；用 lease 挡热 key 的并发回源[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)，用应急池挡单台故障；缓存分批重启 |
-| **所有节点同时自停、同时重试元数据服务** | 一次短暂的网络抖动后，整个服务的错误率稳定在一个高位，几个小时下不来 | DynamoDB 2015 年大量存储服务器同时请求变大的成员信息，处理超过时限后重试并暂停服务[[28]](https://aws.amazon.com/message/5467D2/)[[28]](https://aws.amazon.com/message/5467D2/) | 降低请求速率、延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)；元数据服务按「全部客户端同时来要」做容量（接 SRE-15） |
+| **所有节点同时自停、同时重试元数据服务** | 一次短暂的网络抖动后，整个服务的错误率稳定在一个高位，几个小时下不来 | DynamoDB 2015 年大量存储服务器同时请求变大的成员信息，处理超过时限后重试并暂停服务[[28]](https://aws.amazon.com/message/5467D2/) | 降低请求速率、延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)；元数据服务按「全部客户端同时来要」做容量（接 SRE-15） |
 | **为了切得快，把选举超时调到接近广播时间** | 网络稍有抖动就重新选举，领导者来回换，写的可用性反而下降 | Raft 要求 broadcastTime ≪ electionTimeout ≪ MTBF[[1]](https://raft.github.io/raft.pdf) | 按论文的量级留出差距：广播时间 0.5–20 ms 时，选举超时取 150–300 ms 这一档[[1]](https://raft.github.io/raft.pdf) |
 
 **边界**：
@@ -522,9 +522,9 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 [11] etcd. FAQ (v3.5) [https://etcd.io/docs/v3.5/faq/](https://etcd.io/docs/v3.5/faq/)
 
-[12] PostgreSQL. Replication - Synchronous Replication Configuration [https://www.postgresql.org/docs/current/runtime-config-replication.html](https://www.postgresql.org/docs/current/runtime-config-replication.html)
+[12] PostgreSQL Documentation. 19.6. Replication [https://www.postgresql.org/docs/current/runtime-config-replication.html](https://www.postgresql.org/docs/current/runtime-config-replication.html)
 
-[13] PostgreSQL. Replication - Synchronous Replication Configuration. Official Documentation [https://www.postgresql.org/docs/current/warm-standby.html](https://www.postgresql.org/docs/current/warm-standby.html)
+[13] PostgreSQL Documentation. 26.2. Log-Shipping Standby Servers [https://www.postgresql.org/docs/current/warm-standby.html](https://www.postgresql.org/docs/current/warm-standby.html)
 
 [14] Redis Documentation. High availability with Redis Sentinel [https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)
 
@@ -538,11 +538,11 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 [19] Apache Cassandra. Dynamo Documentation [https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)
 
-[20] Redis. High availability with Redis Sentinel. Official Documentation [https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/index.html.md](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/index.html.md)
+[20] Redis Documentation. High availability with Redis Sentinel — Sentinel as a distributed system [https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/#sentinel-as-a-distributed-system](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/#sentinel-as-a-distributed-system)
 
 [21] Kyle Kingsbury. Jepsen: Redis. Blog post (2013) [https://aphyr.com/posts/283-jepsen-redis](https://aphyr.com/posts/283-jepsen-redis)
 
-[22] Redis. Redis Cluster Specification. Official Documentation [https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)
+[22] Redis Documentation. Scale with Redis Cluster [https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)
 
 [23] Kyle Kingsbury. Jepsen: Kafka. Aphyr Blog (2013) [https://aphyr.com/posts/293-jepsen-kafka](https://aphyr.com/posts/293-jepsen-kafka)
 
@@ -554,7 +554,7 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 [27] Mostafa Elhemali et al. Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service. USENIX ATC 2022 [https://www.usenix.org/system/files/atc22-elhemali.pdf](https://www.usenix.org/system/files/atc22-elhemali.pdf)
 
-[28] AWS. Summary of the Amazon DynamoDB Service Disruption (2015) [https://aws.amazon.com/message/5467D2/](https://aws.amazon.com/message/5467D2/)
+[28] AWS. Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region (2015) [https://aws.amazon.com/message/5467D2/](https://aws.amazon.com/message/5467D2/)
 
 [29] AWS. Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region (2025) [https://aws.amazon.com/message/101925/](https://aws.amazon.com/message/101925/)
 

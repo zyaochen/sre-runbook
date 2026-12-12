@@ -8,11 +8,11 @@
 
 ## 导读 · 先给结论
 
-- **护栏从库搬进了代理**。Envoy 最初在 Lyft 构建，是给单个服务和服务网格用的 C++ 代理[[1]](https://www.envoyproxy.io/)；它和应用分开跑，相比把通信逻辑写进库，好处是能和任何语言的应用一起工作[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。自动重试、熔断、全局限流、请求影子和离群检测都内置在代理里[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，SRE-15 列的那套护栏，现在可以不改应用代码就配上。
+- **护栏从库搬进了代理**。Envoy 最初在 Lyft 构建，是给单个服务和服务网格用的 C++ 代理[[1]](https://www.envoyproxy.io/)；它和应用分开跑，相比把通信逻辑写进库，好处是能和任何语言的应用一起工作[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。自动重试、熔断、对接外部服务的全局限流、请求影子和离群检测都由代理提供支持[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，SRE-15 列的那套护栏，现在可以不改应用代码就配上。
 - **入口从 Ingress 换成 Gateway API**。Ingress API 已冻结，不再开发，Kubernetes 项目推荐用 Gateway 代替 Ingress[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)；Gateway API 在 2023 年 10 月发布 v1.0，标准通道的 API 有向后兼容保证[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。流行的 Ingress 实现 ingress-nginx[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) 在 2025 年 3 月修了一个 CVSS 9.8 的漏洞，Pod 网络上的任何东西都能利用它[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，同年 11 月宣布 2026 年 3 月以后停止维护[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 - **重试在每一层都有，要算总数**。应用重试 3 次、网格再重试 3 次，一次请求最多落到下游 16 次（本文推算）。Linkerd 默认的重试预算是在原始请求之外最多再加 20%，另加每秒 10 次免费重试[[7]](https://linkerd.io/2.15/tasks/configuring-retries/)，这类按比例的预算才能把总数压住。
 - **熔断和离群检测有默认值，也有恐慌阈值**。被判为离群的主机，驱逐时长按 base_ejection_time 乘以连续被驱逐的次数增长[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)；健康主机比例低于恐慌阈值（默认 50%）时，Envoy 不再只发给健康主机[[9]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)。照抄示例参数，正常流量也会被拒掉。
-- **代理有开销，控制面是共享依赖**。在 Istio 1.24 的基准里，每秒 1000 个请求时一个 sidecar 约用 0.20 vCPU 和 60 MB 内存[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)，一个 ztunnel 约用 0.06 vCPU 和 12 MB[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)。代理的配置全部来自控制面，它推什么，所有代理就执行什么。
+- **代理有开销，控制面是共享依赖**。在 Istio 1.24 的基准里，每秒 1000 个请求时一个 sidecar 约用 0.20 vCPU 和 60 MB 内存[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)，一个 ztunnel 约用 0.06 vCPU 和 12 MB[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)。代理的动态配置来自控制面，只要格式合法，它推什么，收到推送的代理就执行什么。
 
 SRE-18 讲控制器怎样接手工作负载的生命周期。本篇讲流量这一侧：超时、重试、熔断、灰度和身份认证，从每个服务各写各的，变成平台上的代理和控制面统一执行。执行闭环的从人和各自的代码，变成了平台。目标、现状、差距、闭环这四项没有变，只是多了几行：各层重试叠起来的倍数、代理占的资源、控制面坏了时数据面能撑多久。
 
@@ -91,7 +91,7 @@ v1.0 的意义在于稳定性承诺：这个版本表示对 API 形态有很高�
 
 Gateway API 原生支持基于 header 的匹配、流量权重这类常见路由能力，这些在 Ingress 里只能靠自定义注解[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。协议也不再只有 HTTP：HTTPRoute 用于 HTTP 和已终结的 HTTPS 连接[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，GRPCRoute 用于 gRPC 流量[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，TLSRoute 按 SNI 区分 TLS 连接[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，TCPRoute 和 UDPRoute 把一个或多个端口映射到单个后端[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 
-另一个变化是一致性测试。Gateway API 定义了两级一致性：Conformant 和 Partially Conformant[[16]](https://gateway-api.sigs.k8s.io/implementations/)。实现列表里，Envoy Gateway 是 Envoy 的子项目，用来管理基于 Envoy 的应用网关[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Istio 是开源的服务网格和网关实现[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Cilium 从 1.19 起支持 Gateway API，通过了 v1.4.0 的一致性测试[[16]](https://gateway-api.sigs.k8s.io/implementations/)；NGINX Gateway Fabric 用 NGINX 作数据面实现 Gateway API[[16]](https://gateway-api.sigs.k8s.io/implementations/)。
+另一个变化是一致性测试。Gateway API 定义了两级一致性：Conformant 和 Partially Conformant[[16]](https://gateway-api.sigs.k8s.io/implementations/)。实现列表里，Envoy Gateway 是 Envoy 的子项目，用来管理基于 Envoy 的应用网关[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Istio 是开源的服务网格和网关实现[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Cilium 支持 Gateway API，到 1.19 版已通过 v1.4.0 的一致性测试[[16]](https://gateway-api.sigs.k8s.io/implementations/)；NGINX Gateway Fabric 用 NGINX 作数据面实现 Gateway API[[16]](https://gateway-api.sigs.k8s.io/implementations/)。
 
 一致性测试对 SRE 的用处很实际：同一份 HTTPRoute，换一个通过一致性测试的实现，行为应当一样。在 Ingress 时代，换实现等于重写一遍注解；在 Gateway API 里，换实现前先查它对你用到的特性是 Conformant 还是只是 Partially Conformant。
 
@@ -144,7 +144,7 @@ Gateway API 支持多对一：一条 Route 可以绑到多个 Gateway 上，同�
 
 一个实用的做法（建议）：把 Gateway 和 Route 的 status 接进告警，路由没被接受时和服务报错一样有人收到通知。路由没挂上和服务挂了，对用户是一样的结果，区别只是没有 5xx，只有 404。分权让每个人改动的范围变小了，但「这条流量现在走哪条路」要靠状态和监控把三层串起来，第 11 章的度量表就是这张串起来的表。
 
-## 第 4 章 · ingress-nginx 退役：入口控制器也是要列进度量表的依赖
+## 第 4 章 · 【厂商公告】ingress-nginx 退役：入口控制器也是要列进度量表的依赖
 
 ### 4.1 一个流行项目的维护状况
 
@@ -164,11 +164,11 @@ ingress-nginx 是 Kubernetes 项目里的一个 Ingress 控制器。2025 年 11 
 
 「已有的部署不会坏」这句话容易让人放松。它说的是明天照常运行，没说一年后照样安全。不再修安全漏洞的组件，是一个风险随时间增长的组件：每一个之后发现的漏洞，都会一直开着。
 
-### 4.3 退役公告前七个半月的那个漏洞
+### 4.3 【厂商公告】退役公告前七个半月的那个漏洞
 
 退役公告之前约七个半月，2025 年 3 月 24 日，ingress-nginx 的维护者为一批严重漏洞发布了补丁版本 v1.12.1 和 v1.11.5，这些漏洞可能让攻击者轻易接管 Kubernetes 集群[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。当天公布了五个漏洞，都可以通过安装当天的补丁修复[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
 
-最严重的一个是 CVE-2025-1974，CVSS 评分 9.8。Pod 网络上的任何东西，都能通过 ingress-nginx 的 Validating Admission Controller 功能，利用配置注入漏洞[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。它之所以严重到能接管集群，是因为权限：默认情况下 ingress-nginx 能访问全集群的 Secret，所以这类漏洞常常意味着任何用户或实体都能接管整个集群[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。如果不能马上升级，关掉 Validating Admission Controller 功能可以明显降低风险[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
+最严重的一个是 CVE-2025-1974，CVSS 评分 9.8。Pod 网络上的任何东西，都能通过 ingress-nginx 的 Validating Admission Controller 功能，利用配置注入漏洞[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。它之所以严重到能接管集群，是因为权限：默认情况下 ingress-nginx 能访问全集群的 Secret，一般配置注入漏洞就足以让有权限创建 Ingress 的用户或实体接管集群；叠加 CVE-2025-1974 后，Pod 网络上的任何实体无需凭据或管理权限就有可能接管整个集群[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。如果不能马上升级，关掉 Validating Admission Controller 功能可以明显降低风险[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
 
 从 2025-03-24 的补丁到 2025-11-11 的退役公告，间隔 232 天（复算）。
 
@@ -317,7 +317,7 @@ SRE-15 算过：前端、后端、JavaScript 三层各重试 3 次，一次用�
 3. 驱逐时长等于 base_ejection_time 乘以这个主机连续被驱逐的次数，到 max_ejection_time 后不再增长[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)。
 4. 驱逐时间到了，主机自动回到服务中[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)。
 
-第 3 步让离群检测对「反复出错」的主机越来越严：Istio 示例里 baseEjectionTime 是 3 分钟[[30]](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/)，按这个算，第一次驱逐 3 分钟，连续第二次 6 分钟，第三次 9 分钟，第四次 12 分钟（本文复算）。
+第 3 步让离群检测对「反复出错」的主机越来越严：如果调高了 max_ejection_time 上限，以 Istio 示例里 baseEjectionTime 为 3 分钟[[30]](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/) 按倍数算，连续驱逐依次为 3、6、9、12 分钟；但按 Envoy 默认的 max_ejection_time（300 秒，即 5 分钟），连续第二次就会在 5 分钟封顶（本文复算）。
 
 ### 7.3 max_ejection_percent：别把所有实例都摘掉
 
@@ -345,7 +345,7 @@ Envoy 还有一层更外的保护：恐慌阈值，默认 50%[[9]](https://www.e
 
 被动检查只能看到真实请求的结果，主动检查是代理自己定时去探。Envoy 支持 HTTP 健康检查，向上游发 HTTP 请求，默认期待 200 响应[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)；也支持 gRPC 健康检查[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)。两者一起用时，常见做法是把主动检查的间隔设长，避免大量探测流量[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)，主要靠被动的离群检测发现问题。
 
-一个配套的开关是：上游主机被健康检查或离群检测判为不健康时，立即关闭到它的所有连接[[32]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto)。不开这个开关，已经建立的长连接（例如 HTTP/2、gRPC）会继续把请求发给一个已经被判为坏的主机（推论）。
+在连接清理上，启用主动或被动健康检查后，Envoy 的 HTTP/1.1、HTTP/2 等连接池在主机转为不可用时默认就会关闭到该主机的全部连接池连接；而对 L4 的 tcp_proxy 长连接，则需要开启 close_connections_on_host_health_failure，才能在主机被健康检查或离群检测判为不健康时立即关闭已有连接[[32]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto)。
 
 熔断和离群检测处理的是「对方坏了」。网格还接手了另一件原来写在应用里的事：确认对方是谁。
 
@@ -488,7 +488,7 @@ Slack 迁移 WebSocket 入口的经历说明了这件事的价值。它原来在
 | 数据面 | sidecar / ambient L4 / ambient L7，每千 rps 的代理 CPU | 第 9 章 |
 | 控制面 | 控制面不可用时数据面能撑多久，最近一次演练日期 | 第 10 章 |
 
-### 11.2 一张示意的度量表
+### 11.2 【示意】一张度量表
 
 下面是一个虚构集群的四行（全部为示意数字，用本篇的公式算出）：
 
@@ -497,7 +497,7 @@ Slack 迁移 WebSocket 入口的经历说明了这件事的价值。它原来在
 | /checkout | Gateway API 实现，Conformant | 网格预算 20% + 10/s，应用不重试（约 1.2 倍） | 应用 3 s / 整体 2.5 s / 单次 0.5 s | 1024 / 50% / 50% | STRICT | ambient L7（0.37 vCPU） | 有，带日期 |
 | /search | Gateway API 实现，Conformant | 应用 3 次 × 网格 3 次（16 倍） | 应用 10 s / 整体 10 s / 单次 2 s | 1024 / 100% / 50% | PERMISSIVE | sidecar（0.40 vCPU） | 无 |
 | /static | ingress-nginx（2026-03 停止维护） | 网关重试 3 次（4 倍） | 无 / 30 s / 无 | 默认 / 未配 / 默认 | 不在网格 | 无 | 无 |
-| /internal/report | 不经入口 | 网格预算 20% + 10/s，每秒 10 个请求（2.2 倍） | 应用 30 s / 整体 30 s / 单次 10 s | 1024 / 50% / 50% | STRICT | ambient L4（0.12 vCPU） | 有，带日期 |
+| /internal/report | 不经入口 | 网格预算 20% + 10/s，每秒 10 个请求（2.2 倍） | 应用 30 s / 整体 30 s / 单次 10 s | 1024 / 50% / 50% | STRICT | ambient L7（0.37 vCPU） | 有，带日期 |
 
 ![流量层的度量表：每条路由一行，重试倍数、超时链、熔断参数和数据面开销放在一起](assets/19-traffic-mesh-gateway/fig-12.svg)
 
@@ -569,7 +569,7 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 - [ ] **熔断上限有依据**：判定：上限由下游的可承受并发算出，不是示例值。
 - [ ] **max_ejection_percent 不是 100**：判定：写明上限，并说明和恐慌阈值的关系。
 - [ ] **恐慌阈值没有被关掉**：判定：不是 0%，或者有书面理由。
-- [ ] **主动检查与被动检查分工**：判定：主动检查间隔与离群检测参数写在一起；长连接协议开了「主机不健康时关闭连接」。
+- [ ] **主动检查与被动检查分工**：判定：主动检查间隔与离群检测参数写在一起；L4 TCP 长连接（tcp_proxy）确认是否开启了「主机不健康时关闭连接」。
 
 ### 13.4 身份和策略
 

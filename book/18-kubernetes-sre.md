@@ -138,16 +138,17 @@ Kubernetes 有三种探针，各自触发不同的动作：
 
 容器反复崩溃时，Kubernetes 对后续重启施加指数退避[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。kubelet 的退避延迟是 10 秒、20 秒、40 秒，依次翻倍，上限 300 秒（5 分钟）[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)；容器无问题运行 10 分钟后，kubelet 重置它的退避计时[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。处于退避中的容器，状态显示为 CrashLoopBackOff[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。300 秒这个上限可以改小：KubeletCrashLoopBackOffMax 自 v1.35 起是 Beta 并默认开启，允许在 kubelet 配置里调整最大重启延迟[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。
 
-按这个规则算前几次重启之间的等待（本文推算）：
+在 kubelet 实现中，容器首次退出会立即重启（不等待），随后再连续退出时才进入指数退避；按这个规则算前几次重启的等待（本文推算）：
 
 | 第几次重启 | 等待 | 累计等待 |
 |---|---|---|
-| 1 | 10 秒 | 10 秒 |
-| 2 | 20 秒 | 30 秒 |
-| 3 | 40 秒 | 70 秒 |
-| 4 | 80 秒 | 150 秒 |
-| 5 | 160 秒 | 310 秒 |
-| 6 及以后 | 300 秒 | 每次加 300 秒 |
+| 1 | 0 秒（立即重启） | 0 秒 |
+| 2 | 10 秒 | 10 秒 |
+| 3 | 20 秒 | 30 秒 |
+| 4 | 40 秒 | 70 秒 |
+| 5 | 80 秒 | 150 秒 |
+| 6 | 160 秒 | 310 秒 |
+| 7 及以后 | 300 秒 | 每次加 300 秒 |
 
 退避保护的是节点和依赖：一个起不来的容器，不会每秒重启一次去打下游（推论）。代价是恢复慢：如果崩溃是下游的短暂故障引起的，下游恢复以后，容器可能还要等最多 5 分钟才会再试一次。这段时间在 SLI 上是实打实的不可用。
 
@@ -207,13 +208,12 @@ kubelet 启动容器时，把容器的 CPU 和内存 requests、limits 传给容
 
 驱逐有软硬两种。软驱逐阈值和一个管理员指定的宽限期配对[[16]](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)，阈值超过宽限期才驱逐；硬驱逐没有宽限期，阈值一到立即杀掉 Pod，不做优雅终止[[16]](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)。
 
-驱逐的顺序由三个因素决定：Pod 的资源用量是否超过 request、Pod 的优先级、用量相对 request 的比例；排在最前面的，是用量超过 request 的 BestEffort 或 Burstable Pod[[16]](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)。
+驱逐的顺序由三个因素决定：Pod 的资源用量是否超过 request、Pod 的优先级、用量超出 request 的差额（以内存为例按 usage − request 比较，而非比例）；排在最前面的，是用量超过 request 的 BestEffort 或 Burstable Pod[[16]](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)。
 
 | 情形 | 被驱逐的先后（推论） |
 |---|---|
-| 没设 request，用量不小 | 最先 |
-| 设了 request，用量超过 request | 靠前，再按优先级和超出比例排 |
-| 用量在 request 以内 | 靠后 |
+| 没设 request（BestEffort）或用量超过 request（Burstable） | 同属最前一批，再按优先级和超出 request 的差额排 |
+| 用量在 request 以内（Guaranteed 或未超额的 Burstable） | 靠后，再按优先级排 |
 
 所以 request 是一种承诺：写多少，节点紧张时就按这个数保护你（推论）。每个工作负载的 request 应当接近它的实际用量，而不是随手填一个小数。
 
@@ -251,7 +251,7 @@ PDB 管不到三件事：
 
 ### 7.3 PDB 设错的两种方向
 
-PDB 设得太松，等于没有：一次 drain 把一个应用的大部分副本一起驱逐。PDB 设得太紧，维护就做不下去。Karpenter 的文档警告，配置不当的 PDB 可能无限期地阻塞节点排空[[19]](https://karpenter.sh/docs/concepts/disruption/)；而且被驱逐的 Pod 常常要等节点消失以后才有地方运行，PDB 的允许驱逐数可能在排空中途就耗尽[[19]](https://karpenter.sh/docs/concepts/disruption/)。
+PDB 设得太松，等于没有：一次 drain 把一个应用的大部分副本一起驱逐。PDB 设得太紧，维护就做不下去。Karpenter 的文档警告，配置不当的 PDB 可能无限期地阻塞节点排空[[19]](https://karpenter.sh/docs/concepts/disruption/)；在启用先终止再替换（terminate-first，无法预启新节点）的场景下，被驱逐的 Pod 常常要等节点消失以后才有地方运行，PDB 的允许驱逐数可能在排空中途就耗尽[[19]](https://karpenter.sh/docs/concepts/disruption/)。
 
 最常见的太紧是这样的（推论）：单副本的服务配了「至少 1 个可用」，或者多副本的服务配了「最多 0 个不可用」。允许的中断永远是 0，任何经过 Eviction API 的维护都会卡住，节点升级只能等人来处理。还有一种是应用本身一直不健康：文档建议把 PDB 的不健康 Pod 驱逐策略设成 AlwaysAllow，以便在节点排空时能驱逐行为异常的应用[[18]](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)。
 
@@ -314,19 +314,19 @@ HPA、PDB、Deployment、kubelet，这些控制器都通过同一个 API server 
 
 ### 9.1 规模上限是测试过的上限
 
-SIG Scalability 维护一张可扩展性阈值表。几个常被引用的数是：集群最多 5,000 个节点[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)，150,000 个 Pod[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；每个节点的 Pod 数上限是 min(110, 10 × 核数)[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；命名空间最多 10,000 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；Service 最多 10,000 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；每个 Service 的 Endpoint 最多 250 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；单个对象（包括 Event）最大 1.5MB[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。非 Event 对象的总数上限是 150,000 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)，总大小约 3GB[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。
+SIG Scalability 维护一张可扩展性阈值表。几个常被引用的数是：集群最多 5,000 个节点[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)，150,000 个 Pod[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；每个节点的 Pod 数上限是 min(110, 10 × 核数)[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；命名空间最多 10,000 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；Service 最多 10,000 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；每个 Service 的 Endpoint 最多 250 个[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)；单个对象（包括 Event）最大 1.5MB[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。对内置资源类型，单类非 Event 对象的数量上限是 150,000 个、单类总大小约 3GB（集群级汇总上限在表中标为 TBD）[[6]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)。
 
 这些数要成对读（本文推算）。按每节点 min(110, 10 × 核数)，8 核节点是 80 个 Pod，16 核节点是 110 个。5,000 个节点每个都放满 110 个是 550,000 个 Pod，是 150,000 这个集群上限的 3.7 倍；两个上限同时满足时，5,000 个节点平均每个只能放 30 个 Pod。所以一个集群离上限多远，不能只看节点数。
 
 ![可扩展性阈值要成对读：5,000 个节点、150,000 个 Pod，平均每节点 30 个](assets/18-kubernetes-sre/fig-09.svg)
 
-阈值表同时给出了控制面的 SLI，例如每种资源的 watch 延迟：从对象写进存储到准备好发给所有观察者的时间，按过去 5 分钟的 99 分位衡量[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)；每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)，同样按过去 5 分钟的 99 分位。这些 SLI 是第 11 章给控制面记录的现成口径。
+SIG Scalability 在配套的 SLI/SLO 文档中定义了控制面的 SLI（官方 SLO 包含单对象写/只读 API 延迟和无状态 Pod 启动延迟），另在 Other SLIs 中列出三项处于 WIP 状态的指标：每种资源的 watch 延迟（从对象写进存储到准备好发给所有观察者的时间，按过去 5 分钟的 99 分位衡量）[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)和每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)，同样按过去 5 分钟的 99 分位。这些 SLI 是第 11 章给控制面记录的现成口径。
 
 ### 9.2 etcd 的几个数
 
 API server 背后是 etcd。etcd 的默认存储上限是 2GiB，可以用 --quota-backend-bytes 调整[[22]](https://etcd.io/docs/v3.5/dev-guide/limit/)；8GiB 是一般环境的建议上限，配置值超过它时 etcd 会在启动时告警[[22]](https://etcd.io/docs/v3.5/dev-guide/limit/)。单个请求默认最大 1.5MiB[[22]](https://etcd.io/docs/v3.5/dev-guide/limit/)。
 
-etcd 用多数派复制。建议的成员数是奇数：奇数成员的集群和大一个的偶数集群容错能力相同，节点更少[[23]](https://etcd.io/docs/v3.5/faq/)；网络分区时，奇数成员总能保证存在一个多数派分区，作为恢复时的真实来源[[23]](https://etcd.io/docs/v3.5/faq/)。3 个成员的集群坏掉 1 个仍能工作，因为多数派是 2，还有 2 个在线[[23]](https://etcd.io/docs/v3.5/faq/)。
+etcd 用多数派复制。建议的成员数是奇数：奇数成员的集群和大一个的偶数集群容错能力相同，节点更少[[23]](https://etcd.io/docs/v3.5/faq/)；在网络一分为二的分区场景下，奇数成员总能保证存在一个多数派分区，作为恢复时的真实来源[[23]](https://etcd.io/docs/v3.5/faq/)（但若发生多路分区，例如 3 节点分成 1+1+1 或 5 节点分成 2+2+1，仍可能没有任何分区拥有多数派）。3 个成员的集群坏掉 1 个仍能工作，因为多数派是 2，还有 2 个在线[[23]](https://etcd.io/docs/v3.5/faq/)。
 
 | 成员数 | 多数派 | 能容忍的故障成员数（本文推算） |
 |---|---|---|
@@ -350,7 +350,7 @@ etcd 的硬件需求随集群规模增长。官方给的示例里，50 个节点
 
 控制面的这些数，平时离上限都很远；出事的时候，往往是有什么东西让大量节点同时变化。Datadog 2023-03-08 是一个公开的例子。
 
-## 第 10 章 · Datadog 2023-03-08：一个绕过逐级发布的更新
+## 第 10 章 · 【公开事故】Datadog 2023-03-08：一个绕过逐级发布的更新
 
 ### 10.1 经过
 
@@ -402,7 +402,7 @@ Datadog 在事后报告里写了这次故障。2023 年 3 月 8 日 06:00 UTC，
 | 控制面 | 节点数、Pod 数、对象数与上限之比；etcd 数据量与配额之比；API 延迟 SLI | 第 9 章 |
 | 旁路 | 不经过控制器的变更路径，例如操作系统自动更新 | 第 10 章 |
 
-### 11.2 一张示意的表
+### 11.2 【示意】一张度量表
 
 下面是一个虚构服务的几行（全部为示意数字，算法用的是前文的默认值）：
 
@@ -521,7 +521,7 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 
 按正文首次引用顺序编号，资料核对于 2026 年 11 月。
 
-[1] Kubernetes. Architecture - Controllers. kubernetes.io [https://kubernetes.io/docs/concepts/architecture/controller/](https://kubernetes.io/docs/concepts/architecture/controller/)
+[1] Kubernetes. Controllers. kubernetes.io [https://kubernetes.io/docs/concepts/architecture/controller/](https://kubernetes.io/docs/concepts/architecture/controller/)
 
 [2] Burns et al. Borg, Omega, and Kubernetes. ACM Queue (2016) [https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)
 
@@ -531,9 +531,9 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 
 [5] Kubernetes Documentation. Horizontal Pod Autoscaling. kubernetes.io [https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
 
-[6] Kubernetes Community. Kubernetes Scalability thresholds. GitHub (2024) [https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)
+[6] Kubernetes Community. Kubernetes Scalability thresholds. GitHub [https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/configs-and-limits/thresholds.md)
 
-[7] Datadog. 2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions. Datadog blog (2023) [https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)
+[7] Alexis Lê-Quôc (Datadog). 2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions. Datadog blog (2023) [https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)
 
 [8] Verma et al. Large-scale cluster management at Google with Borg. EuroSys (2015) [https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf)
 
@@ -553,13 +553,13 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 
 [16] Kubernetes. Node-pressure Eviction. kubernetes.io (2024) [https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
 
-[17] Kubernetes. Manage Resources for Containers. kubernetes.io [https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+[17] Kubernetes. Resource Management for Pods and Containers. kubernetes.io [https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
 [18] Kubernetes. Disruptions. kubernetes.io [https://kubernetes.io/docs/concepts/workloads/pods/disruptions/](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)
 
-[19] Karpenter. Disruption. karpenter.sh (2024) [https://karpenter.sh/docs/concepts/disruption/](https://karpenter.sh/docs/concepts/disruption/)
+[19] Karpenter. Disruption. karpenter.sh [https://karpenter.sh/docs/concepts/disruption/](https://karpenter.sh/docs/concepts/disruption/)
 
-[20] Kubernetes. Cluster Autoscaler README. GitHub (2024) [https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md](https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md)
+[20] Kubernetes. Cluster Autoscaler README. GitHub [https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md](https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/README.md)
 
 [21] Kubernetes Community. Kubernetes scalability and performance SLIs/SLOs. GitHub (2024) [https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)
 

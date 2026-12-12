@@ -18,7 +18,7 @@
 <text x="58" y="197.9" font-size="14" fill="#1F2329">目标</text>
 <text x="468.9" y="197.9" font-size="14" fill="#1F2329">30 分钟内回到 SLO；最多 3 轮</text>
 <text x="58" y="239.9" font-size="14" fill="#1F2329">结构</text>
-<text x="468.9" y="239.9" font-size="14" fill="#1F2329">8 步，4 步固定流程，判断交给 Agent</text>
+<text x="468.9" y="239.9" font-size="14" fill="#1F2329">8 步，7 步固定流程，1 步判断交给 Agent</text>
 <text x="58" y="281.9" font-size="14" fill="#1F2329">知识</text>
 <text x="468.9" y="281.9" font-size="14" fill="#1F2329">最多 3 份 Runbook；5 个指标、1 小时窗口</text>
 <text x="58" y="323.9" font-size="14" fill="#1F2329">权限</text>
