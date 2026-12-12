@@ -1,6 +1,6 @@
 {
   "type": "flow",
-  "title": "路由层是所有 cell 唯一共享的部分",
+  "title": "路由层是所有 cell 共享的入口层",
   "steps": [
     {
       "title": "客户端"

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">可用区越多，为扛住丢一个要超配的越少</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">横轴：可用区数量；蓝条：超配比例；绿数字：平时峰值利用率</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">纵轴：可用区数量；横条：为扛住单区故障所需的超配比例（图例附平时峰值利用率）</text>
 <rect x="40" y="158.6" width="14" height="14" rx="3" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5"/>
 <text x="62" y="170.6" font-size="13" fill="#646A73">超配比例（2 AZ 超配 100%、平时 50% 利用；3 AZ 超配 50%、平时 66.7%；4 AZ 超配 33%、平时 75%）</text>
 <text x="126" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">2 个可用区</text>
