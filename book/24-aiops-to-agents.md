@@ -12,7 +12,7 @@
 - **常用的评测协议会把分数抬高**。时序异常检测论文普遍用 point adjustment（PA）协议算 F1；在这个协议下，随机生成的异常分数，F1 也能超过现有的方法[[2]](https://arxiv.org/pdf/2109.05257)。
 - **分诊最早在生产上站住**。Microsoft 的 DeepTriage 在 Azure 真实事故上的 F1 是 82.9%，2017 年 10 月起每天有数千个团队在用[[3]](https://arxiv.org/pdf/2012.03665)。分错一次的代价也写得很清楚：缓解时间变成 10 倍[[3]](https://arxiv.org/pdf/2012.03665)。
 - **根因定位的排名换个子系统可能反过来**。对三个公开 RCA 基准的审计里，领先幅度小于子系统间离差的 8 组方法对比，有 6 组在某个子系统上排名反转[[4]](https://arxiv.org/pdf/2606.29159)。
-- **自动修复的代价是错误被集中**。Google 的一次机架退役自动化把空集当成「全部」，几分钟内擦掉了 CDN 全部机器的磁盘[[5]](https://sre.google/sre-book/automation-at-google/)。同一时期，Facebook 的自动修复系统 FBAR 管着一半以上的基础设施，两名工程师维护，按当时的指标相当于约 200 名系统管理员的工作量[[6]](https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/)。
+- **自动修复的代价是错误被集中**。Google 的一次机架退役自动化把空集当成「全部」，几分钟内擦掉了 CDN 全部机器的磁盘[[5]](https://sre.google/sre-book/automation-at-google/)。另一侧，Facebook 2011 年公布的自动修复系统 FBAR 管着一半以上的基础设施，两名工程师维护，按当时的指标相当于约 200 名系统管理员的工作量[[6]](https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/)。
 - **自动化越成功，人越难接管**。Bainbridge 1983 年就指出，设计者把操作员当成要消除的不可靠环节，最后留给人的，恰恰是自动化处理不了的那部分[[7]](https://static1.squarespace.com/static/644321e78cd2dd37613af33e/t/6694873f71612132a84371c7/1721009983702/Ironies+of+Automation_Bainbridge_1983.pdf)。
 - **人会顺着建议走**。决策辅助第一次给出错误诊断时，20%–50% 的参与者照着做错了[[8]](https://depositonce.tu-berlin.de/bitstream/11303/8923/1/Parasuraman_Manzey_2010.pdf)。
 - **体感和实测可以相反**。METR 的随机对照试验里，有经验的开源开发者用 AI 工具后完成任务的时间多了 19%，他们事后仍估计自己快了 20%[[9]](https://arxiv.org/pdf/2507.09089)。
@@ -46,7 +46,7 @@ SRE 书用数据库主库切换举例，给出自动化演进的五个层级[[5]
 
 ### 1.3 要多记的是什么
 
-Workbook 说自动化常常是消除琐事（toil）的黄金标准，可以和其他办法搭配使用[[14]](https://sre.google/workbook/eliminating-toil/)。Microsoft 研究院的一篇事故管理论文开头写，经过多年投入，云服务商已经能自动、及时地解决大多数事故[[15]](https://www.microsoft.com/en-us/research/publication/towards-intelligent-incident-management/)。这两句话说的是收益。代价那一侧，SRE 书同一章就记了一次自动化把整个 CDN 擦掉的事故（第 5 章）。
+Workbook 说自动化常常是消除琐事（toil）的黄金标准，可以和其他办法搭配使用[[14]](https://sre.google/workbook/eliminating-toil/)。Microsoft 研究院参与的一篇事故管理论文开头写，经过多年投入，云服务商已经能自动、及时地解决大多数事故[[15]](https://doi.org/10.1145/3368089.3417055)。这两句话说的是收益。代价那一侧，SRE 书同一章就记了一次自动化把整个 CDN 擦掉的事故（第 5 章）。
 
 按全书的做法记，AIOps 不新增栏目：发现异常记在告警的「现状」那一栏，定位根因记在事故的「差距」分析里，自动修复是「闭环」的执行者。新增的是每一栏都要多记的四样东西：
 
@@ -91,9 +91,9 @@ Wu 和 Keogh 2020 年检查了时序异常检测最常用的几个公开基准�
 
 在这套标准下，SRE 书对「学出来的阈值」持保留态度。Google 的做法是让规则尽量简单，避开那些试图学习阈值或自动发现因果关系的「魔法」系统[[12]](https://sre.google/sre-book/monitoring-distributed-systems/)。这和第 2.1 节的发现方向一致：一个能被一行代码解决的问题，用一行代码解决，出错时人也看得懂（推论）。
 
-这不等于异常检测在生产上没有用。Microsoft 把自己的时序异常检测服务用在内部，并计划作为 Azure 认知服务对外提供[[16]](https://arxiv.org/pdf/1906.03821)；Yahoo 开源了 EGADS 框架，把时序预测和常见的异常检测算法组合起来[[17]](https://arxiv.org/pdf/1607.02480)。这两篇只说明生产上有人用，它们报告的分数是各自数据集上的，不能直接拿来比较。
+这不等于异常检测在生产上没有用。Microsoft 把自己的时序异常检测服务用在内部，并计划作为 Azure 认知服务对外提供[[16]](https://arxiv.org/pdf/1906.03821)；Yahoo 开源了 EGADS 框架，把时序预测和常见的异常检测算法组合起来[[17]](https://doi.org/10.1145/2783258.2788611)。这两篇只说明生产上有人用，它们报告的分数是各自数据集上的，不能直接拿来比较。
 
-### 2.4 误报率要按检查次数乘
+### 2.4 【示意】误报率要按检查次数乘
 
 生产上还有一个基准里看不到的量：检查的次数。下面是一个示意算例（本文推算）：
 
@@ -154,7 +154,7 @@ DeepTriage 在 Azure 真实事故上的 F1 是 82.9%，对高影响事故是 76.
 
 值班的人力是有限的。SRE 书按经验估计，处理一次值班事故，包括根因分析、修复和写复盘、修 bug 这些后续工作，平均要 6 小时[[20]](https://sre.google/sre-book/being-on-call/)，所以一个 12 小时的班最多处理 2 次事故。分诊和聚合省下的是这 6 小时里找人、找告警的那一段，又不会让事故变得更糟，这是它们最先被接受的原因（推论）。
 
-前面引过的那句话也要放在这里读：Microsoft 研究院说云服务商已经能自动、及时地解决大多数事故[[15]](https://www.microsoft.com/en-us/research/publication/towards-intelligent-incident-management/)。「大多数」里，分诊和聚合是最常见的部分；剩下的少数，是第 4、5 章要讲的定位和修复。
+前面引过的那句话也要放在这里读：那篇事故管理论文说云服务商已经能自动、及时地解决大多数事故[[15]](https://doi.org/10.1145/3368089.3417055)。「大多数」里，分诊和聚合是最常见的部分；剩下的少数，是第 4、5 章要讲的定位和修复。
 
 分诊和聚合最先站住，是因为它们错一次的代价小、能撤回，而准确率每提高一点，省下的值班时间都能算出来。
 
@@ -174,7 +174,7 @@ RCAEval 是一个微服务根因定位的公开基准，包含从三个微服务
 
 一个方法擅长资源故障、不擅长网络故障，这件事对选型的意义比平均分大（推论）。生产上的故障分布由自己的系统决定，资源故障多的系统和网络故障多的系统，选出来的方法可能不同。
 
-### 4.3 排行榜上的领先，有一半换个子系统就没了
+### 4.3 领先幅度小于离差时，换个子系统多半反过来
 
 2026 年的一篇审计论文把这个问题量化了。作者审计了三个公开 RCA 基准家族，主分析覆盖 11 个子系统，又加上其中三个应用独立采集的第二版数据；他们重新跑了 16 个方法的公开实现，其中 10 个是已发表方法，3 个是简单探针，3 个是基准自带的基线，逐个案例打分[[4]](https://arxiv.org/pdf/2606.29159)。
 
@@ -188,7 +188,7 @@ RCAEval 是一个微服务根因定位的公开基准，包含从三个微服务
 
 ### 4.4 遥测数据比模型能看的多
 
-第三个约束是数据量。另一篇 2026 年的论文从 OpenRCA 的真实微服务故障出发，指出根因定位需要推理的遥测数据远大于模型的上下文：把故障前后半小时的数据从每个遥测文件里抽出来，约 2 GB，远超当前模型的上下文，所以系统不能直接把这个窗口塞进提示词，只能先从窗口里抽取候选证据，再在抽取结果上推理[[22]](https://arxiv.org/pdf/2607.13548)。
+第三个约束是数据量。另一篇 2026 年的论文从 OpenRCA 的真实微服务故障出发，指出根因定位需要推理的遥测数据远大于模型的上下文：把 30 分钟故障窗口的数据从每个遥测文件里抽出来，约 2 GB，远超当前模型的上下文，所以系统不能直接把这个窗口塞进提示词，只能先从窗口里抽取候选证据，再在抽取结果上推理[[22]](https://arxiv.org/pdf/2607.13548)。
 
 这把根因定位分成了两步：抽证据和推理。抽证据那一步决定了推理的上限，抽漏了，推理再强也找不到（推论）。LLM 系列的 [LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/) 讲过 OpenRCA、ITBench 这些 Agent 基准的得分和数据接入的做法，这里不重复；本篇只取它对评审有用的部分：评审一个根因定位能力，要分开问抽证据的召回和推理的准确率（建议）。
 
@@ -216,13 +216,13 @@ SRE 书在讲自动化的价值时，把一致性放在前面：在执行范围�
 
 一致性的另一面是可以反复执行。SRE 书记录过一个做法：要求修复是幂等的，团队就可以每 15 分钟跑一次修复脚本，不用担心破坏集群的配置[[5]](https://sre.google/sre-book/automation-at-google/)。每 15 分钟一次是每天 96 次（本文推算）。修复脚本能这样跑，前提是它在系统已经正常时什么也不做；这一条要求把「修复」变成了一个持续的控制循环，和 SRE-18 讲的控制器是同一种结构（推论）。
 
-### 5.3 平台也会把错误集中起来
+### 5.3 【公开事故】Google Diskerase：自动化按规模放大故障
 
-同一章紧接着写了代价：自动化提供的平台也会把错误集中起来[[5]](https://sre.google/sre-book/automation-at-google/)。一个修复脚本里的缺陷，会在每一台机器上以同样的方式出现。
+同一章的专节「Automation: Enabling Failure at Scale」写了另一面：自动化也会按规模放大故障[[5]](https://sre.google/sre-book/automation-at-google/)。一个修复脚本里的缺陷，会在每一台机器上以同样的方式快速扩散。
 
-SRE 书记录的 Diskerase 事故是这句话最直接的例子[[5]](https://sre.google/sre-book/automation-at-google/)。Google 的机架退役流程里有一步叫 Diskerase，擦除机器的磁盘。有一次，负责某个机架退役的自动化失败了，但失败发生在 Diskerase 已经成功之后。自动化重跑时，算出还需要擦盘的机器集合（正确地）是空集；而这段代码把空集当成了特殊值，解释为「全部」。于是自动化把几乎所有机房的几乎所有机器都送去了 Diskerase[[5]](https://sre.google/sre-book/automation-at-google/)。
+SRE 书记录的 Diskerase 事故是这句话最直接的例子[[5]](https://sre.google/sre-book/automation-at-google/)。Google 的机架退役流程里有一步叫 Diskerase，擦除机器的磁盘。有一次，负责某个机架退役的自动化失败了，但失败发生在 Diskerase 已经成功之后。自动化重跑时，算出还需要擦盘的机器集合（正确地）是空集；而这段代码把空集当成了特殊值，解释为「全部」。于是自动化把几乎所有托管机房（colo）的几乎所有机器都送去了 Diskerase[[5]](https://sre.google/sre-book/automation-at-google/)。
 
-几分钟之内，高效的 Diskerase 擦掉了 CDN 全部机器的磁盘，这些机器再也不能为用户终结连接，也做不了任何别的事[[5]](https://sre.google/sre-book/automation-at-google/)。之后团队用了将近两天重装受影响机房机架上的机器，又用了几周审计自动化，加入包括限速在内的更多合理性检查，并把退役流程改成幂等[[5]](https://sre.google/sre-book/automation-at-google/)。
+几分钟之内，高效的 Diskerase 擦掉了 CDN 全部机器的磁盘，这些机器再也不能为用户终结连接，也做不了任何别的事；好在 Google 自有数据中心仍承接了全部用户流量，几分钟后外部可见影响只有轻微的延迟上升[[5]](https://sre.google/sre-book/automation-at-google/)。之后团队用了将近两天重装受影响托管机房机架上的机器，又用了几周审计自动化，加入包括限速在内的更多合理性检查，并把退役流程改成幂等[[5]](https://sre.google/sre-book/automation-at-google/)。
 
 ![Diskerase：一个空集被当成「全部」，几分钟擦掉整个 CDN](assets/24-aiops-to-agents/fig-07.svg)
 
@@ -425,9 +425,9 @@ DORA 2024 年的 AI 预览报告给了另一侧的数字：只有 24% 的受访�
 
 这张表的每一格都可以度量。第 8 章说过，体感不能当现状；表里「现状」的每一格都要能指出数据从哪里来（建议）。
 
-### 10.2 一张示意的表
+### 10.2 【示意】一张示意的表
 
-下面是一个虚构的团队在评审三项能力（全部为示意数字，读法来自前文的算例）：
+下面是一个虚构的团队在评审四项能力（全部为示意数字，读法来自前文的算例）：
 
 | 项 | 示意值 | 读法 |
 |---|---|---|
@@ -570,7 +570,7 @@ DORA 2024 年的 AI 预览报告给了另一侧的数字：只有 24% 的受访�
 
 [9] Joel Becker et al. (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089, 2025 [https://arxiv.org/pdf/2507.09089](https://arxiv.org/pdf/2507.09089)
 
-[10] Cedric Faas et al. What UI Design Can Do For "Good" Oversight Work. arXiv:2610.16410, 2026 [https://arxiv.org/pdf/2610.16410](https://arxiv.org/pdf/2610.16410)
+[10] Cedric Faas et al. What UI Design Can Do For "Good" Oversight Work: A Three-Month Action Research Study. arXiv:2610.16410, 2026 [https://arxiv.org/pdf/2610.16410](https://arxiv.org/pdf/2610.16410)
 
 [11] Lingzhe Zhang et al. A Survey of AIOps in the Era of Large Language Models. arXiv:2507.12472, 2025 [https://arxiv.org/pdf/2507.12472](https://arxiv.org/pdf/2507.12472)
 
@@ -580,11 +580,11 @@ DORA 2024 年的 AI 预览报告给了另一侧的数字：只有 24% 的受访�
 
 [14] Google. Eliminating Toil. The Site Reliability Workbook, Ch.6, 2018 [https://sre.google/workbook/eliminating-toil/](https://sre.google/workbook/eliminating-toil/)
 
-[15] Microsoft Research. Towards Intelligent Incident Management: Why We Need It and How We Make It. ESEC/FSE 2020 [https://www.microsoft.com/en-us/research/publication/towards-intelligent-incident-management/](https://www.microsoft.com/en-us/research/publication/towards-intelligent-incident-management/)
+[15] Zhuangbin Chen et al. Towards Intelligent Incident Management: Why We Need It and How We Make It. ESEC/FSE 2020 [https://doi.org/10.1145/3368089.3417055](https://doi.org/10.1145/3368089.3417055)
 
 [16] Hansheng Ren et al. Time-Series Anomaly Detection Service at Microsoft. KDD 2019, arXiv:1906.03821 [https://arxiv.org/pdf/1906.03821](https://arxiv.org/pdf/1906.03821)
 
-[17] Subutai Ahmad et al. Real-Time Anomaly Detection for Streaming Analytics. arXiv:1607.02480, 2016 [https://arxiv.org/pdf/1607.02480](https://arxiv.org/pdf/1607.02480)
+[17] Nikolay Laptev, Saeed Amizadeh, Ian Flint. Generic and Scalable Framework for Automated Time-series Anomaly Detection. KDD 2015 [https://doi.org/10.1145/2783258.2788611](https://doi.org/10.1145/2783258.2788611)
 
 [18] Jinxi Kuang et al. Knowledge-aware Alert Aggregation in Large-scale Cloud Systems: a Hybrid Approach. ICSE-SEIP 2024, arXiv:2403.06485 [https://arxiv.org/pdf/2403.06485](https://arxiv.org/pdf/2403.06485)
 
