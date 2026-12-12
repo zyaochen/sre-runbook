@@ -11,7 +11,7 @@
 - **串联依赖让可用性相乘，越乘越低**。10 个 99.9% 的硬依赖串起来只有约 99.0%，相当于每月 7.2 小时不可用 [[1]](https://sre.google/sre-book/availability-table/)。这说明要设计一个可靠的服务，不能只看依赖有多高，还要数一下有多少个依赖。
 - **冗余让不可用相乘，但前提是故障互相独立**。Google 存储研究里约 37% 的故障是相关故障 [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)，计入相关故障后三副本的平均故障间隔时间（MTTF）低了约 198 倍 [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。多放几个副本不一定更安全；关键是故障源能否真正独立。
 - **硬件坏且坏之前常常不打招呼**。磁盘首次扫描错误后 60 天内故障风险升高 39 倍，但超过 56% 的坏盘在 SMART 检查中都没有提前预警 [[3]](https://static.googleusercontent.com/media/research.google.com/en//archive/disk_failures.pdf)。监控说健康不代表真的健康。
-- **灰色故障：监控看着好，应用已经坏**。在微服务系统中，一个部件部分失效（丢包、延迟升高、吞吐下降）时，系统监控可能仍看不出来，但用户流量已经受影响 [[4]](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf)[[5]](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)。提出这个概念的论文作者根据自己的生产经验说，多数云事故背后都有灰色故障[[5]](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)。
+- **灰色故障：监控看着好，应用已经坏**。在微服务系统中，一个部件部分失效（丢包、延迟升高、吞吐下降）时，系统监控可能仍看不出来，但用户流量已经受影响 [[4]](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf)[[5]](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)。提出这个概念的论文作者根据自己的生产经验说，多数云事故背后都有灰色故障[[4]](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf)。
 - **爆炸半径可以设计，不必然是全局**。10 个 cell 时单个 cell 故障只影响 10% 的请求 [[6]](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)；用 shuffle sharding 把 8 个 worker 变成 28 种客户端组合 [[7]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)，使故障影响范围远小于传统 sharding。故障隔离是架构选择，不是天生的。
 
 本篇补的是"目标"这一项：回答目标在架构上能不能达到。做这个检查需要画出依赖的层级、算出冗余的收益打折、识别出可能沿着物理故障域成批传播的故障。后续的"现状"测量和"差距"分析都要按这里定的故障域粒度来分开看。
@@ -30,7 +30,7 @@
 | 第 8 章 · 静态稳定 | 为什么 3 个 AZ 要各跑 66% 的负载，不能各跑 90%？ |
 | 第 9 章 · 级联故障 | 一个小故障怎么会变成全球中断？ |
 | 第 10 章 · 反模式 | 哪些设计思路看起来安全其实是错的？ |
-| 第 11 章 · Runbook | 检查一个服务故障域和容量的 12 条清单 |
+| 第 11 章 · Runbook | 检查一个服务故障域和容量的 17 条清单 |
 
 ## 第 1 章 · 串联的依赖让可用性相乘，越乘越低
 
@@ -136,7 +136,7 @@ U = 0.005 + (1 - 0.005) \times 0.00503^2 \approx 0.005025
 
 整个系统可用性是 $`1 - 0.005025 = 0.994975`$，即 99.4975%。
 
-对比一下理想情况的 99.99%。这一个 0.5% 的共因故障比例，让可用性一下子从 99.99% 掉到 99.5%，掉了接近 50 倍。继续加副本，结果几乎不动（本文算例，示意）：
+对比一下理想情况的 99.99%。这一个 0.5% 的共因故障比例，让可用性从 99.99% 掉到约 99.5%（99.4975%），不可用性从 0.01% 升到 0.5025%，放大了约 50 倍（50.25 倍）。继续加副本，结果几乎不动（本文算例，示意）：
 
 | 副本数 | 不可用性 | 可用性 |
 |---|---|---|
@@ -187,11 +187,11 @@ Google 的一项研究统计了分布式存储系统中各类部件的平均故�
 **大约 37% 的故障是相关故障**[[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。论文把时间上挨得很近的节点故障归成一次故障突发（burst），并估计非相关故障被误归进突发的比例只有约 8.0%，由此判断接近 37% 的故障确实相关[[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。其余约 63% 可以按独立故障处理。
 
 这 37% 相关故障的常见来源 [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)：
-- 机架级：一个机架的电源故障、冷却系统故障、或交换机故障
+- 机架级：物理机架自身的共因故障（如机架供电或接入设备故障，以及论文提到的同机架批次或升级问题）
 - 网络交换机：一台网络交换机故障可能导致连接到它的所有节点对外隔离或内部不通
 - 电源域：数据中心的一个电源分支故障波及多个机架
 
-更具体的证据是：**20 个以上节点的故障事件，机架亲和度超过 0.7；40 个以上节点的故障事件，机架亲和度超过 0.9** [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。突发越大，越集中在少数几个机架上。故障沿着物理拓扑成批出现，这正是 2.2 节那个“共因故障比例”在真实集群里的来源。
+更具体的证据是：**20 个以上节点的故障事件，机架亲和度超过 0.7；40 个以上节点的故障事件，机架亲和度至少 0.9** [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。突发越大，越集中在少数几个机架上。故障沿着物理拓扑成批出现，这正是 2.2 节那个“共因故障比例”在真实集群里的来源。
 
 ### 3.3 相关故障对冗余的打折：198 倍的衰减
 
@@ -299,7 +299,7 @@ Meta（当时的 Facebook）2021 年的一篇论文讨论了 CPU 的无声数据
 
 一个示意的例子：网络交换机的某个端口开始间歇丢包。从交换机的 SNMP 计数器看，端口活着，收发数据，计数器增长。但从应用的视角看，同一个连接上的请求时而成功时而超时。监控采集间隔是 10 秒，可能这 10 秒内丢包速率低于检测阈值，但 10 秒后应用已经看到了连接问题。这时应用的黑盒探测会开始失败，但组件自身的监控指标（CPU、内存、网络计数）仍未触发告警阈值。
 
-提出这个概念的作者来自微软，他们根据一手的云系统经验说，多数云事故背后都有灰色故障[[5]](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)（作者自报，没有给出比例）。由此看，只为“完全宕机”设计的检测和切换，覆盖不到多数事故的开头那一段。
+提出这个概念的作者来自微软，他们根据一手的云系统经验说，多数云事故背后都有灰色故障[[4]](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf)（作者自报，没有给出比例）。由此看，只为“完全宕机”设计的检测和切换，覆盖不到多数事故的开头那一段。
 
 ![灰色故障：监控看着好，应用已经坏](assets/03-failure-domains/fig-06.svg)
 
@@ -358,9 +358,9 @@ Gunawi 等人汇总了来自 12 个机构的 101 份失速硬件故障报告[[12
 
 AWS 的承诺是每个区域至少包含 3 个物理隔离的可用区，各 AZ 相隔数公里到 60 英里内，拥有独立电源、冷却、物理安全和网络基础设施[[14]](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)（厂商自报）。各 AZ 间通过完全冗余、专用城域光纤链路连接，提供高带宽低延迟网络[[14]](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)（厂商自报）。这个设计意图是让可用区之间的故障相关性接近零。理想状态下，可用区间的网络、电源、冷却系统都独立，任何单一基础设施故障都不会同时影响两个以上的可用区。
 
-Google Cloud 的文档更加务实。它建议把 Zone 看成区域内的单一故障域[[15]](https://docs.cloud.google.com/docs/geography-and-regions)。言下之意是不要指望"同一 Region 的不同 Zone 一定不会一起故障"。这个表述反映了实际情况的复杂性：即使物理隔离到位，共用的全球 DNS、跨区的骨干网、或区域内统一管理的网络配置，都可能成为隐藏的共因点。
+Google Cloud 的文档建议把单个 Zone 看成区域内的单一故障域，并通过在同一 Region 内跨多个 Zone 部署来获得容错与高可用[[15]](https://docs.cloud.google.com/docs/geography-and-regions)。不过即使物理隔离到位，共用的全球 DNS、跨区的骨干网、或区域内统一管理的网络配置，仍可能成为跨越多个 Zone 的隐藏共因点。
 
-### 6.3 可用区也会整体坏
+### 6.3 【公开事故】可用区也会整体坏
 
 历史上最有说服力的例子是 Google Cloud europe-west9 在 2023 年 4 月 25 日的故障。冷却系统水管泄漏，随后电池室起火[[13]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。火灾用了近 16 小时才扑灭[[13]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，这段时间里受影响的楼无法开始恢复。
 
@@ -421,7 +421,7 @@ cell 的核心思想是将流量均匀地分散到相对独立的单元中，每
 
 问题在于，这个分片上的任何一个故障都会影响分片上的所有客户：一个 worker 坏了，另一个要接住整个分片的流量，可能也跟着过载。如果某个客户的请求量突然飙升——比如他们发起了一个营销活动或者代码有 bug 导致请求堆积——这个客户占用的 worker 资源就会变成瓶颈，影响同分片的其他所有客户[[7]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)。这个现象叫"邻居效应"（noisy neighbor）：一个坏邻居的不当行为会拖累所有和他在同一资源池中的其他客户。
 
-在这个 4 分片的例子中，单个 worker 故障就会影响它所在分片的所有客户。假设每个分片平均有 100 个客户，那么一个 worker 故障会影响这 100 个客户，占全部 400 个客户的 25%。从爆炸半径的角度，这个比例是相当高的。四分之一的客户同时受影响。
+在这个 4 分片的例子中，一个坏客户拖垮所在分片（或整个分片故障）就会影响分片上的所有客户。假设每个分片平均有 100 个客户，就会影响这 100 个客户，占全部 400 个客户的 25%。从爆炸半径的角度，这个比例是相当高的。四分之一的客户同时受影响。
 
 ### 7.3 shuffle sharding：组合数学的隔离
 
@@ -429,9 +429,9 @@ shuffle sharding 用组合数学来分配客户。每个客户分配一个 worke
 
 以 8 个 worker、每客户 2-worker 子集为例，总共有 C(8,2) = 28 种可能的组合[[7]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)。如果客户数量少于 28，每个客户可以被分配一个完全独特的 2-worker 组合。客户超过 28 个之后，必然有客户共用同一组合，但每个组合上的客户仍然只是一小部分。
 
-具体地，假设有 100 个客户，系统从 28 种可能的组合中随机分配。给定一个客户被分配的 2-worker 组合，另一个客户恰好被分配同样组合的概率是 1/28，约 3.6%（本文按组合数推算）。100 个客户时，与某个客户组合完全相同的平均只有 99 ÷ 28 ≈ 3.5 个。一个坏客户把自己的两个 worker 都拖垮时，只有这 3–4 个客户两个 worker 全坏；和它只共用一个 worker 的客户要多得多（1 − C(6,2)/C(8,2) ≈ 46%），但它们还剩一个好的 worker，客户端换一个 worker 重试就能继续工作。
+具体地，假设有 100 个客户，系统从 28 种可能的组合中随机分配。给定一个客户被分配的 2-worker 组合，另一个客户恰好被分配同样组合的概率是 1/28，约 3.6%（本文按组合数推算）。100 个客户时，与某个客户组合完全相同的平均只有 99 ÷ 28 ≈ 3.5 个。一个坏客户把自己的两个 worker 都拖垮时，只有这 3–4 个客户两个 worker 全坏；和它只共用一个 worker 的客户要多得多（C(2,1)×C(6,1)/C(8,2) = 12/28 ≈ 42.9%），但它们还剩一个好的 worker，客户端换一个 worker 重试就能继续工作。
 
-相比普通分片的情况——一个 worker 故障直接影响 25% 的客户——shuffle sharding 的影响范围从 1/4 压到 1/28，降低了 7 倍。这个改进没有增加机器，只改了客户到 worker 的分配方式。
+相比普通分片的情况——一个坏客户拖垮所在分片直接影响 25% 的客户——shuffle sharding 把完全受影响的范围从 1/4 压到 1/28，降低了 7 倍。这个改进没有增加机器，只改了客户到 worker 的分配方式。
 
 AWS 的 DNS 服务 Route 53 把容量组织成 2048 个虚拟名字服务器[[7]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)，每个托管域分配其中 4 个。可能的组合数是 C(2048,4) = 730,862,190,080，约 7.3 × 10¹¹，两个域分到完全相同的 4 个服务器的概率可以忽略。
 
@@ -514,7 +514,7 @@ AWS 把构建弹性系统的基本工具归为三件：超时、重试和退避[
 
 重试要配退避，退避要加随机抖动[[19]](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)。示意：10,000 个客户端在同一时刻超时，如果都固定等 100 ms 再重试，10,000 个请求会在同一时刻再打一次；在等待时间里加上随机量，同样的重试就分散到一段时间里。常见的写法是第 n 次重试的等待时间在 0 到 base × 2ⁿ（不超过上限）之间随机取，既拉长间隔，又把重试错开。
 
-### 9.2 AWS us-east-1：内部网络拥塞的级联
+### 9.2 【公开事故】AWS us-east-1：内部网络拥塞的级联
 
 2021 年 12 月 7 日，AWS us-east-1 区域发生了一次持续近 7 小时的故障：上午 7:30 PST 开始[[20]](https://aws.amazon.com/message/12721/)，下午 2:22 PST 所有网络设备完全恢复[[20]](https://aws.amazon.com/message/12721/)。
 
@@ -524,7 +524,7 @@ AWS 把构建弹性系统的基本工具归为三件：超时、重试和退避[
 
 退避是挡住级联的那道墙，这一次墙本身失效了。
 
-### 9.3 Meta：网络配置引发的全球中断
+### 9.3 【公开事故】Meta：网络配置引发的全球中断
 
 2021 年 10 月 4 日，Facebook（现 Meta）的服务在全球不可达。起因是一次例行维护：一条本意是评估全球骨干网容量的命令，意外断开了骨干网的全部连接，各地数据中心彼此失联[[21]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)。
 
@@ -532,7 +532,7 @@ AWS 把构建弹性系统的基本工具归为三件：超时、重试和退避[
 
 恢复也要防级联：他们知道一次性把所有服务打开，流量激增可能引发新一轮崩溃[[21]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，所以分阶段恢复。
 
-### 9.4 Cloudflare：规则重排引发的放大
+### 9.4 【公开事故】Cloudflare：规则重排引发的放大
 
 2022 年 6 月 21 日，Cloudflare 的一次网络配置变更造成了大范围中断。故障在 06:27 UTC 开始[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
@@ -540,7 +540,7 @@ AWS 把构建弹性系统的基本工具归为三件：超时、重试和退避[
 
 这次变更用了分步部署（stagger），但分步策略直到最后一步才包含 MCP 数据中心[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，前面几步验证的都不是这类站点[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
-变更本身是什么？配置中的一个 term 重排导致 REJECT-THE-REST 规则意外提前执行[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，使后续 ADV-SITE-LOCALS term 永远不会执行。结果是隐式路由规则失效，BGP 前缀被撤销[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
+变更本身是什么？配置中的 term 重排把 4-ADV-SITE-LOCALS 和 6-ADV-SITE-LOCALS 挪到了显式拒绝规则 REJECT-THE-REST 之后[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，导致这两条规则不再执行，站点本地 BGP 前缀随即停止通告[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
 前缀撤销之后还有连锁反应。内部负载均衡系统 Multimog 失效了，因为它依赖那些前缀来工作[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。结果是小型计算集群开始接收与大型集群相同的流量，导致小集群过载[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。这进一步放大了故障范围。从 06:27 UTC 到 06:58 UTC 第一个数据中心恢复[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，07:42 UTC 全部恢复正常[[22]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
@@ -566,7 +566,7 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 |---|---|---|---|
 | **把副本数当可用性目标** | 声称"用 3 副本就是 99.99%"，不计算共因故障的影响 | 冗余的收益上限由共因故障决定，不由副本数决定。第 2 章示意：两个 99% 的副本若有 0.5% 共因故障，整体只有 99.4975%，不可用性是独立假设下的约 50 倍；Ford 等人的数据里，计入相关故障后三副本的 MTTF 低约 198 倍 [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf) | 量化共因故障比例（版本、配置、故障域隔离度），用共因模型算出实际可用性 |
 | **用同版本、同配置搭"冗余"** | 同一个版本 bug 一次性击穿所有副本；配置错误在全部副本上同时生效；灾变事件影响了机架上的所有机器 | 故障不是均匀分布的。相关故障占全部故障的约 37% [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)；故障沿着机架、交换机、电源域传播，20 个节点以上的故障事件机架亲和度大于 0.7 [[2]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf) | 副本放进不同故障域（机架、电源、可用区）；发布和配置变更分批进行，同一时刻只动一部分副本 |
-| **只看 SMART 信号判断盘是否会坏** | 基于 SMART 进行"主动换盘"，但故障盘仍在继续工作，或漏掉了真实快要失效的盘 | 超过 56% 的故障磁盘在四个强 SMART 信号（scan error、重映射计数、离线重映射、探测计数）上都无提示 [[3]](https://static.googleusercontent.com/media/research.google.com/en//archive/disk_failures.pdf)；但首次扫描错误后 60 天内故障风险升高 39 倍，首次离线重映射后升高 21 倍 | 把 scan error、离线重映射当作安排更换的信号；把“SMART 无异常”当作没有信息；关键数据加端到端校验，检测无声数据损坏 |
+| **只看 SMART 信号判断盘是否会坏** | 基于 SMART 进行"主动换盘"，但故障盘仍在继续工作，或漏掉了真实快要失效的盘 | 超过 56% 的故障磁盘在四个强 SMART 信号（scan error、重映射计数、离线重映射、待定扇区观察计数）上都无提示 [[3]](https://static.googleusercontent.com/media/research.google.com/en//archive/disk_failures.pdf)；但首次扫描错误后 60 天内故障风险升高 39 倍，首次离线重映射后升高 21 倍 | 把 scan error、离线重映射当作安排更换的信号；把“SMART 无异常”当作没有信息；关键数据加端到端校验，检测无声数据损坏 |
 | **只看组件自检不看用户侧反馈** | 监控说健康，用户投诉服务慢；灰色故障在系统内部无法被正常监控检测到 [[4]](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf) | 灰色故障的定义就是两方观测不一致：组件自检看到的是好的，调用方看到的是坏的 | 从客户端（调用方、浏览器）采集健康信号（请求延迟、错误率、连接失败），与后端组件自检对比；对"慢于预期"设门限并当作故障处理 |
 | **用一个全局可用性数字代表整个系统** | 报告“系统 99.9% 可用”，看不出某个可用区实际低得多；推导不出哪一层冗余不足 | 全局数字是各故障域按流量加权的平均，单个故障域的问题被摊薄 | 按故障域分层报告：每个可用区、每个区域各自一个达成率，与合计数并列；演练时逐个故障域摘除，检查冗余是否生效 |
 | **用 fallback 当作最后兜底** | 故障发生时激活 fallback 链路，但 fallback 链路平时不运行、不测试，故障时反而雪上加霜；备选链路过载或也故障 | 按 AWS 的经验，fallback 会扩大故障影响范围、拉长恢复时间 [[17]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)：它平时不跑、很少测试，故障时才第一次承载流量 | 让备选路径平时就运行，例如主动重试（对冲、并行请求）[[17]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)；必须保留的降级路径要定期演练 |
@@ -590,7 +590,7 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 - [ ] 对每个依赖标注它的 SLO（来自官方承诺或测量值）；如果某依赖无 SLO，标记为"待确认"；判定：表里每项硬依赖都有数值或"待确认"标签
 - [ ] 用乘法公式计算串联可用性上限：`A_service = A_self × A_dep1 × A_dep2 × …`；写出具体计算式（例如"假定自己 99.9%、依赖 A 99.99%、依赖 B 99.9%，则 99.9% × 99.99% × 99.9% = 99.790%"）；判定：评审文档写出完整算式与上限值
 - [ ] 比较计算结果与目标 SLO，标红不足的部分，列出改法（"依赖 B 要升到 99.95% 或者自己的 SLO 要降到 99.8%"）；判定：上限低于目标的项全部标出改法与负责人
-- [ ] 对软依赖（有缓存、有降级、有超时）标注缓存的命中率或降级的覆盖范围，说明这类依赖的失效不是串联影响（例如"缓存命中 95%，所以 Redis 故障仅影响 5% 请求"）；判定：每项软依赖都有降级演练或命中率监控佐证
+- [ ] 对软依赖（有缓存兜底、本地快照或降级返回）标注缓存的命中率或降级的覆盖范围，说明这类依赖的失效不是串联影响（例如"本地或 Redis 缓存命中 95%，所以后端数据库故障仅影响 5% 未命中请求"）；判定：每项软依赖都有降级演练或命中率监控佐证
 
 **· 冗余与共因故障**
 
@@ -649,15 +649,15 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 
 [4] Huang, Peng et al. Gray Failure: The Achilles' Heel of Cloud-Scale Systems. HotOS 2017 (2017) [https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf)
 
-[5] Huang et al. Gray failure: the Achilles' heel of cloud-scale systems. HotOS (2017) [https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)
+[5] Colyer, Adrian. Gray failure: the Achilles' heel of cloud-scale systems (summary of Huang et al., HotOS 2017). the morning paper (2017-06-15) [https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/](https://blog.acolyer.org/2017/06/15/gray-failure-the-achilles-heel-of-cloud-scale-systems/)
 
 [6] AWS. "What is a cell-based architecture?". Reducing the Scope of Impact with Cell-Based Architecture, 2023 [https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)
 
 [7] AWS. Workload isolation using shuffle-sharding. AWS Builders' Library (2019) [https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)
 
-[8] Backblaze. Hard Drive Stats for 2024. Backblaze Blog (2025) [https://www.backblaze.com/blog/backblaze-drive-stats-for-2024/](https://www.backblaze.com/blog/backblaze-drive-stats-for-2024/)
+[8] Klein, Andy (Backblaze). Backblaze Drive Stats for 2024. Backblaze Blog (2025-02-11) [https://www.backblaze.com/blog/backblaze-drive-stats-for-2024/](https://www.backblaze.com/blog/backblaze-drive-stats-for-2024/)
 
-[9] Pinheiro, Eduardo; Weber, Wolf-Dietrich; Barroso, Luiz André. "Failure Trends in a Large Disk Drive Population". Proceedings of the 5th USENIX Symposium on File and Storage Technologies (FAST 2007) [https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/](https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/)
+[9] Pinheiro, Eduardo; Weber, Wolf-Dietrich; Barroso, Luiz André. "Failure Trends in a Large Disk Drive Population". Proceedings of the 5th USENIX Conference on File and Storage Technologies (FAST 2007) [https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/](https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/)
 
 [10] Schroeder, Bianca et al. DRAM Errors in the Wild: A Large-Scale Field Study. SIGMETRICS 2009 (2009) [https://research.google/pubs/pub35162/](https://research.google/pubs/pub35162/)
 
@@ -665,7 +665,7 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 
 [12] Gunawi, Haryadi S. et al. Fail-Slow at Scale. FAST 2018 (2018) [https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf](https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf)
 
-[13] Google Cloud. Incident Report: europe-west9 Service Disruption. Google Cloud Status (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
+[13] Google Cloud. Multiple Google Cloud services in the europe-west9-a zone are impacted (Incident Report). Google Cloud Service Health (2023-06-23) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
 
 [14] AWS. Global Infrastructure Regions & AZs. AWS Official (2024) [https://aws.amazon.com/about-aws/global-infrastructure/regions_az/](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)
 
@@ -679,7 +679,7 @@ AWS 的客户端有经过测试的退避逻辑，这一次一个潜伏的问题�
 
 [19] AWS Builders' Library. Timeouts, retries, and backoff with jitter. AWS (2019) [https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 
-[20] AWS. Post-Event Summary: December 7, 2021. AWS Official (2021) [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
+[20] AWS. Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region. AWS Official (2021-12-10) [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
 
 [21] Meta. More details about the October 4 outage. Engineering at Meta (2021) [https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
 
