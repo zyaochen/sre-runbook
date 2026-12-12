@@ -80,7 +80,7 @@ AWS 给区域内调用定超时的做法，是从下游服务的延迟指标出�
 
 ![硬编码截止时间：A 放弃 18 秒后，C 还在工作](assets/15-dependency-governance/fig-03.svg)
 
-gRPC 把这件事做进了框架：服务器处理请求时要调另一个服务器，gRPC 会自动把入站 RPC 的截止时间传给出站 RPC[[11]](https://grpc.io/docs/guides/deadlines/)。没有用这类框架的服务，要在请求头里显式带上剩余时间，每一跳先减去自己已经花掉的时间，再传下去；剩余时间已经不够完成一次调用的，直接失败，不要再往下发。
+部分 gRPC 实现把这件事做进了框架：服务器处理请求时要调另一个服务器，Java、Go 等语言默认自动把入站 RPC 的截止时间传给出站 RPC，C++ 等语言则需要显式开启[[11]](https://grpc.io/docs/guides/deadlines/)。没有用这类框架的服务，要在请求头里显式带上剩余时间，每一跳先减去自己已经花掉的时间，再传下去；剩余时间已经不够完成一次调用的，直接失败，不要再往下发。
 
 ### 2.3 传剩余时间，不传时间点
 
@@ -138,7 +138,7 @@ Brooker 的模拟给出了同样的形状：每次成功放 0.1 个令牌时，�
 
 ### 3.4 代理层的预算
 
-服务网格或代理也会重试。Envoy 的重试预算用 budget_percent 表示：并发重试的上限是活跃请求和待处理请求之和的一个百分比，例如 100 个活跃请求、budget_percent 为 25 时，最多 25 个活跃重试[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)；这个参数可选，默认 20%[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)。按默认值算，10、100、1,000 个活跃加待处理请求时，并发重试最多 2、20、200 个。Envoy 的 FAQ 在讲避免级联故障时也建议给上游集群配上重试预算[[16]](https://www.envoyproxy.io/docs/envoy/latest/faq/load_balancing/transient_failures)。
+服务网格或代理也会重试。Envoy 的重试预算用 budget_percent 表示：并发重试的上限是活跃请求和待处理请求之和的一个百分比，例如 100 个活跃请求、budget_percent 为 25 时，最多 25 个活跃重试[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)；这个参数可选，默认 20%，同时 min_retry_concurrency 默认保证至少允许 3 个并发重试[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)。按默认值算，10、100、1,000 个活跃加待处理请求时，并发重试上限分别是 3、20、200 个。Envoy 的 FAQ 在讲避免级联故障时也建议给上游集群配上重试预算[[16]](https://www.envoyproxy.io/docs/envoy/latest/faq/load_balancing/transient_failures)。
 
 还要看代理在什么条件下重试。Envoy 的 5xx 重试策略，在上游返回任何 5xx 或完全不响应（断开、重置、读超时）时重试[[17]](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter)。读超时之后，上游可能已经执行了这个请求，第 5 章会回到这一点。
 
@@ -337,21 +337,21 @@ Huang 等人在 OSDI 2022 研究了来自 11 个组织的 22 起亚稳态故障[
 
 ## 第 9 章 · 读公开事故：Slack 2021-01-04 与 Roblox 2021-10
 
-### 9.1 Slack 2021-01-04：依赖变慢，扩缩容反而缩容
+### 9.1 【公开事故】Slack 2021-01-04：依赖变慢，扩缩容反而缩容
 
-2021 年 1 月 4 日，Slack 的一个 AWS Transit Gateway 过载了[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。丢包增加，让 web 层调用后端的延迟高了许多，web 层的系统资源被占满[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。到 6:57（美西时间），消息发送的成功率是 99%，平时在 99.999% 以上[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；复算：失败率从 0.001% 涨到 1%，是平时的 1,000 倍。
+2021 年 1 月 4 日，Slack 的一个 AWS Transit Gateway 过载了[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。6:57（美西时间）时 Slack 仍在线，消息发送成功率已降至 99%，平时在 99.999% 以上[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)（复算：失败率从不足 0.001% 涨到 1%，超过平时的 1,000 倍）。随后 7:00 整点小高峰叠加网络问题，丢包增加让 web 层调用后端的延迟高了许多，web 层系统资源被占满，Slack 不可用[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 
-接下来发生的正是第 1 章说的那种反直觉的信号。7:00 之前的网络问题让线程把更多时间花在等待上，CPU 利用率因此下降，触发了一些自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，自动扩缩容系统缩掉了一部分 web 层[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。扩容本身也是一个依赖：负责开机器的 provision-service 在网络状况不佳时同时开这么多实例，撞上了两个资源瓶颈，最主要的是 Linux 打开文件数的上限，另外还超过了一项 AWS 配额[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。大量开坏的实例让 web 层触到了预设的扩缩容组大小上限[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师也没有监控看板可用，因为 provision-service 过载，开不出新的看板服务实例[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
+接下来发生的正是第 1 章说的那种反直觉的信号。7:00 之前的网络问题让线程把更多时间花在等待上，CPU 利用率因此下降，触发了一些自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，自动扩缩容系统缩掉了一部分 web 层[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。扩容本身也是一个依赖：负责开机器的 provision-service 在网络状况不佳时同时开这么多实例，撞上了两个资源瓶颈，最主要的是 Linux 打开文件数的上限，另外还超过了一项 AWS 配额[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。大量开坏的实例让 web 层触到了预设的扩缩容组大小上限[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师也没有监控看板可用：看板与告警服务与后端数据库不在同一 VPC，因依赖过载的 Transit Gateway 而先失效（指标后端仍可直接查询）；随后又因为 provision-service 过载，开不出新的看板服务实例[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 
-恢复分几步。8:15 左右 provision-service 恢复，健康的实例开始投入服务[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；9:15 左右，Slack 仍比平时慢、错误率仍高，但已经是降级而不是中断[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；10:40，修复网络的变更在所有可用区生效，网络、错误率和延迟恢复正常[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。从 6:57 算起共 223 分钟，约 3.72 小时；8:15 和 9:15 分别是第 78 和第 138 分钟。
+恢复分几步。8:15 左右 provision-service 恢复，健康的实例开始投入服务[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；9:15 左右，Slack 仍比平时慢、错误率仍高，但已经是降级而不是中断[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；10:40，修复网络的变更在所有可用区生效，网络、错误率和延迟恢复正常[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。复盘未给出事故确切开始时刻，若从 6:57 这一观测点算至 10:40 恢复共 223 分钟（约 3.72 小时）；8:15 和 9:15 分别是该时刻后的第 78 和第 138 分钟。
 
 ![Slack 2021-01-04：依赖变慢让 CPU 下降，扩缩容反而缩掉 web 层](assets/15-dependency-governance/fig-13.svg)
 
 改进项里有两条直接对着依赖治理：重新评估健康检查和自动扩缩容的配置，避免再次在极端情况下无意中压垮 provision-service[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；定期压测 provision-service，这次的扩容规模超过了以往压测过的规模[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。推论有两条。一是 CPU 在依赖变慢时是反向的信号，按 CPU 扩缩容的服务，扩缩容策略要加上在途请求或延迟的约束，否则依赖越慢、缩得越多。二是扩容路径和监控看板都是依赖，它们在故障时要承受平时没有的负载，要列出来，并按故障时的规模压测。
 
-### 9.2 Roblox 2021-10：一个依赖承担了太多用途
+### 9.2 【公开事故】Roblox 2021-10：一个依赖承担了太多用途
 
-Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，持续 73 小时[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)，周日 16:45 所有玩家恢复访问[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。Roblox 用 Consul 做服务发现、健康检查、会话锁（给高可用系统用）和 KV 存储[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。在异常高的读写负载下启用了 Consul 一个比较新的 streaming 特性，导致过度争用和性能下降；他们的负载条件还触发了 BoltDB 的一个病态性能问题[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。复盘总结，一个 Consul 集群承载多种负载，加重了这些问题的影响[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。
+Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，持续 73 小时[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)，周日 16:45（复盘注为太平洋时间 PST）所有玩家恢复访问[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。Roblox 用 Consul 做服务发现、健康检查、会话锁（给高可用系统用）和 KV 存储[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。在异常高的读写负载下启用了 Consul 一个比较新的 streaming 特性，导致过度争用和性能下降；他们的负载条件还触发了 BoltDB 的一个病态性能问题[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。复盘总结，一个 Consul 集群承载多种负载，加重了这些问题的影响[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。
 
 这起故障和重试关系不大，它说明的是另一件事：一个依赖承担的用途越多，它坏掉时能用来排障和恢复的东西就越少。遥测系统和 Consul 之间有循环依赖，Consul 不健康时，本可以帮他们找到问题的遥测数据也没有了[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。恢复阶段，缓存系统存在 Consul KV 里的内部调度数据不正确（很可能和之前对 Consul 集群做的快照重置有关），小缓存的部署比预期慢，大缓存的部署一直完不成[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)。排障依赖它，恢复也依赖它。
 
@@ -359,7 +359,7 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 ### 9.3 两起事故的共同点
 
-两起事故都不是某一条护栏配错了这么简单。Slack 那次，没人把「扩缩容按 CPU 做」「扩容依赖 provision-service」「看板依赖 provision-service」放在同一张表上看过；Roblox 那次，没人把「遥测依赖 Consul」「缓存调度数据存在 Consul」和「Consul 承载多种负载」放在一起看过。依赖关系分散在各个团队的配置里，故障时才第一次被串起来。
+两起事故都不是某一条护栏配错了这么简单。Slack 那次，没人把「扩缩容按 CPU 做」「扩容依赖 provision-service」「看板跨 VPC 依赖 TGW、重建又依赖 provision-service」放在同一张表上看过；Roblox 那次，没人把「遥测依赖 Consul」「缓存调度数据存在 Consul」和「Consul 承载多种负载」放在一起看过。依赖关系分散在各个团队的配置里，故障时才第一次被串起来。
 
 ## 第 10 章 · 每个依赖一行：超时、重试放大倍数和降级演练
 
@@ -486,7 +486,7 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 [1] Mike Ulrich. Addressing Cascading Failures. Site Reliability Engineering, Ch.22 (2016) [https://sre.google/sre-book/addressing-cascading-failures/](https://sre.google/sre-book/addressing-cascading-failures/)
 
-[2] AWS Builders' Library. Using dependency isolation to contain concurrency overload. AWS (n.d.) [https://aws.amazon.com/builders-library/dependency-isolation/](https://aws.amazon.com/builders-library/dependency-isolation/)
+[2] AWS Builders' Library. Using dependency isolation to contain concurrency overload. AWS (2022) [https://aws.amazon.com/builders-library/dependency-isolation/](https://aws.amazon.com/builders-library/dependency-isolation/)
 
 [3] Marc Brooker. Timeouts, Retries, and Backoff with Jitter. AWS Builders' Library (2019) [https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf](https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf)
 
@@ -510,19 +510,19 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 [13] gRPC project. Retry. gRPC documentation [https://grpc.io/docs/guides/retry/](https://grpc.io/docs/guides/retry/)
 
-[14] gRPC project. gRFC A6: Client Retries. GitHub (2016) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
+[14] Noah Eisen, Eric Gribkoff. gRFC A6: gRPC Retry Design (Client Retries). GitHub (2017, updated 2024) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
 
 [15] Envoy Documentation. config.cluster.v3.CircuitBreakers (proto) [https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)
 
 [16] Envoy project. Transient Failures. Envoy documentation (n.d.) [https://www.envoyproxy.io/docs/envoy/latest/faq/load_balancing/transient_failures](https://www.envoyproxy.io/docs/envoy/latest/faq/load_balancing/transient_failures)
 
-[17] Envoy project. HTTP route configuration. Envoy documentation (n.d.) [https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter)
+[17] Envoy project. Router. Envoy documentation (n.d.) [https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter)
 
 [18] Microsoft Learn. Retry Storm Antipattern. Azure Architecture Center [https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/)
 
 [19] AWS. Making Retries Safe with Idempotent APIs. AWS Builders' Library [https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
-[20] Martin Fowler. Circuit Breaker. martinfowler.com (n.d.) [https://martinfowler.com/bliki/CircuitBreaker.html](https://martinfowler.com/bliki/CircuitBreaker.html)
+[20] Martin Fowler. Circuit Breaker. martinfowler.com (2014) [https://martinfowler.com/bliki/CircuitBreaker.html](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 [21] Microsoft Azure Architecture Center. Circuit Breaker pattern [https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
 
@@ -534,7 +534,7 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 [25] Laura Nolan. Slack's Outage on January 4th 2021. Slack Engineering (2021) [https://slack.engineering/slacks-outage-on-january-4th-2021/](https://slack.engineering/slacks-outage-on-january-4th-2021/)
 
-[26] Roblox. Return to Service Oct 2021 Outage. postmortem.io (2022) [https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)
+[26] Daniel Sturman et al. Roblox Return to Service. Roblox / postmortem.io (2022) [https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/)
 
 ---
 
