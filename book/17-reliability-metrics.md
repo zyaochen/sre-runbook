@@ -2,7 +2,7 @@
 
 > **一句话**：可靠性度量的难处在口径和粒度。按请求算，偏向最活跃的用户；按月汇总，藏得住一个四小时的停机；合并成全局数字，藏得住一个不达标的区域；在服务端量，看不见请求到达服务端之前的失败。差距也要选对指标：事故时长是长尾分布，MTTR 在一千起事故的样本上都分辨不出 10% 的改进；错误预算和按窗口取的最差值才分辨得出。写下每个数的口径、测量位置、窗口和粒度，差距按预算排序、定期评审，闭环才从事后应急转到事前。
 >
-> 🎯 **这篇文档解决什么问题**：出可靠性报表时常见的情形是：月报上每个服务都是 99.9% 以上，用户却在抱怨；一个区域整周不达标，全局数字照样是绿的；合成探测一直 100%，真实用户的某条路径在报错；各实例的 p99 求了平均，报表上的延迟比任何一个用户感受到的都好看；买了一个工具，半年后拿 MTTR 证明它有效，数字下降了，没人知道是工具的作用还是运气。这篇讲 SLI 的规范和实现怎么分开、按请求和按用户的差别、按窗口扫最差值、测量位置和合成探测的盲区、延迟怎样加总、按区域分开记、SLA 和 SLO 的口径、为什么不用 MTTR 量改进，最后把度量本身列成表。
+> 🎯 **这篇文档解决什么问题**：出可靠性报表时常见的情形是：月报上每个服务都是 99.9% 以上，用户却在抱怨；一个区域整周不达标，全局数字照样是绿的；合成探测一直 100%，真实用户的某条路径在报错；各实例的 p99 求了平均，报表上的延迟掩盖了慢实例上用户感受到的尾部延迟；买了一个工具，半年后拿 MTTR 证明它有效，数字下降了，没人知道是工具的作用还是运气。这篇讲 SLI 的规范和实现怎么分开、按请求和按用户的差别、按窗口扫最差值、测量位置和合成探测的盲区、延迟怎样加总、按区域分开记、SLA 和 SLO 的口径、为什么不用 MTTR 量改进，最后把度量本身列成表。
 >
 > 使用方式：第 1–5 章讲「现状」怎么量：口径、窗口、测量位置；第 6–7 章讲怎么加总、按什么粒度出报表；第 8–10 章讲目标和差距。要给一组服务出第一份可靠性报表，直接翻第 13 章的清单。读前最好知道 SRE-02 的 SLI、SLO 和错误预算算术，SRE-05 的分位数和直方图。文中公开数据核对于 2026 年 11 月。
 
@@ -60,7 +60,7 @@ SLO 是用 SLI 量出来的目标值或目标范围[[6]](https://sre.google/sre-
 
 时间口径也有它的问题。论文列出常用的时间型指标的两个缺陷：不随不可用的严重程度成比例，100% 失败率的停机和 10% 失败率的停机权重一样[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)；也不随受影响用户数成比例，夜间停机和高峰期停机权重一样[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。按已知事故时长算「正常分钟」比例的 incident-ratio，对大规模分布式系统不合适，因为这类系统几乎从不完全坏掉，也几乎从不完全正常[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。
 
-### 2.2 一个算例：两次故障，两个指标往相反方向偏
+### 2.2 【示意】一个算例：两次故障，两个指标往相反方向偏
 
 设想一个服务（示意）：10 个重度用户，每人一天 1,000 个请求；1,000 个轻度用户，每人一天 10 个请求。全天共 10 × 1,000 + 1,000 × 10 = 20,000 个请求，1,010 个用户。
 
@@ -79,7 +79,7 @@ SLO 是用 SLI 量出来的目标值或目标范围[[6]](https://sre.google/sre-
 
 cutoff 取用户请求到达间隔的 99 分位[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)，Gmail 的这个值是 30 分钟[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。用 cutoff 的倍数做实验，可用性指标变化不大[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。这样，一个重度用户每秒发十个请求，一个轻度用户每五分钟发一个，两人的时间都按分钟算，权重一样；用户放弃以后不再发请求，这段时间超过 cutoff 就记为不活跃，不会被算成「正常」。
 
-论文里有一次故障，两个指标都显示约 0.75 的可用性，但 user-uptime 的标准差小得多，更准确、更一致地刻画了这次故障[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。另一个例子里，两个指标出现分叉，正是这个分叉让工程师去修一个新问题，而不是继续追查旧问题为什么还在[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。
+论文里的一组模拟实验显示，对一次硬中断，两个指标算出的可用性都在 0.75 左右，但 user-uptime 的标准差小得多，更准确、更一致地刻画了这次故障[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。另一个例子里，两个指标出现分叉，正是这个分叉让工程师去修一个新问题，而不是继续追查旧问题为什么还在[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。
 
 user-uptime 的代价在数据：它要求有每个用户每次操作的细粒度日志[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)。论文作者认为，从他们的经验看，任何云服务商都应该能实现它[[1]](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)；但对日志里没有稳定用户标识的服务，这个指标做不出来（推论）。做不出来时，至少在度量表里同时列出请求成功率和「受影响用户数」两列，让两种偏差都摆在桌面上（建议）。
 
@@ -87,7 +87,7 @@ user-uptime 的代价在数据：它要求有每个用户每次操作的细粒�
 
 ## 第 3 章 · 月度数字藏得住一个四小时的停机
 
-### 3.1 一个算例
+### 3.1 【示意】一个算例
 
 一个 30 天的月份有 43,200 分钟。设想服务在月中完全不可用 4 小时，也就是 240 分钟（示意），其余时间全部正常。按不同长度的窗口去扫，取每个窗口长度下最差的那一段（本文复算）：
 
@@ -179,7 +179,7 @@ Google Cloud 的 uptime check 规定一个检查至少要有三个检查点[[11]
 | 3 个检查点，至少 2 个失败才算 | 3 × 0.5² × 0.5 + 0.5³ = 50% |
 | 1 个检查点，中断 90 秒 | 100% |
 
-三个检查点要求两个同时失败，发现概率还是 50%：多出来的检查点用来防误报，并没有提高灵敏度。短于探测周期的中断，探测有一半的概率完全看不见；长于探测周期的中断一定能看见，但测得的时长有最多一个周期的误差。
+在这个 30 秒的算例里，三个独立检查点要求至少两个失败，发现概率仍是 50%（中断更短时发现概率还会低于单个检查点）：多出来的检查点主要用于防误报。一般地，时长 d 短于探测周期 T 的中断，单个检查点漏掉它的概率是 1 − d/T（仅当 d = T/2 时是一半）；长于探测周期的中断一定能看见，但测得的时长有最多接近一个周期的误差。
 
 ![每 60 秒探一次：30 秒的中断有一半概率看不见](assets/17-reliability-metrics/fig-06.svg)
 
@@ -237,11 +237,11 @@ SRE 书倾向于用分位数，而不是平均值[[6]](https://sre.google/sre-bo
 
 ### 7.1 云厂商怎么切
 
-公有云的 SLA 本身就是按区域切的。Compute Engine 的月度可用率和赔偿，按日历月、按项目、按区域分别计算，单实例按实例计算[[2]](https://cloud.google.com/compute/sla)。多可用区部署的实例承诺不低于 99.99%[[2]](https://cloud.google.com/compute/sla)，其他机型的单实例不低于 99.9%[[2]](https://cloud.google.com/compute/sla)。EC2 的区域级 SLA 要求实例同时部署在同一区域的两个或以上可用区，承诺每个区域的月度可用率不低于 99.99%[[18]](https://aws.amazon.com/ec2/sla/)；单个实例的实例级 SLA 是 99.5%[[18]](https://aws.amazon.com/ec2/sla/)。
+公有云的 SLA 本身就是按区域切的。Compute Engine 的月度可用率和赔偿，按日历月、按项目、按区域分别计算，单实例按实例计算[[2]](https://cloud.google.com/compute/sla)。在 Premium Tier（不含斯德哥尔摩）下，多可用区部署的实例承诺不低于 99.99%（斯德哥尔摩为 99.95%，Standard Tier 为 99.9%），Memory Optimized 机型单实例不低于 99.95%，其余机型单实例不低于 99.9%[[2]](https://cloud.google.com/compute/sla)。EC2 的区域级 SLA 要求实例同时部署在同一区域的两个或以上可用区，承诺每个区域的月度可用率不低于 99.99%[[18]](https://aws.amazon.com/ec2/sla/)；单个实例的实例级 SLA 是 99.5%[[18]](https://aws.amazon.com/ec2/sla/)。
 
 区域之下还有一层。Google Cloud 的区域是由多个可用区组成的独立地理区域[[19]](https://cloud.google.com/docs/geography-and-regions)；斯德哥尔摩、大阪和蒙特利尔这三个区域，三个可用区放在一到两个物理数据中心里[[19]](https://cloud.google.com/docs/geography-and-regions)。可用区是逻辑上的切分，物理上的故障域可能更粗；SRE-03 讲过，冗余要放在比故障大一层的位置，记录也一样。
 
-### 7.2 一个算例
+### 7.2 【示意】一个算例
 
 一个服务部署在两个区域（示意）：区域 A 一个月处理 9,000,000 个请求，可用性 99.99%，失败 900 个；区域 B 处理 1,000,000 个请求，可用性 99.5%，失败 5,000 个。
 
@@ -333,7 +333,7 @@ A 在 2019 年有 173 起事故[[3]](https://sre.google/pdf/IncidentMeticsInSre.
 
 还有一个更根本的问题：MTTR 对事故数量不敏感。报告引用了《Implementing Service Level Objectives》里的一个论点：如果事故数量翻倍，分布大致不变，系统的可靠性明显变差了，指标却没怎么变[[3]](https://sre.google/pdf/IncidentMeticsInSre.pdf)。用 A 的均值算（示意）：100 起事故，总时长约 243.3 小时；200 起，总时长约 486.7 小时；两种情况的 MTTR 都是 146 分钟。
 
-报告把 MTTx 的问题概括为看错了指标[[3]](https://sre.google/pdf/IncidentMeticsInSre.pdf)。它的建议方向是回到 SLI 和 SLO：用贴近业务目标的度量来看改进。但它也提醒，SLI 和 SLO 再贴近业务目标，也不能用「每年烧掉的错误预算总和」这类聚合统计来分析[[3]](https://sre.google/pdf/IncidentMeticsInSre.pdf)。
+报告把 MTTx 的问题概括为看错了指标[[3]](https://sre.google/pdf/IncidentMeticsInSre.pdf)。它的建议方向是回到 SLI 和 SLO：用贴近业务目标的度量来看改进。但它也提醒，SLI 和 SLO 再贴近业务目标，也并不自动意味着能用「每年烧掉的错误预算总和」这类聚合统计来分析（报告注明未就此做分析）[[3]](https://sre.google/pdf/IncidentMeticsInSre.pdf)。
 
 ### 9.5 那用什么
 
@@ -400,7 +400,7 @@ Workbook 对节奏的建议是：以四周滚动窗口为主，再补上每周�
 | 差距 | 本窗口预算消耗比例；过去 12 个窗口超出次数 | 第 9、10 章 |
 | 动作 | 触发了哪条预算策略，负责人，截止日期 | 第 10 章 |
 
-### 11.2 一张示意的表
+### 11.2 【示意】一张度量表
 
 下面是一个虚构服务的四行（全部为示意数字）：
 
@@ -434,7 +434,7 @@ SRE-02 的表是目标的算术，SRE-15 的表是依赖的护栏，SRE-19 的�
 | 只有一个全局数字 | 一个区域整月不达标，报表是绿的 | 小流量区域被大流量摊薄 | 按故障域分行，全局只作汇总（第 7 章） |
 | 只看月度数字 | 用户抱怨的那四个小时在报表上找不到 | 长窗口把短停机摊薄 | 加最差 1 小时、最差 1 天（第 3 章） |
 | 只按请求算 | 一个重度用户出错，排在影响了五分之一用户的故障前面 | 请求数加权偏向活跃用户 | 同时记受影响用户数（第 2 章） |
-| 分位数求平均 | 报表上的延迟比任何实例都好看 | 分位数不能聚合 | 用直方图或阈值比例（第 6 章） |
+| 分位数求平均 | 报表上的延迟失真，常低于整体真实的尾部延迟 | 分位数不能聚合 | 用直方图或阈值比例（第 6 章） |
 | 比例直接平均 | 小实例和大实例一样重 | 没有先加计数 | 先加分子分母再除（第 6 章） |
 | 探测和真实流量合成一个数 | 探测 100% 拉高了整体 | 两种口径混在一起 | 分开成列，分叉时报警（第 5 章） |
 | 在服务端量，按客户端定目标 | 用户报障，SLI 正常 | 测量位置看不见入口之前的失败 | 写明测量位置，目标和现状同一位置（第 4 章） |
@@ -519,7 +519,7 @@ SRE-02 的表是目标的算术，SRE-15 的表是依赖的护栏，SRE-19 的�
 
 [1] Hauer, T., Hoffmann, P., Lunney, J., Ardelean, D., & Diwan, A. Meaningful Availability. NSDI 20 (2020) [https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf](https://www.usenix.org/system/files/nsdi20spring_hauer_prepub.pdf)
 
-[2] Google Cloud. Compute Engine Service Level Agreement. cloud.google.com (2024) [https://cloud.google.com/compute/sla](https://cloud.google.com/compute/sla)
+[2] Google Cloud. Compute Engine Service Level Agreement (SLA). cloud.google.com (Last modified 2026-10-14) [https://cloud.google.com/compute/sla](https://cloud.google.com/compute/sla)
 
 [3] Štěpán Davidovič. Incident Metrics in SRE: Critically Evaluating MTTR and Friends. O'Reilly / Google (2021) [https://sre.google/pdf/IncidentMeticsInSre.pdf](https://sre.google/pdf/IncidentMeticsInSre.pdf)
 
@@ -551,7 +551,7 @@ SRE-02 的表是目标的算术，SRE-15 的表是依赖的护栏，SRE-19 的�
 
 [17] Dean, J., & Barroso, L. A. The Tail at Scale. Communications of the ACM, 56(2) (2013) [https://www.barroso.org/publications/TheTailAtScale.pdf](https://www.barroso.org/publications/TheTailAtScale.pdf)
 
-[18] Amazon Web Services. EC2 Service Level Agreement. aws.amazon.com (2024) [https://aws.amazon.com/ec2/sla/](https://aws.amazon.com/ec2/sla/)
+[18] Amazon Web Services. Amazon Compute Service Level Agreement. aws.amazon.com (Last Updated 2022-05-25) [https://aws.amazon.com/ec2/sla/](https://aws.amazon.com/ec2/sla/)
 
 [19] Google Cloud. Geography and regions (2024) [https://cloud.google.com/docs/geography-and-regions](https://cloud.google.com/docs/geography-and-regions)
 
