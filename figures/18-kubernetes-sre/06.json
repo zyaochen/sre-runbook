@@ -6,8 +6,7 @@
     {
       "title": "用量超过 request？",
       "lines": [
-        "超过的排在前面",
-        "没设 request 的最先"
+        "超过的（含没设 request）排在前面"
       ],
       "tone": "risk"
     },
@@ -18,9 +17,9 @@
       ]
     },
     {
-      "title": "超出 request 的比例",
+      "title": "超出 request 的差额",
       "lines": [
-        "超得越多越先走"
+        "超出量越大越先走"
       ]
     }
   ],
