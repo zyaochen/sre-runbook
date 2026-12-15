@@ -1,0 +1,39 @@
+{
+ "type": "bars",
+ "title": "无验证门时，观测与回滚延迟把暴露面放大 22.7 倍",
+ "subtitle": "单位：集群比例·分钟（T_obs=1.0m，T_verify=2.0m，单步 5%，无门推进速率 5%/m，峰值 15.0%）",
+ "source": "来源：本文 calc/29.py Model 2（示意）",
+ "series": [
+  {
+   "name": "单步验证门 (E_gated)",
+   "tone": "main"
+  },
+  {
+   "name": "无门连续推进 (E_wave)",
+   "tone": "risk"
+  }
+ ],
+ "rows": [
+  {
+   "label": "幂等可逆 (T_undo=0.5m)",
+   "values": [
+    0.175,
+    0.300
+   ]
+  },
+  {
+   "label": "补偿可逆 (T_undo=8.0m)",
+   "values": [
+    0.550,
+    1.425
+   ]
+  },
+  {
+   "label": "人工接管 (T_undo=25.0m)",
+   "values": [
+    1.400,
+    3.975
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "type": "tree",
+ "title": "联邦式分层 ICS 把顶层指挥跨度锁在 5 以内，挡住语音频道崩溃",
+ "subtitle": "面向 10+ 团队、3 时区的 Sev0 指挥树；各分线设独立文字频道并按 15 分钟节奏上报 CAN 简报",
+ "source": "来源：本文结合 FEMA NIMS Area Command 与 PagerDuty Complex Incidents 整理",
+ "root": {
+  "label": "统一总指挥 Unified IC",
+  "sub": "只做策略决策与资源仲裁（跨度 5）",
+  "tone": "main",
+  "children": [
+   {
+    "label": "基础设施分线",
+    "sub": "Alpha · 计算/网络",
+    "children": [
+     {
+      "label": "集群与网络 SME",
+      "sub": "独立频道"
+     },
+     {
+      "label": "云厂商对接",
+      "sub": "专人跟进"
+     }
+    ]
+   },
+   {
+    "label": "数据存储分线",
+    "sub": "Bravo · DB/备份",
+    "tone": "contrast",
+    "children": [
+     {
+      "label": "主从与一致性",
+      "sub": "数据优先"
+     },
+     {
+      "label": "批量恢复编排",
+      "sub": "进度看板"
+     }
+    ]
+   },
+   {
+    "label": "流量调度分线",
+    "sub": "Charlie · 止损",
+    "tone": "good",
+    "children": [
+     {
+      "label": "切流与限流",
+      "sub": "防惊群"
+     },
+     {
+      "label": "业务降级开关",
+      "sub": "分级保核"
+     }
+    ]
+   },
+   {
+    "label": "沟通联络分线 CL",
+    "sub": "状态页/客户/高管",
+    "tone": "base"
+   },
+   {
+    "label": "副指挥与记录官",
+    "sub": "6–8h 交接计时",
+    "tone": "base"
+   }
+  ]
+ }
+}

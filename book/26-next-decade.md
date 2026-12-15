@@ -603,4 +603,4 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 
 ---
 
-上一篇：[SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](./25-executable-runbooks.md) · [目录](./README.md) · 下一篇：[SRE-27｜索引｜Runbook 清单总表与公开事故案例库](./27-runbook-index.md)
+上一篇：[SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](./25-executable-runbooks.md) · [目录](./README.md) · 下一篇：[SRE-29｜AI 时代｜Agent 运维闭环工程：分级权限护栏、可逆回滚、离线评测与防共振熔断](./29-agent-closed-loop-ops.md)

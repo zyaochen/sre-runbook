@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">无验证门时，观测与回滚延迟把暴露面放大 22.7 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单位：集群比例·分钟（T_obs=1.0m，T_verify=2.0m，单步 5%，无门推进速率 5%/m，峰值 15.0%）</text>
+<rect x="238.3" y="139.6" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="256.3" y="150.6" font-size="13" fill="#646A73">单步验证门 (E_gated)</text>
+<rect x="420.7" y="139.6" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="438.7" y="150.6" font-size="13" fill="#646A73">无门连续推进 (E_wave)</text>
+<text x="224.3" y="196.5" font-size="14" fill="#1F2329" text-anchor="end">幂等可逆 (T_undo=0.5m)</text>
+<rect x="238.3" y="169.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="169.6" width="37.7" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="284" y="184.1" font-size="13" fill="#646A73">0.175</text>
+<rect x="238.3" y="193.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="193.6" width="64.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="311" y="208.1" font-size="13" fill="#646A73">0.3</text>
+<text x="224.3" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">补偿可逆 (T_undo=8.0m)</text>
+<rect x="238.3" y="233.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="233.6" width="118.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="364.8" y="248.1" font-size="13" fill="#646A73">0.55</text>
+<rect x="238.3" y="257.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="257.6" width="307.2" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="553.5" y="272.1" font-size="13" fill="#646A73">1.425</text>
+<text x="224.3" y="324.5" font-size="14" fill="#1F2329" text-anchor="end">人工接管 (T_undo=25.0m)</text>
+<rect x="238.3" y="297.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="297.6" width="301.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="548.1" y="312.1" font-size="13" fill="#646A73">1.4</text>
+<rect x="238.3" y="321.6" width="921.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="238.3" y="321.6" width="856.8" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1103.1" y="336.1" font-size="13" fill="#646A73">3.975</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/29.py Model 2（示意）</text>
+</svg>

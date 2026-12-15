@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 458" width="1200" height="458">
+<rect x="0" y="0" width="1200" height="458" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">误动作与漏修复代价越不对称，上线精度门槛越高</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">最低精度 P_min = ρ/(1+ρ)，ρ = C_FP / C_FN；参考线为 ITBench SRE 首版解决率 13.8%</text>
+<text x="213" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">告警分诊 (ρ=1)</text>
+<rect x="227" y="128" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="128" width="435.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="670.2" y="146.5" font-size="13" fill="#646A73">50%</text>
+<text x="213" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">单 Pod 重启 (ρ=5)</text>
+<rect x="227" y="170" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="170" width="725" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="960" y="188.5" font-size="13" fill="#D46B08" font-weight="bold">83.3%</text>
+<text x="213" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">灰度回滚 (ρ=10)</text>
+<rect x="227" y="212" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="212" width="791.2" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1026.2" y="230.5" font-size="13" fill="#245BDB" font-weight="bold">90.9%</text>
+<text x="213" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">扩缩 / 清缓存 (ρ=20)</text>
+<rect x="227" y="254" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="254" width="828.6" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1063.6" y="272.5" font-size="13" fill="#245BDB" font-weight="bold">95.2%</text>
+<text x="213" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">有状态切换 (ρ=50)</text>
+<rect x="227" y="296" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="296" width="853" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1087.9" y="314.5" font-size="13" fill="#D83931" font-weight="bold">98%</text>
+<text x="213" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">生产 DDL / DNS (ρ=100)</text>
+<rect x="227" y="338" width="933" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="227" y="338" width="861.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1096.7" y="356.5" font-size="13" fill="#D83931" font-weight="bold">99%</text>
+<line x1="347.1" y1="122" x2="347.1" y2="372" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="347.1" y="390" font-size="12" fill="#646A73" text-anchor="middle">ITBench SRE 13.8%</text>
+<text x="40" y="434" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/29.py Model 3a（示意）；ITBench 13.8% 见 arXiv:2502.05352</text>
+</svg>

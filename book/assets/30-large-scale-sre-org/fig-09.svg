@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 543" width="1200" height="543">
+<rect x="0" y="0" width="1200" height="543" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">600 研发两年演进：人力增 1.4 倍换 4 倍产出、MTTR 降半</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">180 微服务组织从单站点集中消防队演进到平台 + 三站点日不落 + PRR 治理的量化对比</text>
+<rect x="40" y="128" width="548" height="351" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="495.1" y="148" width="72.9" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="531.6" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">过载失血</text>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 演进前（第 0 年）</text>
+<text x="90" y="191.6" font-size="13" fill="#646A73">30 人单站点集中消防队</text>
+<line x1="60" y1="213" x2="568" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="243" font-size="14" fill="#646A73">SRE 人力占比</text>
+<text x="568" y="243" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">30 人（5.0%）</text>
+<line x1="60" y1="253" x2="568" y2="253" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="273" font-size="14" fill="#646A73">人工琐事占比</text>
+<rect x="492.7" y="258" width="75.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="273" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">68.0%</text>
+<line x1="60" y1="283" x2="568" y2="283" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="303" font-size="14" fill="#646A73">净有效工程产出</text>
+<rect x="468.7" y="288" width="99.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="303" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">6.73 FTE</text>
+<line x1="60" y1="313" x2="568" y2="313" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="333" font-size="14" fill="#646A73">SRE 夜间告警</text>
+<rect x="476.7" y="318" width="91.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="333" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">22 次/月</text>
+<line x1="60" y1="343" x2="568" y2="343" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="363" font-size="14" fill="#646A73">年离职率</text>
+<rect x="509.1" y="348" width="58.9" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="363" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">28%</text>
+<line x1="60" y1="373" x2="568" y2="373" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="393" font-size="14" fill="#646A73">单位有效 FTE 成本</text>
+<rect x="462.3" y="378" width="105.7" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="393" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">$1,146.0k</text>
+<line x1="60" y1="403" x2="568" y2="403" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="423" font-size="14" fill="#646A73">P0 30天闭环率</text>
+<text x="568" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">42%（复发 31%）</text>
+<line x1="60" y1="433" x2="568" y2="433" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="453" font-size="14" fill="#646A73">Sev0 跨团队 MTTR</text>
+<rect x="477.1" y="438" width="90.9" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="453" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">185 分钟</text>
+<rect x="612" y="128" width="548" height="351" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="127" width="524" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<rect x="1067.1" y="148" width="72.9" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="1103.6" y="164.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">杠杆达标</text>
+<circle cx="643" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="643" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">②</text>
+<text x="662" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 演进后（第 2 年）</text>
+<text x="662" y="191.6" font-size="13" fill="#646A73">42 人平台 + 三站点 FTS + 使能</text>
+<line x1="632" y1="213" x2="1140" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="243" font-size="14" fill="#646A73">SRE 人力占比</text>
+<text x="1140" y="243" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">42 人（18P/18R/6E，7.0%）</text>
+<line x1="632" y1="253" x2="1140" y2="253" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="273" font-size="14" fill="#646A73">人工琐事占比</text>
+<text x="1140" y="273" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">28.5%（低于 50% 红线）</text>
+<line x1="632" y1="283" x2="1140" y2="283" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="303" font-size="14" fill="#646A73">净有效工程产出</text>
+<text x="1140" y="303" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">27.16 FTE（4.04×）</text>
+<line x1="632" y1="313" x2="1140" y2="313" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="333" font-size="14" fill="#646A73">SRE 夜间告警</text>
+<text x="1140" y="333" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0 次/月（全组织 4 次/月）</text>
+<line x1="632" y1="343" x2="1140" y2="343" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="363" font-size="14" fill="#646A73">年离职率</text>
+<text x="1140" y="363" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">11%</text>
+<line x1="632" y1="373" x2="1140" y2="373" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="393" font-size="14" fill="#646A73">单位有效 FTE 成本</text>
+<text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$362.7k（-68.4%）</text>
+<line x1="632" y1="403" x2="1140" y2="403" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="423" font-size="14" fill="#646A73">P0 30天闭环率</text>
+<text x="1140" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">92%（复发 9%）</text>
+<line x1="632" y1="433" x2="1140" y2="433" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="453" font-size="14" fill="#646A73">Sev0 跨团队 MTTR</text>
+<text x="1140" y="453" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">94 分钟（-49.2%）</text>
+<text x="40" y="519" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/30.py Model 5（示意）</text>
+</svg>

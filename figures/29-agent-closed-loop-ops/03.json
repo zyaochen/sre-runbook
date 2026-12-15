@@ -1,0 +1,44 @@
+{
+ "type": "bars",
+ "title": "精度不足 95% 时，允许自主半径被压在 6% 以内",
+ "subtitle": "SLO 99.95%（月预算 21.6 分钟），Agent 误动作限额 10%（2.16 分钟），月均 60 次写动作、全群误动作代价 12 分钟",
+ "source": "来源：本文 calc/29.py Model 1（示意）",
+ "unit": "%",
+ "rows": [
+  {
+   "label": "精度 70.0%（3 节点）",
+   "value": 1.0,
+   "tone": "risk"
+  },
+  {
+   "label": "精度 85.0%（6 节点）",
+   "value": 2.0,
+   "tone": "risk"
+  },
+  {
+   "label": "精度 90.0%（9 节点）",
+   "value": 3.0,
+   "tone": "contrast"
+  },
+  {
+   "label": "精度 95.0%（18 节点）",
+   "value": 6.0,
+   "tone": "main",
+   "note": "L2 起步线"
+  },
+  {
+   "label": "精度 98.0%（45 节点）",
+   "value": 15.0,
+   "tone": "good"
+  },
+  {
+   "label": "精度 99.0%（90 节点）",
+   "value": 30.0,
+   "tone": "good"
+  }
+ ],
+ "ref": {
+  "value": 6.0,
+  "label": "95% 精度对应 6% 上限"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "type": "bars",
+ "title": "误动作与漏修复代价越不对称，上线精度门槛越高",
+ "subtitle": "最低精度 P_min = ρ/(1+ρ)，ρ = C_FP / C_FN；参考线为 ITBench SRE 首版解决率 13.8%",
+ "source": "来源：本文 calc/29.py Model 3a（示意）；ITBench 13.8% 见 arXiv:2502.05352",
+ "unit": "%",
+ "rows": [
+  {
+   "label": "告警分诊 (ρ=1)",
+   "value": 50.0,
+   "tone": "base"
+  },
+  {
+   "label": "单 Pod 重启 (ρ=5)",
+   "value": 83.3,
+   "tone": "contrast"
+  },
+  {
+   "label": "灰度回滚 (ρ=10)",
+   "value": 90.9,
+   "tone": "main"
+  },
+  {
+   "label": "扩缩 / 清缓存 (ρ=20)",
+   "value": 95.2,
+   "tone": "main"
+  },
+  {
+   "label": "有状态切换 (ρ=50)",
+   "value": 98.0,
+   "tone": "risk"
+  },
+  {
+   "label": "生产 DDL / DNS (ρ=100)",
+   "value": 99.0,
+   "tone": "risk"
+  }
+ ],
+ "ref": {
+  "value": 13.8,
+  "label": "ITBench SRE 13.8%"
+ }
+}

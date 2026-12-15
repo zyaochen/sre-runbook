@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 458" width="1200" height="458">
+<rect x="0" y="0" width="1200" height="458" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">精度不足 95% 时，允许自主半径被压在 6% 以内</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">SLO 99.95%（月预算 21.6 分钟），Agent 误动作限额 10%（2.16 分钟），月均 60 次写动作、全群误动作代价 12 分钟</text>
+<text x="207.8" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">精度 70.0%（3 节点）</text>
+<rect x="221.8" y="128" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="128" width="26.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="256.5" y="146.5" font-size="13" fill="#D83931" font-weight="bold">1%</text>
+<text x="207.8" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">精度 85.0%（6 节点）</text>
+<rect x="221.8" y="170" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="170" width="53.4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="283.1" y="188.5" font-size="13" fill="#D83931" font-weight="bold">2%</text>
+<text x="207.8" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">精度 90.0%（9 节点）</text>
+<rect x="221.8" y="212" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="212" width="80" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="309.8" y="230.5" font-size="13" fill="#D46B08" font-weight="bold">3%</text>
+<text x="207.8" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">精度 95.0%（18 节点）</text>
+<rect x="221.8" y="254" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="254" width="160.1" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="389.8" y="272.5" font-size="13" fill="#245BDB" font-weight="bold">6%</text>
+<text x="422.1" y="272.5" font-size="13" fill="#646A73">· L2 起步线</text>
+<text x="207.8" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">精度 98.0%（45 节点）</text>
+<rect x="221.8" y="296" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="296" width="400.2" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="629.9" y="314.5" font-size="13" fill="#2EA121" font-weight="bold">15%</text>
+<text x="207.8" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">精度 99.0%（90 节点）</text>
+<rect x="221.8" y="338" width="938.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="221.8" y="338" width="800.3" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="1030.1" y="356.5" font-size="13" fill="#2EA121" font-weight="bold">30%</text>
+<line x1="381.8" y1="122" x2="381.8" y2="372" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="381.8" y="390" font-size="12" fill="#646A73" text-anchor="middle">95% 精度对应 6% 上限</text>
+<text x="40" y="434" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/29.py Model 1（示意）</text>
+</svg>

@@ -1,0 +1,100 @@
+{
+ "type": "graph",
+ "title": "告警风暴下，Singleflight 与租约锁挡住共振与冲突",
+ "subtitle": "120 条并发告警经归并、租约锁与速率桶后，遥测读压从 4,500 降到 60 QPM（-98.67%）",
+ "source": "来源：本文 calc/29.py Model 4 与 Kubernetes APF/Lease 机制整理",
+ "stages": [
+  {
+   "name": "风暴入口",
+   "nodes": [
+    {
+     "id": "storm",
+     "title": "120 条风暴告警",
+     "sub": "同一根因触发",
+     "tone": "risk"
+    }
+   ]
+  },
+  {
+   "name": "去重隔离",
+   "nodes": [
+    {
+     "id": "sf",
+     "title": "Singleflight",
+     "sub": "归并为 4 故障域",
+     "tone": "good",
+     "emph": true
+    },
+    {
+     "id": "apf",
+     "title": "APF 读配额",
+     "sub": "60 vs 600 QPM",
+     "tone": "base"
+    }
+   ]
+  },
+  {
+   "name": "互斥与限速",
+   "nodes": [
+    {
+     "id": "lease",
+     "title": "Lease + 令牌",
+     "sub": "写冲突归零",
+     "tone": "main"
+    },
+    {
+     "id": "bucket",
+     "title": "变更令牌桶",
+     "sub": "并发上限 ≤ 6%",
+     "tone": "main"
+    }
+   ]
+  },
+  {
+   "name": "执行与兜底",
+   "nodes": [
+    {
+     "id": "exec",
+     "title": "生产控制面",
+     "sub": "带令牌校验执行",
+     "tone": "base"
+    },
+    {
+     "id": "kill",
+     "title": "带外总闸",
+     "sub": "独立撤销凭证",
+     "tone": "risk"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "storm",
+   "to": "sf"
+  },
+  {
+   "from": "sf",
+   "to": "apf",
+   "label": "限流查询"
+  },
+  {
+   "from": "sf",
+   "to": "lease",
+   "label": "抢占租约"
+  },
+  {
+   "from": "lease",
+   "to": "bucket"
+  },
+  {
+   "from": "bucket",
+   "to": "exec"
+  },
+  {
+   "from": "kill",
+   "to": "exec",
+   "label": "熔断"
+  }
+ ]
+}

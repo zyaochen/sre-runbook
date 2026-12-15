@@ -27,15 +27,19 @@
   python3 tools/arith.py avail 500 0.5                   # MTBF, MTTR (same unit)
   python3 tools/arith.py conflict 0.1 1                  # writes/s per key, replication lag (s)
   python3 tools/arith.py rpo 2000 5                      # writes/s, replication lag (s)
+  python3 tools/arith.py run 29                          # execute calc/29.py (or 30 / all)
 
 Percentages are given as percent (99.9 means 0.999). Standard library only.
 """
 
 import math
+import subprocess
 import sys
+from pathlib import Path
 from statistics import NormalDist
 
 Z = NormalDist()
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def budget_minutes(slo, days=30):
@@ -157,6 +161,26 @@ def pct(xs):
 
 
 def run(cmd, a):
+    if cmd == "run":
+        target = a[0] if a else "all"
+        calc_dir = ROOT / "calc"
+        scripts = (
+            sorted(calc_dir.glob("[0-9][0-9].py"))
+            if target == "all"
+            else [calc_dir / f"{int(target):02d}.py"]
+        )
+        out_chunks = []
+        for p in scripts:
+            if not p.is_file():
+                raise ValueError(f"not found: {p}")
+            res = subprocess.run(
+                [sys.executable, str(p)], check=True, capture_output=True, text=True
+            )
+            if target == "all":
+                out_chunks.append(f"--- {p.name} ---\n{res.stdout.rstrip()}")
+            else:
+                out_chunks.append(res.stdout.rstrip())
+        return "\n".join(out_chunks)
     f = [float(x) for x in a]
     if cmd == "budget":
         m = budget_minutes(f[0] / 100)

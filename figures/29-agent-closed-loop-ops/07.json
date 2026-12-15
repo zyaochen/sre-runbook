@@ -1,0 +1,35 @@
+{
+ "type": "cycle",
+ "title": "离线重放、影子灰度与 SPRT 门禁组成升级闭环",
+ "subtitle": "模型或提示词变更必须跑通五步；SPRT 平均 48 样本截断退化（固定样本需 115）",
+ "source": "来源：本文 calc/29.py Model 3b 与 Wald (1945) SPRT 原理整理",
+ "center": "退化检出 48 vs 115 样本",
+ "steps": [
+  {
+   "title": "离线重放",
+   "sub": "脱敏时间线 + 确定性 Mock",
+   "tone": "base"
+  },
+  {
+   "title": "影子模式",
+   "sub": "零写操作对比人工处置",
+   "tone": "base"
+  },
+  {
+   "title": "灰度自愈",
+   "sub": "小半径放行 L2 动作",
+   "tone": "main"
+  },
+  {
+   "title": "SPRT 漂移检",
+   "sub": "前 5 次错 3 次立即熔断",
+   "tone": "risk",
+   "emph": true
+  },
+  {
+   "title": "回退沉淀",
+   "sub": "降级 L1 并补入回归集",
+   "tone": "good"
+  }
+ ]
+}
