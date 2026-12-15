@@ -1,0 +1,51 @@
+{
+ "type": "flow",
+ "title": "每个自愈动作必须绑定执行、验证、撤销与栅栏令牌",
+ "subtitle": "四元组 (apply, verify, undo, fencing_token) 把单次命令变成可终止、可补偿的状态机",
+ "source": "来源：本文结合 Kleppmann (2016) 栅栏令牌与 Argo Rollouts 自动中止机制整理",
+ "numbered": true,
+ "steps": [
+  {
+   "title": "领租约与令牌",
+   "lines": [
+    "获取资源 Lease",
+    "签发单调 fencing_token"
+   ],
+   "metric": "防乱序",
+   "tone": "base"
+  },
+  {
+   "title": "幂等 Apply",
+   "lines": [
+    "携带 client_token 与令牌",
+    "状态快照先落盘"
+   ],
+   "metric": "可重放",
+   "tone": "main"
+  },
+  {
+   "title": "Verify 验收",
+   "lines": [
+    "等待 T_obs + T_verify",
+    "校验 SLO 与错误率"
+   ],
+   "metric": "设窗判定",
+   "tone": "contrast",
+   "emph": true
+  },
+  {
+   "title": "提交或 Undo",
+   "lines": [
+    "达标释放租约",
+    "异常立即自动回滚"
+   ],
+   "metric": "有退路",
+   "tone": "good"
+  }
+ ],
+ "labels": [
+  "令牌校验",
+  "进入观察窗",
+  "未达标回退"
+ ]
+}

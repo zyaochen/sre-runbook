@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1300 446" width="1300" height="446">
+<rect x="0" y="0" width="1300" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">值班池合池还是拆分，同时受 25% 上限与认知域上限约束</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">五种典型轮值拓扑对比；绿色为推荐稳态区间，红色触碰值班占比或认知过载边界</text>
+<rect x="40" y="128" width="1220" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1218" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1218" height="12" fill="#F5F6F7"/>
+<rect x="41" y="214" width="1218" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1260" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1259" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1259" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1259" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1259" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="214" x2="1259" y2="214" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="256" x2="1259" y2="256" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1220" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">轮值拓扑</text>
+<text x="273.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">最小人数</text>
+<text x="470.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">值班占比</text>
+<text x="642.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">交接频次</text>
+<text x="762" y="155" font-size="14" fill="#1F2329" font-weight="bold">适用边界</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">单站点 24×7（主备）</text>
+<text x="273.6" y="197.9" font-size="14" fill="#1F2329">8 人</text>
+<text x="470.9" y="197.9" font-size="14" fill="#1F2329">25%</text>
+<text x="642.3" y="197.9" font-size="14" fill="#1F2329">2 次/周</text>
+<text x="762" y="197.9" font-size="14" fill="#1F2329">夜间告警 ＜ 1.5 次/周，同城协同成本最低</text>
+<text x="58" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">双站点 12h FTS</text>
+<text x="273.6" y="239.9" font-size="14" fill="#2EA121" font-weight="bold">12 人（每站 6 人）</text>
+<text x="470.9" y="239.9" font-size="14" fill="#2EA121" font-weight="bold">25%</text>
+<text x="642.3" y="239.9" font-size="14" fill="#2EA121" font-weight="bold">14 次/周</text>
+<text x="762" y="239.9" font-size="14" fill="#2EA121" font-weight="bold">时区差 6–8h，避开 0–6 点夜班；需承接 12 人研发路线</text>
+<text x="58" y="281.9" font-size="14" fill="#2EA121" font-weight="bold">三站点 8h FTS</text>
+<text x="273.6" y="281.9" font-size="14" fill="#1F2329">18 人（每站 6 人）</text>
+<text x="470.9" y="281.9" font-size="14" fill="#1F2329">25%</text>
+<text x="642.3" y="281.9" font-size="14" fill="#1F2329">21 次/周</text>
+<text x="762" y="281.9" font-size="14" fill="#1F2329">Tier-0 全球核心；零夜班，夜间告警 ＞ 8.1 次/周更优</text>
+<text x="58" y="323.9" font-size="14" fill="#D83931" font-weight="bold">过小拆分池（4 人）</text>
+<text x="273.6" y="323.9" font-size="14" fill="#1F2329">4 人</text>
+<text x="470.9" y="323.9" font-size="14" fill="#D83931" font-weight="bold">50%（超红线）</text>
+<text x="642.3" y="323.9" font-size="14" fill="#1F2329">2 次/周</text>
+<text x="762" y="323.9" font-size="14" fill="#1F2329">违反 25% 值班上限，应与相邻同构服务先合池</text>
+<text x="58" y="365.9" font-size="14" fill="#D83931" font-weight="bold">过度异构合池（5 栈）</text>
+<text x="273.6" y="365.9" font-size="14" fill="#1F2329">8 人</text>
+<text x="470.9" y="365.9" font-size="14" fill="#1F2329">25%</text>
+<text x="642.3" y="365.9" font-size="14" fill="#1F2329">2 次/周</text>
+<text x="762" y="365.9" font-size="14" fill="#1F2329">跨 5 套技术栈导致排障盲区，应按架构拆分并设 3–6 月过渡期</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Google SRE Ch.11、Workbook Ch.20 与本文 calc/30.py Model 2</text>
+</svg>

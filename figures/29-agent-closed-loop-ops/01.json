@@ -1,0 +1,69 @@
+{
+ "type": "layers",
+ "title": "运维闭环的护栏在策略层与执行层，不在提示词里",
+ "subtitle": "自上而下是告警触发到变更落地的路径；确定性策略拦截层在任何写操作前同步裁决",
+ "source": "来源：本文整理；Pre-Action Authorization 机制见 arXiv:2603.20953",
+ "layers": [
+  {
+   "name": "入口与去重",
+   "note": "抗风暴",
+   "tone": "base",
+   "items": [
+    "告警路由",
+    {
+     "label": "Singleflight 归并",
+     "sub": "按故障域去重"
+    },
+    "上下文预算控制"
+   ]
+  },
+  {
+   "name": "推理与提案",
+   "note": "概率层",
+   "tone": "contrast",
+   "items": [
+    "LLM Agent 规划",
+    "只读遥测查询",
+    "生成结构化提案"
+   ]
+  },
+  {
+   "name": "策略拦截层",
+   "note": "确定性硬门",
+   "items": [
+    {
+     "label": "OPA / Cedar",
+     "sub": "动作与参数白名单",
+     "tone": "main",
+     "emph": true
+    },
+    "K8s RBAC + CEL",
+    "变更速率令牌桶",
+    "风险预算半径上限"
+   ]
+  },
+  {
+   "name": "可逆执行层",
+   "note": "可回滚",
+   "tone": "good",
+   "items": [
+    {
+     "label": "Lease + 栅栏令牌",
+     "sub": "单调递增版本号"
+    },
+    "幂等 Apply",
+    "Verify 自动验收",
+    "Undo 补偿回滚"
+   ]
+  }
+ ],
+ "side": {
+  "title": "带外控制",
+  "items": [
+   "独立 Kill Switch",
+   "不可篡改审计",
+   "SPRT 漂移门禁"
+  ],
+  "tone": "risk"
+ }
+}

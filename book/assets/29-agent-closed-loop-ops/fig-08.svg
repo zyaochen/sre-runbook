@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 529" width="1200" height="529">
+<rect x="0" y="0" width="1200" height="529" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">告警风暴下，Singleflight 与租约锁挡住共振与冲突</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">120 条并发告警经归并、租约锁与速率桶后，遥测读压从 4,500 降到 60 QPM（-98.67%）</text>
+<text x="144" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">风暴入口</text>
+<text x="448" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">去重隔离</text>
+<text x="752" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">互斥与限速</text>
+<text x="1056" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">执行与兜底</text>
+<polyline points="252,190.5 330,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="330,184.5 340,190.5 330,196.5" fill="#8F959E"/>
+<polyline points="556,190.5 634,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,184.5 644,190.5 634,196.5" fill="#8F959E"/>
+<polyline points="860,311.5 938,311.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="938,305.5 948,311.5 938,317.5" fill="#8F959E"/>
+<polyline points="448,227 448,265.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="442,265.2 448,275.2 454,265.2" fill="#8F959E"/>
+<polyline points="752,227 752,265" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="746,265 752,275 758,265" fill="#8F959E"/>
+<polyline points="1056,396 1056,358" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1050,358 1056,348 1062,358" fill="#8F959E"/>
+<rect x="40" y="158" width="208" height="65" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="144" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">120 条风暴告警</text>
+<text x="144" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">同一根因触发</text>
+<rect x="344" y="158" width="208" height="65" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="node"/>
+<text x="448" y="185.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">Singleflight</text>
+<text x="448" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">归并为 4 故障域</text>
+<rect x="344" y="279.2" width="208" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="448" y="307.1" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">APF 读配额</text>
+<text x="448" y="326.9" font-size="12" fill="#646A73" text-anchor="middle">60 vs 600 QPM</text>
+<rect x="648" y="158" width="208" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="752" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">Lease + 令牌</text>
+<text x="752" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">写冲突归零</text>
+<rect x="648" y="279" width="208" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="752" y="306.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">变更令牌桶</text>
+<text x="752" y="326.7" font-size="12" fill="#646A73" text-anchor="middle">并发上限 ≤ 6%</text>
+<rect x="952" y="279" width="208" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="306.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">生产控制面</text>
+<text x="1056" y="326.7" font-size="12" fill="#646A73" text-anchor="middle">带令牌校验执行</text>
+<rect x="952" y="400" width="208" height="65" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="427.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">带外总闸</text>
+<text x="1056" y="447.7" font-size="12" fill="#646A73" text-anchor="middle">独立撤销凭证</text>
+<text x="456" y="250.1" font-size="12" fill="#646A73">限流查询</text>
+<text x="595" y="181.5" font-size="12" fill="#646A73" text-anchor="middle">抢占租约</text>
+<text x="1064" y="381" font-size="12" fill="#646A73">熔断</text>
+<text x="40" y="505" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/29.py Model 4 与 Kubernetes APF/Lease 机制整理</text>
+</svg>

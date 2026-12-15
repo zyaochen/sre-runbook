@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">周均夜间告警超 1.5 次，双站点日不落单位成本反超单站</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单站点 8 人、双站点 12 人与三站点 18 人方案在不同夜间告警频次下的单位有效工程 FTE 年成本</text>
+<text x="40" y="140" font-size="12" fill="#646A73">单位有效工程 FTE 年成本（k）</text>
+<line x1="90.6" y1="452" x2="947.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="80.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="90.6" y1="392" x2="947.9" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="396" font-size="12" fill="#646A73" text-anchor="end">500</text>
+<line x1="90.6" y1="332" x2="947.9" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="336" font-size="12" fill="#646A73" text-anchor="end">1,000</text>
+<line x1="90.6" y1="272" x2="947.9" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="276" font-size="12" fill="#646A73" text-anchor="end">1,500</text>
+<line x1="90.6" y1="212" x2="947.9" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="216" font-size="12" fill="#646A73" text-anchor="end">2,000</text>
+<line x1="90.6" y1="152" x2="947.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="156" font-size="12" fill="#646A73" text-anchor="end">2,500</text>
+<text x="90.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.5</text>
+<text x="233.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">1.0</text>
+<text x="376.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">2.0</text>
+<text x="519.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">4.0</text>
+<text x="662.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">6.0</text>
+<text x="805.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">10.0</text>
+<text x="947.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">14.0</text>
+<text x="519.3" y="498" font-size="12" fill="#646A73" text-anchor="middle">周均夜间（00:00–06:00）告警次数</text>
+<polyline points="90.6,390.5 233.5,388.3 376.4,383.5 519.3,372 662.2,356.8 805.1,305.2 947.9,164.2" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="90.6" cy="390.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="98.6" y="410.5" font-size="12" fill="#D83931" font-weight="bold">512.8k</text>
+<circle cx="233.5" cy="388.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="233.5" y="376.3" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">531.1k</text>
+<circle cx="376.4" cy="383.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="376.4" y="371.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">570.9k</text>
+<circle cx="519.3" cy="372" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="519.3" y="360" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">667k</text>
+<circle cx="662.2" cy="356.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="654.2" y="346.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">793.5k</text>
+<circle cx="805.1" cy="305.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="813.1" y="325.2" font-size="12" fill="#D83931" font-weight="bold">1,223k</text>
+<circle cx="947.9" cy="164.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,386.6 233.5,386.3 376.4,385.7 519.3,384.5 662.2,383.3 805.1,380.7 947.9,378.1" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="90.6" cy="386.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="233.5" cy="386.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="233.5" y="408.3" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">547.8k</text>
+<circle cx="376.4" cy="385.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="376.4" y="407.7" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">552.6k</text>
+<circle cx="519.3" cy="384.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="519.3" y="406.5" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">562.5k</text>
+<circle cx="662.2" cy="383.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="662.2" y="405.3" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">572.7k</text>
+<circle cx="805.1" cy="380.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="805.1" y="368.7" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">593.8k</text>
+<circle cx="947.9" cy="378.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,381.9 233.5,381.9 376.4,381.9 519.3,381.9 662.2,381.9 805.1,381.9 947.9,381.9" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="90.6" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="98.6" y="371.9" font-size="12" fill="#2EA121" font-weight="bold">583.8k</text>
+<circle cx="233.5" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="376.4" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="519.3" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="662.2" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="670.2" y="371.9" font-size="12" fill="#2EA121" font-weight="bold">583.8k</text>
+<circle cx="805.1" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="805.1" y="403.9" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">583.8k</text>
+<circle cx="947.9" cy="381.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="959.9" y="165.2" font-size="13" fill="#D83931" font-weight="bold">单站点 24×7（8人）</text>
+<text x="959.9" y="181.2" font-size="12" fill="#D83931">2398.3k</text>
+<text x="959.9" y="379.1" font-size="13" fill="#245BDB" font-weight="bold">双站点 12h FTS（12人）</text>
+<text x="959.9" y="395.1" font-size="12" fill="#245BDB">616.2k</text>
+<text x="959.9" y="413.1" font-size="13" fill="#2EA121" font-weight="bold">三站点 8h FTS（18人）</text>
+<text x="959.9" y="429.1" font-size="12" fill="#2EA121">583.8k</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/30.py Model 2（示意）</text>
+</svg>

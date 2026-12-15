@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">超过 500 研发后，纯嵌入式人力失控而混合架构稳在 10% 内</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">三种组织形态在 50 至 5,000 研发规模下的 SRE 人力需求；纯集中式自 200 人起琐事突破 50% 红线</text>
+<text x="40" y="140" font-size="12" fill="#646A73">SRE 团队人数</text>
+<line x1="79.6" y1="452" x2="906.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="377" x2="906.1" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="381" font-size="12" fill="#646A73" text-anchor="end">200</text>
+<line x1="79.6" y1="302" x2="906.1" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="306" font-size="12" fill="#646A73" text-anchor="end">400</text>
+<line x1="79.6" y1="227" x2="906.1" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="231" font-size="12" fill="#646A73" text-anchor="end">600</text>
+<line x1="79.6" y1="152" x2="906.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">800</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">50人/20服</text>
+<text x="286.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">200人/80服</text>
+<text x="492.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">500人/180服</text>
+<text x="699.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">1500人/600服</text>
+<text x="906.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">5000人/2000服</text>
+<text x="492.8" y="498" font-size="12" fill="#646A73" text-anchor="middle">研发人数 / 微服务数</text>
+<polygon points="79.6,446.4 286.2,441.5 492.8,434.8 699.5,416.4 906.1,367.2 906.1,452 79.6,452" fill="#E4FAE1" fill-opacity="0.6"/>
+<polyline points="79.6,449.8 286.2,442.6 492.8,428.8 699.5,381.5 906.1,217.6" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="449.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="439.8" font-size="12" fill="#D83931" font-weight="bold">6人</text>
+<circle cx="286.2" cy="442.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="286.2" y="430.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">25人</text>
+<circle cx="492.8" cy="428.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="492.8" y="416.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">62人</text>
+<circle cx="699.5" cy="381.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="699.5" y="403.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">188人</text>
+<circle cx="906.1" cy="217.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,450.5 286.2,448.2 492.8,442.6 699.5,423.9 906.1,358.2" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="450.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="286.2" cy="448.2" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="492.8" cy="442.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="699.5" cy="423.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="699.5" y="445.9" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">75人</text>
+<circle cx="906.1" cy="358.2" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,446.4 286.2,441.5 492.8,434.8 699.5,416.4 906.1,367.2" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="446.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="286.2" cy="441.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="492.8" cy="434.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="699.5" cy="416.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="906.1" cy="367.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="918.1" y="218.6" font-size="13" fill="#D83931" font-weight="bold">纯嵌入式（12.5% 线性膨胀）</text>
+<text x="918.1" y="234.6" font-size="12" fill="#D83931">625人</text>
+<text x="918.1" y="359.2" font-size="13" fill="#D46B08" font-weight="bold">纯集中式（5% 但琐事 ≥ 54%）</text>
+<text x="918.1" y="375.2" font-size="12" fill="#D46B08">250人</text>
+<text x="918.1" y="393.2" font-size="13" fill="#2EA121" font-weight="bold">混合架构（平台+分级+使能）</text>
+<text x="918.1" y="409.2" font-size="12" fill="#2EA121">226人</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/30.py Model 1（示意）</text>
+</svg>
