@@ -1,12 +1,10 @@
 # SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期
 
-> **一句话**：Kubernetes 把运维动作写成了控制循环：期望状态写进 API，控制器不断比较观测到的状态，动手让两者收敛。发布、重启、摘流量、驱逐、扩缩容，执行闭环的从人换成了控制器。好处是一致、自愈、不知疲倦；代价是控制器按参数执行，参数错了它会忠实地放大错误，控制面本身也成了要记录的依赖。记录里要多记三样：每个控制器的参数和默认值，它被允许造成多大的中断，控制面离规模上限还有多远。
+> Kubernetes 把发布、重启、摘流量、驱逐与扩缩容写进了持续收敛的控制循环，执行闭环的主体从人切换为控制器。
 >
-> 🎯 **这篇文档解决什么问题**：服务搬上 Kubernetes 以后常见的情形是：存活探针查了下游数据库，数据库一慢，所有 Pod 被一起重启；Pod 删除时连接被硬切断，每次发布都有一小撮 5xx；节点排空时一次走掉一半副本，因为没有 PDB；HPA 来回抖，副本数一会儿 10 一会儿 15；控制面的 etcd 逼近存储上限，没人知道；一个操作系统的自动更新绕过了所有的逐级发布，几个区域同时出事。这篇讲控制循环的来路，Deployment、探针、终止、驱逐、PDB、HPA 这些控制器的参数和默认值，控制面的规模上限，再用 Datadog 2023 年 3 月的事故看一次控制器之外的变更怎样同时击穿多个区域，最后把控制器列成表。
->
-> 使用方式：第 1–2 章讲控制循环为什么可靠、从哪来；第 3–8 章逐个讲工作负载生命周期上的控制器，写 YAML 时对照着看；第 9–10 章讲控制面和一次真实事故。要评审一个工作负载的配置，直接翻第 13 章的清单。读前最好知道 SRE-09 的灰度、SRE-10 的容量和 SRE-15 的依赖护栏。文中公开数据核对于 2026 年 11 月。
+> 控制器带来一致与自愈，也会忠实放大错误参数，且控制面自身成为关键依赖；评审工作负载时须明确每个控制器的参数与默认值、允许的中断上限，以及控制面距规模阈值的余量。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **执行者换成了控制循环**。Kubernetes 里的每个控制器都在把集群的当前状态推向期望状态[[1]](https://kubernetes.io/docs/concepts/architecture/controller/)。这个思路从 Borg 经 Omega 传到 Kubernetes：比较期望状态和观测状态，采取行动让两者收敛[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)；因为所有动作都基于观测而不是状态图，控制器失败或重启后，从中断的地方接着做就行[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。
 - **发布、摘流量、重启都有默认值**。滚动更新默认保证至少 75%、至多 125% 的期望 Pod 在运行[[3]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)；就绪探针失败时，EndpointSlice 控制器把 Pod 的 IP 从所有匹配的 Service 里摘掉[[4]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。默认值是给一般情况的，记录里要写明哪些用了默认、哪些改了、为什么。
@@ -78,7 +76,7 @@ Borg 里每个作业都有一个优先级，是一个小的正整数[[8]](https:
 
 ### 2.3 Kubernetes 从 Borg 学到的
 
-《Borg, Omega, and Kubernetes》还列了几条教训。Borg 上所有容器共享宿主机的 IP，所以 Borg 只能在调度时给容器分配唯一的端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)，文章的结论是不要让容器系统去管理端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Kubernetes 因此给每个 Pod 分配一个 IP，让网络身份和应用身份对齐[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。标签可以重叠，一个对象可以属于多个集合，所以标签比显式的对象列表更灵活[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Omega 把集群状态存在一个基于 Paxos 的、面向事务的中心存储里，控制面的各部分直接访问它，用乐观并发控制处理偶发的冲突[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)；Kubernetes 则把状态的访问收进第 1 章讲的 REST API。
+《Borg, Omega, and Kubernetes》还列了几条教训。Borg 上所有容器共享宿主机的 IP，所以 Borg 只能在调度时给容器分配互不冲突的端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)，文章的结论是不要让容器系统去管理端口号[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Kubernetes 因此给每个 Pod 分配一个 IP，让网络身份和应用身份对齐[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。标签可以重叠，一个对象可以属于多个集合，所以标签比显式的对象列表更灵活[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)。Omega 把集群状态存在一个基于 Paxos 的、面向事务的中心存储里，控制面的各部分直接访问它，用乐观并发控制处理偶发的冲突[[2]](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44843.pdf)；Kubernetes 则把状态的访问收进第 1 章讲的 REST API。
 
 由此看，Kubernetes 的控制器、标签、每 Pod 一个 IP、统一的 API，都是在大规模集群上反复出错之后定下来的。默认值也是来自一般情况，接下来逐个看工作负载生命周期上的控制器和它们的默认值。
 
@@ -156,7 +154,7 @@ Kubernetes 有三种探针，各自触发不同的动作：
 
 一个存活探针如果检查了下游依赖（数据库能不能连上、缓存能不能读），下游一慢，所有副本的存活探针会同时失败，kubelet 会同时重启所有副本（推论）。重启以后，所有副本又同时去连下游，正是 SRE-15 讲的重试风暴和亚稳态故障的起点；重启再叠上 4.3 节的退避，下游恢复后服务还要再等几分钟。
 
-所以存活探针只检查进程自身能不能继续工作，下游的状态交给就绪探针或者应用自己的降级逻辑（建议）。即使是就绪探针，所有副本共用的下游坏了，所有副本一起被摘流量，结果是服务完全不可用；这时更好的做法往往是继续接流量、返回降级结果（建议，见 SRE-15 的降级）。
+所以存活探针只检查进程自身能不能继续工作，下游的状态交给就绪探针或者应用自己的降级逻辑（建议）。即使是就绪探针，所有副本共用的下游坏了，所有副本一起被摘流量，结果是服务整体不可用；这时更好的做法往往是继续接流量、返回降级结果（建议，见 SRE-15 的降级）。
 
 探针把「能不能接流量」和「要不要重启」交给了两个不同的动作；检查选错了，控制器会在下游最脆弱的时刻让所有副本一起重启。Pod 的另一端，退出，也有一套时间顺序。
 
@@ -190,7 +188,7 @@ Pod 代表节点上运行的进程，所以不再需要时，要让进程优雅�
 - 节点本身宕机或断网，Pod 没有机会收到信号；
 - 进程内存超过 limit 被内核杀掉。
 
-这些是第 7 章所说的非自愿中断，靠的不是优雅终止，而是副本数和故障域分布。
+这些是第 7 章所说的非自愿中断；此时优雅终止派不上用场，只能靠副本数和故障域分布兜底。
 
 宽限期和退出顺序管的是「主动下线时不丢请求」。节点资源紧张时，谁先被下线，由资源和优先级决定。
 
@@ -320,7 +318,7 @@ SIG Scalability 维护一张可扩展性阈值表。几个常被引用的数是�
 
 ![可扩展性阈值要成对读：5,000 个节点、150,000 个 Pod，平均每节点 30 个](assets/18-kubernetes-sre/fig-09.svg)
 
-SIG Scalability 在配套的 SLI/SLO 文档中定义了控制面的 SLI（官方 SLO 包含单对象写/只读 API 延迟和无状态 Pod 启动延迟），另在 Other SLIs 中列出三项处于 WIP 状态的指标：每种资源的 watch 延迟（从对象写进存储到准备好发给所有观察者的时间，按过去 5 分钟的 99 分位衡量）[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)和每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)，同样按过去 5 分钟的 99 分位。这些 SLI 是第 11 章给控制面记录的现成口径。
+SIG Scalability 在配套的 SLI/SLO 文档中定义了控制面的 SLI（官方 SLO 包含单对象写/只读 API 延迟和无状态 Pod 启动延迟），另在 Other SLIs 中列出三项处于 WIP 状态的指标。这三项指标均按过去 5 分钟的 99 分位衡量：每种资源的 watch 延迟（从对象写进存储到准备好发给所有观察者的时间）[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)、每类准入插件的准入延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)和每类 webhook 的调用延迟[[21]](https://raw.githubusercontent.com/kubernetes/community/master/sig-scalability/slos/slos.md)。这些 SLI 是第 11 章给控制面记录的现成口径。
 
 ### 9.2 etcd 的几个数
 
@@ -348,7 +346,7 @@ etcd 的硬件需求随集群规模增长。官方给的示例里，50 个节点
 
 这是 SRE-15 讲的隔离和限流，用在控制面自己身上：控制面是所有控制器共用的依赖，一个控制器的重试风暴，不该让 kubelet 的心跳和 leader 选举排不上队（推论）。
 
-控制面的这些数，平时离上限都很远；出事的时候，往往是有什么东西让大量节点同时变化。Datadog 2023-03-08 是一个公开的例子。
+控制面的这些数，平时离上限都很远；出事的时候，往往是有什么东西让大批节点同时变化。Datadog 2023-03-08 是一个公开的例子。
 
 ## 第 10 章 · 【公开事故】Datadog 2023-03-08：一个绕过逐级发布的更新
 
@@ -364,11 +362,9 @@ Datadog 在事后报告里写了这次故障。2023 年 3 月 8 日 06:00 UTC，
 
 这次故障有三个和本篇相关的地方。
 
-**第一，变更走了控制器之外的路。** Datadog 的更新本来按区域、按集群、按节点逐级发布，但运行 Kubernetes 的基础操作系统镜像开着一个遗留的安全更新通道，让这个更新自动生效，绕过了逐级发布[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。所以多个区域在同一时刻受影响，尽管这些区域之间没有直接的网络连接或耦合[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。第 3 章的滚动更新、第 7 章的中断预算，都只管经过它们的变更；一条不经过它们的路径，所有区域的保护都失效（推论）。这是 SRE-03 讲的相关故障：区域在网络上独立，在「同一个镜像、同一个更新通道」上是同一个故障域。
-
-**第二，测试发现不了。** 新节点和重启过的节点都不会出现这个问题，因为正常启动时 systemd-networkd 总在 CNI 插件装路由之前启动；除了在运行中的节点上更新 networkd 这个场景，没有明显的测试能复现[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。也就是说，只有「在运行中的节点上原地更新」这一条路径会触发，而这正是那条遗留通道走的路（推论）。
-
-**第三，恢复本身撞上了上限。** 数万个节点同时替换形成惊群，以事先看不出的方式触到了云厂商的区域级速率限制[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。恢复还要讲顺序：每个区域里负责维持所有 Kubernetes 集群健康的内部控制面，必须先于承载平台的数百个 Kubernetes 集群恢复[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。第 9 章说控制面是依赖，这里是它的反面：控制面自己倒下时，所有依赖它的自愈都停了，恢复要从控制面开始。
+- **第一，变更走了控制器之外的路。** Datadog 的更新本来按区域、按集群、按节点逐级发布，但运行 Kubernetes 的基础操作系统镜像开着一个遗留的安全更新通道，让这个更新自动生效，绕过了逐级发布[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。所以多个区域在同一时刻受影响，尽管这些区域之间没有直接的网络连接或耦合[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。第 3 章的滚动更新、第 7 章的中断预算，都只管经过它们的变更；一条不经过它们的路径，所有区域的保护都失效（推论）。这是 SRE-03 讲的相关故障：区域在网络上独立，在「同一个镜像、同一个更新通道」上是同一个故障域。
+- **第二，测试发现不了。** 新节点和重启过的节点都不会出现这个问题，因为正常启动时 systemd-networkd 总在 CNI 插件装路由之前启动；除了在运行中的节点上更新 networkd 这个场景，没有明显的测试能复现[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。也就是说，只有「在运行中的节点上原地更新」这一条路径会触发，而这正是那条遗留通道走的路（推论）。
+- **第三，恢复本身撞上了上限。** 数万个节点同时替换形成惊群，以事先看不出的方式触到了云厂商的区域级速率限制[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。恢复还要讲顺序：每个区域里负责维持所有 Kubernetes 集群健康的内部控制面，必须先于承载平台的数百个 Kubernetes 集群恢复[[7]](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)。第 9 章说控制面是依赖，这里是它的反面：控制面自己倒下时，所有依赖它的自愈都停了，恢复要从控制面开始。
 
 ### 10.3 改了什么
 
@@ -499,14 +495,14 @@ SRE-09 说变更是头号故障源。控制器的动作也是变更，只是触�
 
 ## 延伸阅读
 
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：相关故障和故障域，第 9、10 章的背景
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：分批发布和自动回滚
-- 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：水位线和容量余量
-- 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：重试风暴和降级，第 4 章的存活探针反模式
-- 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：怎样验证控制器真的按预期动作
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：控制器读的那些度量
-- 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：流量护栏下沉到平台
-- 📎 [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：期望状态怎样放进版本库
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：相关故障和故障域，第 9、10 章的背景
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：分批发布和自动回滚
+- [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：水位线和容量余量
+- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：重试风暴和降级，第 4 章的存活探针反模式
+- [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：怎样验证控制器真的按预期动作
+- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：控制器读的那些度量
+- [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：流量护栏下沉到平台
+- [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：期望状态怎样放进版本库
 
 ## 已知局限与修订记录
 

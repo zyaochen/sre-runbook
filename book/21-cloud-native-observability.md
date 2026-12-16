@@ -1,17 +1,15 @@
 # SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本
 
-> **一句话**：云原生把可观测从各家私有的探针和格式，换成了一套标准（OpenTelemetry 的 API、OTLP 协议、W3C Trace Context）、一层管道（Collector）和一种不改代码的采集方式（eBPF）。现状的采集因此更全，也更贵：管道本身成了数据面上的依赖，尾部采样是有状态的，存储按序列数、采样频率和保留期三个数相乘。度量表要多记三样：每种信号的采样和保留，管道的容量和失败模式，观测系统和被观测系统是否共享故障域。
+> 云原生用 OpenTelemetry 统一了 API、OTLP 与 W3C Trace Context 标准，用 Collector 收拢采集管道，并用 eBPF 实现无侵入采集。
 >
-> 🎯 **这篇文档解决什么问题**：可观测上了云原生以后常见的情形是：换一家后端要重新插一遍桩；Collector 的尾部采样内存打满，一半链路在做出决策之前就被挤掉；同一条链路的 span 落到了不同的 Collector 上，错误链路一条也没留下；装了一个 eBPF 探针，内核版本不够，或者权限不给；指标多加了一个标签，存储账单翻了几倍；主网络一出事，监控数据也看不见了。这篇讲 OpenTelemetry 的标准和稳定性，Collector 的管道和尾部采样的容量，Kubernetes 自己的信号，eBPF 的安全模型和边界，可观测成本的算法和省钱的旋钮，再用 AWS 2021 年和 Cloudflare 2025 年的公开报告看观测系统怎样和被观测的系统一起坏，最后把可观测本身列成一张度量表。
->
-> 使用方式：第 1–3 章讲标准和管道；第 4–6 章讲 Kubernetes 信号和 eBPF；第 7–8 章讲成本；第 9 章讲观测系统自己的可靠性。信号怎么选、基数和分位数、头尾采样的概念，已经在 SRE-05 讲过，本篇不重复。要评审一套可观测管道，直接翻第 12 章的清单。文中公开数据核对于 2026 年 11 月。
+> 更全面的采集也带来三项新约束：管道本身成为数据面依赖，尾部采样有状态且吃内存，存储成本按序列数、采样频率与保留期连乘，且观测系统必须与被观测系统隔离故障域。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **标准取代了私有探针，但成熟度不一样**。OpenTelemetry 的链路追踪规范已经完全稳定，有长期支持[[1]](https://opentelemetry.io/docs/specs/status/)；指标的 API 和协议稳定，SDK 是混合状态，仍在活跃开发[[1]](https://opentelemetry.io/docs/specs/status/)；Profiles 在规范状态页上，协议还处在 development 阶段[[1]](https://opentelemetry.io/docs/specs/status/)，概念页标的是 Alpha[[2]](https://opentelemetry.io/docs/concepts/signals/profiles/)。上了标准，不等于每种信号都能放心依赖。
 - **上下文靠一个头传下去**。OpenTelemetry 默认的传播器用 W3C TraceContext 规范定义的头[[3]](https://opentelemetry.io/docs/concepts/context-propagation/)。链路能不能串起来，取决于每一跳是否按规范传播这个头（透传节点原样转发，参与追踪的节点保留 trace-id 并更新 parent-id）。
 - **Collector 是数据面上的新依赖**。它提供一个厂商中立的实现来接收、处理和导出遥测数据，省去运行多套代理[[4]](https://opentelemetry.io/docs/collector/)；代价是所有信号都经过它，它的容量和失败模式要写进度量表。
-- **尾部采样是有状态的**。实现尾部采样的组件必须是能接收并存储大量数据的有状态系统[[5]](https://opentelemetry.io/docs/concepts/sampling/)；同一条链路的所有 span 必须被同一个 Collector 实例收到，采样决策才有效[[6]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md)。
+- **尾部采样是有状态的**。实现尾部采样的组件必须是能接收并存储高吞吐数据的有状态系统[[5]](https://opentelemetry.io/docs/concepts/sampling/)；同一条链路的所有 span 必须被同一个 Collector 实例收到，采样决策才有效[[6]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md)。
 - **存储是三个数相乘**。Prometheus 给的容量估算式是：保留时长 × 每秒摄入的样本数 × 每个样本的字节数[[7]](https://prometheus.io/docs/prometheus/latest/storage/)。省钱就是动这三个数。
 - **观测系统会和被观测的系统一起坏**。AWS 2021 年 12 月的事故里，内部网络拥塞立即影响了运维团队的实时监控数据，削弱了他们找到拥塞来源的能力[[8]](https://aws.amazon.com/message/12721/)。
 
@@ -91,7 +89,7 @@ Collector 让管道集中，也让它成了数据面上的依赖，容量、故�
 
 SRE-05 第 7 章讲过头部采样和尾部采样的取舍：头部采样在链路开始时就决定，便宜但不知道这条链路会不会出错；尾部采样在看到全部或大部分 span 之后才决定[[5]](https://opentelemetry.io/docs/concepts/sampling/)，可以按链路不同部分的具体条件来采样，这是头部采样做不到的[[5]](https://opentelemetry.io/docs/concepts/sampling/)。这里讲它在云原生管道里怎样落地。
 
-OpenTelemetry 的文档直说尾部采样难运维：实现尾部采样的组件必须是能接收并存储大量数据的有状态系统[[5]](https://opentelemetry.io/docs/concepts/sampling/)，视流量模式，可能需要几十甚至上百个计算节点[[5]](https://opentelemetry.io/docs/concepts/sampling/)。尾部采样器今天往往是厂商特定的技术[[5]](https://opentelemetry.io/docs/concepts/sampling/)。Collector 自带概率采样处理器和尾部采样处理器两种[[5]](https://opentelemetry.io/docs/concepts/sampling/)。
+OpenTelemetry 的文档直说尾部采样难运维：实现尾部采样的组件必须是能接收并存储高吞吐数据的有状态系统[[5]](https://opentelemetry.io/docs/concepts/sampling/)，视流量模式，可能需要几十甚至上百个计算节点[[5]](https://opentelemetry.io/docs/concepts/sampling/)。尾部采样器今天往往是厂商特定的技术[[5]](https://opentelemetry.io/docs/concepts/sampling/)。Collector 自带概率采样处理器和尾部采样处理器两种[[5]](https://opentelemetry.io/docs/concepts/sampling/)。
 
 ### 3.2 三个参数决定容量
 
@@ -275,7 +273,7 @@ $$
 
 ### 7.3 同一个标签，在不同后端的成本不同
 
-日志后端的规则不一样。Loki 里每个唯一的标签值都会创建一个新的流，造成「基数爆炸」，降低摄入和查询的性能[[33]](https://grafana.com/docs/loki/latest/)；标签的设计直接影响查询性能和存储成本[[33]](https://grafana.com/docs/loki/latest/)。Loki 的文档列出不该做成标签的高基数值：pod、实例 ID、请求 ID、用户 ID、trace ID、HTTP 状态码、IP 地址[[33]](https://grafana.com/docs/loki/latest/)。Loki 3.0 引入的结构化元数据，可以给日志条目附加键值对而不创建新的流[[33]](https://grafana.com/docs/loki/latest/)。
+日志后端的规则不一样。Loki 里每个不重复的标签值都会创建一个新的流，造成「基数爆炸」，降低摄入和查询的性能[[33]](https://grafana.com/docs/loki/latest/)；标签的设计直接影响查询性能和存储成本[[33]](https://grafana.com/docs/loki/latest/)。Loki 的文档列出不该做成标签的高基数值：pod、实例 ID、请求 ID、用户 ID、trace ID、HTTP 状态码、IP 地址[[33]](https://grafana.com/docs/loki/latest/)。Loki 3.0 引入的结构化元数据，可以给日志条目附加键值对而不创建新的流[[33]](https://grafana.com/docs/loki/latest/)。
 
 对照两边（推论）：pod 和状态码在 Prometheus 里是常规的标签，在 Loki 的文档里是不该用的标签。同一个维度，在一个后端是正常的切法，在另一个后端是成本问题。所以「哪些维度做成标签」不能全组织一条规则，要按后端分开写，度量表按后端记序列数或流数。
 
@@ -334,7 +332,7 @@ SRE-03 讲过相关故障：两样东西共享一个故障域，就会一起坏�
 
 ### 9.2 【公开事故】Cloudflare 2025：观测系统加重了故障
 
-Cloudflare 2025 年 11 月 18 日的事故报告里，有一个细节和 SRE-09 关心的变更无关，和本篇有关：故障期间延迟升高的一个原因，是调试和可观测系统消耗了大量 CPU，它们会自动给未捕获的错误补充额外的调试信息[[34]](https://blog.cloudflare.com/18-november-2025-outage/)。
+Cloudflare 2025 年 11 月 18 日的事故报告里，有一个细节和 SRE-09 关心的变更无关，和本篇有关：故障期间延迟升高的一个原因，是调试和可观测系统耗用了高额 CPU，它们会自动给未捕获的错误补充额外的调试信息[[34]](https://blog.cloudflare.com/18-november-2025-outage/)。
 
 平时给错误补充调试信息是好事；错误一多，每个错误都要多做一份工作，观测本身就成了额外的负载（推论）。这和 SRE-15 讲的重试放大是同一类问题：一个和错误数成正比的开销，在错误最多的时候最大。
 
@@ -486,14 +484,14 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 
 ## 延伸阅读
 
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：观测系统和被观测系统的相关故障
-- 📎 [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：信号选择、基数、头尾采样的概念、数据新鲜度
-- 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)：告警用的数据为什么不能采样
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：给度量本身记账
-- 📎 [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：HPA 和控制面，Datadog 2023 事故
-- 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：网关和 sidecar 在上下文传播的路上
-- 📎 [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：Collector 配置也是期望状态
-- 📎 [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](./22-cloud-also-fails.md)：可观测是云账单里的一项
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：观测系统和被观测系统的相关故障
+- [SRE-05｜地基｜可观测性：指标、日志、链路、事件各回答什么问题](./05-observability.md)：信号选择、基数、头尾采样的概念、数据新鲜度
+- [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)：告警用的数据为什么不能采样
+- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：度量本身的口径与粒度
+- [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：HPA 和控制面，Datadog 2023 事故
+- [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：网关和 sidecar 在上下文传播的路上
+- [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：Collector 配置也是期望状态
+- [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](./22-cloud-also-fails.md)：可观测是云账单里的一项
 
 ## 已知局限与修订记录
 

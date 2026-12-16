@@ -1,12 +1,10 @@
 # SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域
 
-> **一句话**：数据面的可用性是用一致性和延迟换来的。多数派复制用每次写多等一个 RTT 换已确认的写不丢；异步复制用一个丢写窗口换延迟；Dynamo 式复制用冲突换写一直可用；缓存整片失效时会把读压力一次压到数据库上。选型和配置时回答三个问题：切换时最多丢多少已确认的写，切换要多久，谁来判定主已经死了。
+> 数据面的可用性是用一致性和延迟换来的：多数派复制用每次写多等一个 RTT 换已确认的写不丢，异步复制用丢写窗口换低延迟，Dynamo 式复制用冲突换写入常可用，缓存整片失效则把读压集中打向数据库。
 >
-> 🎯 **这篇文档解决什么问题**：数据层出故障时，常见的情形是：以为有从库就不会丢数据，切主后才发现最后几秒的写没了；副本数够，却摆在同一个故障域里；网络分区时两边各有一个主在写；缓存整片失效，数据库被读请求压垮；切主工具或元数据服务自己先出了问题。这篇讲多数派、主从、跨可用区仲裁、Dynamo 式四类复制各自能兑现多少 RPO 和切换用时，讲 Redis 和缓存的失效方式、主是否已死由谁判定，再读两起 DynamoDB 公开事故和几份 Jepsen 独立测试。
->
-> 使用方式：第 1–3 章讲框架和多数派复制；第 4–6 章讲主从、云数据库的仲裁和 Dynamo 式复制，选型时最常用；第 7–9 章讲 Redis、缓存和判主；第 10–11 章讲公开事故和度量表。一个存储要上线，直接翻第 13 章的清单。读前最好知道 SRE-03 的故障域和 SRE-11 的 RPO。文中公开数据核对于 2026 年 11 月。
+> 选型与配置须明确三个答案：切换时最多丢多少已确认的写、切换耗时多久、由谁判定主节点已死。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **流量能切，已写的数据切不走。** SRE-13 讲的流量切过去只需几分钟；数据层要回答的是哪个副本上的数据最新，以及没复制出去的写怎么办[[1]](https://raft.github.io/raft.pdf)。
 
@@ -16,7 +14,7 @@
 
 - **副本摆法和份数一样重要。** Aurora 六份 4/3 仲裁，失去一个可用区加一个节点仍能读[[5]](https://web.stanford.edu/class/cs245/readings/aurora.pdf)；但 2023 年 Spanner 在 europe-west9 因为摆放错误，一栋楼断电就失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。摆对了才有容错能力。
 
-- **谁判定主已经死了，比怎么切更难。** 仅靠心跳无法正确选主[[2]](https://sre.google/sre-book/managing-critical-state/)；2020 年 Jepsen 发现 etcd 3.4.3 的锁在根本上不安全[[7]](https://jepsen.io/analyses/etcd-3.4.3)。判错的代价是两个主同时写。
+- **谁判定主已经死了，比怎么切更难。** 仅靠心跳无法正确选主[[2]](https://sre.google/sre-book/managing-critical-state/)；2020 年 Jepsen 发现 etcd 3.4.3 的锁在设计上就不安全[[7]](https://jepsen.io/analyses/etcd-3.4.3)。判错的代价是两个主同时写。
 
 SRE-11 定了 RPO 和 RTO 的目标，SRE-13 讲了流量怎么切走；本篇回答数据层能兑现多少：每种复制方式在切换时最多丢多少已确认的写、切换要多久、谁来判定主已经死了。
 
@@ -28,19 +26,19 @@ SRE-11 定了 RPO 和 RTO 的目标，SRE-13 讲了流量怎么切走；本篇�
 
 ### 1.1 对照：流量改变指向，数据需要同步
 
-SRE-13 讲的是故障时流量怎么改变指向，回答的是「请求去哪」。DNS 从一个区域的地址切到另一个区域，负载均衡把权重从一个可用区挪走，客户端从一台主机换到备用主机，按 SRE-13 的度量表，这些动作是秒级到分钟级的。流量是无状态的，切过去就完了。
+SRE-13 讲的是故障时流量怎么改变指向，回答的是「请求去哪」。DNS 从一个区域的地址切到另一个区域，负载均衡把权重从一个可用区挪走，客户端从一台主机换到备用主机，按 SRE-13 的度量表，这些动作大多在几秒到几分钟内完成。流量是无状态的，切过去就完了。
 
 数据层要回答的是另一个问题：流量切过去之后，新接手的副本上有没有旧主已经确认过的全部写入。GitHub 2018 年 10 月 21 日的事故是一个直观的例子。美东网络枢纽和美东主数据中心之间断网 43 秒[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，期间数据库主库被切到了美西；东岸集群里有几秒钟的写入还没复制到西岸[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)。这几秒的写，在新主上不存在，在旧主上存在；网络恢复后应用层立刻切向美西新主，两边各自有了对方没有的写入。最终没有用户数据丢失，但这几秒的写要人工核对[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，整个降级持续了 24 小时 11 分钟[[8]](https://github.blog/2018-10-30-oct21-post-incident-analysis/)，SRE-11 从 RPO 的角度读过这起事故。
 
-这就是数据切不走的意思：流量的切换是一个指向的改变，数据的切换是一次「新主上的数据是否完整」的判断，判断错了，代价不是慢几分钟，而是丢写或分叉。
+这就是数据切不走的意思：流量的切换是一个指向的改变，数据的切换是一次「新主上的数据是否完整」的判断；判断错了，代价远非多慢几分钟，轻则丢写，重则数据分叉。
 
 ### 1.2 从 GitHub 2018 看三个决策点
 
-GitHub 的事故暴露了选择复制方式时要回答的三个问题。首先，**切换时最多丢多少已确认的写**（RPO 的实际值）。异步复制时，这个值就是切换那一刻来不及复制出去的最后一批写，它的大小随复制延迟变化，第 4 章会把它算成一个数。
+GitHub 的事故暴露了选择复制方式时要回答的三个问题：
 
-其次，**切换要多久**。从检测到主已经坏，到选出新主，到客户端发现新主地址，每一步都需要时间。快速检测需要心跳，快速选主需要多数派共识或者别的机制，快速发现需要客户端及时探测。整个链条最慢的地方决定了切换用时。
-
-第三，**谁来判定主已经死了**。这个决定比怎么切还要关键。如果判错了，原来的主没死，只是网络分区了，你新选的主上写，原来的主也还在写，就成了两个主同时在线，双写的结果可能是数据不一致或冲突。
+- **切换时最多丢多少已确认的写**（RPO 的实际值）：异步复制时，这个值就是切换那一刻来不及复制出去的最后一批写，它的大小随复制延迟变化，第 4 章会把它算成一个数。
+- **切换要多久**：从检测到主已经坏，到选出新主，到客户端发现新主地址，每一步都需要时间。快速检测需要心跳，快速选主需要多数派共识或者别的机制，快速发现需要客户端及时探测。整个链条最慢的地方决定了切换用时。
+- **谁来判定主已经死了**：这个决定比怎么切还要关键。如果判错了，原来的主没死，只是网络分区了，你新选的主上写，原来的主也还在写，就成了两个主同时在线，双写的结果可能是数据不一致或冲突。
 
 GitHub 的例子三个问题都碰到了：异步复制让切换时有几秒的写没出去（第一问）；切到美西之后，这几秒的写挡住了反向复制，恢复要花很长时间（第二问）；43 秒的断网就足以触发切主，判定主「死了」的门槛相对于网络抖动太低（第三问）。
 
@@ -79,7 +77,7 @@ CAP 定理由 Fox 和 Brewer 在 2000 年左右提出，表述为一致性（Con
 
 更完整的框架是 PACELC 定理，它补上了 CAP 中缺少的另一半。平时（Else，即没有分区时），一致性和延迟（Latency）之间也有权衡，这种权衡在每个请求里都在发生[[9]](https://arxiv.org/pdf/1509.05393)。
 
-想要强一致性，就要在写时等待多个副本的确认。这个等待时间取决于网络延迟和磁盘延迟。要更低的延迟，就要降低一致性保证——可以让从库的更新变成异步的，也可以允许读到陈旧的数据。
+想要强一致性，就要在写时等待多个副本的确认。这个等待时间取决于网络延迟和磁盘延迟。要更低的延迟，就要降低一致性保证：可以让从库的更新变成异步的，也可以允许读到陈旧的数据。
 
 这两个定理串起来的完整画面是：分区时在 CP 和 AP 中选，平时在强一致和低延迟中选。多数派复制在分区时选一致、平时付延迟；异步复制的主从平时选低延迟，代价是切换时那段丢写窗口。
 
@@ -113,7 +111,7 @@ CAP 定理由 Fox 和 Brewer 在 2000 年左右提出，表述为一致性（Con
 
 Raft 和 Paxos 都是通过多数派共识来实现强一致性的。Raft 把共识过程分解为三部分来提高可理解性：领导者选举、日志复制和安全性[[1]](https://raft.github.io/raft.pdf)。
 
-核心思想很简单。日志条目只有复制到集群多数节点之后才算提交[[1]](https://raft.github.io/raft.pdf)。一旦提交了，这个条目就永远不会被丢弃，因为要选出新的领导者，候选者必须获得多数派的票。而任何多数派的投票，必然包含至少一个包含前一个已提交条目的节点[[1]](https://raft.github.io/raft.pdf)。这就保证了每个已提交的条目至少在一个投票节点那里。
+核心思想很简单。日志条目只有复制到集群多数节点之后才算提交[[1]](https://raft.github.io/raft.pdf)。一旦提交了，这个条目就永远不会被丢弃，因为要选出新的领导者，候选者必须获得多数派的票。而任何多数派的投票，都会包含至少一个持有前一个已提交条目的节点[[1]](https://raft.github.io/raft.pdf)。这就保证了每个已提交的条目至少在一个投票节点那里。
 
 在日志复制的过程中，只要多数派在线，系统就能接受、复制和应用新的条目[[1]](https://raft.github.io/raft.pdf)。领导者通过周期性心跳维持权威[[1]](https://raft.github.io/raft.pdf)。每个领导者都有一个 term 号，term 号随时间单调递增，新的候选者会有更大的 term 号，这样可以检测并替换过期的领导者[[1]](https://raft.github.io/raft.pdf)。
 
@@ -127,7 +125,7 @@ Raft 对时序有一个重要的要求，即：广播时间 ≪ 选举超时 ≪
 
 按这两个范围推算，选举超时是广播时间的 7.5 到 600 倍。这个比例保证了在正常情况下，领导者的心跳能在选举超时前到达所有跟随者，所以不会误触发选举。当领导者真的崩溃时，跟随者会在等不到心跳的情况下触发选举，通常需要一个选举超时的时间。
 
-切主的总用时大约等于一个选举超时（150–300 毫秒），加上客户端发现新领导者的时间（可能需要重试，从毫秒到秒级不等）。如果想要更快的切主，就要调小选举超时；但调得太小会导致在网络不稳定时频繁误触发选举。这是一个权衡。
+切主的总用时大约等于一个选举超时（150–300 毫秒），加上客户端发现新领导者的时间（可能需要重试，从几毫秒到数秒不等）。如果想要更快的切主，就要调小选举超时；但调得太小会导致在网络不稳定时频繁误触发选举。这是一个权衡。
 
 ### 3.3 成员数与容错能力
 
@@ -151,7 +149,7 @@ SRE 书的建议是跑 5 个副本，这样可以容忍 2 个故障，同时不�
 
 多数派保证的是已提交的条目不会丢。但什么是已提交？在 Raft 里很明确：领导者把条目复制到多数派后就算提交。切主时，Raft 的投票规则要求候选者自身日志至少与多数派一样新才能当选，因此新领导者当选那一刻就已经持有全部已提交的条目，无需从跟随者拉取日志。
 
-但没有提交的写在切主时可能会丢。比如一个写请求到达了领导者但还没复制到多数派，这时领导者崩溃了。新选出的领导者的日志可能不包含这个写。客户端没有收到 ack，所以应该重试。这就是为什么 SRE-15 讲的依赖治理很重要——客户端要能幂等重试。
+但没有提交的写在切主时可能会丢。比如一个写请求到达了领导者但还没复制到多数派，这时领导者崩溃了。新选出的领导者的日志可能不包含这个写。客户端没有收到 ack，所以应该重试。这就是为什么 SRE-15 讲的依赖治理很重要：客户端要能幂等重试。
 
 多数派复制把三个问题都交给了投票：已确认的写不丢，切换约一个选举超时，判定由多数派做出。代价是每次写多一个 RTT。主从复制不付这个代价，丢写窗口交给了参数。
 
@@ -163,10 +161,10 @@ PostgreSQL 是最好读的例子。配置了同步从库以后，事务提交要
 
 | synchronous_commit | 本地持久提交 | 从库 PG 崩溃后仍持久 | 从库操作系统崩溃后仍持久 | 从库查询可见 |
 |---|---|---|---|---|
-| remote_apply | ✓ | ✓ | ✓ | ✓ |
-| on（默认） | ✓ | ✓ | ✓ | |
-| remote_write | ✓ | ✓ | | |
-| local | ✓ | | | |
+| remote_apply | 是 | 是 | 是 | 是 |
+| on（默认） | 是 | 是 | 是 | |
+| remote_write | 是 | 是 | | |
+| local | 是 | | | |
 | off | | | | |
 
 remote_apply 要等从库收到并应用了提交记录，让它在从库的查询里可见[[4]](https://www.postgresql.org/docs/current/runtime-config-wal.html)；on 等从库把记录写到持久存储；remote_write 只等从库把记录交给操作系统，从库的操作系统崩溃时，还没刷盘的那部分会丢；local 只等本地刷盘；off 连本地刷盘都不等。从上往下每降一档，提交少等一步，多出一种会丢已确认写的故障。
@@ -201,11 +199,11 @@ Aurora 把每段数据复制 6 份，写仲裁 4/6、读仲裁 3/6[[5]](https://
 
 | 故障情形 | 剩余份数 | 可写（需 4） | 可读（需 3） |
 |---|---|---|---|
-| 坏 1 个节点 | 5 | ✓ | ✓ |
-| 坏 1 个可用区（2 个节点） | 4 | ✓ | ✓ |
-| 坏 1 个可用区加 1 个节点 | 3 | ✗ | ✓ |
-| 坏 2 个可用区 | 2 | ✗ | ✗ |
-| 对照：3 份每区 1 份、多数派 2/3，坏 1 个可用区加 1 个节点 | 1 | ✗ | ✗ |
+| 坏 1 个节点 | 5 | 是 | 是 |
+| 坏 1 个可用区（2 个节点） | 4 | 是 | 是 |
+| 坏 1 个可用区加 1 个节点 | 3 | 否 | 是 |
+| 坏 2 个可用区 | 2 | 否 | 否 |
+| 对照：3 份每区 1 份、多数派 2/3，坏 1 个可用区加 1 个节点 | 1 | 否 | 否 |
 
 最后一行是推论：常见的三副本每个可用区一份，在「一个可用区整体不可用，同时另一个可用区里恰好坏了一台」时读写都停。Aurora 多出来的 3 份，买的就是这种叠加故障下还能读。
 
@@ -215,7 +213,7 @@ Aurora 把每段数据复制 6 份，写仲裁 4/6、读仲裁 3/6[[5]](https://
 
 Spanner 走的是共识路线。每个 spanserver 在每个 tablet 之上实现一个 Paxos 状态机来做复制[[16]](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)；写必须在 Paxos 领导者那里发起，读可以直接访问任何一个足够新的副本[[16]](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)。Cloud Spanner 的文档写得更直白：投票副本对每个写请求投票，通过以后才提交[[17]](https://cloud.google.com/spanner/docs/replication)。复制同时服务于全球可用性和就近访问，客户端在副本之间自动切换[[16]](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)。它的一致性保证是外部一致性：如果事务 T1 在 T2 开始之前提交，T1 的提交时间戳一定小于 T2 的[[16]](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)。
 
-份数和协议都对，摆法错了照样出事。2023 年 4 月 25 日 16:46（美西时间），Google Cloud europe-west9 区域一个数据中心的冷却水管漏水[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。这个区域由三栋冷却、供电、网络各自独立的楼组成[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，Google 内部有一套区域 Spanner，作为 IAM 和多个区域控制面的后端数据库[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。按设计，它应该在三栋楼里各有一个副本[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)；实际上副本没有在三栋楼之间正确分布，受影响的楼断电以后，它失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。区域 Spanner 在 4 月 26 日 12:47 恢复，依赖它的 IAM 到 14:42 才恢复[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从漏水算到 Spanner 恢复约 20 小时（复算 20.02 小时）。事后 Google 在逐个区域审计内部区域 Spanner 的分配，确认每个区域都满足故障隔离的要求[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
+份数和协议都对，摆法错了照样出事。2023 年 4 月 25 日 16:46（美西时间），Google Cloud europe-west9 区域一个数据中心的冷却水管漏水[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。这个区域由三栋冷却、供电、网络各自独立的楼组成[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)，Google 内部有一套区域 Spanner，作为 IAM 和多个区域控制面的后端数据库[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。按设计，它应该在三栋楼里各有一个副本[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)；实际部署时副本没有在三栋楼之间正确分布，受影响的楼断电以后，它失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。区域 Spanner 在 4 月 26 日 12:47 恢复，依赖它的 IAM 到 14:42 才恢复[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。从漏水算到 Spanner 恢复约 20 小时（复算 20.02 小时）。事后 Google 在逐个区域审计内部区域 Spanner 的分配，确认每个区域都满足故障隔离的要求[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 
 报告写明了具体摆错的方式：三个副本中有两个落在断电那栋楼的两个不同集群里，断电后只剩一个副本，凑不齐三份要两份的多数派[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。这起事故说明两件事。第一，「三副本」写在设计文档里，不代表三份真的在三个故障域里，摆放要单独核对，而且要定期核对，因为扩容、迁移都可能把它悄悄改掉。第二，一个区域里被 IAM 和多个控制面共用的存储，它的摆法错误会变成整个区域的故障，SRE-11 从 RTO 的角度读过这起事故。第 11 章的度量表里，副本摆放一栏要写到「每个故障域几份」。
 
@@ -293,7 +291,7 @@ Redis 常被当缓存用。缓存出问题的另一种方式和丢写无关：�
 
 ### 8.2 Memcache 的 lease：数据库峰值从 17K/s 降到 1.3K/s
 
-Facebook 的 Memcache 部署每秒处理超过 10 亿次请求，存储数万亿个条目[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这个规模下，缓存未命中时的两个问题天天发生：陈旧写入，一个慢的客户端把旧值写回缓存，盖掉了新值；惊群，一个热 key 失效后，大量客户端同时去数据库查同一行。论文的 lease 机制同时解决这两个问题[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。按论文描述的机制，缓存未命中时，memcached 给客户端发一个 lease，只有持 lease 的客户端能把查到的值回填进缓存，其他客户端稍等再读。
+Facebook 的 Memcache 部署每秒处理超过 10 亿次请求，存储数万亿个条目[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这个规模下，缓存未命中时的两个问题天天发生：陈旧写入，一个慢的客户端把旧值写回缓存，盖掉了新值；惊群，一个热 key 失效后，成批客户端同时去数据库查同一行。论文的 lease 机制同时解决这两个问题[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。按论文描述的机制，缓存未命中时，memcached 给客户端发一个 lease，只有持 lease 的客户端能把查到的值回填进缓存，其他客户端稍等再读。
 
 论文对一组易发惊群的键统计了一周：没有 lease 时，缓存未命中让数据库查询峰值到每秒 17K 次；有了 lease，峰值是每秒 1.3K 次[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。复算：峰值降到约十三分之一（13.1 倍），降幅 92.4%。数据库按峰值配容量，所以论文把它记为一笔可观的效率收益[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)。这是论文那套负载下的测量值，换一个负载，倍数要自己测。
 
@@ -333,7 +331,7 @@ Kleppmann 给的修法是每个写请求都带一个 fencing token，一个单�
 
 租约决定客户端什么时候认为自己能写，fencing token 决定存储接不接受这次写。只有租约，旧主醒来那一刻没人拦它；有了 token，判断交给了存储，旧主怎么想都不重要了。
 
-实现也要经得起检验。Jepsen 在 2020 年 1 月 30 日发表的 etcd 3.4.3 分析认为，etcd 的锁在根本上不安全，另有一个等锁之后不检查租约是否仍然有效的 bug 加重了风险[[7]](https://jepsen.io/analyses/etcd-3.4.3)。用分布式锁选主时，要确认存储一侧有没有 fencing，别只看锁服务本身。
+实现也要经得起检验。Jepsen 在 2020 年 1 月 30 日发表的 etcd 3.4.3 分析认为，etcd 的锁在设计上就不安全，另有一个等锁之后不检查租约是否仍然有效的 bug 加重了风险[[7]](https://jepsen.io/analyses/etcd-3.4.3)。用分布式锁选主时，要确认存储一侧有没有 fencing，别只看锁服务本身。
 
 ### 9.4 DynamoDB：判定放进每个复制组的共识里
 
@@ -345,11 +343,11 @@ DynamoDB 的每个复制组用 Multi-Paxos 做选主和共识[[27]](https://www.
 
 ## 第 10 章 · 读公开事故和独立测试：出事的常是元数据和判定
 
-### 10.1 【公开事故】DynamoDB 2015：大量存储服务器同时向元数据服务要成员信息
+### 10.1 【公开事故】DynamoDB 2015：大批存储服务器同时向元数据服务要成员信息
 
 DynamoDB 的存储服务器要从一个元数据服务取自己负责哪些分区的成员信息（membership）。规定时间内取不到，它就重试，并暂时停止接受请求[[28]](https://aws.amazon.com/message/5467D2/)。单看一台服务器，这是对的：不确定自己该不该服务，就先停下。
 
-事故前几个月，客户快速采用了全局二级索引（GSI）[[28]](https://aws.amazon.com/message/5467D2/)，成员信息因此变大。2015 年 9 月 20 日一次短暂的网络抖动后，大量存储服务器同时请求这些变大的成员信息，处理进一步变慢，最终超过时限[[28]](https://aws.amazon.com/message/5467D2/)。超时的服务器重试并暂停服务，重试又加重元数据服务的负担。到凌晨 2:37（美西时间），客户请求的错误率超过过去 3 年的任何水平，最终稳定在约 55%[[28]](https://aws.amazon.com/message/5467D2/)；到 7:10，错误率降到大多数客户和依赖 DynamoDB 的 AWS 服务能恢复正常运行的水平[[28]](https://aws.amazon.com/message/5467D2/)。复算：从 2:37 到 7:10 是 273 分钟。
+事故前几个月，客户快速采用了全局二级索引（GSI）[[28]](https://aws.amazon.com/message/5467D2/)，成员信息因此变大。2015 年 9 月 20 日一次短暂的网络抖动后，大批存储服务器同时请求这些变大的成员信息，处理进一步变慢，最终超过时限[[28]](https://aws.amazon.com/message/5467D2/)。超时的服务器重试并暂停服务，重试又加重元数据服务的负担。到凌晨 2:37（美西时间），客户请求的错误率超过过去 3 年的任何水平，最终稳定在约 55%[[28]](https://aws.amazon.com/message/5467D2/)；到 7:10，错误率降到大多数客户和依赖 DynamoDB 的 AWS 服务能恢复正常运行的水平[[28]](https://aws.amazon.com/message/5467D2/)。复算：从 2:37 到 7:10 是 273 分钟。
 
 改进之一是降低存储节点请求成员信息的速率，并延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)。推论：单台服务器的自停是保护措施，所有服务器同时自停、同时重试，就成了整个服务的故障，这正是 SRE-15 要讲的亚稳态故障。度量表上这一行要问：元数据服务能不能扛住全部客户端同时来要。
 
@@ -373,7 +371,7 @@ Jepsen 测了 MongoDB 4.2.6，发现即使用最强的读关注和写关注，�
 
 ### 10.4 三份材料的共同点
 
-DynamoDB 2015 出在元数据服务和大量存储服务器同时重试；DynamoDB 2025 出在自动化的检查和执行之间；MongoDB 的测试出在读写两侧的配置要配合。三处都不在复制算法本身，而在元数据、外围自动化和参数组合上。复制方式决定了理论上丢多少、切多快，这些外围环节决定了实际兑现多少。
+DynamoDB 2015 出在元数据服务和大批存储服务器同时重试；DynamoDB 2025 出在自动化的检查和执行之间；MongoDB 的测试出在读写两侧的配置要配合。三处都不在复制算法本身，而在元数据、外围自动化和参数组合上。复制方式决定了理论上丢多少、切多快，这些外围环节决定了实际兑现多少。
 
 ## 第 11 章 · 每个存储一行，写实测值
 
@@ -394,7 +392,7 @@ DynamoDB 2015 出在元数据服务和大量存储服务器同时重试；Dynamo
 
 RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说过，异步复制的从库推不出 RPO 为 0；第 7 章说过，Redis 的参数只能给丢写窗口加上界。这一栏要写成一个数，并写明这个数是从参数算出来的，还是在演练里测到的。两者都没有，就写「未知」，这本身就是一条差距。
 
-副本摆放这一栏要写到故障域。europe-west9 那次，区域 Spanner 本该在三栋楼里各有一个副本，实际上没有正确分布，一栋楼断电就失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。只写「3 副本」，看不出这个问题。
+副本摆放这一栏要写到故障域。europe-west9 那次，区域 Spanner 本该在三栋楼里各有一个副本，实际部署时没有正确分布，一栋楼断电就失去了仲裁[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。只写「3 副本」，看不出这个问题。
 
 ### 11.2 【示意】一份数据面度量表
 
@@ -425,19 +423,19 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 | 反模式 | 现象 | 原因 | 改法 |
 |---|---|---|---|
-| **把「有从库」当成 RPO 为 0** | 主库宕机切到从库后，最近一段已确认的写不见了 | Redis 是异步复制，无法保证从库收到某次写，总有丢数据的窗口[[3]](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)；参数只能限制分叉的大小[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) | RPO 现状写成一个数：写入速率 × 复制延迟上限（第 4 章），并配复制延迟告警 |
-| **同步复制悄悄退化成一份** | 平时 acks=all，一台 broker 坏掉后写照常成功，再坏一台消息就丢了 | 两副本的 topic 坏一个后只剩 1 个 ISR，acks=all 仍成功，剩下那台再坏这些写就会丢[[15]](https://raw.githubusercontent.com/apache/kafka/trunk/docs/design/design.md) | 配 min.insync.replicas 给 ISR 设下限[[15]](https://raw.githubusercontent.com/apache/kafka/trunk/docs/design/design.md)，三副本配 2；对 ISR 缩小配告警 |
-| **事务级覆盖没人记** | 库配了同步复制，切换后仍丢了一批写 | 单个事务可以把 synchronous_commit 设成 local 或 off，不等复制确认[[12]](https://www.postgresql.org/docs/current/runtime-config-replication.html) | 盘点会话级、事务级的设置，调低的事务在度量表上单列一行 |
-| **成员数加到偶数，以为更可靠** | 从 3 个加到 4 个成员，容错没变，写反而多等一台 | 3 个成员容 1 个故障、5 个容 2 个、7 个容 3 个，加到偶数不多容错[[11]](https://etcd.io/docs/v3.5/faq/) | 共识集群用奇数成员；SRE 书建议共识系统跑 5 副本，容 2 个故障[[2]](https://sre.google/sre-book/managing-critical-state/) |
-| **份数对了，摆在同一个故障域** | 一栋楼、一个可用区断电，整个区域的存储失去仲裁 | europe-west9 的区域 Spanner 副本没有在三栋楼之间正确分布[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY) | 度量表上写「每个故障域几份」；扩容、迁移后重新核对，定期审计摆放 |
-| **只靠心跳和 STONITH 判主** | 网络抖动时两边都以为对方死了，出现两个主 | 心跳加 STONITH 是减少脑裂的常规做法，但概念上不可靠[[2]](https://sre.google/sre-book/managing-critical-state/)；选主是异步共识问题，心跳解决不了[[2]](https://sre.google/sre-book/managing-critical-state/) | 判定交给多数派投票或锁服务，再配 fencing |
-| **锁和租约不带 fencing token** | GC 暂停醒来的旧主带着过期的租约继续写，覆盖了新主的数据 | 持锁客户端暂停超过租约期又不知道，就可能做出不安全的修改[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | 每个写请求带单调递增的 token，由存储拒绝旧 token[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) |
-| **把独立测试的结论直接套到今天的版本** | 拿 2013 年的 56% 去评估今天的 Redis，或者以为测试过时了就不读 | 2013 年 Jepsen 测的是当时的 Redis Sentinel[[21]](https://aphyr.com/posts/283-jepsen-redis)；MongoDB 的结论只对 4.2.6 成立[[30]](https://jepsen.io/analyses/mongodb-4.2.6) | 度量表上写版本号；读对应版本的修复说明，揭示的机制用自己的演练再验一次 |
-| **缓存全冷时数据库没有容量** | 缓存集群重启后，数据库被打满，缓存也因为回填不上一直是冷的 | 命中率 95% 掉到 0，数据库的读是平时的 20 倍（第 8 章示意） | 容量度量表上单列「缓存全冷」一行；用 lease 挡热 key 的并发回源[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)，用应急池挡单台故障；缓存分批重启 |
-| **所有节点同时自停、同时重试元数据服务** | 一次短暂的网络抖动后，整个服务的错误率稳定在一个高位，几个小时下不来 | DynamoDB 2015 年大量存储服务器同时请求变大的成员信息，处理超过时限后重试并暂停服务[[28]](https://aws.amazon.com/message/5467D2/) | 降低请求速率、延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)；元数据服务按「全部客户端同时来要」做容量（接 SRE-15） |
-| **为了切得快，把选举超时调到接近广播时间** | 网络稍有抖动就重新选举，领导者来回换，写的可用性反而下降 | Raft 要求 broadcastTime ≪ electionTimeout ≪ MTBF[[1]](https://raft.github.io/raft.pdf) | 按论文的量级留出差距：广播时间 0.5–20 ms 时，选举超时取 150–300 ms 这一档[[1]](https://raft.github.io/raft.pdf) |
+| 把「有从库」当成 RPO 为 0 | 主库宕机切到从库后，最近一段已确认的写不见了 | Redis 是异步复制，无法保证从库收到某次写，总有丢数据的窗口[[3]](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)；参数只能限制分叉的大小[[14]](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) | RPO 现状写成一个数：写入速率 × 复制延迟上限（第 4 章），并配复制延迟告警 |
+| 同步复制悄悄退化成一份 | 平时 acks=all，一台 broker 坏掉后写照常成功，再坏一台消息就丢了 | 两副本的 topic 坏一个后只剩 1 个 ISR，acks=all 仍成功，剩下那台再坏这些写就会丢[[15]](https://raw.githubusercontent.com/apache/kafka/trunk/docs/design/design.md) | 配 min.insync.replicas 给 ISR 设下限[[15]](https://raw.githubusercontent.com/apache/kafka/trunk/docs/design/design.md)，三副本配 2；对 ISR 缩小配告警 |
+| 事务级覆盖没人记 | 库配了同步复制，切换后仍丢了一批写 | 单个事务可以把 synchronous_commit 设成 local 或 off，不等复制确认[[12]](https://www.postgresql.org/docs/current/runtime-config-replication.html) | 盘点会话级、事务级的设置，调低的事务在度量表上单列一行 |
+| 成员数加到偶数，以为更可靠 | 从 3 个加到 4 个成员，容错没变，写反而多等一台 | 3 个成员容 1 个故障、5 个容 2 个、7 个容 3 个，加到偶数不多容错[[11]](https://etcd.io/docs/v3.5/faq/) | 共识集群用奇数成员；SRE 书建议共识系统跑 5 副本，容 2 个故障[[2]](https://sre.google/sre-book/managing-critical-state/) |
+| 份数对了，摆在同一个故障域 | 一栋楼、一个可用区断电，整个区域的存储失去仲裁 | europe-west9 的区域 Spanner 副本没有在三栋楼之间正确分布[[6]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY) | 度量表上写「每个故障域几份」；扩容、迁移后重新核对，定期审计摆放 |
+| 只靠心跳和 STONITH 判主 | 网络抖动时两边都以为对方死了，出现两个主 | 心跳加 STONITH 是减少脑裂的常规做法，但概念上不可靠[[2]](https://sre.google/sre-book/managing-critical-state/)；选主是异步共识问题，心跳解决不了[[2]](https://sre.google/sre-book/managing-critical-state/) | 判定交给多数派投票或锁服务，再配 fencing |
+| 锁和租约不带 fencing token | GC 暂停醒来的旧主带着过期的租约继续写，覆盖了新主的数据 | 持锁客户端暂停超过租约期又不知道，就可能做出不安全的修改[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | 每个写请求带单调递增的 token，由存储拒绝旧 token[[26]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) |
+| 把独立测试的结论直接套到今天的版本 | 拿 2013 年的 56% 去评估今天的 Redis，或者以为测试过时了就不读 | 2013 年 Jepsen 测的是当时的 Redis Sentinel[[21]](https://aphyr.com/posts/283-jepsen-redis)；MongoDB 的结论只对 4.2.6 成立[[30]](https://jepsen.io/analyses/mongodb-4.2.6) | 度量表上写版本号；读对应版本的修复说明，揭示的机制用自己的演练再验一次 |
+| 缓存全冷时数据库没有容量 | 缓存集群重启后，数据库被打满，缓存也因为回填不上一直是冷的 | 命中率 95% 掉到 0，数据库的读是平时的 20 倍（第 8 章示意） | 容量度量表上单列「缓存全冷」一行；用 lease 挡热 key 的并发回源[[24]](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)，用应急池挡单台故障；缓存分批重启 |
+| 所有节点同时自停、同时重试元数据服务 | 一次短暂的网络抖动后，整个服务的错误率稳定在一个高位，几个小时下不来 | DynamoDB 2015 年大批存储服务器同时请求变大的成员信息，处理超过时限后重试并暂停服务[[28]](https://aws.amazon.com/message/5467D2/) | 降低请求速率、延长允许的处理时间[[28]](https://aws.amazon.com/message/5467D2/)；元数据服务按「全部客户端同时来要」做容量（接 SRE-15） |
+| 为了切得快，把选举超时调到接近广播时间 | 网络稍有抖动就重新选举，领导者来回换，写的可用性反而下降 | Raft 要求 broadcastTime ≪ electionTimeout ≪ MTBF[[1]](https://raft.github.io/raft.pdf) | 按论文的量级留出差距：广播时间 0.5–20 ms 时，选举超时取 150–300 ms 这一档[[1]](https://raft.github.io/raft.pdf) |
 
-**边界**：
+边界：
 
 - Aurora、Spanner、DynamoDB、Memcache 的数字来自它们的论文和事故报告，是这些系统自己的口径；换一个实现或一个负载，要自己测。
 - Jepsen 的结论只对被测的版本成立，本篇引用它们是为了说明机制，不是评价今天的版本。
@@ -450,7 +448,7 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 ### 13.1 复制与 RPO
 
-- [ ] **写出复制方式和关键参数**：PostgreSQL 写同步从库列表和 synchronous_commit，Kafka 写 acks、min.insync.replicas、unclean.leader.election.enable，Cassandra 写复制因子和读写一致性级别，Redis 写 min-replicas-to-write 和 min-replicas-max-lag；加上版本号。判定：度量表上每个参数都有值，不写「已配高可用」这类描述。
+- [ ] **写出复制方式和关键参数**：PostgreSQL 写同步从库列表和 synchronous_commit，Kafka 写 acks、min.insync.replicas 与 unclean.leader.election.enable。Cassandra 写复制因子和读写一致性级别，Redis 写 min-replicas-to-write 与 min-replicas-max-lag，并标明版本号。判定：度量表上每个参数都有值，不写「已配高可用」这类描述。
 - [ ] **从参数推导最坏丢写量**：异步复制按「写入速率 × 复制延迟上限」，无主复制看写的一致性级别（第 6 章）。判定：RPO 现状是一个数，并且和 SRE-11 的目标比过。
 - [ ] **查事务级覆盖**：有没有会话或事务把 synchronous_commit 调成 local 或 off。判定：调低的事务类型在度量表上单列。
 - [ ] **复制延迟有告警**：告警阈值由 RPO 目标倒推。判定：延迟超过「RPO 目标 ÷ 写入速率」对应的秒数时有人收到。
@@ -479,12 +477,12 @@ RPO 现状这一栏最容易写成一个空泛的「有从库」。第 4 章说�
 
 ## 延伸阅读
 
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：故障域与相关故障
-- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：RPO 从哪来
-- 📎 [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：多活下的写冲突
-- 📎 [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：流量怎么切走
-- 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：存储变慢时调用方怎么不被拖垮
-- 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：度量表上的实测怎么来
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：故障域与相关故障
+- [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：RPO 从哪来
+- [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：多活下的写冲突
+- [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：流量怎么切走
+- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：存储变慢时调用方怎么不被拖垮
+- [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：度量表上的实测怎么来
 
 ## 已知局限与修订记录
 

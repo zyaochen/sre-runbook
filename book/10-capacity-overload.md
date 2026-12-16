@@ -1,12 +1,10 @@
 # SRE-10｜地基｜容量与过载：排队论、利用率与压测
 
-> **一句话**：容量是“目标”里的一条水位线：平时的利用率要低到扛得住丢一个故障域和一次突发，又不能低到白白浪费。排队论说明利用率越接近 1，等待时间涨得越陡；级联故障说明过载会自我放大。所以水位线之外还要有过载保护（先拒绝、按重要性丢、客户端节流），并且要用压测证明这条线是真的。
+> 容量是「目标」里的一条水位线：平时利用率既要低到扛住丢失一个故障域与一次突发，又不能低到造成资源闲置；排队论表明利用率逼近 1 时等待时间急剧发散，而级联故障会让过载自我放大。
 >
-> 🎯 **这篇文档解决什么问题**：服务在流量高峰倒下时，常见的情形是：容量按 QPS 估，平时利用率看着不高，丢掉一个可用区后剩下的实例一起过载；重试和排队让负载越救越高；自动扩缩跟不上；压测报告里的 p99 好看，线上却超时。这篇从 Little 定律和 M/M/1 算起，讲容量单位、冗余水位、级联故障、负载卸除、客户端节流、HPA 的参数和压测方法。
->
-> 使用方式：第 1–2 章讲水位线和容量单位；第 3–4 章是排队论和冗余算例，最常用；第 5–7 章讲过载怎么放大、怎么拒绝；第 8–9 章讲自动扩缩和压测；第 10 章讲容量月报怎么列。要给服务定水位，直接翻第 12 章的清单。需要会算百分比，知道 SRE-03 的故障域。文中公开数据核对于 2026 年 11 月。
+> 水位线之外须配齐过载防护（主动拒绝、按重要性卸载、客户端自适应节流），并用恒定吞吐或真实流量压测验证拐点。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 容量规划常见的错是把它和可用性混在一起。可用性问的是系统坏掉时还能不能服务，容量问的是需求来了有没有足够的资源去接。两者都属于「目标」，但机制不同：可用性是 SRE-03 的话题（冗余、故障域），容量是这一篇的主角。
 
@@ -82,13 +80,10 @@ Google SRE 书第 1 章把与容量相关的工作分为需求预测与容量规
 
 ### 1.5 容量规划的四个常见错误
 
-**只看平均值。** 假设区域 A 平均 50,000 QPS，按平均配 50 核。实际分布可能是一半时间 24,000、三成时间 60,000、两成时间 100,000（示意），超过 50,000 的时间占一半，这一半时间都在过载。要按峰值或高分位数规划。
-
-**只说吞吐不说延迟。** 「这个服务容量是 100 万 QPS」这句话不完整，没有说是在什么延迟目标下测的。第 3 章会看到，同一组机器，允许的延迟越低，能安全承载的利用率就越低。
-
-**漏掉非有机增长。** 只按有机曲线外推，新功能上线和大促时就总是容量紧张。发布计划要在采购周期之前进入预测。
-
-**容量和 SLO 脱节。** 见 1.3：没有给故障域留余量的容量，会让一次局部故障变成整体的容量不足。
+- **只看平均值。** 假设区域 A 平均 50,000 QPS，按平均配 50 核。实际分布可能是一半时间 24,000、三成时间 60,000、两成时间 100,000（示意），超过 50,000 的时间占一半，这一半时间都在过载。要按峰值或高分位数规划。
+- **只说吞吐不说延迟。** 「这个服务容量是 100 万 QPS」这句话不完整，没有说是在什么延迟目标下测的。第 3 章会看到，同一组机器，允许的延迟越低，能安全承载的利用率就越低。
+- **漏掉非有机增长。** 只按有机曲线外推，新功能上线和大促时就总是容量紧张。发布计划要在采购周期之前进入预测。
+- **容量和 SLO 脱节。** 见 1.3：没有给故障域留余量的容量，会让一次局部故障变成整体的容量不足。
 
 容量表的第一行是单位：用什么来量容量。为什么不用 QPS，见第 2 章。
 
@@ -137,7 +132,7 @@ Google SRE 书举过一个例子：数据中心内负载均衡做得不好，会
 1. **收集生产数据。** 从应用或网格监控里取每类请求的 QPS 和平均 CPU 消耗；没有分类数据，先用总 QPS 和总 CPU 算平均成本。
 2. **验证模型。** 用上面的公式回算当前的 CPU 消耗。算得准，模型可用；算不准，说明漏了某个消耗来源，比如垃圾回收、内存压力或磁盘 I/O。
 3. **压测拉曲线。** 在受控环境里从低负载逐步加到高负载，看 CPU 消耗是否随 QPS 线性增长。在某个点突然拐上去，说明另一种资源（比如连接池）快满了，那才是瓶颈所在。第 9 章讲压测。
-4. **改告警和扩缩指标。** 把「CPU > 80%」这类百分比告警补上绝对量（总消耗接近配额），把扩缩目标和业务吞吐对齐，第 8 章讲 HPA 的具体算法。
+4. **改告警和扩缩指标。** 把「CPU > 80%」这类百分比告警补上资源总量（总消耗接近配额），把扩缩目标和业务吞吐对齐，第 8 章讲 HPA 的具体算法。
 
 换成资源模型以后，还要回答一个问题：资源用到多满才算安全。这个问题要用排队论来回答。
 
@@ -274,7 +269,7 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 3. 在途请求增多会耗尽内存、活跃线程数、文件描述符等资源。
 4. 资源耗尽进一步降低吞吐，更多请求堆积。
 
-在 Java 服务中，这个循环特别凶险。高负载下 CPU 不足导致请求完成变慢，RAM 占用增加，垃圾回收（GC）增加。而 GC 本身消耗 CPU，导致可用 CPU 进一步降低 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。这被称为"GC 死螺旋"——一旦启动就很难跳出。如果 GC 参数调优不当，在预期内的高负载下前端就可能因 GC 耗尽 CPU，进而拖慢请求完成、推高内存占用并进一步加剧 GC [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
+在 Java 服务中，这个循环特别凶险。高负载下 CPU 不足导致请求完成变慢，RAM 占用增加，垃圾回收（GC）增加。而 GC 本身消耗 CPU，导致可用 CPU 进一步降低 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。这被称为"GC 死螺旋"，一旦启动就很难跳出。如果 GC 参数调优不当，在预期内的高负载下前端就可能因 GC 耗尽 CPU，进而拖慢请求完成、推高内存占用并进一步加剧 GC [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。
 
 缓存系统也会加剧这个循环 [[4]](https://sre.google/sre-book/addressing-cascading-failures/)。缓存大小减小（因为内存压力）会导致缓存条目减少和命中率下降。更多请求落到后端，进一步加重过载。这形成了另一个正反馈：后端过载 → 内存紧张 → 缓存被挤压 → 缓存命中率下降 → 对后端的请求增加 → 过载加重。
 
@@ -328,7 +323,7 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 
 衡量卸载效果的关键指标是有效吞吐（goodput），而非原始吞吐（throughput）。Goodput 指吞吐中没出错且延迟足够低、客户端能利用的那部分 [[5]](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)。
 
-在没卸载的情况下，过载导致延迟飙升。如果所有请求都等待超过客户端的超时时间，吞吐数字看似很高（所有请求都被接收了），但 goodput 实际上接近 0（全都超时失败了）。用数字来看（示意）：假设一个服务正常延迟是 100 ms，客户端超时设为 200 ms。在正常负载下，吞吐 1000 req/s，goodput 也是 1000 req/s。但过载时，延迟飙升到 500 ms，吞吐仍然报为 1000 req/s（因为都被接收了），但所有请求都会超时，goodput 降到 0。
+在没卸载的情况下，过载导致延迟陡升。如果所有请求都等待超过客户端的超时时间，吞吐数字看似很高（所有请求都被接收了），但真实 goodput 接近 0（全都超时失败了）。用数字来看（示意）：假设一个服务正常延迟是 100 ms，客户端超时设为 200 ms。在正常负载下，吞吐 1000 req/s，goodput 也是 1000 req/s。但过载时，延迟陡升到 500 ms，吞吐仍然报为 1000 req/s（因为都被接收了），但所有请求都会超时，goodput 降到 0。
 
 卸载让服务器保住 goodput，尽量完成更多请求 [[5]](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)。被拒绝的请求立刻返回 429，客户端有机会降级、重试或重定向。完成的那些请求延迟较低，实际可用。继续上面的示意：卸载后只接 700 req/s、拒绝 300 req/s，接下来的请求延迟回到超时以内，goodput 就是 700 req/s，好过「吞吐 1,000、goodput 0」。
 
@@ -366,11 +361,11 @@ Facebook 的 Kraken 系统用真实流量进行持续压测，制定了一个激
 
 ## 第 7 章 · 客户端节流和配额：在请求发出前就减量
 
-拒绝是服务端的被动防御。更好的做法是在请求到达服务器之前就把量控制住——让客户端在本地判断要不要发送请求。这个逻辑从"下游过载"变成"上游看到错误"，把问题从等待变成了明确的信号。
+拒绝是服务端的被动防御。更好的做法是在请求到达服务器之前就把量控制住：让客户端在本地判断要不要发送请求。这个逻辑从"下游过载"变成"上游看到错误"，把问题从等待变成了明确的信号。
 
 ### 7.1 自适应客户端节流
 
-Google 的一个关键实践是客户端自适应节流（adaptive throttling）。做法很简单：每个客户端任务记录最近两分钟内的两个数值 [[2]](https://sre.google/sre-book/handling-overload/)——
+Google 的一个关键实践是客户端自适应节流（adaptive throttling）。做法很简单：每个客户端任务记录最近两分钟内的两个数值 [[2]](https://sre.google/sre-book/handling-overload/)：
 
 1. `requests`：应用层尝试发送的请求数。
 2. `accepts`：后端接受的请求数。
@@ -414,7 +409,7 @@ Google 的实践是倾向用 2 倍的乘数 [[2]](https://sre.google/sre-book/ha
 
 在多租户系统中，API 限流（rate limiting）的作用是区分计划内与突发负载 [[12]](https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems/)。服务可以为每个客户分配一个配额，比如"每秒 100 个请求"，超过配额的请求被拒绝或延迟。
 
-这样做有两个目的：首先，防止单个贪婪的客户耗尽全部资源，保护其他客户；其次，给客户明确的预期——他们知道配额是多少，可以据此优化应用。
+这样做有两个目的：首先，防止单个贪婪的客户耗尽全部资源，保护其他客户；其次，给客户明确的预期，让他们清楚配额边界并据此优化应用。
 
 多租户系统的公平性是指每个客户都应该得到类似单租户系统的体验 [[12]](https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems/)。一个租户的工作负载不影响另一个租户的性能。这要靠配额和隔离来实现。
 
@@ -432,11 +427,11 @@ Google 的实践是倾向用 2 倍的乘数 [[2]](https://sre.google/sre-book/ha
 
 它也有失效的时候（作者的分析）。所有客户端都经过同一个网关，而网关自己过载、没有拒绝能力时，客户端看到的只是变慢，accepts 不下降，节流不会触发，这时要靠网关自己的队列上限和拒绝。下游请求卡住却不报错时也一样，要有显式的超时把慢变成错误，节流才看得见。所以客户端节流要和第 6 章的服务端拒绝、SRE-15 的超时与重试预算配合使用。
 
-节流和配额把减量推到了请求发出之前，管的是秒级的突发。一天里的潮汐、一周里的增长这类慢变化，交给自动扩缩。
+节流和配额把减量推到了请求发出之前，管的是几秒内的突发。一天里的潮汐、一周里的增长这类慢变化，交给自动扩缩。
 
 ## 第 8 章 · 自动扩缩：跟得上慢变化，跟不上突发
 
-在 Kubernetes 环境中，HPA（Horizontal Pod Autoscaler）自动根据指标调整副本数。但自动扩缩有其固有的延迟，只能跟上分钟级及以上的变化，对秒级突发无能为力。
+在 Kubernetes 环境中，HPA（Horizontal Pod Autoscaler）自动根据指标调整副本数。但自动扩缩有其固有的延迟，只能跟上分钟级及以上的变化，对几秒内的突发无能为力。
 
 ### 8.1 HPA 的核心公式与参数
 
@@ -504,7 +499,7 @@ Google 运行在 Borg 上的 Autopilot 更进一步，不仅调整作业的并�
 
 这个差异来自于自动系统能更精准地跟踪实际使用，不必像人工那样为了安全而留出过多余量。Autopilot 还减少了严重受 OOM 影响的工作数量，降低因子为 10 倍 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。在 Google 整体的机队资源中，Autopilot 配置的工作占比超过 48% [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)。
 
-余量从 46% 降到 23%，同样的工作负载少占了大量预留资源。代价是它依赖足够长的历史数据来预测用量；新上线的服务、流量模式突变的服务，还是要保守一些，靠手工设定加 HPA。
+余量从 46% 降到 23%，同样的工作负载少占了一大块预留资源。代价是它依赖足够长的历史数据来预测用量；新上线的服务、流量模式突变的服务，还是要保守一些，靠手工设定加 HPA。
 
 ### 8.3 Borg 的超售与机器共享
 
@@ -522,9 +517,9 @@ Google 内部的 Borg 集群管理系统通过超售（overcommitment）和机�
 2. **控制器延迟**：HPA 读取指标、计算、发出 Scale 命令，约 15 秒 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)。
 3. **启动延迟**：新 Pod 从请求到进入 Ready，取决于容器镜像大小和初始化逻辑，示意 10 秒到几分钟。
 
-总延迟通常是几十秒到几分钟。这对分钟级的缓慢爬升（比如流量每分钟增加 10%）是足够的，但对秒级突发（比如内容突然走红导致流量一秒内翻倍）完全无能为力。
+总延迟通常是几十秒到几分钟。这对分钟级的缓慢爬升（比如流量每分钟增加 10%）是足够的，但对几秒内的突发（比如内容突然走红导致流量一秒内翻倍）完全无能为力。
 
-所以秒级突发只能靠事前的准备：第 4 章水位线留出的余量，第 6 章的队列上限和按重要性卸载，第 7 章的客户端节流和配额。HPA 和 Autopilot 的价值在于把分钟级以上的慢变化自动化，让人不用频繁手调容量。HPA 本身也依赖指标链路，Metrics Server 过载或采集变慢时，扩容会更晚。
+所以几秒内的突发只能靠事前的准备：第 4 章水位线留出的余量，第 6 章的队列上限和按重要性卸载，第 7 章的客户端节流和配额。HPA 和 Autopilot 的价值在于把分钟级以上的慢变化自动化，让人不用频繁手调容量。HPA 本身也依赖指标链路，Metrics Server 过载或采集变慢时，扩容会更晚。
 
 ## 第 9 章 · 压测：验证水位线是真的
 
@@ -570,9 +565,9 @@ wrk2 通过恒定吞吐量负载生成和延迟测量补正来避免这个问题
 
 Facebook 的 Kraken 系统用另一种方式做压测：直接把真实用户流量切到一个或多个数据中心，观察延迟和错误率 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。
 
-这种做法的好处是不需要模拟，真实的用户流量包含了所有现实的复杂性——真实的请求大小分布、真实的依赖延迟、真实的不均匀性。每次切流之间，Kraken 监控用户体验和系统健康 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，形成反馈环。如果延迟和错误率都在阈值内，就切更多流量；否则回滚。
+这种做法的好处是不需要模拟，真实的用户流量包含了所有现实的复杂性：真实的请求大小分布、真实的依赖延迟与真实的不均匀性。每次切流之间，Kraken 监控用户体验和系统健康 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，形成反馈环。如果延迟和错误率都在阈值内，就切更多流量；否则回滚。
 
-通过这种迭代，Kraken 把测试上限从理论容量约 70% 提到 90% 以上，请求服务能力提升 20% [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。硬件利用率提升 20% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。这说明理论容量和实际容量之间有显著的差距，只有真实压测才能发现。Kraken 管理 17 亿用户产生的流量，已在 Facebook 生产运行三年 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。
+通过这种迭代，Kraken 把测试上限从理论容量约 70% 提到 90% 以上，请求服务能力提升 20% [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。硬件利用率提升 20% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。这说明理论容量和实际容量之间有不小的差距，只有真实压测才能发现。Kraken 管理 17 亿用户产生的流量，已在 Facebook 生产运行三年 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。
 
 理论容量和实测上限之间的差距，只有压到真实流量才看得出来。Kraken 的做法同时是一个闭环：找到瓶颈，修掉，再多切一点流量，找下一个瓶颈。第 10 章的容量月报就是把这个闭环的结果记下来。
 
@@ -580,11 +575,11 @@ Facebook 的 Kraken 系统用另一种方式做压测：直接把真实用户流
 
 ### 9.4 云配额是容量的一部分
 
-除了应用层的容量，云平台还有硬配额——比如"这个账户最多创建 100 个虚拟机"。这些配额往往被忽视，直到应用需要扩容时撞上限制才发现。
+除了应用层的容量，云平台还有硬配额，例如"这个账户最多创建 100 个虚拟机"。这些配额往往被忽视，直到应用需要扩容时撞上限制才发现。
 
 AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 个服务配额名称 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html)。要建立自动监控方法，当服务配额接近或达到限制时发出警报 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html)。
 
-这很容易被遗忘，但实际上配额就是容量的一个上限。从报表上看容量充足，实际因为配额满了无法扩。所以容量规划要把云配额纳入清单。
+这很容易被遗忘，但配额直接构成容量的硬上限。从报表上看容量充足，实际因为配额满了无法扩。所以容量规划要把云配额纳入清单。
 
 常见的卡点有子网 IP 数（Pod 分配不到 IP）、负载均衡器数、公网 IP 数、账户总 vCPU、存储 IOPS。调高配额通常要申请和等待，所以要在容量月报里加一列「离配额上限还有多少」，并配自动告警。
 
@@ -654,7 +649,7 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 | 队列无上限 | 队列越长，过载被发现得越晚，排在后面的请求等到超时，goodput 掉下去 | 队列长度通常不超过线程池的 50%，扛不住时尽早拒绝 [[4]](https://sre.google/sre-book/addressing-cascading-failures/) |
 | 过载时只能崩溃 | 崩溃让剩余实例负载更高，新启动的实例也被压垮 [[4]](https://sre.google/sre-book/addressing-cascading-failures/) | 过载前主动拒绝，按重要性先丢不关键的请求 [[2]](https://sre.google/sre-book/handling-overload/) |
 | 每一层都重试 | 三层各重试 3 次，数据库收到 4³ = 64 次尝试 [[4]](https://sre.google/sre-book/addressing-cascading-failures/) | 只在一层重试，用重试预算限制放大倍数（SRE-15） |
-| 靠自动扩缩扛秒级尖峰 | HPA 按指标周期计算期望副本数 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，指标每 15 秒才采一次 [[15]](https://github.com/kubernetes-sigs/metrics-server)，再加上新实例启动和预热，跟不上秒级突发 | 秒级突发靠平时留的余量和第 6、7 章的过载保护；HPA 管分钟级以上的慢变化 |
+| 靠自动扩缩扛短时尖峰 | HPA 按指标周期计算期望副本数 [[13]](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，指标每 15 秒才采一次 [[15]](https://github.com/kubernetes-sigs/metrics-server)，再加上新实例启动和预热，跟不上几秒内的突发 | 短时突发靠平时留的余量和第 6、7 章的过载保护；HPA 管分钟级以上的慢变化 |
 | 压测工具有协调遗漏 | 工具被慢请求卡住就少发请求，报告的 p99 可能比实际小 200 倍以上 [[19]](https://github.com/giltene/wrk2)，水位线算得过于乐观 | 用 wrk2 这类恒定吞吐工具，按预期发送时间计算延迟 [[19]](https://github.com/giltene/wrk2) |
 | 忘了云配额 | 每个 AWS 区域约有 3,000 个配额名称 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html)，撞上一个冷门配额就扩不了容 | 关键配额进月报，接近上限时自动告警 [[20]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html) |
 
@@ -662,15 +657,11 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 ### 11.2 边界与限制
 
-**M/M/1 的数字是示意。** 真实系统的到达和服务时间并不总是服从指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的闭环压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
-
-**Kraken、Autopilot、Borg 的数字是各自系统的自报。** Facebook 给 Kraken 定的目标是让前端集群跑在理论容量的 93% 且低于预设的延迟阈值 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，压测上限从约 70% 提到 90% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)；这建立在持续的真实流量压测和多年的流量管理积累上，没有这些就照搬 93%，等于去掉了所有余量。Autopilot 让严重受 OOM 影响的作业减少到十分之一 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)，前提是它的资源预测足够准。
-
-**队列上限因业务而异。** 「队列不超过线程池的 50%」[[4]](https://sre.google/sre-book/addressing-cascading-failures/)针对的是流量较稳定的系统。实时系统可能希望队列更短，甚至优先处理最新的请求 [[11]](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/)；离线任务可以容忍长队列。按业务的超时和 SLO 来定。
-
-**客户端节流的倍数 K 要调。** Google 一般用 2 倍 [[2]](https://sre.google/sre-book/handling-overload/)；减小 K 让节流更激进，例如改成 1.1 倍 [[2]](https://sre.google/sre-book/handling-overload/)，增大 K 则更保守，更多请求会打到后端再被拒绝。后端拒绝一个请求越贵，K 越应该小。
-
-**压测本身也会出错。** 协调遗漏之外，合成流量覆盖不到真实请求组合的边角。Kraken 的做法是把一部分生产流量导到被测集群，同时盯延迟和错误率 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，这样压出来的上限才包含真实的请求组合。
+- **M/M/1 的数字是示意。** 真实系统的到达和服务时间并不总是服从指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的闭环压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
+- **Kraken、Autopilot、Borg 的数字是各自系统的自报。** Facebook 给 Kraken 定的目标是让前端集群跑在理论容量的 93% 且低于预设的延迟阈值 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，压测上限从约 70% 提到 90% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)；这建立在持续的真实流量压测和多年的流量管理积累上，没有这些就照搬 93%，等于去掉了所有余量。Autopilot 让严重受 OOM 影响的作业减少到十分之一 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)，前提是它的资源预测足够准。
+- **队列上限因业务而异。** 「队列不超过线程池的 50%」[[4]](https://sre.google/sre-book/addressing-cascading-failures/)针对的是流量较稳定的系统。实时系统可能希望队列更短，甚至优先处理最新的请求 [[11]](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/)；离线任务可以容忍长队列。按业务的超时和 SLO 来定。
+- **客户端节流的倍数 K 要调。** Google 一般用 2 倍 [[2]](https://sre.google/sre-book/handling-overload/)；减小 K 让节流更激进，例如改成 1.1 倍 [[2]](https://sre.google/sre-book/handling-overload/)，增大 K 则更保守，更多请求会打到后端再被拒绝。后端拒绝一个请求越贵，K 越应该小。
+- **压测本身也会出错。** 协调遗漏之外，合成流量覆盖不到真实请求组合的边角。Kraken 的做法是把一部分生产流量导到被测集群，同时盯延迟和错误率 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，这样压出来的上限才包含真实的请求组合。
 
 这些规则的边界是：排队论和压测给出的上限都对应某一种请求组合，组合、代码或依赖一变，水位线就要重算，所以容量表要按月更新，不能算一次用一年。
 
@@ -717,11 +708,11 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 ## 延伸阅读
 
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：冗余与故障域
-- 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：饱和度与协调遗漏
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：加容量本身也是一次变更
-- 📎 [CTL-05｜自适应并发限制](https://zyaochen.github.io/sre-control/05-adaptive-concurrency/)（SRE-Control）：自适应并发限制把容量上限变成控制环
-- 📎 [CTL-06｜弃载](https://zyaochen.github.io/sre-control/06-load-shedding/)（SRE-Control）：过载时按优先级和成本弃载
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：冗余与故障域
+- [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：饱和度与协调遗漏
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：加容量本身也是一次变更
+- [CTL-05｜自适应并发限制](https://zyaochen.github.io/sre-control/05-adaptive-concurrency/)（SRE-Control）：自适应并发限制把容量上限变成控制环
+- [CTL-06｜弃载](https://zyaochen.github.io/sre-control/06-load-shedding/)（SRE-Control）：过载时按优先级和成本弃载
 
 ## 已知局限与修订记录
 

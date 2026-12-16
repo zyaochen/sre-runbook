@@ -1,12 +1,10 @@
 # SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障
 
-> **一句话**：依赖出故障时，调用方先看到的是变慢。超时、重试、熔断、降级要一起设计：超时按依赖的延迟分布定，并沿调用链传播截止时间；重试要有预算和抖动，只重试幂等的操作；熔断和舱壁把慢依赖隔开；降级路径平时不跑，故障时就容易出错。做不好会进入亚稳态：触发因素消失后故障仍自我维持，只能靠削减负载恢复。
+> 依赖故障时调用方最先看到的是变慢而非报错；超时须按延迟分布设定并沿调用链传播截止时间，重试须受预算、抖动与幂等约束，熔断与舱壁用于隔离慢依赖，降级路径平时不跑则故障时极易失灵。
 >
-> 🎯 **这篇文档解决什么问题**：一个依赖变慢以后，常见的情形是：调用方的线程被占满，连不需要这个依赖的请求也失败；每一层都在重试，依赖刚恢复又被打倒；熔断器把一个分片的问题扩大成全部失败；降级路径第一次运行就出错；网络已经恢复，系统却停不下来。这篇按超时、重试、退避、幂等、熔断与舱壁、降级的顺序讲每道护栏怎么配、什么时候反而有害，再讲亚稳态故障和两起公开事故，最后把依赖整理成度量表。
->
-> 使用方式：第 1–3 章讲变慢、超时和重试预算，最常用；第 4–6 章讲退避、幂等、熔断与舱壁；第 7–8 章讲降级和亚稳态；第 9–10 章讲公开事故和依赖度量。要给一个服务配护栏，直接翻第 12 章的清单。读前最好知道 SRE-10 的过载与重试放大。文中公开数据核对于 2026 年 11 月。
+> 护栏错配会把系统推入亚稳态故障：即便触发因素消失，反馈循环仍维持坏状态，往往只能依靠削减负载跳出。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **依赖坏了，调用方先看到的是变慢**。过载是级联故障最常见的原因[[1]](https://sre.google/sre-book/addressing-cascading-failures/)；典型延迟 10 ms 的远程调用，超时设成 100 ms 或 1 秒，依赖一变慢，在途的并发就可能涨 10 倍或 100 倍[[2]](https://aws.amazon.com/builders-library/dependency-isolation/)。
 - **超时按依赖的延迟分布定，截止时间沿调用链传**。区域内调用的超时从下游的延迟指标出发[[3]](https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf)；服务器调后端时不要自己编一个截止时间，要传播上游的[[1]](https://sre.google/sre-book/addressing-cascading-failures/)，否则上游早已放弃，下游还在干活。
@@ -22,7 +20,7 @@ SRE-10 讲了过载本身，SRE-14 讲了存储怎么扛住自己的故障。本
 
 ### 1.1 级联故障从过载开始
 
-SRE 书说，级联故障最常见的原因是过载，大多数级联故障要么直接由服务器过载引起，要么是它的某种延伸[[1]](https://sre.google/sre-book/addressing-cascading-failures/)。一个容易级联的组件过载时会开始崩溃或大量报错；设计得好的组件会拒绝一小部分请求，自己活下来[[1]](https://sre.google/sre-book/addressing-cascading-failures/)。
+SRE 书说，级联故障最常见的原因是过载，大多数级联故障要么直接由服务器过载引起，要么是它的某种延伸[[1]](https://sre.google/sre-book/addressing-cascading-failures/)。一个容易级联的组件过载时会开始崩溃或成片报错；设计得好的组件会拒绝一小部分请求，自己活下来[[1]](https://sre.google/sre-book/addressing-cascading-failures/)。
 
 依赖出问题的样子，多数时候是变慢而不是报错。远程依赖变慢的原因五花八门：网络里某处丢包，依赖的服务器过载，依赖自己的依赖变慢[[2]](https://aws.amazon.com/builders-library/dependency-isolation/)。从调用方看，这些原因的表现都一样：响应时间变长。
 
@@ -88,7 +86,7 @@ AWS 给区域内调用定超时的做法，是从下游服务的延迟指标出�
 
 ### 2.4 给刚启动的实例留余地
 
-进程刚启动时，响应请求往往比稳态慢[[1]](https://sre.google/sre-book/addressing-cascading-failures/)：缓存是冷的，连接池还没建好，运行时还在预热。推论：超时和健康检查如果只按稳态的延迟定，扩容时新加的实例一上线就可能被判成不健康，或者让它处理的请求大量超时、进入重试。本想用扩容缓解过载，结果新实例自己先倒下。第 9 章 Slack 的事故里，大量坏实例让 web 层触到了扩缩容组的上限，扩容这条路本身也成了一个会出问题的依赖。
+进程刚启动时，响应请求往往比稳态慢[[1]](https://sre.google/sre-book/addressing-cascading-failures/)：缓存是冷的，连接池还没建好，运行时还在预热。推论：超时和健康检查如果只按稳态的延迟定，扩容时新加的实例一上线就可能被判成不健康，或者让它处理的请求成批超时、进入重试。本想用扩容缓解过载，结果新实例自己先倒下。第 9 章 Slack 的事故里，成批坏实例让 web 层触到了扩缩容组的上限，扩容这条路本身也成了一个会出问题的依赖。
 
 做法是给新实例一个预热期：就绪检查通过之前不接流量，接流量以后逐步加权重（SRE-13 讲过权重怎么挪）。
 
@@ -140,7 +138,7 @@ Brooker 的模拟给出了同样的形状：每次成功放 0.1 个令牌时，�
 
 服务网格或代理也会重试。Envoy 的重试预算用 budget_percent 表示：并发重试的上限是活跃请求和待处理请求之和的一个百分比，例如 100 个活跃请求、budget_percent 为 25 时，最多 25 个活跃重试[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)；这个参数可选，默认 20%，同时 min_retry_concurrency 默认保证至少允许 3 个并发重试[[15]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto)。按默认值算，10、100、1,000 个活跃加待处理请求时，并发重试上限分别是 3、20、200 个。Envoy 的 FAQ 在讲避免级联故障时也建议给上游集群配上重试预算[[16]](https://www.envoyproxy.io/docs/envoy/latest/faq/load_balancing/transient_failures)。
 
-还要看代理在什么条件下重试。Envoy 的 5xx 重试策略，在上游返回任何 5xx 或完全不响应（断开、重置、读超时）时重试[[17]](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter)。读超时之后，上游可能已经执行了这个请求，第 5 章会回到这一点。
+还要看代理在什么条件下重试。Envoy 的 5xx 重试策略，在上游返回任何 5xx 或毫无响应（断开、重置、读超时）时重试[[17]](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter)。读超时之后，上游可能已经执行了这个请求，第 5 章会回到这一点。
 
 ### 3.5 看不见的重试
 
@@ -166,7 +164,7 @@ Brooker 的模拟给出了同样的形状：每次成功放 0.1 个令牌时，�
 
 ### 4.3 gRPC 的退避配置
 
-gRPC 的重试策略通过服务配置按方法设置，可以配最大尝试次数、初始退避、最大退避、退避乘数和可重试的状态码[[13]](https://grpc.io/docs/guides/retry/)。它对退避加 ±20% 的抖动，避免大量客户端同时去敲服务器[[13]](https://grpc.io/docs/guides/retry/)：算出来是 1 秒的退避，实际等待落在 0.8 到 1.2 秒之间。
+gRPC 的重试策略通过服务配置按方法设置，可以配最大尝试次数、初始退避、最大退避、退避乘数和可重试的状态码[[13]](https://grpc.io/docs/guides/retry/)。它对退避加 ±20% 的抖动，避免大批客户端同时去敲服务器[[13]](https://grpc.io/docs/guides/retry/)：算出来是 1 秒的退避，实际等待落在 0.8 到 1.2 秒之间。
 
 ±20% 的抖动比完全抖动窄得多。推论：如果一大批客户端在同一时刻失败，±20% 能把第一次重试从一个点摊成一个窗口，窗口宽度是退避本身的 40%；退避越短，这个窗口越窄。依赖同时服务成千上万个客户端时，要看清楚用的是哪种抖动，以及初始退避有多长。
 
@@ -188,11 +186,11 @@ Azure 架构中心把这种现象列为「重试风暴」反模式：恢复期�
 
 ### 5.2 用请求 ID 把重试变成重复
 
-AWS 偏好的做法，是在 API 契约里加入一个由调用方提供的唯一客户端请求 ID，同一个调用方带同一个 ID 的请求被视为重复[[19]](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)。调用方在第一次发送前生成 ID，之后每次重试都带同一个 ID；服务端收到请求时先查这个 ID 处理过没有，处理过就返回原来的结果，不再执行一次。
+AWS 偏好的做法，是在 API 契约里加入一个由调用方提供的不重复客户端请求 ID，同一个调用方带同一个 ID 的请求被视为重复[[19]](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)。调用方在第一次发送前生成 ID，之后每次重试都带同一个 ID；服务端收到请求时先查这个 ID 处理过没有，处理过就返回原来的结果，不再执行一次。
 
 ![超时后不知道对方做没做：请求 ID 让重试只执行一次](assets/15-dependency-governance/fig-07.svg)
 
-实现时有一个要点（推论）：服务端要在同一个事务里记录请求 ID 和执行的结果。如果先执行操作、再单独记录「这个 ID 处理过了」，两步之间进程崩溃，操作已经生效而记录没有写下，重试来了照样会执行第二次。请求 ID 那一列加唯一约束，还能挡住同一个 ID 的两次重试并发到达的情况。
+实现时有一个要点（推论）：服务端要在同一个事务里记录请求 ID 和执行的结果。如果先执行操作、再单独记录「这个 ID 处理过了」，两步之间进程崩溃，操作已经生效而记录没有写下，重试来了照样会执行第二次。请求 ID 那一列加 `UNIQUE` 约束，还能挡住同一个 ID 的两次重试并发到达的情况。
 
 ### 5.3 重试非幂等操作的三个入口
 
@@ -226,7 +224,7 @@ SRE-14 第 3 章说过，多数派复制保证已提交的写不丢，没有提�
 
 resilience4j 是 Java 生态里常用的熔断库，它的默认值是：失败率阈值 50%[[22]](https://resilience4j.readme.io/docs/circuitbreaker)；关闭状态下记录调用结果的滑动窗口大小 100[[22]](https://resilience4j.readme.io/docs/circuitbreaker)；每个窗口周期至少记录 100 次调用才计算失败率[[22]](https://resilience4j.readme.io/docs/circuitbreaker)；打开以后等 60,000 ms，即 60 秒，再转为半开[[22]](https://resilience4j.readme.io/docs/circuitbreaker)。
 
-同一组默认值，在不同流量的依赖上表现完全不同。示意：
+同一组默认值，在不同流量的依赖上表现截然不同。示意：
 
 | 每秒调用数 | 填满 100 次调用的窗口 | 打开 60 秒期间不去调依赖的调用 |
 |---|---|---|
@@ -292,7 +290,7 @@ Envoy 的熔断是完全分布式、不协调的，提供集群级的最大连�
 
 降级的进入条件也要简单。按失败率或超时比例进入，比按一串组合条件进入更容易推断和演练；条件越复杂，越容易出现 SRE 书说的「不该进入时进入」。
 
-前面每道护栏都可能失效。失效的结果有时不是一次事故，而是一个停不下来的状态。
+前面每道护栏都可能失效。失效的结果有时不止是一次事故，更会让系统锁进停不下来的坏状态。
 
 ## 第 8 章 · 亚稳态故障：触发消失了，故障还在
 
@@ -341,7 +339,7 @@ Huang 等人在 OSDI 2022 研究了来自 11 个组织的 22 起亚稳态故障[
 
 2021 年 1 月 4 日，Slack 的一个 AWS Transit Gateway 过载了[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。6:57（美西时间）时 Slack 仍在线，消息发送成功率已降至 99%，平时在 99.999% 以上[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)（复算：失败率从不足 0.001% 涨到 1%，超过平时的 1,000 倍）。随后 7:00 整点小高峰叠加网络问题，丢包增加让 web 层调用后端的延迟高了许多，web 层系统资源被占满，Slack 不可用[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 
-接下来发生的正是第 1 章说的那种反直觉的信号。7:00 之前的网络问题让线程把更多时间花在等待上，CPU 利用率因此下降，触发了一些自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，自动扩缩容系统缩掉了一部分 web 层[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。扩容本身也是一个依赖：负责开机器的 provision-service 在网络状况不佳时同时开这么多实例，撞上了两个资源瓶颈，最主要的是 Linux 打开文件数的上限，另外还超过了一项 AWS 配额[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。大量开坏的实例让 web 层触到了预设的扩缩容组大小上限[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师也没有监控看板可用：看板与告警服务与后端数据库不在同一 VPC，因依赖过载的 Transit Gateway 而先失效（指标后端仍可直接查询）；随后又因为 provision-service 过载，开不出新的看板服务实例[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
+接下来发生的正是第 1 章说的那种反直觉的信号。7:00 之前的网络问题让线程把更多时间花在等待上，CPU 利用率因此下降，触发了一些自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)，自动扩缩容系统缩掉了一部分 web 层[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。随后 Slack 在 7:01 到 7:15 之间试图给 web 层加 1,200 台服务器[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。扩容本身也是一个依赖：负责开机器的 provision-service 在网络状况不佳时同时开这么多实例，撞上了两个资源瓶颈，最主要的是 Linux 打开文件数的上限，另外还超过了一项 AWS 配额[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。成批开坏的实例让 web 层触到了预设的扩缩容组大小上限[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。整个过程中工程师也没有监控看板可用：看板与告警服务与后端数据库不在同一 VPC，因依赖过载的 Transit Gateway 而先失效（指标后端仍可直接查询）；随后又因为 provision-service 过载，开不出新的看板服务实例[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。
 
 恢复分几步。8:15 左右 provision-service 恢复，健康的实例开始投入服务[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；9:15 左右，Slack 仍比平时慢、错误率仍高，但已经是降级而不是中断[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)；10:40，修复网络的变更在所有可用区生效，网络、错误率和延迟恢复正常[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/)。复盘未给出事故确切开始时刻，若从 6:57 这一观测点算至 10:40 恢复共 223 分钟（约 3.72 小时）；8:15 和 9:15 分别是该时刻后的第 78 和第 138 分钟。
 
@@ -408,19 +406,19 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 | 反模式 | 现象 | 原因 | 改法 |
 |---|---|---|---|
-| **超时比上游的截止时间还长** | 上游早已放弃，下游还在为它干活，过载的依赖越发过载 | 每一跳自己编截止时间；SRE 书的例子里 C 比 A 放弃晚 18 秒[[1]](https://sre.google/sre-book/addressing-cascading-failures/) | 传播上游的截止时间，传剩余时长[[11]](https://grpc.io/docs/guides/deadlines/)；剩余时间不够就直接失败 |
-| **每层各自重试，不限总量** | 一次用户操作在数据库上变成几十次尝试 | 三层各 4 次尝试就是 64 次[[1]](https://sre.google/sre-book/addressing-cascading-failures/)；客户端库的透明重试应用看不见[[13]](https://grpc.io/docs/guides/retry/) | 度量表里列出每层次数并相乘；约定只在一层重试；加每客户端 10% 的比例预算[[4]](https://sre.google/sre-book/handling-overload/) |
-| **退避不加抖动** | 依赖刚恢复就被一波整齐的重试再次打倒 | 不加抖动的指数退避做的功最多、用时最长[[5]](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) | 总是用随机化的指数退避[[1]](https://sre.google/sre-book/addressing-cascading-failures/)；注意 ±20% 的窄抖动在初始退避很短时摊得不开 |
-| **重试非幂等的写** | 超时重试后订单、扣款出现两次 | 超时后不知道第一次有没有执行；幂等才能安全重试[[19]](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 写操作带调用方生成的请求 ID，服务端同一事务里记录 ID 和结果 |
-| **网格层对所有方法开 5xx 重试** | 业务代码没写重试，POST 却被执行了两次 | Envoy 的 5xx 策略在读超时时也会重试[[17]](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter) | 网格层重试只对声明幂等的方法开放，由服务负责人在度量表里标明 |
-| **一个全局熔断器挡一个分片的故障** | 一个分片过载，所有分片的请求一起被拒 | 熔断器会把部分故障变成全部故障[[6]](https://brooker.co.za/blog/2022/02/16/circuit-breakers.html) | 熔断粒度和故障域对齐；对不齐时用舱壁和重试预算代替 |
-| **共享线程池不设舱壁** | 一个依赖变慢，和它无关的请求也超时 | 一个过载的分区会耗光整个服务的并发[[2]](https://aws.amazon.com/builders-library/dependency-isolation/) | 每个关键依赖一个线程池或信号量上限[[23]](https://github.com/netflix/hystrix/wiki/how-it-works)，容量按 Little 定律算 |
-| **降级路径从不演练** | 主依赖一坏，降级路径也跟着倒 | 降级策略可能放大问题，通常只是提高成功的概率[[7]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) | 降级平时就跑一小部分流量，或定期演练；降级依赖按全部流量核对容量 |
-| **按 CPU 扩缩容** | 依赖变慢时反而缩容 | 线程在等待，CPU 利用率下降，触发了自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/) | 扩缩容加上在途请求或延迟的约束；扩容路径本身按故障时的规模压测 |
-| **排障工具依赖被排障的系统** | 出事时监控也没了，只能盲修 | Roblox 的遥测系统和 Consul 循环依赖[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/) | 度量表里标出恢复路径依赖；监控和恢复工具对这类依赖要有独立的路径 |
-| **复盘停在触发因素** | 同类故障换一个触发因素又来一次 | 亚稳态故障的根因是维持效应，常被误归到触发因素上[[8]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf) | 复盘问「触发消失后什么让系统留在坏状态」，行动项落在护栏上 |
+| 超时比上游的截止时间还长 | 上游早已放弃，下游还在为它干活，过载的依赖越发过载 | 每一跳自己编截止时间；SRE 书的例子里 C 比 A 放弃晚 18 秒[[1]](https://sre.google/sre-book/addressing-cascading-failures/) | 传播上游的截止时间，传剩余时长[[11]](https://grpc.io/docs/guides/deadlines/)；剩余时间不够就直接失败 |
+| 每层各自重试，不限总量 | 一次用户操作在数据库上变成几十次尝试 | 三层各 4 次尝试就是 64 次[[1]](https://sre.google/sre-book/addressing-cascading-failures/)；客户端库的透明重试应用看不见[[13]](https://grpc.io/docs/guides/retry/) | 度量表里列出每层次数并相乘；约定只在一层重试；加每客户端 10% 的比例预算[[4]](https://sre.google/sre-book/handling-overload/) |
+| 退避不加抖动 | 依赖刚恢复就被一波整齐的重试再次打倒 | 不加抖动的指数退避做的功最多、用时最长[[5]](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) | 总是用随机化的指数退避[[1]](https://sre.google/sre-book/addressing-cascading-failures/)；注意 ±20% 的窄抖动在初始退避很短时摊得不开 |
+| 重试非幂等的写 | 超时重试后订单、扣款出现两次 | 超时后不知道第一次有没有执行；幂等才能安全重试[[19]](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 写操作带调用方生成的请求 ID，服务端同一事务里记录 ID 和结果 |
+| 网格层对所有方法开 5xx 重试 | 业务代码没写重试，POST 却被执行了两次 | Envoy 的 5xx 策略在读超时时也会重试[[17]](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter) | 网格层重试只对声明幂等的方法开放，由服务负责人在度量表里标明 |
+| 一个全局熔断器挡一个分片的故障 | 一个分片过载，所有分片的请求一起被拒 | 熔断器会把部分故障变成全部故障[[6]](https://brooker.co.za/blog/2022/02/16/circuit-breakers.html) | 熔断粒度和故障域对齐；对不齐时用舱壁和重试预算代替 |
+| 共享线程池不设舱壁 | 一个依赖变慢，和它无关的请求也超时 | 一个过载的分区会耗光整个服务的并发[[2]](https://aws.amazon.com/builders-library/dependency-isolation/) | 每个关键依赖一个线程池或信号量上限[[23]](https://github.com/netflix/hystrix/wiki/how-it-works)，容量按 Little 定律算 |
+| 降级路径从不演练 | 主依赖一坏，降级路径也跟着倒 | 降级策略可能放大问题，通常只是提高成功的概率[[7]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) | 降级平时就跑一小部分流量，或定期演练；降级依赖按全部流量核对容量 |
+| 按 CPU 扩缩容 | 依赖变慢时反而缩容 | 线程在等待，CPU 利用率下降，触发了自动缩容[[25]](https://slack.engineering/slacks-outage-on-january-4th-2021/) | 扩缩容加上在途请求或延迟的约束；扩容路径本身按故障时的规模压测 |
+| 排障工具依赖被排障的系统 | 出事时监控也没了，只能盲修 | Roblox 的遥测系统和 Consul 循环依赖[[26]](https://postmortem.io/incidents/roblox--2022-01-20--return-to-service-oct-2021-outage/) | 度量表里标出恢复路径依赖；监控和恢复工具对这类依赖要有独立的路径 |
+| 复盘停在触发因素 | 同类故障换一个触发因素又来一次 | 亚稳态故障的根因是维持效应，常被误归到触发因素上[[8]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf) | 复盘问「触发消失后什么让系统留在坏状态」，行动项落在护栏上 |
 
-**边界**：
+边界：
 
 - Envoy、gRPC、resilience4j 的默认值取自本文核对时的官方文档，照做前查所用的版本。
 - OSDI 2022 的比例基于 11 个组织公开报告里的 22 起亚稳态故障，公开报告有选择偏差；比例说明方向，不是发生率。
@@ -461,14 +459,14 @@ Roblox 的故障从 2021 年 10 月 28 日开始，10 月 31 日完全恢复，�
 
 ## 延伸阅读
 
-- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：复盘为什么不能停在触发因素
-- 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：过载、削减负载和自适应节流
-- 📎 [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：按故障域隔离
-- 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：存储切主时的未提交写
-- 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：护栏怎么在演练里验证
-- 📎 [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：服务网格里的重试与熔断配置
-- 📎 [CTL-07｜重试预算与截止时间传播](https://zyaochen.github.io/sre-control/07-retry-budget-deadline/)（SRE-Control）：重试放大算术与 deadline 透传
-- 📎 [CTL-08｜熔断与异常摘除的动态行为](https://zyaochen.github.io/sre-control/08-circuit-breaker-outlier/)（SRE-Control）：熔断与异常摘除的恢复振荡
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：复盘为什么不能停在触发因素
+- [SRE-10｜地基｜容量与过载：排队论、利用率与压测](./10-capacity-overload.md)：过载、削减负载和自适应节流
+- [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：按故障域隔离
+- [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：存储切主时的未提交写
+- [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：护栏怎么在演练里验证
+- [SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API](./19-traffic-mesh-gateway.md)：服务网格里的重试与熔断配置
+- [CTL-07｜重试预算与截止时间传播](https://zyaochen.github.io/sre-control/07-retry-budget-deadline/)（SRE-Control）：重试放大算术与 deadline 透传
+- [CTL-08｜熔断与异常摘除的动态行为](https://zyaochen.github.io/sre-control/08-circuit-breaker-outlier/)（SRE-Control）：熔断与异常摘除的恢复振荡
 
 ## 已知局限与修订记录
 
