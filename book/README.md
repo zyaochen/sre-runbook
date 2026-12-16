@@ -84,6 +84,7 @@
 | GPU 算力池化、万卡训练容错与检查点、在线推理显存与 PD 分离、模型网关与 Agent 防失控 | SRE-23 只写 AI 系统相对通用 SRE 的差异，全栈 AI 平台运维外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
 | JVM/Go/Python/Node.js 内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | SRE-04、SRE-10 讲排障方法与通用过载，语言运行时内部机制外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
 | IaC 状态切分与漂移、CI/CD 自依赖、GitOps 多集群、压测 FinOps 与区域级冷启动 | SRE-09、SRE-16、SRE-18、SRE-20 讲变更、演练与平台方法论，平台底座工程外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
+| 全球边缘接入、Anycast/DNS/多 CDN、多级缓存护源、边缘计算与移动端弱网/离线韧性 | SRE-03、SRE-11、SRE-16 讲可用性目标、容灾与切流方法论，全球边缘与端侧工程外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
 | LLM 在运维场景的落地、AIOps Agent 基准 | SRE-24、SRE-25 写工作流、护栏和组织面 | [LLM 系列](https://zyaochen.github.io/llm-atlas/) LLM-06、LLM-17 |
 | LLM 推理服务的稳定性 | SRE-23 只写和通用 SRE 不同的部分 | LLM 系列 LLM-07、[vLLM 系列](https://zyaochen.github.io/zero-to-vllm/) 第 18 篇 |
 | GPU 集群的可靠性 | SRE-23 | [GPU 系列](https://zyaochen.github.io/zero-to-gpu/) 第 19、20 篇 |
