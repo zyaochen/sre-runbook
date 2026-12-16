@@ -1,14 +1,12 @@
 # SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证
 
-> **一句话**：RTO、切换路径和依赖护栏没有演练过就只是假设。混沌工程是一种实验方法：先定义稳定状态指标，假设扰动下它不变，在生产里控制爆炸半径去证伪，开始前写好中止条件；game day 和 DiRT 练的是人和流程，Wheel of Misfortune 练值班；故障注入测试找的是正确性 bug。演练的发现要变成行动项和下一次演练。
+> RTO、切换路径和依赖护栏在演练验证之前只是假设；混沌工程须按科学实验执行：先定稳定状态指标、写清假设与自动中止条件、在生产里控住爆炸半径去证伪。
 >
-> 🎯 **这篇文档解决什么问题**：组织演练时常见的情形是：演练本身的回滚没测过，演练变成了事故；在生产上随机关机器，却说不清要验证什么；没有中止条件，靠人盯着屏幕；工具选好了，稳定状态指标还没定；只练系统不练人，值班的人第一次看到这种故障是在真实事故里；演练做完写了报告，发现没有进行动项，也没有复测。这篇讲混沌实验的方法、爆炸半径和中止条件、从 Chaos Monkey 到持续验证、四个常用工具，讲 DiRT、game day 和 Wheel of Misfortune 怎么练人，再讲故障注入怎么找正确性 bug，最后把演练的结果列成一张度量表。
->
-> 使用方式：第 1–4 章讲方法、爆炸半径和中止条件，第一次在生产做实验之前必读；第 5–6 章讲持续验证和工具；第 7–8 章讲练人和流程；第 9–10 章讲正确性测试和演练度量表。要设计一次演练，直接翻第 12 章的清单。读前最好知道 SRE-02 的错误预算和 SRE-11～15 的目标与护栏。文中公开数据核对于 2026 年 11 月。
+> game day 与 DiRT 锤炼人和流程，Wheel of Misfortune 训练值班响应，故障注入专找正确性缺陷；每次演练的发现都须落回行动项与复测。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
-- **没演练过的目标只是假设**。SRE 书记录过一次演练：计划在一百个数据库里只阻断一个测试库，好找出对它的隐藏依赖；几分钟内，大量依赖服务报告内外部用户访问不了关键系统[[1]](https://sre.google/sre-book/emergency-response/)。回滚流程没在测试环境测过，有缺陷，延长了故障；之后的规定是大规模演练前必须彻底测试回滚[[1]](https://sre.google/sre-book/emergency-response/)。
+- **没演练过的目标只是假设**。SRE 书记录过一次演练：计划在一百个数据库里只阻断一个测试库，好找出对它的隐藏依赖；几分钟内，成批依赖服务报告内外部用户访问不了关键系统[[1]](https://sre.google/sre-book/emergency-response/)。回滚流程没在测试环境测过，有缺陷，延长了故障；之后的规定是大规模演练前必须完整测试回滚[[1]](https://sre.google/sre-book/emergency-response/)。
 - **混沌工程是实验，不是随机破坏**。先定义稳定状态，假设它在对照组和实验组都保持，引入反映真实事件的变量（服务器崩溃、硬盘故障、网络断开），再找两组之间的差异[[2]](https://principlesofchaos.org/)。稳定状态越难被扰动，对系统行为的信心越强[[2]](https://principlesofchaos.org/)。
 - **在生产里做，但先控制爆炸半径**。测试环境永远复现不了生产的全部，例如合成客户端和真实客户端的差别[[3]](https://arxiv.org/pdf/1702.05843)。Netflix 的 ChAP 示例只让 1% 的活跃用户进实验组，另取 1% 做对照[[4]](https://arxiv.org/pdf/1905.04648)；AWS FIS 用 CloudWatch 告警做中止条件，指标越过阈值就停[[5]](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html)。
 - **人和流程要单独练**。Google 的 DiRT 在规定时段里计划并执行真实和虚构的故障，检验相关团队的响应，规则之一是所有测试都要有回退计划[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)；SRE 书说，事先想清楚并写成手册，MTTR 大约是临场应对的三分之一[[7]](https://sre.google/sre-book/introduction/)。
@@ -24,16 +22,16 @@ SRE-11～15 写下了目标（RTO/RPO、容灾等级）和手段（多活、切�
 
 SRE 书第 13 章讲应急响应，第一个案例就是演练引发的事故。Google 对灾难和应急测试采取主动的做法：SRE 破坏自己的系统，观察它们怎么失败，再做改动来提高可靠性、防止故障重现[[1]](https://sre.google/sre-book/emergency-response/)。多数时候，这些受控故障按计划进行，目标系统和依赖系统的表现大致符合预期[[1]](https://sre.google/sre-book/emergency-response/)。那一次不是。
 
-目标是找出对一个测试库的隐藏依赖，这个测试库位于一个较大的分布式 MySQL 数据库里。计划是在一百个数据库中只阻断一个的全部访问[[1]](https://sre.google/sre-book/emergency-response/)。演练开始几分钟内，大量依赖服务报告内外部用户都访问不了关键系统，有的系统间歇性或部分可用[[1]](https://sre.google/sre-book/emergency-response/)。SRE 判断是演练造成的，立即中止；接着尝试回滚权限变更，没有成功[[1]](https://sre.google/sre-book/emergency-response/)。团队改用一个已经测过的办法，恢复了副本和故障切换节点的权限，同时联系关键开发者修复数据库应用层库里的缺陷；从做出最初决定起一小时内，所有访问完全恢复[[1]](https://sre.google/sre-book/emergency-response/)。
+目标是找出对一个测试库的隐藏依赖，这个测试库位于一个较大的分布式 MySQL 数据库里。计划是在一百个数据库中只阻断一个的全部访问[[1]](https://sre.google/sre-book/emergency-response/)。演练开始几分钟内，成批依赖服务报告内外部用户都访问不了关键系统，有的系统间歇性或部分可用[[1]](https://sre.google/sre-book/emergency-response/)。SRE 判断是演练造成的，立即中止；接着尝试回滚权限变更，没有成功[[1]](https://sre.google/sre-book/emergency-response/)。团队改用一个已经测过的办法，恢复了副本和故障切换节点的权限，同时联系关键开发者修复数据库应用层库里的缺陷；从做出最初决定起一小时内，所有访问完全恢复[[1]](https://sre.google/sre-book/emergency-response/)。
 
 复盘里的几条结论各自指向本篇的一章：
 
 | 复盘结论（SRE 书原意） | 对应本篇 |
 |---|---|
-| 演练经过了彻底评审，也被认为范围划得很好，现实表明对依赖系统之间的交互理解不足[[1]](https://sre.google/sre-book/emergency-response/) | 第 2 章：演练是证伪一个假设，假设可能错 |
-| 回滚流程没在测试环境测过，有缺陷，延长了故障；此后大规模演练前必须彻底测试回滚[[1]](https://sre.google/sre-book/emergency-response/) | 第 4 章：回退计划和中止条件 |
+| 演练经过了充分评审，也被认为范围划得很好，现实表明对依赖系统之间的交互理解不足[[1]](https://sre.google/sre-book/emergency-response/) | 第 2 章：演练是证伪一个假设，假设可能错 |
+| 回滚流程没在测试环境测过，有缺陷，延长了故障；此后大规模演练前必须完整测试回滚[[1]](https://sre.google/sre-book/emergency-response/) | 第 4 章：回退计划和中止条件 |
 | 没有遵循几周前才建立、还没充分传达的事故响应流程[[1]](https://sre.google/sre-book/emergency-response/) | 第 7 章：演练也练流程 |
-| 这次影响促成了对库的快速彻底修复，以及定期复测的计划[[1]](https://sre.google/sre-book/emergency-response/) | 第 10 章：发现进行动项，再复测 |
+| 这次影响促成了对库的快速根治修复，以及定期复测的计划[[1]](https://sre.google/sre-book/emergency-response/) | 第 10 章：发现进行动项，再复测 |
 
 也有做对的地方。受影响的依赖服务立即在内部升级了问题，团队正确地判断出受控实验已经失控、马上中止[[1]](https://sre.google/sre-book/emergency-response/)。推论：这次演练找到了它要找的东西（隐藏依赖），代价是比计划大得多的影响；放大影响的是没测过的回滚。演练要先验证自己的退路。
 
@@ -110,7 +108,7 @@ Principles 说混沌变量反映真实世界的事件，按潜在影响或估计
 
 ### 3.1 为什么要在生产里做
 
-Principles 的理由是：系统的行为取决于环境和流量模式，利用率的表现随时会变，采样真实流量是可靠捕捉请求路径的唯一方式；为了保证实验真实、与当前部署的系统相关，混沌工程强烈倾向于直接对生产流量做实验[[2]](https://principlesofchaos.org/)。Netflix 论文说得更具体：即使能在测试环境里复现整个系统，也仍然需要在生产里做实验，因为测试环境永远复现不了系统的全部方面，例如合成客户端和真实客户端行为之间的差别[[3]](https://arxiv.org/pdf/1702.05843)。
+Principles 的理由是：系统的行为取决于环境和流量模式，利用率的表现随时会变，采样真实流量是捕捉真实请求路径的可靠方式；为了保证实验真实、与当前部署的系统相关，混沌工程强烈倾向于直接对生产流量做实验[[2]](https://principlesofchaos.org/)。Netflix 论文说得更具体：即使能在测试环境里复现整个系统，也仍然需要在生产里做实验，因为测试环境永远复现不了系统的全部方面，例如合成客户端和真实客户端行为之间的差别[[3]](https://arxiv.org/pdf/1702.05843)。
 
 在生产里做，也是演练能给出现状实测值的前提。SRE-13 的切流用时、SRE-14 的切主丢写量，在预发环境量出来的数字，只能记成“预发实测”，不能当生产的现状。
 
@@ -171,7 +169,7 @@ AWS FIS 的中止条件是这样定义的：如果实验到达你用 Amazon Clou
 
 ChAP 用两类指标判断注入是否伤害了系统：实验组与对照组用户的 KPI，以及实验集群与基线集群的健康指标[[4]](https://arxiv.org/pdf/1905.04648)。前者是用户那一端，后者是服务那一端。中止用的是前者：ChAP 在实验中发现对客户的影响过大时，会提前停止实验[[4]](https://arxiv.org/pdf/1905.04648)。
 
-ChAP 在中止的快慢上下过功夫。为了更快拿到能说明客户是否受影响的关键业务指标，它依赖一个内部流处理系统 Mantis[[4]](https://arxiv.org/pdf/1905.04648)：实验开始时 ChAP 启动一个 Mantis 作业，统计实验组和基线组用户成功与失败的起播和下载事件，每秒回传一次给 ChAP[[4]](https://arxiv.org/pdf/1905.04648)，数据的延迟是秒级而不是分钟级[[4]](https://arxiv.org/pdf/1905.04648)。实验结束后的完整分析交给 Netflix 的自动金丝雀分析系统 Kayenta[[4]](https://arxiv.org/pdf/1905.04648)。论文承认，用于中止的这项客户影响检验比 Kayenta 用的非参数统计检验粗糙，但它能在实验对受影响用户冲击很大时限制伤害[[4]](https://arxiv.org/pdf/1905.04648)。
+ChAP 在中止的快慢上下过功夫。为了更快拿到能说明客户是否受影响的关键业务指标，它依赖一个内部流处理系统 Mantis[[4]](https://arxiv.org/pdf/1905.04648)：实验开始时 ChAP 启动一个 Mantis 作业，统计实验组和基线组用户成功与失败的起播和下载事件，每秒回传一次给 ChAP[[4]](https://arxiv.org/pdf/1905.04648)，数据的延迟以秒计而不再以分钟计[[4]](https://arxiv.org/pdf/1905.04648)。实验结束后的完整分析交给 Netflix 的自动金丝雀分析系统 Kayenta[[4]](https://arxiv.org/pdf/1905.04648)。论文承认，用于中止的这项客户影响检验比 Kayenta 用的非参数统计检验粗糙，但它能在实验对受影响用户冲击很大时限制伤害[[4]](https://arxiv.org/pdf/1905.04648)。
 
 这里有两条推论：
 
@@ -195,7 +193,7 @@ ChAP 在中止的快慢上下过功夫。为了更快拿到能说明客户是否
 
 ### 4.4 回退计划要可执行、演练前跑过
 
-中止条件只负责“停止注入”。停了以后系统能不能回到原样，取决于回退计划。DiRT 的测试设计要求里有一条：所有测试必须包含一个回退或回滚计划，以防出问题[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)。SRE 书在 1.1 节的案例之后加了一条规定：大规模演练前必须彻底测试回滚流程[[1]](https://sre.google/sre-book/emergency-response/)。
+中止条件只负责“停止注入”。停了以后系统能不能回到原样，取决于回退计划。DiRT 的测试设计要求里有一条：所有测试必须包含一个回退或回滚计划，以防出问题[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents)。SRE 书在 1.1 节的案例之后加了一条规定：大规模演练前必须完整测试回滚流程[[1]](https://sre.google/sre-book/emergency-response/)。
 
 那次案例里，回滚失败后团队用的是“一个已经测过的办法”[[1]](https://sre.google/sre-book/emergency-response/)。区别就在这里：测过的办法能用，没测过的不能用。工具可以让回退更快，例如 Chaos Mesh 的面板能实时观察实验状态，并快速回滚注入的故障[[10]](https://chaos-mesh.org/)；但工具只能撤销它自己注入的东西。注入引发的二次变化，例如缓存被清空、连接池被重建、自动扩缩容做了动作，要靠回退计划里另写步骤。
 
@@ -434,7 +432,7 @@ Yuan 等人在 OSDI 2014 发表的研究，随机抽取了 Cassandra、HBase、H
 | 只需单个输入事件就能触发 | 23% |
 | 需要多个事件的故障中，事件顺序很重要 | 88% |
 
-出处同上[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。另外，几乎所有故障在不超过 3 个节点上就能复现，而这些服务平时运行在大量节点上[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。
+出处同上[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。另外，几乎所有故障在不超过 3 个节点上就能复现，而这些服务平时运行在成百上千个节点上[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。
 
 35% 那一类的三种低级模式是：错误处理器为空或只打一行日志；在过于宽泛的异常上中止整个集群；处理器的注释里留着 FIXME 之类“待修复、待办”的标记[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。作者据此写了一个简单的静态检查器 Aspirator，在 9 个分布式系统的代码里找出 143 个已被开发者修复或确认的 bug 和坏做法；如果用了它并修掉这些 bug，超过 30% 的灾难性故障本可避免[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf)。
 
@@ -450,7 +448,7 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 
 - **注入的故障**：隔离单个节点的网络分区，把集群切成多数派和少数派的分区，多数派互相重叠的非传递分区；最多几百秒的时钟偏差；进程暂停和崩溃；因为 etcd 支持动态成员变更，测试中还随机增删节点。没有研究磁盘损坏或其他拜占庭单节点故障。
 - **键值操作**：符合其声明，测试中只观察到严格可串行化的一致性。
-- **锁**：etcd 的锁在根本上不安全，一个等锁之后不检查租约是否仍有效的 bug 加重了风险；在租约 TTL 2 秒、5 个并发进程、每 5 秒暂停一次进程的条件下，能稳定地造成约 18% 的已确认更新丢失。
+- **锁**：etcd 的锁在设计上就不安全，一个等锁之后不检查租约是否仍有效的 bug 加重了风险；在租约 TTL 2 秒、5 个并发进程、每 5 秒暂停一次进程的条件下，能稳定地造成约 18% 的已确认更新丢失。
 - **文档**：2019 年 10 月时 etcd 的 API 保证文档写着“所有 API 调用表现为顺序一致性，这是分布式系统能提供的最强一致性保证”，而顺序一致性严格弱于线性一致性。
 
 推论：Jepsen 式测试找到的是“系统在故障下有没有兑现它写下的承诺”。目标里写的 RPO、一致性级别大多来自厂商文档；SRE-14 第 10 章讲过，Jepsen 这类独立测试和切主演练给出的才是实测。Jepsen 的结论也只对被测版本成立。
@@ -521,20 +519,20 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 
 | 反模式 | 现象 | 原因 | 改法 |
 |---|---|---|---|
-| **没测回滚就做大规模演练** | 演练失控后回滚失败，演练变成事故 | 回滚流程没在测试环境测过，有缺陷，延长了故障[[1]](https://sre.google/sre-book/emergency-response/) | 大规模演练前彻底测试回滚[[1]](https://sre.google/sre-book/emergency-response/)；回退写成命令，先在预发执行一遍 |
-| **随机破坏，没有假设** | 关了机器，说不清结果算通过还是失败 | 没有定义稳定状态，也没有对照组[[2]](https://principlesofchaos.org/) | 先写稳定状态和“两组无差异”的假设，再设计变量 |
-| **稳定状态用被注入组件的内部指标** | 指标“异常”是注入的预期结果，用户并没受影响；或者反过来 | 混沌实验应关注可测量的输出，不看内部属性[[2]](https://principlesofchaos.org/) | 用用户侧的 KPI 和两组对比，ChAP 同时看两组 KPI 和两个集群的健康[[4]](https://arxiv.org/pdf/1905.04648) |
-| **没有中止条件，或靠人盯** | 伤害持续到有人注意，暴露时长取决于那天谁在看 | FIS 的模板允许不指定中止条件[[5]](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html) | 中止条件写成告警并自动停；中止指标走秒级数据，ChAP 用每秒回传的流处理作业[[4]](https://arxiv.org/pdf/1905.04648) |
-| **爆炸半径不设上限** | 一次实验用掉月度预算的一大块 | 生产实验可能给客户带来不必要的痛苦[[2]](https://principlesofchaos.org/) | 限用户比例（ChAP 示例 1%[[4]](https://arxiv.org/pdf/1905.04648)）、资源比例和时长，事前算预算消耗 |
-| **只在测试环境演练就宣布达标** | 表上写着达标，生产出事时路径不同 | 测试环境永远复现不了生产的全部[[3]](https://arxiv.org/pdf/1702.05843) | 预发验证演练本身，生产小比例验证系统；表上注明实测在哪个环境 |
-| **演练只做一次** | 结论过期，新的变更让路径失效 | 系统在变，过去实验的信心随时间降低[[3]](https://arxiv.org/pdf/1702.05843) | 自动化持续运行；表上的实测值带日期，过期就重测 |
-| **设计者自己评审安全性** | 范围和影响被低估 | DiRT 要求测试由协调团队之外的跨职能团队评审批准[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents) | 评审人和设计人分开；小团队至少由不参与设计的人签字 |
-| **只练系统不练人** | 系统演练都通过，真实事故里值班者第一次见这种故障 | 有手册、练过的值班工程师比临场应对好得多[[7]](https://sre.google/sre-book/introduction/) | 每周 Wheel of Misfortune[[20]](https://sre.google/sre-book/accelerating-sre-on-call/)，game day 让负责生产的同一批人参加[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) |
-| **只做可用性演练，不测错误处理和正确性** | 可用性指标正常，数据已经丢了或错了 | 92% 的灾难性故障源于非致命错误处理不当，58% 简单测试就能发现[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf) | 在测试里对错误分支注入错误；数据面按不变式做 Jepsen 式测试 |
-| **发现不进行动项，不复测** | 同一个弱点在下一次演练或真实事故里再出现 | 没有把经验教训并入恢复流程是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 发现进 SRE-08 的行动项，关闭的判定是复测通过 |
-| **把演练的问题算到团队头上** | 下一次没人愿意暴露真问题 | 因故障或 bug 责怪团队是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 演练发现按无责复盘处理（SRE-08） |
+| 没测回滚就做大规模演练 | 演练失控后回滚失败，演练变成事故 | 回滚流程没在测试环境测过，有缺陷，延长了故障[[1]](https://sre.google/sre-book/emergency-response/) | 大规模演练前完整测试回滚[[1]](https://sre.google/sre-book/emergency-response/)；回退写成命令，先在预发执行一遍 |
+| 随机破坏，没有假设 | 关了机器，说不清结果算通过还是失败 | 没有定义稳定状态，也没有对照组[[2]](https://principlesofchaos.org/) | 先写稳定状态和“两组无差异”的假设，再设计变量 |
+| 稳定状态用被注入组件的内部指标 | 指标“异常”是注入的预期结果，用户并没受影响；或者反过来 | 混沌实验应关注可测量的输出，不看内部属性[[2]](https://principlesofchaos.org/) | 用用户侧的 KPI 和两组对比，ChAP 同时看两组 KPI 和两个集群的健康[[4]](https://arxiv.org/pdf/1905.04648) |
+| 没有中止条件，或靠人盯 | 伤害持续到有人注意，暴露时长取决于那天谁在看 | FIS 的模板允许不指定中止条件[[5]](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html) | 中止条件写成告警并自动停；中止指标用每秒采样数据，ChAP 用每秒回传的流处理作业[[4]](https://arxiv.org/pdf/1905.04648) |
+| 爆炸半径不设上限 | 一次实验用掉月度预算的一大块 | 生产实验可能给客户带来不必要的痛苦[[2]](https://principlesofchaos.org/) | 限用户比例（ChAP 示例 1%[[4]](https://arxiv.org/pdf/1905.04648)）、资源比例和时长，事前算预算消耗 |
+| 只在测试环境演练就宣布达标 | 表上写着达标，生产出事时路径不同 | 测试环境永远复现不了生产的全部[[3]](https://arxiv.org/pdf/1702.05843) | 预发验证演练本身，生产小比例验证系统；表上注明实测在哪个环境 |
+| 演练只做一次 | 结论过期，新的变更让路径失效 | 系统在变，过去实验的信心随时间降低[[3]](https://arxiv.org/pdf/1702.05843) | 自动化持续运行；表上的实测值带日期，过期就重测 |
+| 设计者自己评审安全性 | 范围和影响被低估 | DiRT 要求测试由协调团队之外的跨职能团队评审批准[[6]](https://cloud.google.com/blog/products/management-tools/shrinking-the-time-to-mitigate-production-incidents) | 评审人和设计人分开；小团队至少由不参与设计的人签字 |
+| 只练系统不练人 | 系统演练都通过，真实事故里值班者第一次见这种故障 | 有手册、练过的值班工程师比临场应对好得多[[7]](https://sre.google/sre-book/introduction/) | 每周 Wheel of Misfortune[[20]](https://sre.google/sre-book/accelerating-sre-on-call/)，game day 让负责生产的同一批人参加[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) |
+| 只做可用性演练，不测错误处理和正确性 | 可用性指标正常，数据已经丢了或错了 | 92% 的灾难性故障源于非致命错误处理不当，58% 简单测试就能发现[[8]](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf) | 在测试里对错误分支注入错误；数据面按不变式做 Jepsen 式测试 |
+| 发现不进行动项，不复测 | 同一个弱点在下一次演练或真实事故里再出现 | 没有把经验教训并入恢复流程是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 发现进 SRE-08 的行动项，关闭的判定是复测通过 |
+| 把演练的问题算到团队头上 | 下一次没人愿意暴露真问题 | 因故障或 bug 责怪团队是 game day 的常见反模式[[9]](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html) | 演练发现按无责复盘处理（SRE-08） |
 
-**边界**：
+边界：
 
 - Chaos Monkey、Chaos Kong、ChAP 来自 Netflix 的论文，DiRT 和 Wheel of Misfortune 来自 Google 的书和博客，都是它们公开描述的做法和规模，不一定适用于规模和组织不同的团队。
 - FIS、Chaos Mesh、LitmusChaos、Azure Chaos Studio 的能力以本文核对时的官方文档为准；AWS game day 那一页已标注仅供历史参考。
@@ -579,14 +577,14 @@ Jepsen 分析过几十个数据库、协调服务和队列，发现过副本发�
 
 ## 延伸阅读
 
-- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：演练消耗的错误预算和预算策略
-- 📎 [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)：演练里的角色分工
-- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：Wheel of Misfortune 的场景来源，行动项闭环
-- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：要验证的 RTO/RPO
-- 📎 [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：要实测的切流路径
-- 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：Jepsen 与切主
-- 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：要验证的依赖护栏
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：可靠性度量
+- [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：演练消耗的错误预算和预算策略
+- [SRE-07｜地基｜事故管理：指挥体系、沟通与先止损](./07-incident-management.md)：演练里的角色分工
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：Wheel of Misfortune 的场景来源，行动项闭环
+- [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：要验证的 RTO/RPO
+- [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：要实测的切流路径
+- [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：Jepsen 与切主
+- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：要验证的依赖护栏
+- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：可靠性度量
 
 ## 已知局限与修订记录
 

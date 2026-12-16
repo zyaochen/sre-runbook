@@ -1,20 +1,18 @@
 # SRE-19｜云原生｜流量治理下沉：服务网格、网关与 Gateway API
 
-> **一句话**：SRE-15 讲的超时、重试、熔断和 SRE-09 讲的灰度，到了云原生时代从每个服务的客户端库搬进了代理和控制面：入口用 Gateway API 按角色分权，服务之间由网格统一做重试、熔断、mTLS 和流量拆分。好处是一处配置、全网一致；代价是请求路径上多了代理，控制面成了所有服务共用的依赖，一次配置错误会推到所有代理。度量表上要多记三样：各层重试叠起来是多少倍，代理花了多少 CPU，控制面不可用时数据面靠什么撑着。
+> 超时、重试、熔断与灰度在云原生阶段从各语言客户端库下沉进代理与控制面：入口以 Gateway API 按角色分权，服务间由服务网格统一执行重试、熔断、mTLS 与流量拆分。
 >
-> 🎯 **这篇文档解决什么问题**：流量治理下沉以后，常见的情形是：应用里重试 3 次，网格里又重试 3 次，下游一出问题就收到 16 倍的请求；熔断参数照抄了文档里的示例，正常流量也被拒掉一半；入口控制器只有一两个维护者，安全漏洞出来才发现它能读全集群的 Secret；网格的开销没人算过，每个 Pod 旁边都多了一个要占 CPU 和内存的代理；控制面推了一个错误配置，所有代理同时生效。这篇讲护栏为什么搬进代理，入口怎么从 Ingress 迁到 Gateway API，网格里的灰度、重试、熔断和 mTLS 怎么配，sidecar 和 ambient 怎么选，控制面为什么是新的共享依赖，最后把流量层列进度量表。
->
-> 使用方式：第 1–4 章讲入口：护栏下沉的原因、Gateway API、角色分权、ingress-nginx 退役；第 5–8 章讲网格里的灰度、重试、熔断和身份，配网格时最常用；第 9–10 章讲数据面模式和控制面。要评审一套网格或网关配置，直接翻第 13 章的清单。读前最好知道 SRE-15 的重试放大和熔断，SRE-09 的灰度。文中公开数据核对于 2026 年 11 月。
+> 下沉换来一处配置、全网一致，但也引入三项新代价：各层重试叠加放大、代理占用 CPU 与内存、以及控制面成为全局共享依赖。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
-- **护栏从库搬进了代理**。Envoy 最初在 Lyft 构建，是给单个服务和服务网格用的 C++ 代理[[1]](https://www.envoyproxy.io/)；它和应用分开跑，相比把通信逻辑写进库，好处是能和任何语言的应用一起工作[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。自动重试、熔断、对接外部服务的全局限流、请求影子和离群检测都由代理提供支持[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，SRE-15 列的那套护栏，现在可以不改应用代码就配上。
-- **入口从 Ingress 换成 Gateway API**。Ingress API 已冻结，不再开发，Kubernetes 项目推荐用 Gateway 代替 Ingress[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)；Gateway API 在 2023 年 10 月发布 v1.0，标准通道的 API 有向后兼容保证[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。流行的 Ingress 实现 ingress-nginx[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) 在 2025 年 3 月修了一个 CVSS 9.8 的漏洞，Pod 网络上的任何东西都能利用它[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，同年 11 月宣布 2026 年 3 月以后停止维护[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-- **重试在每一层都有，要算总数**。应用重试 3 次、网格再重试 3 次，一次请求最多落到下游 16 次（本文推算）。Linkerd 默认的重试预算是在原始请求之外最多再加 20%，另加每秒 10 次免费重试[[7]](https://linkerd.io/2.15/tasks/configuring-retries/)，这类按比例的预算才能把总数压住。
-- **熔断和离群检测有默认值，也有恐慌阈值**。被判为离群的主机，驱逐时长按 base_ejection_time 乘以连续被驱逐的次数增长[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)；健康主机比例低于恐慌阈值（默认 50%）时，Envoy 不再只发给健康主机[[9]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)。照抄示例参数，正常流量也会被拒掉。
-- **代理有开销，控制面是共享依赖**。在 Istio 1.24 的基准里，每秒 1000 个请求时一个 sidecar 约用 0.20 vCPU 和 60 MB 内存[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)，一个 ztunnel 约用 0.06 vCPU 和 12 MB[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)。代理的动态配置来自控制面，只要格式合法，它推什么，收到推送的代理就执行什么。
+- **护栏从库搬进进程外代理**：Envoy 是独立运行的 C++ 代理，跨语言通用[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，内置自动重试、熔断、全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，免改应用代码即可落地 SRE-15 护栏。
+- **入口由 Ingress 转向 Gateway API**：Ingress API 已冻结，Kubernetes 推荐迁移至 Gateway API（2023 年 10 月 v1.0 GA，标准通道保证向后兼容）[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)；ingress-nginx 于 2025 年 3 月修复 CVSS 9.8 漏洞（CVE-2025-1974）[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，并于同年 11 月宣布 2026 年 3 月后停止维护[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
+- **各层重试相乘，必须按预算封顶**：应用与网格各重试 3 次，单请求最坏落到下游 16 次（本文推算）；Linkerd 默认按原始请求额外 20% 加每秒 10 次免费重试设预算，才能压住放大倍数[[7]](https://linkerd.io/2.15/tasks/configuring-retries/)。
+- **熔断、离群检测与恐慌阈值须协同配置**：离群主机驱逐时长按 `base_ejection_time × 连续驱逐次数` 递增[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)；健康主机低于恐慌阈值（默认 50%）时 Envoy 会忽略健康状态避免级联过载[[9]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)。
+- **代理有资源开销，控制面是全局共享依赖**：Istio 1.24 基准下，每千 RPS 单个 sidecar 约耗 0.20 vCPU / 60 MB 内存，ztunnel 约耗 0.06 vCPU / 12 MB[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)；合法的语义错误配置会被控制面同步推至所有代理。
 
-SRE-18 讲控制器怎样接手工作负载的生命周期。本篇讲流量这一侧：超时、重试、熔断、灰度和身份认证，从每个服务各写各的，变成平台上的代理和控制面统一执行。执行闭环的从人和各自的代码，变成了平台。目标、现状、差距、闭环这四项没有变，只是多了几行：各层重试叠起来的倍数、代理占的资源、控制面坏了时数据面能撑多久。
+本篇承接 SRE-18（工作负载控制循环），聚焦平台层流量治理与新引入的度量项。
 
 ![护栏从库搬进代理：入口网关、服务间代理、控制面](assets/19-traffic-mesh-gateway/fig-01.svg)
 
@@ -22,17 +20,11 @@ SRE-18 讲控制器怎样接手工作负载的生命周期。本篇讲流量这�
 
 ### 1.1 写在库里的护栏，每种语言要写一遍
 
-SRE-15 的护栏，最初都写在客户端库里：超时、重试、退避、熔断、舱壁。一个服务用 Java，另一个用 Go，第三个用 Python，同一条重试规则就要在三套库里各实现一次，版本还要各自升级。服务越多，「这条护栏在所有服务上是不是一样」就越难回答。
-
-Envoy 换了一种做法：把这些逻辑放进一个独立进程。它的文档把这称作进程外架构：Envoy 是一个自包含的进程，和每个应用服务器并排运行[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)；比起传统的库方式，好处是 Envoy 能和任何语言的应用一起工作[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。Envoy 最初在 Lyft 构建，定位是给单个服务和应用用的高性能 C++ 分布式代理，也是给大型微服务网格用的通信总线[[1]](https://www.envoyproxy.io/)。
+将超时、重试、退避、熔断与舱壁写在客户端库时，Java、Go、Python 等多语言栈须各维护一套实现，升级节奏不一，难以确认全网规则一致。Envoy 采用进程外架构，作为自包含的 C++ 分布式代理与应用并排运行，与任意语言应用协作并充当微服务网格的通信总线[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。
 
 ### 1.2 代理里有什么
 
-Envoy 的核心是一个 L3/L4 网络代理，靠可插拔的过滤器链处理各种任务[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)；HTTP 在现代应用架构里太重要，Envoy 又单独做了一层 HTTP L7 过滤器，用来做缓冲、限流、路由这类事[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。和 SRE-15 直接对应的是负载均衡这一块：Envoy 支持自动重试、熔断、经外部限流服务的全局限流、请求影子和离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。
-
-安全这一侧，它做 TLS 终结和发起、双向 TLS、SNI，还带一套安全过滤器，包括 JWT 认证、RBAC 和外部授权[[1]](https://www.envoyproxy.io/)。需要加自定义逻辑时，可以用 Wasm、Lua、Go、Rust 写的动态模块，或者进程外的外部处理[[1]](https://www.envoyproxy.io/)。
-
-把这些能力和 SRE-15 的护栏表对一下，几乎每一行都能在代理里找到：
+Envoy 核心是带可插拔过滤器链的 L3/L4 网络代理，并内置 HTTP L7 过滤器处理缓冲、限流与路由[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。负载均衡模块直接覆盖自动重试、熔断、外部全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。安全侧支持 TLS 终结与发起、mTLS、SNI、JWT、RBAC 与外部授权，亦可通过 Wasm、Lua、Go、Rust 动态模块或进程外处理器扩展[[1]](https://www.envoyproxy.io/)。
 
 | SRE-15 的护栏 | 代理里的对应 | 在哪配 |
 |---|---|---|
@@ -45,146 +37,94 @@ Envoy 的核心是一个 L3/L4 网络代理，靠可插拔的过滤器链处理�
 
 ### 1.3 配置从哪来：控制面和 xDS
 
-代理本身不决定该怎么路由，它的配置由别人推给它。Envoy 可以选用一组分层的动态配置 API 做集中管理[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，内容包括后端集群里的主机、后端集群本身、HTTP 路由、监听套接字和加密材料[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。它通过文件系统，或者向一个或多个管理服务器查询，来发现这些动态资源[[11]](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol)，这套协议统称 xDS；每类资源有自己的版本方案[[11]](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol)。
+代理不自行决策路由，而是通过文件系统或向管理服务器查询获取后端主机、集群、HTTP 路由、监听器与加密材料等分层动态配置[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)[[11]](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol)。这套发现协议统称 xDS，每类资源独立维护版本[[11]](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol)。流量层由此分为三部分：
 
-于是流量层分成了三块：
-
-- **入口网关**：集群外的流量从这里进来，Kubernetes 上原来用 Ingress，现在用 Gateway API（第 2–4 章）。
-- **服务间的代理**：每个服务调另一个服务时经过的代理，就是服务网格的数据面。它可以是每个 Pod 旁的 sidecar，也可以是每个节点上一个的共享代理（第 9 章）。
-- **控制面**：把用户写的路由、策略和集群里服务的实际状态，翻译成代理能执行的配置，再用 xDS 推下去（第 10 章）。
+- **入口网关**：承接集群外流量，由 Ingress 演进至 Gateway API（第 2–4 章）。
+- **服务间代理（数据面）**：可按 Pod 部署 sidecar，或按节点部署共享代理（第 9 章）。
+- **控制面**：将路由、策略与服务发现状态编译为代理配置，经 xDS 下发（第 10 章）。
 
 ### 1.4 下沉带来的三个新代价
 
-下沉的好处在上面：一处写、全网一致、不改应用代码。代价也有三个，本篇后面每一章都绕着它们转。
+一处配置、全网一致的背面是三类新风险：
 
-第一个是**叠加**。护栏搬进代理以后，应用里原来的重试和超时常常还在；网关重试一次，网格再重试一次，加起来的倍数没人算过（第 6 章）。
-
-第二个是**开销**。每个请求在路径上多经过一到两个代理，每个代理都要占 CPU 和内存（第 9 章）。
-
-第三个是**共享依赖**。控制面推下去的配置，所有代理同时执行；控制面配错了，影响的是整个网格，控制面挂了，新的变化就推不下去（第 10 章）。
-
-流量治理下沉并没有让 SRE-15 的问题消失，只是把它们从每个服务的代码里，集中到了平台的配置里。集中以后看得见，也就能记进度量表，第 11 章把它们列成一张表。
+- **叠加**：应用既有重试超时未关，与网关、网格层相乘放大（第 6 章）。
+- **开销**：每次请求多经一到两个代理，产生持续的 CPU 与内存成本（第 9 章）。
+- **共享依赖**：控制面成为全局单点，语义错误配置会瞬时同步至所有代理，控制面中断则新变更与证书轮换停滞（第 10 章）。
 
 ## 第 2 章 · 入口：Ingress 冻结，Gateway API 接班
 
 ### 2.1 Ingress 能做的事和它的边界
 
-Ingress 把 HTTP 和 HTTPS 路由从集群外暴露给集群内的 Service[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。它可以给 Service 提供外部可达的 URL、做负载均衡、终结 SSL/TLS、按名字做虚拟主机[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。只建一个 Ingress 资源不起作用，集群里必须有一个 Ingress 控制器来实现它[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。
-
-它的边界也写在文档里：Ingress 不暴露任意端口或协议[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。更麻烦的是表达力：header 匹配、按权重拆流量这类常见需求，Ingress 本身没有字段，只能靠各个实现自定义的注解来做[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。注解不在 API 规范里，换一个实现，同样的注解可能不认，或者含义不同。连「这个 Ingress 归哪个控制器管」也是先用注解 kubernetes.io/ingress.class，后来才加了 ingressClassName 字段替代它[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。
+Ingress 负责将集群外 HTTP/HTTPS 流量暴露至集群内 Service，提供外部 URL、负载均衡、TLS 终结与基于域名的虚拟主机，但必须由集群内 Ingress 控制器实现才生效[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。它不支持任意端口或非 HTTP 协议[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)，对 header 匹配与按权重拆流等需求只能靠各实现私有注解补齐，跨实现迁移成本高；连控制器归属也是先用注解 `kubernetes.io/ingress.class`，后期才补出 `ingressClassName` 字段[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。
 
 ### 2.2 冻结，不是删除
 
-Kubernetes 文档对 Ingress 的现状写得很直接：Ingress API 已经冻结[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)，不再开发，不会再有任何改动或更新[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。它仍然是 GA 的 API，受 GA API 的稳定性保证约束[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)，Kubernetes 项目也没有计划把它从 Kubernetes 里删掉[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。同一页上，Kubernetes 项目推荐用 Gateway 代替 Ingress[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。
-
-对一个 SRE 来说，「冻结」有两层含义。已经在跑的 Ingress 不会因为 API 被删而突然坏掉；但新需求不会再进 Ingress，表达力的缺口只能继续靠注解补，迁移迟早要做。迁移的时间表通常不由 API 决定，而由实现决定，第 4 章的 ingress-nginx 就是例子。
+Ingress API 虽仍具 GA 稳定性保证、暂无删除计划，但已冻结且不再新增特性，Kubernetes 官方推荐使用 Gateway 替代[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)。既有 Ingress 不会骤然失效，但真正推动迁移时间表的往往是底层控制器的维护周期（如第 4 章的 ingress-nginx）。
 
 ### 2.3 Gateway API 怎么来的
 
-Gateway API 被定位为 Ingress API 的后继者[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。它的想法最早在 KubeCon San Diego 上提出，作为下一代 Ingress API[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)；2023 年 10 月 31 日的 v1.0 发布博客说那是「4 年前」[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)，往回推是 2019 年。到 v1.0 时已有超过 170 人贡献过这个 API[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。
-
-v1.0 的意义在于稳定性承诺：这个版本表示对 API 形态有很高的信心，并提供向后兼容的保证[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。标准通道里的 API 稳定了，但不代表完整，新功能会先进实验通道，满足毕业条件后再进来[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。
-
-它和 Kubernetes 版本的关系也和别的 API 不同：Gateway API 以 CRD 形式安装，只要运行的是最近 5 个次要版本之一（发布时是 1.24 及以上），就能用最新版的 Gateway API，不需要为此升级集群[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。安装标准通道就是用 server-side apply 装一组 CRD，例如文档里的 v1.7.0[[13]](https://gateway-api.sigs.k8s.io/guides/)。标准通道的发布节奏目标是每 4 个月一次[[14]](https://gateway-api.sigs.k8s.io/docs/concepts/versioning/)。
+Gateway API 定位为 Ingress 后继者[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)，构想源自 2019 年 KubeCon San Diego（2023 年 10 月 31 日 v1.0 博客称“4 年前”），至 v1.0 已汇集超 170 名贡献者[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。v1.0 标准通道提供向后兼容承诺，新特性先在实验通道演进再毕业[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)。它以 CRD 形式独立安装，支持最近 5 个 Kubernetes 次要版本（发布时为 1.24+），无须升级集群即可通过 server-side apply 部署（如 v1.7.0）[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)[[13]](https://gateway-api.sigs.k8s.io/guides/)，标准通道目标每 4 个月发版一次[[14]](https://gateway-api.sigs.k8s.io/docs/concepts/versioning/)。
 
 ### 2.4 Gateway API 多了什么
 
-Gateway API 原生支持基于 header 的匹配、流量权重这类常见路由能力，这些在 Ingress 里只能靠自定义注解[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。协议也不再只有 HTTP：HTTPRoute 用于 HTTP 和已终结的 HTTPS 连接[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，GRPCRoute 用于 gRPC 流量[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，TLSRoute 按 SNI 区分 TLS 连接[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，TCPRoute 和 UDPRoute 把一个或多个端口映射到单个后端[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
+Gateway API 原生支持 header 匹配与权重拆流[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)，并扩展出多种协议路由：HTTPRoute（HTTP 与已终结 HTTPS）、GRPCRoute（gRPC）、TLSRoute（按 SNI 区分 TLS）以及 TCPRoute/UDPRoute（端口直映后端）[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 
-另一个变化是一致性测试。Gateway API 定义了两级一致性：Conformant 和 Partially Conformant[[16]](https://gateway-api.sigs.k8s.io/implementations/)。实现列表里，Envoy Gateway 是 Envoy 的子项目，用来管理基于 Envoy 的应用网关[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Istio 是开源的服务网格和网关实现[[16]](https://gateway-api.sigs.k8s.io/implementations/)；Cilium 支持 Gateway API，到 1.19 版已通过 v1.4.0 的一致性测试[[16]](https://gateway-api.sigs.k8s.io/implementations/)；NGINX Gateway Fabric 用 NGINX 作数据面实现 Gateway API[[16]](https://gateway-api.sigs.k8s.io/implementations/)。
-
-一致性测试对 SRE 的用处很实际：同一份 HTTPRoute，换一个通过一致性测试的实现，行为应当一样。在 Ingress 时代，换实现等于重写一遍注解；在 Gateway API 里，换实现前先查它对你用到的特性是 Conformant 还是只是 Partially Conformant。
+同时，项目建立两级一致性测试（Conformant 与 Partially Conformant）[[16]](https://gateway-api.sigs.k8s.io/implementations/)。主流实现包括 Envoy Gateway（Envoy 子项目）、Istio（网格与网关）、Cilium（1.19 版已通过 v1.4.0 一致性测试）与 NGINX Gateway Fabric（以 NGINX 为数据面）[[16]](https://gateway-api.sigs.k8s.io/implementations/)。换实现前先核对所用特性是否达到 Conformant，即可避免重演 Ingress 时代的注解重写。
 
 ![入口的七年：Gateway API 提出、GA，ingress-nginx 的漏洞与退役](assets/19-traffic-mesh-gateway/fig-02.svg)
 
 ### 2.5 迁移的顺序
 
-迁移从 Ingress 到 Gateway API，有一个比较稳的顺序（建议）：
+建议按四步渐进迁移（遵循 SRE-09 可灰度、可回滚原则）：
 
-1. **盘点注解**。列出所有 Ingress 用到的注解，每个注解在 Gateway API 里对应哪个字段，或者对应哪个实现的扩展。对不上的，就是迁移风险最高的地方。
-2. **并行运行**。新的 Gateway 拿一个新的入口地址，和旧 Ingress 同时存在；用 SRE-13 的切流方法，按比例把流量从旧入口挪到新入口。
-3. **按路由迁**。一条 HTTPRoute 对应原来 Ingress 的一组规则，一次迁一组，每组迁完对比错误率和延迟。
-4. **最后摘旧入口**。旧 Ingress 和控制器先留着不删，确认没有流量后再删。
-
-这个顺序和任何一次变更一样（SRE-09）：可灰度、可回滚、有对比指标。Gateway API 本身在这件事上帮了一个忙：它把「谁能改什么」拆开了。
+1. **盘点注解**：逐条映射现有 Ingress 注解至 Gateway API 字段或实现扩展，标出无法对齐项。
+2. **并行运行**：新 Gateway 挂独立入口地址，与旧 Ingress 共存，用 SRE-13 切流机制按比例迁流。
+3. **按路由迁**：逐组迁入 HTTPRoute，每组对照错误率与延迟。
+4. **最后摘旧入口**：确认旧入口归零流量后再清理旧 Ingress 与控制器。
 
 ## 第 3 章 · 按角色分权：谁能改网关，谁能改路由
 
 ### 3.1 三个角色
 
-Gateway API 的设计从角色出发。文档定义了三个角色[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)：
+Gateway API 按三类角色切分资源[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)：
 
-- **基础设施提供方**（文档里叫 Ian）：照看一套基础设施，让多个隔离的集群服务多个租户[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)。
-- **集群运维**（Chihiro）：管理集群，确保它们满足多个用户的需要[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)。
-- **应用开发者**（Ana）：在集群里创建和管理一个应用[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)。
-
-资源也按这三个角色切开。GatewayClass 定义一组共享相同配置和行为的 Gateway[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，描述负责管理这类 Gateway 的控制器，每个 Gateway 恰好关联一个 GatewayClass[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)。Gateway 描述一个流量处理基础设施的实例，例如一个云负载均衡器，或者集群内的一个代理服务器[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)，描述流量怎样被转到集群里的 Service[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。Route 定义按协议的规则，把从 Gateway 进来的请求映射到 Kubernetes Service[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
+- **基础设施提供方（Ian）**：维护多租户共享集群底座[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，管理描述控制器类别的 GatewayClass（每个 Gateway 关联一个 GatewayClass）[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
+- **集群运维（Chihiro）**：管理集群入口满足多业务需求[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，维护对应云负载均衡或集群代理实例的 Gateway（端口、监听器与证书）[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
+- **应用开发者（Ana）**：创建与管理自身应用[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，编写将流量映射到 Service 的协议 Route[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 
 ![Gateway API 按角色分资源：谁写 GatewayClass、Gateway 和 Route](assets/19-traffic-mesh-gateway/fig-03.svg)
 
 ### 3.2 分权为什么是可靠性问题
 
-在 Ingress 的模型里，监听哪个端口、用哪张证书、哪个路径转到哪个服务，都写在同一个对象里。应用开发者要改一条路由，就得有权改整个 Ingress；改错一个 TLS 字段，影响的是整个入口。
+Ingress 把端口、证书与业务路径混写在同一对象，开发者改路由时可能误伤整站 TLS。拆开后，爆炸半径严格随 RBAC 权限分级（推论）：GatewayClass 影响全局且改动极少；Gateway 影响挂载其上的所有路由，归集群运维；HTTPRoute 只影响单个应用，交由开发者高频迭代。这把 SRE-09 的变更分级直接落实进权限边界。
 
-Gateway API 把它们拆开以后，爆炸半径跟着角色走（推论）：
+### 3.3 一条 Route 挂到多个 Gateway 与分权代价
 
-- 改 GatewayClass，影响用这个类的所有 Gateway，只有基础设施提供方能改，频率最低，评审最严。
-- 改 Gateway（监听器、端口、证书），影响挂在它上面的所有 Route，归集群运维。
-- 改 HTTPRoute，影响一个应用的路由，归应用开发者，频率最高。
-
-这正好对上 SRE-09 讲的变更分级：改动越靠近共享的部分，影响越大，越要慢、越要有人复核。用 Kubernetes 的 RBAC 把三类资源分给三个角色，这条规则就从评审文档搬进了权限里。
-
-### 3.3 一条 Route 挂到多个 Gateway
-
-Gateway API 支持多对一：一条 Route 可以绑到多个 Gateway 上，同时控制一个应用在不同 IP、不同负载均衡器或不同网络上的暴露方式[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。这对 SRE-13 讲的切流有直接用处：同一条路由规则挂在两个入口上，切流时改的是入口前面的 DNS 或全局负载均衡，路由规则本身不用复制一份。复制的配置迟早会漂移，第 11 章的度量表里要记每条路由挂在哪些 Gateway 上。
-
-### 3.4 分权的代价
-
-角色分开以后，一次完整的上线可能要三个人各改一个对象：基础设施提供方开一个新的 GatewayClass，集群运维加一个监听器，应用开发者写路由。三者顺序错了，路由就挂不上去；Gateway 和 Route 的 status 里会写明它有没有被接受，无效的 Gateway 不会进入 Accepted 状态[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，但前提是有人看。
-
-一个实用的做法（建议）：把 Gateway 和 Route 的 status 接进告警，路由没被接受时和服务报错一样有人收到通知。路由没挂上和服务挂了，对用户是一样的结果，区别只是没有 5xx，只有 404。分权让每个人改动的范围变小了，但「这条流量现在走哪条路」要靠状态和监控把三层串起来，第 11 章的度量表就是这张串起来的表。
+一条 Route 可同时绑定多个 Gateway，在多个入口 IP 或负载均衡器间复用同一份路由规则，切流时只调外层 DNS/GSLB 而不必复制配置防漂移[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。代价是上线需三层对象顺序配合：无效对象不会进入 `Accepted` 状态[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)，建议直接对 Gateway/Route 的 `status` 设告警，防止路由未挂上导致静默 404。
 
 ## 第 4 章 · 【厂商公告】ingress-nginx 退役：入口控制器也是要列进度量表的依赖
 
-### 4.1 一个流行项目的维护状况
+### 4.1 维护人力枯竭与技术债
 
-ingress-nginx 是 Kubernetes 项目里的一个 Ingress 控制器。2025 年 11 月 11 日，Kubernetes SIG Network 和安全响应委员会宣布它即将退役[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。公告里写了退役的原因：尽管在用户中很受欢迎，这个项目一直缺维护者，最多是勉强够用[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)；多年来只有一两个人在做开发，用的是下班后和周末的个人时间[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-
-第二个原因是技术债。曾经被认为有用的选项，有些后来被视为严重的安全缺陷，例如通过 snippets 注解添加任意 NGINX 配置指令的能力[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。公告的原话是：昨天的灵活性，成了今天无法克服的技术债[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。这和第 2 章说的「Ingress 的表达力只能靠注解补」是同一件事的两面：注解越能做，就越接近让用户直接写代理配置，安全边界也就越难守。
+2025 年 11 月 11 日，Kubernetes SIG Network 与安全响应委员会宣布 ingress-nginx 退役[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。公告披露两大原因：其一是长期极度缺乏维护者，多年来仅靠一两人在业余时间维系；其二是历史灵活性累积为难以逾越的安全技术债，例如允许通过 snippets 注解注入任意 NGINX 指令[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 
 ### 4.2 退役的具体含义
 
-公告给了明确的时间表和边界：
-
-- 尽力而为的维护持续到 2026 年 3 月[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-- 之后不再发布新版本，不修 bug，也不为之后发现的安全漏洞发布更新[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-- GitHub 仓库会改成只读，留作参考[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-- 已有的部署不会因此坏掉[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)，Helm chart 和容器镜像这些已有制品仍可获取[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-- 建议用户迁移到 Gateway API，作为 Ingress 的现代替代[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
-
-「已有的部署不会坏」这句话容易让人放松。它说的是明天照常运行，没说一年后照样安全。不再修安全漏洞的组件，是一个风险随时间增长的组件：每一个之后发现的漏洞，都会一直开着。
+公告给出清晰时间表[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)：尽力而为的维护持续至 2026 年 3 月，之后停止发版、不再修复 bug 与新安全漏洞，GitHub 仓库转为只读；既有部署与 Helm chart/镜像制品仍可继续运行与获取，官方建议迁移至 Gateway API[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。既有部署虽不会立即中断，但零补丁意味着安全风险随时间单调递增。
 
 ### 4.3 【厂商公告】退役公告前七个半月的那个漏洞
 
-退役公告之前约七个半月，2025 年 3 月 24 日，ingress-nginx 的维护者为一批严重漏洞发布了补丁版本 v1.12.1 和 v1.11.5，这些漏洞可能让攻击者轻易接管 Kubernetes 集群[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。当天公布了五个漏洞，都可以通过安装当天的补丁修复[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
-
-最严重的一个是 CVE-2025-1974，CVSS 评分 9.8。Pod 网络上的任何东西，都能通过 ingress-nginx 的 Validating Admission Controller 功能，利用配置注入漏洞[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。它之所以严重到能接管集群，是因为权限：默认情况下 ingress-nginx 能访问全集群的 Secret，一般配置注入漏洞就足以让有权限创建 Ingress 的用户或实体接管集群；叠加 CVE-2025-1974 后，Pod 网络上的任何实体无需凭据或管理权限就有可能接管整个集群[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。如果不能马上升级，关掉 Validating Admission Controller 功能可以明显降低风险[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
-
-从 2025-03-24 的补丁到 2025-11-11 的退役公告，间隔 232 天（复算）。
+退役前 232 天（2025 年 3 月 24 日），维护者针对五个高危漏洞发布补丁 v1.12.1 与 v1.11.5[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。其中 CVE-2025-1974（CVSS 9.8）允许 Pod 网络上的任意实体利用 Validating Admission Controller 的配置注入漏洞发起攻击；加之默认配置下 ingress-nginx 可读取全集群 Secret，攻击者无需凭据即可接管整个集群，无法立即升级时关闭 Validating Admission Controller 可明显压低风险[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
 
 ![入口控制器在度量表上的一行：维护状态、默认权限和停止支持的日期](assets/19-traffic-mesh-gateway/fig-04.svg)
 
 ### 4.4 把入口控制器当作依赖来管
 
-这两件事放在一起，有三个推论，都能直接写进度量表。
+结合上述两份公告，入口控制器应纳入 SRE-15 依赖度量表前排并紧盯三项：
 
-第一，**入口控制器是所有流量共用的依赖**。它坏了，集群外的所有请求都进不来；它有漏洞，攻击面是整个集群。SRE-15 给每个依赖记一行，入口控制器应当是度量表上最靠前的那一行。
-
-第二，**依赖的维护状态是一个要监控的指标**。一两个人业余维护的项目，安全补丁的速度取决于这一两个人的时间。度量表里可以加一列：上游最近一次发版的日期、是否有安全响应流程、有没有宣布停止维护的日期（建议）。
-
-第三，**默认权限决定了漏洞的爆炸半径**。同一个配置注入漏洞，如果控制器只能读自己命名空间的 Secret，后果就小得多。检查入口控制器的 RBAC，是迁移之外现在就能做的事（建议）。
-
-迁移本身按第 2.5 节的顺序做。迁过去以后，第 3 章讲的角色分权会顺带收紧权限：应用开发者只能改 HTTPRoute，不能再往入口里塞任意配置。
+- **全局共用依赖**：入口故障影响全部外部请求，漏洞波及整座集群。
+- **监控上游维护状态**：记录最近发版日、安全响应机制与停止维护日期（建议），避免依赖单人业余项目。
+- **收紧默认 RBAC 权限**：限制控制器仅读取必要命名空间的 Secret（建议），迁移至 Gateway API 后再借角色分权杜绝任意配置注入。
 
 ## 第 5 章 · 灰度和镜像在路由层做
 
@@ -241,7 +181,7 @@ Linkerd 也能对 HTTP 和 gRPC 请求做重试和超时[[26]](https://linkerd.i
 
 把 Istio 的两个示例合起来看（示意）：最多重试 3 次，也就是最多 4 次尝试，每次 2 秒，加起来是 8 秒；整体超时 10 秒，8 秒在 10 秒以内，所以最坏情况下 4 次尝试都能用完。
 
-如果整体超时只有 5 秒，算式就变了：5 ÷ 2 = 2.5，只能完整跑完 2 次尝试，第 3 次跑到一半就被整体超时截断，配置里写的「重试 3 次」实际上最多只有 1 次完整重试。重试次数、单次超时和整体超时三个数要一起算：
+如果整体超时只有 5 秒，算式就变了：5 ÷ 2 = 2.5，只能完整跑完 2 次尝试，第 3 次跑到一半就被整体超时截断，配置里写的「重试 3 次」最终最多只执行 1 次完整重试。重试次数、单次超时和整体超时三个数要一起算：
 
 $$
 \text{实际可完成的尝试次数} = \min\left(1 + \text{重试次数},\ \left\lfloor \frac{\text{整体超时}}{\text{单次超时}} \right\rfloor\right)
@@ -290,7 +230,7 @@ SRE-15 算过：前端、后端、JavaScript 三层各重试 3 次，一次用�
 
 网格还能做故障注入：Istio 可以注入 HTTP 延迟和中止，用来测试应用的故障恢复能力[[28]](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/)。但有一个限制：故障注入的配置目前不能和重试或超时配置放在同一个 VirtualService 上[[24]](https://istio.io/latest/docs/concepts/traffic-management/)。
 
-这条限制对演练（SRE-16）有直接影响：想在网格里注入延迟，验证「超时 + 重试」能不能扛住，不能在同一个 VirtualService 上同时写故障和重试。一个做法（建议）是在调用方的路由上配重试和超时，在被调用方的路由上注入故障，让两者分别生效；演练前先确认注入真的生效了，否则演练的结论是「护栏有效」，实际上故障根本没发生。
+这条限制对演练（SRE-16）有直接影响：想在网格里注入延迟，验证「超时 + 重试」能不能扛住，不能在同一个 VirtualService 上同时写故障和重试。一个做法（建议）是在调用方的路由上配重试和超时，在被调用方的路由上注入故障，让两者分别生效；演练前先确认注入真的生效了，避免故障根本未触发却误判护栏有效。
 
 重试和超时管的是一次请求怎么失败；熔断和离群检测则管一个后端一直在失败时怎么办。
 
@@ -343,7 +283,7 @@ Envoy 还有一层更外的保护：恐慌阈值，默认 50%[[9]](https://www.e
 
 ### 7.5 主动健康检查和被动检查一起用
 
-被动检查只能看到真实请求的结果，主动检查是代理自己定时去探。Envoy 支持 HTTP 健康检查，向上游发 HTTP 请求，默认期待 200 响应[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)；也支持 gRPC 健康检查[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)。两者一起用时，常见做法是把主动检查的间隔设长，避免大量探测流量[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)，主要靠被动的离群检测发现问题。
+被动检查只能看到真实请求的结果，主动检查是代理自己定时去探。Envoy 支持 HTTP 健康检查，向上游发 HTTP 请求，默认期待 200 响应[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)；也支持 gRPC 健康检查[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)。两者一起用时，常见做法是把主动检查的间隔设长，避免过多的探测流量[[31]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking)，主要靠被动的离群检测发现问题。
 
 在连接清理上，启用主动或被动健康检查后，Envoy 的 HTTP/1.1、HTTP/2 等连接池在主机转为不可用时默认就会关闭到该主机的全部连接池连接；而对 L4 的 tcp_proxy 长连接，则需要开启 close_connections_on_host_health_failure，才能在主机被健康检查或离群检测判为不健康时立即关闭已有连接[[32]](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto)。
 
@@ -363,7 +303,7 @@ Envoy 还有一层更外的保护：恐慌阈值，默认 50%[[9]](https://www.e
 
 几个概念[[36]](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)：
 
-- **SPIFFE ID**：唯一标识一个工作负载的字符串，格式是 spiffe://信任域/工作负载标识[[36]](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)。
+- **SPIFFE ID**：标识单个工作负载的专属字符串，格式是 spiffe://信任域/工作负载标识[[36]](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)。
 - **SVID**：工作负载用来证明身份的文档，可以是 X.509 证书或 JWT，由信任域内的权威机构签发[[36]](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)。
 - **Workload API**：把身份文档和信任包（用来验证其他工作负载 X.509-SVID 的一组证书）发给工作负载[[36]](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)。
 
@@ -521,7 +461,7 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 | 应用和网格都按次数重试 | 下游一抖，负载翻 16 倍 | 两层重试相乘 | 只留一层；两层都开时至少一层用预算（第 6.4 节） |
 | 入口网关也重试 | 所有下层的重试再乘一次 | 网关在最外层 | 网关不重试，或只重试幂等的 GET |
 | 整体超时短于重试所需时间 | 「重试 3 次」实际只有 1 次 | 三个超时数分开写 | 按第 6.2 节的公式一起算 |
-| 熔断参数照抄示例 | 并发稍高就大量 503，下游正常 | 示例的上限是 1 | 按下游可承受并发定上限 |
+| 熔断参数照抄示例 | 并发稍高就成批返回 503，下游正常 | 示例的上限是 1 | 按下游可承受并发定上限 |
 | max_ejection_percent 设 100 | 共用依赖一坏，全部实例被摘 | 关掉了摘除上限 | 设一个上限，配合恐慌阈值 |
 | 恐慌阈值设 0% | 剩下的少数健康主机被压垮 | 关闭了恐慌模式 | 保留默认 50%，或按集群大小评估 |
 | 镜像写请求 | 镜像版本也执行了扣款、发信 | 镜像不区分读写 | 只镜像只读请求，或隔离存储 |
@@ -590,14 +530,14 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 
 ## 延伸阅读
 
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：灰度和分批推送
-- 📎 [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：入口之前的切流
-- 📎 [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：护栏本身的原理
-- 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：控制面和节点代理的演练
-- 📎 [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：控制循环和工作负载生命周期
-- 📎 [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：网格和网关配置怎样用代码管理
-- 📎 [nginx-devops cloud/03：Gateway API](https://zyaochen.github.io/nginx-devops/cloud/03-gateway-api/)：Gateway API 在 NGINX 上的实现细节
-- 📎 [nginx-devops cloud/05：证书](https://zyaochen.github.io/nginx-devops/cloud/05-certificates/)：网关层的证书配置和轮换
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：灰度和分批推送
+- [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：入口之前的切流
+- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：护栏本身的原理
+- [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：控制面和节点代理的演练
+- [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：控制循环和工作负载生命周期
+- [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：网格和网关配置怎样用代码管理
+- [nginx-devops cloud/03：Gateway API](https://zyaochen.github.io/nginx-devops/cloud/03-gateway-api/)：Gateway API 在 NGINX 上的实现细节
+- [nginx-devops cloud/05：证书](https://zyaochen.github.io/nginx-devops/cloud/05-certificates/)：网关层的证书配置和轮换
 
 ## 已知局限与修订记录
 

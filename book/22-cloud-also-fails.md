@@ -1,12 +1,10 @@
 # SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps
 
-> **一句话**：云把机房、网络和大部分托管服务的可靠性接了过去，但可靠性是共担的：云负责云本身，你负责云中的部分。公开事故显示，云的故障以区域为单位，沿区域内的服务依赖链传开，经全局的控制面和数据跨区域扩散，一次持续几个小时；SLA 赔的是账单的一部分，不是损失。多区域、多云能把这些故障挡在外面，代价是成本翻倍、复杂度上升，做不好可用性反而更低。要多记三样：依赖了云的哪些区域和全局服务，云坏几个小时时自己的 RTO 怎么兑现，冗余和容量花了多少钱。
+> 云的可靠性由双方共担：云厂商负责基础设施本身，客户负责云上架构与选型；公开事故表明，云故障常以区域为单位、沿依赖链扩散并持续数小时，而 SLA 只赔账单折扣，不赔业务损失。
 >
-> 🎯 **这篇文档解决什么问题**：服务上了云以后常见的情形是：以为托管服务不会坏，一个区域出事，几个小时里什么也做不了；跑着的实例没事，新实例起不来，扩容和替换都卡住；切到另一个区域的工具，依赖的正是出事区域里的控制面；SLA 赔了当月账单的 10%，业务的损失不在这张表里；上了多区域，成本翻倍，切换从来没演练过；Spot 实例两分钟后被收回，服务来不及排空；云账单涨了，没人说得清是哪个团队、哪项冗余花的。这篇从云的客户的角度读八起公开的云事故，讲共担责任、SLA 的算术、多区域和多云的取舍、便宜容量的用法和 FinOps，最后写下云的依赖、目标和成本。
->
-> 使用方式：第 1–5 章讲云会怎样坏、坏多久、赔多少；第 6–8 章讲多区域和多云；第 9–10 章讲成本。RTO/RPO、多活和 cell、切流、数据面复制已在 SRE-11 到 SRE-14 讲过，本篇只讲上了云以后多出来的部分。要评审一个服务对云的依赖，直接翻第 13 章的清单。文中公开数据核对于 2026 年 11 月。
+> 多区域与多云能把区域故障挡在外面，但代价是成本翻倍与复杂度抬升，设计不当反会拉低整体可用性；评审云依赖时须列清区域与全局依赖、小时级中断下的 RTO 兑现手段及冗余账单。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **可靠性是共担的**。AWS 的说法是：韧性是 AWS 和客户共同的责任，AWS 负责云本身的韧性，客户负责云中的韧性[[1]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/shared-responsibility-model-for-resiliency.html)；客户负责多少，取决于选了哪些云服务[[1]](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/shared-responsibility-model-for-resiliency.html)。
 - **云的故障以区域为单位，持续几个小时**。本文读的八起公开的云事故，从 3 小时到 17 小时不等（本文复算）。2019 年 Google Cloud 的一次网络拥塞，同时影响了美国的多个区域，按区域持续 3 小时 19 分钟到 4 小时 25 分钟[[2]](https://status.cloud.google.com/incident/cloud-networking/19009)。
@@ -32,7 +30,7 @@ AWS 在容灾白皮书里画了一条线：AWS 负责运行所有云服务的基
 
 每个 AWS 区域由同一地理范围内的多个相互独立、物理隔离的可用区组成[[5]](https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.pdf)。AWS 的多区域指南也说，大多数用户在单个区域内用多个可用区或区域级服务，就能达到工作负载的韧性目标[[5]](https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.pdf)。
 
-单区域多可用区是第一道防线，SRE-03 讲过它的前提：故障要互相独立。AWS 关于静态稳定的文章给了这道防线的设计方式：在三个可用区里部署，任意两个的容量就足以承载全部负载，这样一个可用区出事，其他可用区完全不受影响[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。为了让可用区真正独立，AWS 把 EC2 的 NAT 网关做成了可用区级的服务[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，客户要在每个可用区各建一个。静态稳定的意思是，依赖受损时，系统整体仍能继续工作[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。SRE-12 和 SRE-13 讲过这种做法的容量成本：三个可用区时总容量超配 50%。
+单区域多可用区是第一道防线，SRE-03 讲过它的前提：故障要互相独立。AWS 关于静态稳定的文章给了这道防线的设计方式：在三个可用区里部署，任意两个的容量就足以承载全部负载，这样一个可用区出事，其他可用区不受波及[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。为了让可用区真正独立，AWS 把 EC2 的 NAT 网关做成了可用区级的服务[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，客户要在每个可用区各建一个。静态稳定的意思是，依赖受损时，系统整体仍能继续工作[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。SRE-12 和 SRE-13 讲过这种做法的容量成本：三个可用区时总容量超配 50%。
 
 ### 1.3 SLA 的单位也是区域
 
@@ -65,13 +63,10 @@ AWS 在容灾白皮书里画了一条线：AWS 负责运行所有云服务的基
 
 几样东西要留意。
 
-**持续时间以小时计**。最短的 3 小时，最长的超过 17 小时。SRE-11 讲过，RTO 越紧，越要靠事先准备好的手段；AWS 的多区域指南给最关键的工作负载列的最大 RTO 是 15 分钟[[5]](https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.pdf)。两者之间差了一到两个数量级（本文推算）。如果一个服务的恢复方案是「等云恢复」，它的实际 RTO 就是这张表里的数字。
-
-**范围常常超过一个可用区**。2019 年 Google Cloud 的网络拥塞，影响了 us-central1、us-east1、us-east4、us-west2、northamerica-northeast1 和 southamerica-east1 的实例[[2]](https://status.cloud.google.com/incident/cloud-networking/19009)；拥塞的链路集中在美国中部和东部之间，美国东部的客户受影响更重[[2]](https://status.cloud.google.com/incident/cloud-networking/19009)。Azure 2023 年的事故里，客户连接多个 Azure 区域里的资源时遇到长延迟或超时，Microsoft 365 等服务也受影响[[12]](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)。这类故障，多可用区挡不住。
-
-**发现很快，恢复很慢**。Azure 2023 年那次，监控在命令执行后 5 分钟内就发现了 WAN 的问题并告警[[12]](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)，恢复仍然用了 5 个多小时。Google Cloud 2025 年那次，SRE 团队 2 分钟内开始分诊[[13]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)，us-central1 仍然花了约 2 小时 40 分钟才完全恢复[[13]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。SRE-07 讲过先止损、再找根因；对云的客户来说，云内部的止损手段不在自己手上，能做的只有自己这一侧的切换和降级（推论）。
-
-**影响期不等于完全恢复**。Cloudflare 2025 年那次，核心流量 14:30 已基本恢复正常[[14]](https://blog.cloudflare.com/18-november-2025-outage/)，全部系统到 17:06 才恢复[[14]](https://blog.cloudflare.com/18-november-2025-outage/)。AWS 2025 年那次，报告明确说事件有三段不同的客户影响期[[3]](https://aws.amazon.com/message/101925/)。自己的影响期要按自己的服务记，不能直接搬报告的起止时间。
+- **持续时间以小时计**。最短的 3 小时，最长的超过 17 小时。SRE-11 讲过，RTO 越紧，越要靠事先准备好的手段；AWS 的多区域指南给最关键的工作负载列的最大 RTO 是 15 分钟[[5]](https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.pdf)。两者之间差了一到两个数量级（本文推算）。如果一个服务的恢复方案是「等云恢复」，它的实际 RTO 就是这张表里的数字。
+- **范围常常超过一个可用区**。2019 年 Google Cloud 的网络拥塞，影响了 us-central1、us-east1、us-east4、us-west2、northamerica-northeast1 和 southamerica-east1 的实例[[2]](https://status.cloud.google.com/incident/cloud-networking/19009)；拥塞的链路集中在美国中部和东部之间，美国东部的客户受影响更重[[2]](https://status.cloud.google.com/incident/cloud-networking/19009)。Azure 2023 年的事故里，客户连接多个 Azure 区域里的资源时遇到长延迟或超时，Microsoft 365 等服务也受影响[[12]](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)。这类故障，多可用区挡不住。
+- **发现很快，恢复很慢**。Azure 2023 年那次，监控在命令执行后 5 分钟内就发现了 WAN 的问题并告警[[12]](https://azure.status.microsoft/status/history/?trackingId=VSG1-B90)，恢复仍然用了 5 个多小时。Google Cloud 2025 年那次，SRE 团队 2 分钟内开始分诊[[13]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)，us-central1 仍然花了约 2 小时 40 分钟才完全恢复[[13]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。SRE-07 讲过先止损、再找根因；对云的客户来说，云内部的止损手段不在自己手上，能做的只有自己这一侧的切换和降级（推论）。
+- **影响期不等于完全恢复**。Cloudflare 2025 年那次，核心流量 14:30 已基本恢复正常[[14]](https://blog.cloudflare.com/18-november-2025-outage/)，全部系统到 17:06 才恢复[[14]](https://blog.cloudflare.com/18-november-2025-outage/)。AWS 2025 年那次，报告明确说事件有三段不同的客户影响期[[3]](https://aws.amazon.com/message/101925/)。自己的影响期要按自己的服务记，不能直接搬报告的起止时间。
 
 ![公开的云事故以小时计：最短 3 小时，最长 17 小时，而最严格的 RTO 是 15 分钟](assets/22-cloud-also-fails/fig-03.svg)
 
@@ -98,7 +93,7 @@ AWS 在容灾白皮书里画了一条线：AWS 负责运行所有云服务的基
 
 2021 年 12 月，运行中的 EC2 实例不受影响，但客户用来启动新实例、查询现有实例的 EC2 API，从 7:33 开始错误率和延迟升高[[11]](https://aws.amazon.com/message/12721/)；RDS、EMR、Workspaces 的客户因此无法创建新资源[[11]](https://aws.amazon.com/message/12721/)。受影响区域的控制台登录也失败[[11]](https://aws.amazon.com/message/12721/)；支持中心同样依赖内部网络，从 7:33 到 14:25 创建工单受影响[[11]](https://aws.amazon.com/message/12721/)。
 
-2025 年 10 月，触发点是 DynamoDB 的 DNS 自动化管理系统里一个潜伏的竞态条件，它给区域端点留下了一条错误的空 DNS 记录，自动化没能修复[[3]](https://aws.amazon.com/message/101925/)。工程师在 10 月 20 日 00:38 确认 DNS 状态是故障源[[3]](https://aws.amazon.com/message/101925/)，2:25 恢复了全部 DNS 信息，全局表的副本在 2:32 追平[[3]](https://aws.amazon.com/message/101925/)。DynamoDB 本身恢复以后，EC2 的一个内部管理组件（DWFM）进入了拥塞崩溃，4:14 工程师开始限流并有选择地重启它的主机，才清空了队列并于 5:28 重建全部主机租约[[3]](https://aws.amazon.com/message/101925/)；随后 Network Manager 积压的网络配置下发拖慢了新实例联网，新实例启动失败持续到 10:36，10:37 起陆续可以启动但部分新实例仍有连通性问题，加上逐步放开限流，EC2 API 与新实例启动直到 13:50 才全部恢复正常[[3]](https://aws.amazon.com/message/101925/)。SRE-14 讲过这起事故的数据面细节，这里只看客户这一侧：DynamoDB 两个多小时恢复，客户的扩容与新建能力受影响了约 14 个小时。
+2025 年 10 月，触发点是 DynamoDB 的 DNS 自动化管理系统里一个潜伏的竞态条件，它给区域端点留下了一条错误的空 DNS 记录，自动化没能修复[[3]](https://aws.amazon.com/message/101925/)。工程师在 10 月 20 日 00:38 确认 DNS 状态是故障源[[3]](https://aws.amazon.com/message/101925/)，2:25 恢复了全部 DNS 信息，全局表的副本在 2:32 追平[[3]](https://aws.amazon.com/message/101925/)。DynamoDB 本身恢复以后，EC2 的一个内部管理组件（DWFM）进入了拥塞崩溃，4:14 工程师开始限流并有选择地重启它的主机，才清空了队列并于 5:28 重建全部主机租约[[3]](https://aws.amazon.com/message/101925/)。随后 Network Manager 积压的网络配置下发拖慢了新实例联网，新实例启动失败持续到 10:36，10:37 起陆续可以启动但部分新实例仍有连通性问题，加上逐步放开限流，EC2 API 与新实例启动直到 13:50 才全部恢复正常[[3]](https://aws.amazon.com/message/101925/)。SRE-14 讲过这起事故的数据面细节，这里只看客户这一侧：DynamoDB 两个多小时恢复，客户的扩容与新建能力受影响了约 14 个小时。
 
 ### 3.3 客户这一侧的教训
 
@@ -172,7 +167,7 @@ EC2 的区域级 SLA 按月度可用率分档赔付服务抵扣：低于 99.99% 
 
 ### 5.2 赔付和损失不在一张表上
 
-SLA 的赔付是受影响服务当月账单的一个比例（推论）。示意：一个服务每月在这项云服务上花 10 万，区域坏 7 小时，按 10% 的档赔 1 万的服务抵扣。这 1 万和业务这 7 小时的损失——收入、用户、合同罚则——没有关系。
+SLA 的赔付是受影响服务当月账单的一个比例（推论）。示意：一个服务每月在这项云服务上花 10 万，区域坏 7 小时，按 10% 的档赔 1 万的服务抵扣。这 1 万和业务这 7 小时的损失（收入、用户、合同罚则）没有关系。
 
 所以 SLA 不能当成容灾方案（推论）。它的用处是两样：一是告诉你云承诺的那一半有多高，用来算自己的串联可用性（SRE-03 第 1 章的乘法）；二是事后的赔付申请。「目标」一项里的数字，要由自己的架构兑现。
 
@@ -422,7 +417,7 @@ FinOps 的第一条原则是团队要协作[[7]](https://www.finops.org/framewor
 
 这张表有一个别处没有的材料来源：云厂商的公开事故报告（推论）。每出一份报告，按第 2–4 章的读法过一遍：影响了哪些区域和服务，持续多久，有没有全局的通道，新建资源受影响多久。然后对照自己的度量表，看依赖链、全局依赖和「等云恢复够不够」三列要不要改。
 
-SRE-08 讲过怎样读公开事故。对云的客户来说，读的目的不是评判云厂商，而是更新自己对云的假设：上一份报告说控制台登录也会失败，应急手册里就要有不靠控制台的路径；上一份报告说新实例启动与连通性受影响持续了约 14 个小时，容量余量就要按这个时长算。
+SRE-08 讲过怎样读公开事故。对云的客户来说，读的重点在于更新自己对云的假设，不在评判云厂商：上一份报告说控制台登录也会失败，应急手册里就要有不靠控制台的路径；上一份报告说新实例启动与连通性受影响持续了约 14 个小时，容量余量就要按这个时长算。
 
 ## 第 12 章 · 反模式与边界
 
@@ -499,15 +494,15 @@ SRE-08 讲过怎样读公开事故。对云的客户来说，读的目的不是�
 
 ## 延伸阅读
 
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：可用区和区域是故障域，相关故障
-- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：怎样读云的公开报告
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：Google Cloud 2025、CrowdStrike 2024 的变更机制
-- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：容灾档位和四种策略
-- 📎 [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：多可用区、多活和 cell
-- 📎 [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：切流和静态稳定
-- 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：跨区域复制和 DynamoDB 2025 的数据面
-- 📎 [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：优雅终止和宽限期
-- 📎 [SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md)：观测系统和被观测系统的故障域
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](./03-failure-domains.md)：可用区和区域是故障域，相关故障
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：怎样读云的公开报告
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：Google Cloud 2025、CrowdStrike 2024 的变更机制
+- [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](./11-dr-objectives.md)：容灾档位和四种策略
+- [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](./12-multi-active-cells.md)：多可用区、多活和 cell
+- [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：切流和静态稳定
+- [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：跨区域复制和 DynamoDB 2025 的数据面
+- [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：优雅终止和宽限期
+- [SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md)：观测系统和被观测系统的故障域
 
 ## 已知局限与修订记录
 

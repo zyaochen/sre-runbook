@@ -1,12 +1,10 @@
 # SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织
 
-> **一句话**：可靠性工作还是那四项，目标、现状、差距、闭环都在，变的是谁来执行闭环；执行者从人变成平台和控制器，再变成 Agent 加人签字以后，人的工作收成三件事：定目标和口径、设计并验证执行闭环的机制、在自动化不可用时接住掉下来的部分。十年前定下的几条约定今天仍然成立：运维工作不超过一半，系统要能自己运行和修复，人数随系统规模亚线性增长。AI 已经进了日常工作流，信任没有跟上；个人觉得快了，交付的系统不一定更快、更稳；省下的时间有一部分转成了评审的负担；产出上去了，排障需要的那部分能力不一定跟着上去。AI 的收益取决于组织本来的地基。所以下一个十年要加四项度量：把评审和签字算进去的运维占比、评审负荷、能力练习、Agent 掉下来的事，跟 SLO 一样按期度量；七项地基能力逐项自查。
+> 执行闭环的主体从人转向平台、控制器与 Agent 加人签字后，SRE 的核心职责收束为三件事：定目标与口径、设计并验证闭环机制、在自动化失效时兜底接管；十年前定下的 50% 运维上限与亚线性人力增长依然有效。
 >
-> 🎯 **这篇文档解决什么问题**：团队引入 AI 以后常见的情形是：用量报表一路上涨，问卷里八成的人说自己更快了，交付的稳定性却没有跟着变好；PR 数上去了，评审的人手没变，评审越来越像走过场；新人遇到问题先问 AI，半年后值班碰到 AI 答不上来的故障，没人能从头排一遍；管理层问「SRE 以后还要不要这么多人」，回答只有感觉没有数。这篇按「哪些没变、哪些在变、要加什么度量」的顺序，先讲十年前的约定，再看 AI 进入工作流以后信任、交付、评审和技能四处的公开证据，然后讲人的角色、组织的地基和复杂系统的新故障，最后给出一份十年体检清单。
->
-> 使用方式：第 1 章讲没有变的约定；第 2–5 章讲 AI 进入工作流以后的四处证据：信任、交付、评审、技能；第 6 章讲新人怎么练；第 7 章讲角色；第 8 章讲组织的地基；第 9 章讲复杂系统的新故障；第 10 章列成度量表。AIOps 能力的真实水平见 SRE-24，Runbook 交给 Agent 执行的做法见 SRE-25。要给团队做一次体检，直接翻第 12 章的清单。文中公开数据核对于 2026 年 11 月。
+> AI 放大组织既有地基而非替代地基：团队须将含评审与签字的运维占比、评审负荷、手工排障演练及 Agent 失效接管纳入常规度量，与 SLO 同频检视。文中公开数据核对于 2026 年 11 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **十年前的约定还成立**。Google SRE 书给所有 SRE 的运维工作设了 50% 的上限，并说这个上限只是上界，团队最终应该几乎只做开发，因为服务基本上能自己运行和修复；书里的原话是要「automatic」的系统，不只是「automated」的系统[[1]](https://sre.google/sre-book/introduction/)。
 - **AI 已经进了日常工作流**。DORA 2025 的调查里，90% 的技术从业者在工作中使用 AI[[2]](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)；Stack Overflow 2025 的调查里，51% 的专业开发者每天使用 AI 工具[[3]](https://survey.stackoverflow.co/2025)。
@@ -46,7 +44,7 @@ SRE 书导言的原话是：我们要的系统是 automatic，不只是 automate
 
 SRE 团队的人员构成也是一条约定。SRE 书导言给了 Google 的比例：50–60% 是按软件工程师标准流程招进来的人[[1]](https://sre.google/sre-book/introduction/)；另外 40–50% 接近软件工程师的标准（具备所需技能的 85–99%），同时有对 SRE 有用、但大多数软件工程师少有的技术技能[[1]](https://sre.google/sre-book/introduction/)。讲软件工程的那一章也说，Google 一直力求让 SRE 团队混合传统软件开发背景和系统工程背景的工程师[[7]](https://sre.google/sre-book/software-engineering-in-sre/)。
 
-这种混编带来的结果是招人难。导言说，SRE 和产品开发争同一批候选人，招聘标准对编程和系统工程两方面的要求都高，所以人才池必然很小[[1]](https://sre.google/sre-book/introduction/)。全书最后一章写的时候，Google SRE 已经从 2006 年的几百人增长到 1,000 多人，分布在十几个地点[[8]](https://sre.google/sre-book/conclusion/)。
+这种混编带来的结果是招人难。导言说，SRE 和产品开发争同一批候选人，招聘标准对编程和系统工程两方面的要求都高，所以人才池天然很小[[1]](https://sre.google/sre-book/introduction/)。全书最后一章写的时候，Google SRE 已经从 2006 年的几百人增长到 1,000 多人，分布在十几个地点[[8]](https://sre.google/sre-book/conclusion/)。
 
 同一章还说，SRE 团队的构成让工程师在两种同等重要的工作之间分配时间[[8]](https://sre.google/sre-book/conclusion/)；讲软件工程的那一章说，长期的项目工作为中断和值班提供了必要的平衡，也给想在软件工程和系统工程之间保持平衡的工程师带来职业满足感[[7]](https://sre.google/sre-book/software-engineering-in-sre/)。
 
@@ -388,7 +386,7 @@ AI 的收益不来自工具本身，来自组织原本的地基，而这些地�
 
 ### 9.1 复杂系统总是带着缺陷运行
 
-Richard Cook 1998 年的短文《复杂系统是怎样失效的》第一条就说，复杂系统本质上是危险的系统[[17]](https://how.complexsystems.fail/)。文中的另一条说，灾难需要多个小故障同时出现：每一个都是必要条件，只有它们的组合才足以导致失效[[17]](https://how.complexsystems.fail/)。
+Richard Cook 1998 年的短文《复杂系统是怎样失效的》第一条就说，复杂系统天生是危险的系统[[17]](https://how.complexsystems.fail/)。文中的另一条说，灾难需要多个小故障同时出现：每一个都是必要条件，只有它们的组合才足以导致失效[[17]](https://how.complexsystems.fail/)。
 
 同一篇文章还有几条和本篇直接相关[[17]](https://how.complexsystems.fail/)：复杂系统总是以降级模式运行，能运转是因为冗余多、人能让它运转；一线的操作者有双重角色，既是生产者，也是失效的防御者；安全是系统的涌现属性，不在某个人、某台设备或某个部门身上。
 
@@ -408,7 +406,7 @@ AI 时代新加的一类故障源，是模型本身的行为会变。2023 年的
 
 ### 9.4 简单仍是可靠性的代价
 
-SRE 书讲简洁性的一章开头引用 C.A.R. Hoare 的话说，可靠性的代价是追求极致的简洁[[25]](https://sre.google/sre-book/simplicity/)；结尾又重复了一遍：软件的简洁是可靠性的前提[[25]](https://sre.google/sre-book/simplicity/)。
+SRE 书讲简洁性的一章开头引用 C.A.R. Hoare 的话说，可靠性的代价是追求最大程度的简洁[[25]](https://sre.google/sre-book/simplicity/)；结尾又重复了一遍：软件的简洁是可靠性的前提[[25]](https://sre.google/sre-book/simplicity/)。
 
 Agent 让系统更容易变复杂（推论）：写代码和配置的成本下降了，删代码和简化设计的动力不一定跟着上升。每一个新加的 Agent、工具、知识库都是一个要维护的组件。判断要不要加一个 Agent，可以先问 SRE-25 第 2 章的问题：这一步能不能写成固定流程。
 
@@ -522,18 +520,18 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 
 ## 延伸阅读
 
-- 📎 [SRE-01｜地基｜SRE 是怎么来的：运维、DevOps 到 SRE 的分工演进](./01-history.md)：50% 上限和团队构成的来历
-- 📎 [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：目标怎样写下来
-- 📎 [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：排障可以教的部分
-- 📎 [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)：值班负荷的上限
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：评审和变更的闸
-- 📎 [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：DiRT、game day 和 Wheel of Misfortune
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：度量的口径和粒度
-- 📎 [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：平台工程和黄金路径
-- 📎 [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：能力的真实水平和人与自动化
-- 📎 [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](./25-executable-runbooks.md)：Agent 执行层的设计
-- 📎 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图和自主等级
-- 📎 系列外：[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)：AI 基础设施本身的故障模式
+- [SRE-01｜地基｜SRE 是怎么来的：运维、DevOps 到 SRE 的分工演进](./01-history.md)：50% 上限和团队构成的来历
+- [SRE-02｜地基｜可靠性从写下目标开始：SLI、SLO 与错误预算的算术](./02-slo-math.md)：目标怎样写下来
+- [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：排障可以教的部分
+- [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)：值班负荷的上限
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：评审和变更的闸
+- [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：DiRT、game day 和 Wheel of Misfortune
+- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：度量的口径和粒度
+- [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：平台工程和黄金路径
+- [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：能力的真实水平和人与自动化
+- [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](./25-executable-runbooks.md)：Agent 执行层的设计
+- 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图和自主等级
+- 系列外：[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)：AI 基础设施本身的故障模式
 
 ## 已知局限与修订记录
 
