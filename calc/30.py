@@ -27,6 +27,7 @@ Standard library only. Usage:
 
 from __future__ import annotations
 
+import json
 import math
 import sys
 from typing import Dict, List, Tuple
@@ -665,7 +666,7 @@ def print_report() -> None:
             f"  N={int(r['responders']):3d} | flat_pairs={int(r['flat_pairs']):6d}, flat_overhead={r['flat_overhead_pct']:5.1f}% | "
             f"ics_depth={int(r['ics_depth'])}, top_span={int(r['ics_top_span'])}, ics_overhead={r['ics_overhead_pct']:4.1f}%"
         )
-    print(f"\n=== Model 4B: Multi-Day Sev0 Optimal Shift Length (48h work, 0.5h handover) ===")
+    print("\n=== Model 4B: Multi-Day Sev0 Optimal Shift Length (48h work, 0.5h handover) ===")
     print(f"Optimal shift: {m4['best_shift_hours']:.0f}h -> {m4['best_wall_clock_hours']:.2f}h wall-clock")
     for r in m4["shift_rows"]:
         print(
@@ -741,4 +742,17 @@ def selftest() -> int:
 if __name__ == "__main__":
     if "--selftest" in sys.argv:
         sys.exit(selftest())
+    if "--json" in sys.argv:
+        payload = {
+            "chapter": "SRE-30",
+            "models": {
+                "sre_scaling_leverage": sre_scaling_leverage(),
+                "oncall_economics": oncall_economics(),
+                "dependency_error_budget": dependency_error_budget(),
+                "sev0_command_scaling": sev0_command_scaling(),
+                "org_evolution_simulation": org_evolution_simulation(),
+            },
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        sys.exit(0)
     print_report()

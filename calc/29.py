@@ -24,6 +24,8 @@ Standard library only. Usage:
 
 from __future__ import annotations
 
+import dataclasses
+import json
 import math
 import random
 import sys
@@ -568,6 +570,23 @@ def selftest() -> None:
 def main() -> None:
     if "--selftest" in sys.argv:
         selftest()
+        return
+    if "--json" in sys.argv:
+        m5 = cluster_300_simulation()
+        payload = {
+            "chapter": "SRE-29",
+            "models": {
+                "risk_budget_autonomy": risk_budget_autonomy(),
+                "rollback_delay_amplification": rollback_delay_amplification(),
+                "asymmetric_cost_breakeven": asymmetric_cost_breakeven(),
+                "sprt_drift_gate": sprt_drift_gate(),
+                "multi_agent_storm": multi_agent_storm(),
+                "cluster_300_simulation": {
+                    k: dataclasses.asdict(v) for k, v in m5.items()
+                },
+            },
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
 
     print("=== Model 1: Risk Budget & Autonomy Radius Upper Bound ===")
