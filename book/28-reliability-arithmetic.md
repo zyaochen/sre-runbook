@@ -2,7 +2,7 @@
 
 > 本卷将散落在 28 篇正文里的可靠性算式归拢为七组速查公式，逐条写明变量、适用前提、失效边界、书中原算例与直接复算命令。
 >
-> 所有算例均可通过 `tools/arith.py` 复现（新增专题 SRE-29 与 SRE-30 的扩展仿真可直接经 `tools/arith.py run 29` / `run 30` 执行），标「本文推算」的为同公式换参，标「示意」的为假设数字。
+> 所有算例均可通过 `tools/arith.py` 复现；全书 28 篇正文（SRE-01 至 SRE-26、SRE-29 至 SRE-30）还配套了独立脚本 `calc/NN.py`，可直接运行无参报告、`--selftest` 断言与 `--json` 输出，或经 `tools/arith.py run <NN|all>` 统一调度。标「本文推算」的为同公式换参，标「示意」的为假设数字。
 
 ## 核心结论
 
@@ -431,7 +431,7 @@ P(majority lost) = 0.000592
 | `canary`、`twosample`、`samplesize`、`zero`、`falsepos`、`precision` | 检验与判定 | 5.1–5.6 |
 | `sampling`、`mttr`、`avail` | 采样误差、MTTR 区间、时间口径可用率 | 6.1–6.4 |
 | `rpo`、`quorum`、`conflict` | 丢失写入、多数派、冲突概率 | 7.2–7.5 |
-| `run 29`、`run 30` | Agent 闭环风险/回滚/防共振仿真（`calc/29.py`）、大规模组织 FTS/预算/ICS 仿真（`calc/30.py`） | [SRE-29](./29-agent-closed-loop-ops.md)、[SRE-30](./30-large-scale-sre-org.md) |
+| `run <NN>`、`run all` | 28 篇正文独立算例脚本（`calc/01.py`–`26.py`、`29.py`–`30.py`），纯标准库，支持无参报告、`--selftest` 与 `--json` | [SRE-01](./01-history.md)–[SRE-26](./26-next-decade.md)、[SRE-29](./29-agent-closed-loop-ops.md)、[SRE-30](./30-large-scale-sre-org.md) |
 
 ## 第 9 章 · 反模式与边界
 

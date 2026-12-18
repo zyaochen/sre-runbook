@@ -23,6 +23,8 @@
 - [SRE-Platform](https://zyaochen.github.io/sre-platform/)（IaC 状态与漂移、CI/CD 自依赖、GitOps 多集群、压测 FinOps、混沌工程与区域级冷启动）
 - [SRE-Edge](https://zyaochen.github.io/sre-edge/)（全球 Anycast/DNS/多 CDN 调度、多级缓存护源、边缘计算与抗 DDoS、移动端弱网/离线韧性与 95 计费 FinOps）
 
+延伸姊妹卷：[分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)（1978–2026 分布式共识、复制、事务与形式化验证算法的理论推演与仿真，与本系列工程排障互为表里）。
+
 ## 目录结构
 
 | 路径 | 内容 |
@@ -34,7 +36,8 @@
 | `book.json` | 篇号前缀、阶段名与门禁阈值，由 `tools/check_book.py` 读取；检查脚本、配图构建、站点钩子和 CI 与我的其他书稿仓库共用同一份 |
 | `tools/check_book.py` | 全书规则检查：标题格式、引用编号与文献表一一对应、配图、Runbook 清单、篇幅和禁用词 |
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 检查 SVG 是否过期 |
-| `tools/arith.py` | 复算书里的公式（错误预算、串并联、排队、样本量、多数派等），只用标准库；`--help` 列出子命令，`test_arith.py` 把书里的算例写成断言 |
+| `tools/arith.py` | 复算书里的公式（错误预算、串并联、排队、样本量、多数派等），只用标准库；`--help` 列出子命令，`test_arith.py` 把书里的算例写成断言，`run <NN\|all>` 调度逐章脚本 |
+| `calc/NN.py` | 28 篇正文独立算例脚本（`calc/01.py`–`26.py`、`29.py`–`30.py`），纯标准库；支持无参报告、`--selftest` 断言、`--json` 输出，也可经 `tools/arith.py run <NN\|all>` 运行 |
 | `mkdocs.yml`、`docs-site/` | 在线阅读版的配置、构建钩子和锁定的依赖，与我的其他系列仓库共用 |
 
 ## 怎么检查
