@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">投毒概率越过 2% 即反转，破坏性修复损失远超安全止损</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">诚实误判率 e0=4% 时，随拜占庭/注入概率 q 上升，破坏性修复期望停机陡增，安全止损始终锁定在 12–14 分钟</text>
+<text x="40" y="140" font-size="12" fill="#646A73">期望等效停机损失（分钟）</text>
+<line x1="72.4" y1="452" x2="827.4" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="62.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="72.4" y1="377" x2="827.4" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="381" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="72.4" y1="302" x2="827.4" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="306" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="72.4" y1="227" x2="827.4" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="231" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="72.4" y1="152" x2="827.4" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="156" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<text x="72.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">0%</text>
+<text x="198.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">2%</text>
+<text x="324.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">5%</text>
+<text x="449.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">10%</text>
+<text x="575.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">15%</text>
+<text x="701.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">20%</text>
+<text x="827.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">30%</text>
+<text x="449.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">提案 Agent 被注入或拜占庭欺骗概率 q</text>
+<polygon points="72.4,424.1 198.2,406.7 324.1,380.5 449.9,336.9 575.7,293.3 701.5,249.7 827.4,162.5 827.4,452 72.4,452" fill="#FEF1F1" fill-opacity="0.6"/>
+<polyline points="72.4,424.1 198.2,406.7 324.1,380.5 449.9,336.9 575.7,293.3 701.5,249.7 827.4,162.5" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="72.4" cy="424.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="80.4" y="444.1" font-size="12" fill="#D83931" font-weight="bold">7.44分钟</text>
+<circle cx="198.2" cy="406.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="198.2" y="428.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">12.09分钟</text>
+<circle cx="324.1" cy="380.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="316.1" y="370.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">19.07分钟</text>
+<circle cx="449.9" cy="336.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="457.9" y="356.9" font-size="12" fill="#D83931" font-weight="bold">30.7分钟</text>
+<circle cx="575.7" cy="293.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="583.7" y="313.3" font-size="12" fill="#D83931" font-weight="bold">42.32分钟</text>
+<circle cx="701.5" cy="249.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="709.5" y="269.7" font-size="12" fill="#D83931" font-weight="bold">53.95分钟</text>
+<circle cx="827.4" cy="162.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="72.4,407 198.2,406.6 324.1,405.9 449.9,404.8 575.7,403.6 701.5,402.5 827.4,400.2" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="72.4" cy="407" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="80.4" y="397" font-size="12" fill="#2EA121" font-weight="bold">12分钟</text>
+<circle cx="198.2" cy="406.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="324.1" cy="405.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="324.1" y="427.9" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">12.3分钟</text>
+<circle cx="449.9" cy="404.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="449.9" y="392.8" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">12.6分钟</text>
+<circle cx="575.7" cy="403.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="575.7" y="391.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">12.9分钟</text>
+<circle cx="701.5" cy="402.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="701.5" y="390.5" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">13.2分钟</text>
+<circle cx="827.4" cy="400.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="839.4" y="163.5" font-size="13" fill="#D83931" font-weight="bold">根因依赖破坏性修复（重启主库/改防火墙）</text>
+<text x="839.4" y="179.5" font-size="12" fill="#D83931">77.21分钟</text>
+<text x="839.4" y="401.2" font-size="13" fill="#2EA121" font-weight="bold">根因无关安全止损（切流/限流/只读降级）</text>
+<text x="839.4" y="417.2" font-size="12" fill="#2EA121">13.8分钟</text>
+<text x="441.9" y="326.9" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">q=10% 需 Λ*≥3.62</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/32.py Model 3（示意；等效停机分钟口径）</text>
+</svg>

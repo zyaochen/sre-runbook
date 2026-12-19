@@ -27,7 +27,7 @@
   python3 tools/arith.py avail 500 0.5                   # MTBF, MTTR (same unit)
   python3 tools/arith.py conflict 0.1 1                  # writes/s per key, replication lag (s)
   python3 tools/arith.py rpo 2000 5                      # writes/s, replication lag (s)
-  python3 tools/arith.py run 29                          # execute calc/29.py (or 30 / all)
+  python3 tools/arith.py run 29                          # execute calc/29.py (or 30–32 / all)
 
 Percentages are given as percent (99.9 means 0.999). Standard library only.
 """

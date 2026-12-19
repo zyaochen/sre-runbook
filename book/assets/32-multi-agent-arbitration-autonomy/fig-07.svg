@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 606" width="1200" height="606">
+<rect x="0" y="0" width="1200" height="606" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Simplex 裁决器守住安全包络，推理面失联十五秒切回零 LLM 接管</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">打破多 Agent 控制面与生产故障的循环依赖：复杂推理层永不掌控安全基线，超时即自动撤销租约交还主权</text>
+<rect x="93.1" y="305.5" width="240" height="59" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="213.1" y="330.4" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">Simplex 确定性裁决器</text>
+<text x="213.1" y="350.2" font-size="12" fill="#646A73" text-anchor="middle">零 LLM 依赖 · 心跳与安全包络硬校验</text>
+<polyline points="333.1,335 413.1,335" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="413.1,193 413.1,477" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="413.1,193 493.1,193" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.1" y="163.5" width="228.7" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="607.4" y="188.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">高性能多 Agent 控制面</text>
+<text x="607.4" y="208.2" font-size="12" fill="#646A73" text-anchor="middle">常态运行 · 异构专家 + 只读探针</text>
+<polyline points="721.8,193 801.8,193" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,157.5 801.8,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,157.5 881.8,157.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="128" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="994.4" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">短周期写入租约</text>
+<text x="994.4" y="172.7" font-size="12" fill="#646A73" text-anchor="middle">15 秒心跳续期 · 超时自动失效</text>
+<polyline points="801.8,228.5 881.8,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="199" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="994.4" y="223.9" font-size="14" fill="#1F2329" text-anchor="middle">OPA / Cedar 同步门</text>
+<text x="994.4" y="243.7" font-size="12" fill="#646A73" text-anchor="middle">越界即降级，无权修改裁决器</text>
+<polyline points="413.1,335 493.1,335" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.1" y="305.5" width="228.7" height="59" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="607.4" y="330.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">确定性安全控制器</text>
+<text x="607.4" y="350.2" font-size="12" fill="#646A73" text-anchor="middle">形式化验证 · 越界或失联瞬时接管</text>
+<polyline points="721.8,335 801.8,335" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,299.5 801.8,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,299.5 881.8,299.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="270" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="994.4" y="294.9" font-size="14" fill="#1F2329" text-anchor="middle">冻结所有自主写操作</text>
+<text x="994.4" y="314.7" font-size="12" fill="#646A73" text-anchor="middle">撤销 Agent 凭证 + 排空在途任务</text>
+<polyline points="801.8,370.5 881.8,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="341" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="994.4" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">静态安全止损预案</text>
+<text x="994.4" y="385.7" font-size="12" fill="#646A73" text-anchor="middle">切流 / 降级 / 限流保 L0 核心</text>
+<polyline points="413.1,477 493.1,477" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.1" y="447.5" width="228.7" height="59" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="607.4" y="472.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">零 LLM 应急接管包</text>
+<text x="607.4" y="492.2" font-size="12" fill="#646A73" text-anchor="middle">带外独立通道 · 离线同步静态工具</text>
+<polyline points="721.8,477 801.8,477" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,441.5 801.8,512.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="801.8,441.5 881.8,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="412" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="994.4" y="436.9" font-size="14" fill="#1F2329" text-anchor="middle">静态 CLI / TUI 决策树</text>
+<text x="994.4" y="456.7" font-size="12" fill="#646A73" text-anchor="middle">不依赖推理 API、向量库或编排器</text>
+<polyline points="801.8,512.5 881.8,512.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="881.8" y="483" width="225.1" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="994.4" y="507.9" font-size="14" fill="#1F2329" text-anchor="middle">人工 ICS 战时指挥</text>
+<text x="994.4" y="527.7" font-size="12" fill="#646A73" text-anchor="middle">季度无 AI 演练承接最终主权</text>
+<text x="40" y="582" font-size="12" fill="#646A73" data-role="source">来源：本文结合 Sha (2001) Simplex 架构与 AWS Static Stability 原则整理</text>
+</svg>

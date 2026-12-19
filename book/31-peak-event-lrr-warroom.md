@@ -517,4 +517,4 @@ LRR 绝不能退化成口头打勾，核心在于证据绑定审核：每项「�
 
 ---
 
-上一篇：[SRE-30｜地基｜大规模 SRE 组织演进：On-call 经济学、错误预算治理与跨区域事故指挥](./30-large-scale-sre-org.md) · [目录](./README.md) · 下一篇：[SRE-27｜索引｜Runbook 清单总表与公开事故案例库](./27-runbook-index.md)
+上一篇：[SRE-30｜地基｜大规模 SRE 组织演进：On-call 经济学、错误预算治理与跨区域事故指挥](./30-large-scale-sre-org.md) · [目录](./README.md) · 下一篇：[SRE-32｜AI 时代｜多 Agent 故障仲裁、拜占庭防欺骗与人机主权交接](./32-multi-agent-arbitration-autonomy.md)
