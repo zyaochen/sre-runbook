@@ -1,11 +1,11 @@
 {
   "type": "compare",
-  "title": "同一次 1 秒卡顿，闭环压测看不见",
+  "title": "同一次 1 秒卡顿，完整链路压测看不见",
   "subtitle": "100 秒里每 10 ms 一个请求，服务中途卡住 1 秒",
   "source": "来源：Gil Tene, wrk2 README；本文算例（示意）",
   "cards": [
     {
-      "title": "闭环工具",
+      "title": "完整链路工具",
       "verdict": "看不到高延迟",
       "tone": "risk",
       "rows": [

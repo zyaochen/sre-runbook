@@ -33,7 +33,7 @@
 <rect x="462.3" y="378" width="105.7" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
 <text x="560" y="393" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">$1,146.0k</text>
 <line x1="60" y1="403" x2="568" y2="403" stroke="#EFF0F1" stroke-width="1"/>
-<text x="60" y="423" font-size="14" fill="#646A73">P0 30天闭环率</text>
+<text x="60" y="423" font-size="14" fill="#646A73">P0 30天完整链路率</text>
 <text x="568" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">42%（复发 31%）</text>
 <line x1="60" y1="433" x2="568" y2="433" stroke="#EFF0F1" stroke-width="1"/>
 <text x="60" y="453" font-size="14" fill="#646A73">Sev0 跨团队 MTTR</text>
@@ -66,7 +66,7 @@
 <text x="632" y="393" font-size="14" fill="#646A73">单位有效 FTE 成本</text>
 <text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$362.7k（-68.4%）</text>
 <line x1="632" y1="403" x2="1140" y2="403" stroke="#EFF0F1" stroke-width="1"/>
-<text x="632" y="423" font-size="14" fill="#646A73">P0 30天闭环率</text>
+<text x="632" y="423" font-size="14" fill="#646A73">P0 30天完整链路率</text>
 <text x="1140" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">92%（复发 9%）</text>
 <line x1="632" y1="433" x2="1140" y2="433" stroke="#EFF0F1" stroke-width="1"/>
 <text x="632" y="453" font-size="14" fill="#646A73">Sev0 跨团队 MTTR</text>

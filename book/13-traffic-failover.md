@@ -12,7 +12,7 @@
 - **切走之前先确认目的地有容量，切流工具本身不要依赖控制面**。示意：三个可用区平时各跑 60%，疏散一个，剩下两个就到 90%，AWS 的做法是三个可用区时总容量超配 50% [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)；AWS 2021 年 12 月 Route 53 API 受损 7 小时，但已有的 DNS 记录和应答不受影响 [[7]](https://aws.amazon.com/message/12721/)。
 - **入口层的配置错误会一起把服务撤掉**。Meta 2021 年 10 月一条评估骨干容量的命令断开了全球骨干网的所有连接 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，各接入站点都判定自己不健康并撤销 DNS 的 BGP 通告 [[8]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，全球解析器的查询涨到平时的 30 倍 [[9]](https://blog.cloudflare.com/october-2021-facebook-outage/)。
 
-本篇讲"闭环"里最常用的执行动作：把流量从坏的副本挪到好的副本。SRE-07 讲过先止损的决策，这里给出每一层的机制、时间和局限。SRE-14 会讲为什么数据最难跟着切。
+本篇讲"完整链路"里最常用的执行动作：把流量从坏的副本挪到好的副本。SRE-07 讲过先止损的决策，这里给出每一层的机制、时间和局限。SRE-14 会讲为什么数据最难跟着切。
 
 ![四层切流：越往外覆盖越大，生效越慢](assets/13-traffic-failover/fig-01.svg)
 
@@ -89,7 +89,7 @@ Anycast 是在两个或更多分散的地理位置把同一个服务地址提供
 
 Cloudflare 2020 年 7 月 17 日的事故是同一类问题的另一面：路由把流量送错了地方。先是纽瓦克（EWR）与芝加哥（ORD）之间的骨干链路出了问题 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，引起亚特兰大（ATL）与华盛顿特区（IAD）之间的骨干拥塞 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。为了缓解拥塞，工程师想把亚特兰大的部分路由从骨干网撤掉，一行改动却开始把所有 BGP 路由泄漏进骨干网 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，骨干网上的全部流量都被送往亚特兰大 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。21:12 到 21:39 UTC 这 27 分钟里，亚特兰大吸引了来自骨干各处的流量 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，路由器很快被压垮，连在骨干上的站点随之失败 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。停用亚特兰大路由器后，流量在 21:39 UTC 开始恢复正常，21:47 UTC 前边缘服务恢复（核心数据中心随后因拥塞丢失部分日志，至 22:10 UTC 含日志与指标在内完全恢复）[[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)。复盘里写的正确改法，是停用整条 term，而不是停用其中的 prefix-list 条件 [[13]](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/)，一行之差，含义从「不发这些路由」变成了「什么都发」。
 
-两起事故的入口都是 BGP，教训各有一条。Meta 的那条是：自动撤销通告要有全局下限，比如任何时刻至少保留若干个站点的通告，或者一次最多撤掉一定比例的容量，超过就停下来等人确认（建议）。Cloudflare 的那条是：改路由策略和改代码一样要有评审和分步生效，一条会影响整个骨干的改动，先在一台路由器上看效果。两条加起来，是 SRE-09 讲的变更护栏在网络入口上的样子。
+两起事故的入口都是 BGP，教训各有一条。Meta 的那条是：自动撤销通告要有全局下限，比如任何时刻至少保留若干个站点的通告，或者一次最多撤掉一定比例的容量，超过就停下来等人确认（建议）。Cloudflare 的那条是：改路由策略和改代码一样要有评审和分步生效，一条会影响整个骨干的改动，先在一台路由器上看效果。两条加起来，是 SRE-09 讲的变更保护机制在网络入口上的样子。
 
 Anycast 把切流交给路由，快，但长连接会断，所有站点也可能一起撤。流量进了一个数据中心之后，L4 负载均衡要在更细的粒度上决定每个包去哪台后端，而且后端变化时尽量不打断已有的连接。
 
@@ -165,7 +165,7 @@ Kubernetes 里没有 lame duck 这个词，同样的事分给了几个机制。
 
 第二阶段是等在途请求。preStop 钩子在容器进入 Terminated 状态前运行 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。常见的用法是在这里睡一段时间，覆盖上面说的摘除传播时间，再加上在途请求的完成时间。示意：摘除传播要几秒，请求通常 100 毫秒内完成，睡 5 秒够用；有请求要跑 10 秒，就得睡得更久。
 
-第三阶段是退出。preStop 结束后容器进程收到 SIGTERM；整段优雅终止有一个期限 terminationGracePeriodSeconds，默认 30 秒 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，超过就被强制杀掉 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这个宽限期是最后的兜底。正常情况下在 preStop 的睡眠时间内完成；但如果应用响应不了 SIGTERM，或者某个请求卡住了，这个强制杀掉的机制保证了 Pod 最终会被回收，不会进程僵尸化。
+第三阶段是退出。preStop 结束后容器进程收到 SIGTERM；整段优雅终止有一个期限 terminationGracePeriodSeconds，默认 30 秒 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，超过就被强制杀掉 [[15]](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。这个宽限期是最后的备用保障。正常情况下在 preStop 的睡眠时间内完成；但如果应用响应不了 SIGTERM，或者某个请求卡住了，这个强制杀掉的机制保证了 Pod 最终会被回收，不会进程僵尸化。
 
 实例下线的三个阶段和对应的信号流如下所示：
 
@@ -300,7 +300,7 @@ Slack 在设计可用区隔离架构时，定下了明确的目标：在 5 分�
 
 依赖的核对要看业务的架构。如果数据库是区域级的（一个数据库为多个可用区服务），那数据库的故障会同时影响多个可用区，切流也救不了。如果是可用区级的数据库，那疏散可能是有效的。同样地，DNS、负载均衡器、监控系统等依赖也要核对。有些依赖可能看起来是"全局"的（比如一个全局的日志系统），但如果它有多个副本分布在不同的可用区，那故障可能只影响其中一部分。核对依赖时要问：如果这个依赖在故障的可用区不可用，我的服务还能工作吗？答案是"不能"，就表示疏散无效。
 
-工具的核对最容易被忽略，因为切流工具平时总是好用的。可第 9 章的 AWS 事故里，修改 DNS 记录的 API 恰恰在故障期间不可用。切流工具和故障共用一个控制面，切流这个动作本身就可能失败，这时能兜底的只有数据面：已经存在的记录和事先配好的健康检查照常工作。
+工具的核对最容易被忽略，因为切流工具平时总是好用的。可第 9 章的 AWS 事故里，修改 DNS 记录的 API 恰恰在故障期间不可用。切流工具和故障共用一个控制面，切流这个动作本身就可能失败，这时能备用保障的只有数据面：已经存在的记录和事先配好的健康检查照常工作。
 
 容量、依赖、工具三项核对里，工具这一项在公开事故里出现得最多。
 

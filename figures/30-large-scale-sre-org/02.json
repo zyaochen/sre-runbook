@@ -1,70 +1,70 @@
 {
- "type": "layers",
- "title": "大规模 SRE 靠三层混合拓扑与服务分级守住杠杆率",
- "subtitle": "按服务等级分流值班与工程投入；仅核心 20% 服务配专属 SRE 值班，其余走黄金路径自运维",
- "source": "来源：本文结合 Google SRE Workbook Ch.18/20 与 Team Topologies 整理",
- "layers": [
-  {
-   "name": "流式业务层",
-   "note": "Tier-2/3 自运维",
-   "tone": "base",
-   "items": [
-    "产品开发团队",
+  "type": "layers",
+  "title": "大规模 SRE 靠三层混合拓扑与服务分级守住杠杆率",
+  "subtitle": "按服务等级分流值班与工程投入；仅核心 20% 服务配专属 SRE 值班，其余走黄金路径自运维",
+  "source": "来源：本文结合 Google SRE Workbook Ch.18/20 与 Team Topologies 整理",
+  "layers": [
     {
-     "label": "80% 长尾服务",
-     "sub": "谁构建谁值班"
+      "name": "流式业务层",
+      "note": "Tier-2/3 自运维",
+      "tone": "base",
+      "items": [
+        "产品开发团队",
+        {
+          "label": "80% 长尾服务",
+          "sub": "谁构建谁值班"
+        },
+        "自助观测与发布"
+      ]
     },
-    "自助观测与发布"
-   ]
-  },
-  {
-   "name": "核心产品 SRE",
-   "note": "Tier-0/1 护航",
-   "tone": "main",
-   "items": [
     {
-     "label": "前 20% 核心服务",
-     "sub": "高营收与基础链路",
-     "tone": "main",
-     "emph": true
+      "name": "核心产品 SRE",
+      "note": "Tier-0/1 护航",
+      "tone": "main",
+      "items": [
+        {
+          "label": "前 20% 核心服务",
+          "sub": "高营收与基础链路",
+          "tone": "main",
+          "emph": true
+        },
+        "跨站点日不落值班",
+        "深度容量与架构协同"
+      ]
     },
-    "跨站点日不落值班",
-    "深度容量与架构协同"
-   ]
-  },
-  {
-   "name": "使能与咨询 SRE",
-   "note": "能力扩散",
-   "tone": "contrast",
-   "items": [
-    "PRR 上线准入评审",
-    "错误预算治理",
-    "Mission Control 轮岗"
-   ]
-  },
-  {
-   "name": "平台与工具 SRE",
-   "note": "亚线性杠杆",
-   "tone": "good",
-   "items": [
     {
-     "label": "黄金路径底座",
-     "sub": "CI/CD·可观测·K8s",
-     "tone": "good",
-     "emph": true
+      "name": "使能与咨询 SRE",
+      "note": "能力扩散",
+      "tone": "contrast",
+      "items": [
+        "PRR 上线准入评审",
+        "错误预算治理",
+        "Mission Control 轮岗"
+      ]
     },
-    "SLO/告警即代码",
-    "自动化演练平台"
-   ]
-  }
- ],
- "side": {
-  "title": "三条硬边界",
-  "items": [
-   "配比 < 10%",
-   "琐事 ≤ 50%",
-   "达标才接棒"
+    {
+      "name": "平台与工具 SRE",
+      "note": "亚线性杠杆",
+      "tone": "good",
+      "items": [
+        {
+          "label": "黄金路径基础设施",
+          "sub": "CI/CD·可观测·K8s",
+          "tone": "good",
+          "emph": true
+        },
+        "SLO/告警即代码",
+        "自动化演练平台"
+      ]
+    }
   ],
-  "tone": "risk"
- }
+  "side": {
+    "title": "三条硬边界",
+    "items": [
+      "配比 < 10%",
+      "琐事 ≤ 50%",
+      "达标才接棒"
+    ],
+    "tone": "risk"
+  }
 }

@@ -24,7 +24,7 @@
 
 这一篇的读者是要给服务定容量水位、配自动扩缩、做压测的工程师，以及被一次流量高峰拖垮过、想知道为什么会「越救越倒」的技术负责人。读完能回答这些问题：容量怎么定义，利用率和延迟是什么关系，冗余怎么算进水位线，过载保护怎么分层，压测怎么证明水位线是真的。它依赖故障域和冗余（[SRE-03](./03-failure-domains.md)）、SLO 和错误预算（[SRE-02](./02-slo-math.md)）、性能指标（[SRE-04](./04-troubleshooting.md)、[SRE-05](./05-observability.md)）。
 
-这一篇给「目标」补上容量水位线：让容量和冗余可量化、可验证、能用过载保护来兜底。
+这一篇给「目标」补上容量水位线：让容量和冗余可量化、可验证、能用过载保护来备用保障。
 
 ![容量是一条水位线：预测、冗余、验证、保护](assets/10-capacity-overload/fig-01.svg)
 
@@ -569,7 +569,7 @@ Facebook 的 Kraken 系统用另一种方式做压测：直接把真实用户流
 
 通过这种迭代，Kraken 把测试上限从理论容量约 70% 提到 90% 以上，请求服务能力提升 20% [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。硬件利用率提升 20% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。这说明理论容量和实际容量之间有不小的差距，只有真实压测才能发现。Kraken 管理 17 亿用户产生的流量，已在 Facebook 生产运行三年 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)。
 
-理论容量和实测上限之间的差距，只有压到真实流量才看得出来。Kraken 的做法同时是一个闭环：找到瓶颈，修掉，再多切一点流量，找下一个瓶颈。第 10 章的容量月报就是把这个闭环的结果记下来。
+理论容量和实测上限之间的差距，只有压到真实流量才看得出来。Kraken 的做法同时是一个完整链路：找到瓶颈，修掉，再多切一点流量，找下一个瓶颈。第 10 章的容量月报就是把这个完整链路的结果记下来。
 
 压测前至少确认（示意）：压测不会拖累生产，生产的变动也不会让压测失效；监控和告警齐全，不靠人盯屏幕；有随时停止和回滚的办法；工具先用小流量验证过；有历次结果可以对比；压出来的数字知道要回写到哪里（水位线、HPA 参数、容量表）。
 
@@ -657,7 +657,7 @@ AWS Service Quotas 管理超过 250 个服务的配额，每个区域约 3000 �
 
 ### 11.2 边界与限制
 
-- **M/M/1 的数字是示意。** 真实系统的到达和服务时间并不总是服从指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的闭环压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
+- **M/M/1 的数字是示意。** 真实系统的到达和服务时间并不总是服从指数分布 [[10]](https://www.cs.cmu.edu/~harchol/PerformanceModeling/chpt1.pdf)。第 3 章「利用率 90% 时响应时间 100 ms」是在 S = 10 ms、M/M/1 假设下算出来的；请求成本均匀的系统可能好一些，长尾请求多的系统会差得多。水位线最后要靠压测定。Little 定律只要求系统稳定，但用它估算在途请求时，到达率要用实际进入系统的速率；客户端数量固定、串行发请求的完整链路压测里，延迟一涨到达率就跟着降，不能把压测工具配置的速率直接代进去。
 - **Kraken、Autopilot、Borg 的数字是各自系统的自报。** Facebook 给 Kraken 定的目标是让前端集群跑在理论容量的 93% 且低于预设的延迟阈值 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)，压测上限从约 70% 提到 90% 以上 [[6]](https://www.usenix.org/system/files/conference/osdi16/osdi16-veeraraghavan.pdf)；这建立在持续的真实流量压测和多年的流量管理积累上，没有这些就照搬 93%，等于去掉了所有余量。Autopilot 让严重受 OOM 影响的作业减少到十分之一 [[16]](https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/)，前提是它的资源预测足够准。
 - **队列上限因业务而异。** 「队列不超过线程池的 50%」[[4]](https://sre.google/sre-book/addressing-cascading-failures/)针对的是流量较稳定的系统。实时系统可能希望队列更短，甚至优先处理最新的请求 [[11]](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/)；离线任务可以容忍长队列。按业务的超时和 SLO 来定。
 - **客户端节流的倍数 K 要调。** Google 一般用 2 倍 [[2]](https://sre.google/sre-book/handling-overload/)；减小 K 让节流更激进，例如改成 1.1 倍 [[2]](https://sre.google/sre-book/handling-overload/)，增大 K 则更保守，更多请求会打到后端再被拒绝。后端拒绝一个请求越贵，K 越应该小。

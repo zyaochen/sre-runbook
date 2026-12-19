@@ -1,4 +1,4 @@
-# SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故
+# SRE-08｜地基｜复盘与组织学习：无责复盘、行动项完整链路、怎么读公开事故
 
 > 事故结束时，差距只是停止扩大，还没有收回来。复盘把事故暴露出的系统条件，转化为有负责人、可验证、被追踪关闭的工程改动。
 >
@@ -512,7 +512,7 @@ GitHub 的复盘里有一个显著的设计决策：在恢复过程中，他们�
 
 2017 年 1 月 31 日，GitLab.com 停机约 18 小时[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。故障起点是一次数据库误操作，但停机拖到 18 小时源于备份链条的多处失效。
 
-数据库服务器没有启用 Azure 磁盘快照，定期的 pg_dump 备份也没在工作[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。最后用来兜底的是停机前约 6 小时的 LVM 快照[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)，避免丢失近 24 小时数据。
+数据库服务器没有启用 Azure 磁盘快照，定期的 pg_dump 备份也没在工作[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。最后用来备用保障的是停机前约 6 小时的 LVM 快照[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)，避免丢失近 24 小时数据。
 
 pg_dump 备份之所以失效，是因为备份脚本仍使用 PostgreSQL 9.2 客户端，而数据库已升级到 9.6[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。这个看似不起眼的版本不匹配，最终换来估计 5,000 个项目、5,000 条评论与 700 个新用户账号的数据丢失[[18]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)。
 
