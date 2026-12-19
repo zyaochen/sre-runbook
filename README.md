@@ -6,6 +6,8 @@
 
 在线阅读：<https://zyaochen.github.io/sre-runbook/>，带侧边目录、全文搜索和公式渲染。它由 `mkdocs.yml` 从 `book/` 生成，推送到 main 后自动发布；本地预览：`pip install -r docs-site/requirements.txt && mkdocs serve`。
 
+交互游乐场：<https://zyaochen.github.io/sre-runbook/playground/>，纯浏览器绘制的手绘风格交互演示，把 Toil 50% 上限防自食、可用性级别与预算兑换、失败域 k-of-n vs 串行、Canary 泊松统计检验、MTTR 右偏与中位数、Leveling 削峰岸谷、Chaos 实验爆炸半径七个 SRE 原则做成可拖参数、可回放的实验，另有时间剧场当全书结构总览；附通关徽章与单副图存图。餐饮与电子书一致：免装依赖、深浅色初始化、分享链接直达具体实验。
+
 ## SRE 系列十二书
 
 本书是十二卷 SRE 工程电子书系列的方法论总纲，各卷分工如下：
