@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">利用率越过七成拐点后，排队延迟与在途并发陡峭发散</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单 Pod M/M/c 队列（8 并发槽、20 ms 服务耗时）的平均响应时间；3 AZ 平时跑 65% 掉 1 AZ 即跃升至 97.5%</text>
+<text x="40" y="140" font-size="12" fill="#646A73">平均响应时间 W（ms）</text>
+<line x1="79.6" y1="452" x2="895" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="352" x2="895" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="356" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<line x1="79.6" y1="252" x2="895" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="256" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="152" x2="895" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">150</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">50%</text>
+<text x="181.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">60%</text>
+<text x="283.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">70%</text>
+<text x="385.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">75%</text>
+<text x="487.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">80%</text>
+<text x="589.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">85%</text>
+<text x="691.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">90%</text>
+<text x="793" y="474" font-size="12" fill="#646A73" text-anchor="middle">95%</text>
+<text x="895" y="474" font-size="12" fill="#646A73" text-anchor="middle">98%</text>
+<text x="487.3" y="498" font-size="12" fill="#646A73" text-anchor="middle">单节点资源利用率 ρ</text>
+<polygon points="79.6,411.4 181.5,410.2 283.4,407.4 385.4,404.8 487.3,400.6 589.2,393 691.1,377 793,327.6 895,178 895,452 79.6,452" fill="#FEF1F1" fill-opacity="0.6"/>
+<polyline points="79.6,411.4 181.5,410.2 283.4,407.4 385.4,404.8 487.3,400.6 589.2,393 691.1,377 793,327.6 895,178" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="411.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="401.4" font-size="12" fill="#D83931" font-weight="bold">20.3ms</text>
+<circle cx="181.5" cy="410.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="181.5" y="398.2" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">20.9ms</text>
+<circle cx="283.4" cy="407.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="283.4" y="395.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">22.3ms</text>
+<circle cx="385.4" cy="404.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="385.4" y="392.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">23.6ms</text>
+<circle cx="487.3" cy="400.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="487.3" y="388.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">25.7ms</text>
+<circle cx="589.2" cy="393" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="589.2" y="381" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">29.5ms</text>
+<circle cx="691.1" cy="377" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="691.1" y="399" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">37.5ms</text>
+<circle cx="793" cy="327.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="801" y="347.6" font-size="12" fill="#D83931" font-weight="bold">62.2ms</text>
+<circle cx="895" cy="178" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,443.8 181.5,442 283.4,439.6 385.4,437.8 487.3,435.6 589.2,432 691.1,425 793,404.8 895,344.6" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="443.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="433.8" font-size="12" fill="#245BDB" font-weight="bold">4.1ms</text>
+<circle cx="181.5" cy="442" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="181.5" y="430" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">5ms</text>
+<circle cx="283.4" cy="439.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="283.4" y="427.6" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">6.2ms</text>
+<circle cx="385.4" cy="437.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="385.4" y="425.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">7.1ms</text>
+<circle cx="487.3" cy="435.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="487.3" y="423.6" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">8.2ms</text>
+<circle cx="589.2" cy="432" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="589.2" y="420" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">10ms</text>
+<circle cx="691.1" cy="425" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="691.1" y="413" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">13.5ms</text>
+<circle cx="793" cy="404.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="793" y="426.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">23.6ms</text>
+<circle cx="895" cy="344.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="907" y="179" font-size="13" fill="#D83931" font-weight="bold">M/M/c 平均响应时间 W（ms）</text>
+<text x="907" y="195" font-size="12" fill="#D83931">137ms</text>
+<text x="907" y="345.6" font-size="13" fill="#245BDB" font-weight="bold">Little 定律在途请求数 L（个）</text>
+<text x="907" y="361.6" font-size="12" fill="#245BDB">53.7ms</text>
+<text x="785" y="317.6" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">95% 延迟 3.11 倍</text>
+<text x="887" y="168" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">98% 飙至 137ms</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/31.py Model 1A/1C（示意；Erlang-C 精确求解）</text>
+</svg>

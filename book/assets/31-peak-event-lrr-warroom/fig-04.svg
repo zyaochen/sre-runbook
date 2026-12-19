@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1300 420" width="1300" height="420">
+<rect x="0" y="0" width="1300" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">五分钟扩容冷启动制造三千万丢单，静态预热性价比超百倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">120,000 QPS 零点脉冲峰值、6 小时活动窗下四种容量供给策略对比（按 50% 失败重试恢复保守计损）</text>
+<rect x="40" y="134.4" width="1220" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1218" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1218" height="12" fill="#F5F6F7"/>
+<rect x="41" y="262.4" width="1218" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="178.4" x2="1260" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1259" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1259" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1259" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1259" y2="262.4" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1259" y2="304.4" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="134.4" width="1220" height="212" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">扩容与预热策略</text>
+<text x="367.1" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">初始规模 / 滞后</text>
+<text x="559" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">丢弃请求</text>
+<text x="698.9" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">6h 云成本</text>
+<text x="844.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">净营收损失</text>
+<text x="998" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">综合总成本</text>
+<text x="58" y="204.3" font-size="14" fill="#D83931" font-weight="bold">纯响应式自动扩缩（0% 预热）</text>
+<text x="367.1" y="204.3" font-size="14" fill="#D83931" font-weight="bold">40 台 / 300 秒</text>
+<text x="559" y="204.3" font-size="14" fill="#1F2329">3,000 万</text>
+<text x="698.9" y="204.3" font-size="14" fill="#1F2329">$2,333</text>
+<text x="844.6" y="204.3" font-size="14" fill="#D83931" font-weight="bold">$250,000</text>
+<text x="998" y="204.3" font-size="14" fill="#D83931" font-weight="bold">$252,333</text>
+<text x="58" y="246.3" font-size="14" fill="#D46B08" font-weight="bold">半预热 + 温池（50% 预热）</text>
+<text x="367.1" y="246.3" font-size="14" fill="#1F2329">180 台 / 90 秒</text>
+<text x="559" y="246.3" font-size="14" fill="#1F2329">270 万</text>
+<text x="698.9" y="246.3" font-size="14" fill="#1F2329">$2,889</text>
+<text x="844.6" y="246.3" font-size="14" fill="#1F2329">$22,500</text>
+<text x="998" y="246.3" font-size="14" fill="#1F2329">$25,389</text>
+<text x="58" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">计划静态预热（100% N+1）</text>
+<text x="367.1" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">360 台 / 0 秒</text>
+<text x="559" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">0</text>
+<text x="698.9" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">$3,780</text>
+<text x="844.6" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">$0</text>
+<text x="998" y="288.3" font-size="14" fill="#2EA121" font-weight="bold">$3,780（ROI 172.7:1）</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">未压测盲目翻倍（200% 静态）</text>
+<text x="367.1" y="330.3" font-size="14" fill="#1F2329">720 台 / 0 秒</text>
+<text x="559" y="330.3" font-size="14" fill="#1F2329">0</text>
+<text x="698.9" y="330.3" font-size="14" fill="#1F2329">$7,560</text>
+<text x="844.6" y="330.3" font-size="14" fill="#1F2329">$0</text>
+<text x="998" y="330.3" font-size="14" fill="#1F2329">$7,560（浪费未解锁瓶颈）</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/31.py Model 3（示意）</text>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "type": "bars",
+  "title": "缓存命中率从九成八跌到九成二，十倍流量下回源暴涨四十倍",
+  "subtitle": "基线 10,000 QPS（98% 命中、回源 200 QPS）叠加 10 倍大促峰值（100,000 QPS）后的源站 QPS 放大倍数",
+  "source": "来源：本文 calc/31.py Model 1B（示意）",
+  "unit": " 倍",
+  "rows": [
+    {
+      "label": "98% 命中（2% 回源 · 2,000 QPS）",
+      "value": 10.0,
+      "tone": "good",
+      "note": "命中无退化"
+    },
+    {
+      "label": "96% 命中（4% 回源 · 4,000 QPS）",
+      "value": 20.0,
+      "tone": "main"
+    },
+    {
+      "label": "95% 命中（5% 回源 · 5,000 QPS）",
+      "value": 25.0,
+      "tone": "contrast"
+    },
+    {
+      "label": "92% 命中（8% 回源 · 8,000 QPS）",
+      "value": 40.0,
+      "tone": "risk",
+      "note": "仅跌 6 pp 即 4 倍回源"
+    },
+    {
+      "label": "90% 命中（10% 回源 · 10,000 QPS）",
+      "value": 50.0,
+      "tone": "risk"
+    },
+    {
+      "label": "85% 命中（15% 回源 · 15,000 QPS）",
+      "value": 75.0,
+      "tone": "risk",
+      "note": "源站数据库直接过载"
+    }
+  ],
+  "ref": {
+    "value": 10.0,
+    "label": "前端流量峰值倍数 10 倍"
+  }
+}

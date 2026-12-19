@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三成流量线性外推高估近三倍，热点锁在临界点后吞吐倒退</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">通用可扩展定律（USL）下三种链路的实测吞吐 vs 从 N=6 线性外推；未优化热点链路在 N*=23.15 拐头下滑</text>
+<text x="40" y="140" font-size="12" fill="#646A73">系统有效吞吐量（QPS）</text>
+<line x1="97.8" y1="452" x2="775.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="87.8" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="97.8" y1="392" x2="775.9" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="87.8" y="396" font-size="12" fill="#646A73" text-anchor="end">10,000</text>
+<line x1="97.8" y1="332" x2="775.9" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="87.8" y="336" font-size="12" fill="#646A73" text-anchor="end">20,000</text>
+<line x1="97.8" y1="272" x2="775.9" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="87.8" y="276" font-size="12" fill="#646A73" text-anchor="end">30,000</text>
+<line x1="97.8" y1="212" x2="775.9" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="87.8" y="216" font-size="12" fill="#646A73" text-anchor="end">40,000</text>
+<line x1="97.8" y1="152" x2="775.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="87.8" y="156" font-size="12" fill="#646A73" text-anchor="end">50,000</text>
+<text x="97.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=1</text>
+<text x="194.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=6</text>
+<text x="291.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=12</text>
+<text x="388.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=18</text>
+<text x="485.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=24</text>
+<text x="582.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=30</text>
+<text x="679.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=40</text>
+<text x="775.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">N=50</text>
+<text x="436.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">并发与节点扩展规模 N</text>
+<polygon points="97.8,446 194.7,422.7 291.6,407.6 388.4,401.7 485.3,400.5 582.2,401.7 679.1,405.6 775.9,409.9 775.9,452 97.8,452" fill="#FEF1F1" fill-opacity="0.6"/>
+<polyline points="97.8,447.1 194.7,422.7 291.6,393.4 388.4,364.1 485.3,334.8 582.2,305.5 679.1,256.7 775.9,207.9" fill="none" stroke="#BBBFC4" stroke-width="2.5"/>
+<circle cx="97.8" cy="447.1" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="194.7" cy="422.7" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="291.6" cy="393.4" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="388.4" cy="364.1" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="485.3" cy="334.8" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="582.2" cy="305.5" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="679.1" cy="256.7" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="775.9" cy="207.9" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<polyline points="97.8,446 194.7,417.9 291.6,388.3 388.4,363.2 485.3,342.3 582.2,325.3 679.1,304.2 775.9,290.5" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="97.8" cy="446" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="194.7" cy="417.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="202.7" y="437.9" font-size="12" fill="#2EA121" font-weight="bold">5,690QPS</text>
+<circle cx="291.6" cy="388.3" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="283.6" y="378.3" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="end">10,621QPS</text>
+<circle cx="388.4" cy="363.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="380.4" y="353.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="end">14,804QPS</text>
+<circle cx="485.3" cy="342.3" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="582.2" cy="325.3" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="679.1" cy="304.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="687.1" y="324.2" font-size="12" fill="#2EA121" font-weight="bold">24,631QPS</text>
+<circle cx="775.9" cy="290.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="97.8,446 194.7,419.3 291.6,394.4 388.4,376.4 485.3,363.9 582.2,355.7 679.1,348.8 775.9,347.2" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="97.8" cy="446" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="194.7" cy="419.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="186.7" y="409.3" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="end">5,445QPS</text>
+<circle cx="291.6" cy="394.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="388.4" cy="376.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="485.3" cy="363.9" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="485.3" y="385.9" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">14,681QPS</text>
+<circle cx="582.2" cy="355.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="582.2" y="377.7" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">16,043QPS</text>
+<circle cx="679.1" cy="348.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="679.1" y="370.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">17,197QPS</text>
+<circle cx="775.9" cy="347.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="97.8,446 194.7,422.7 291.6,407.6 388.4,401.7 485.3,400.5 582.2,401.7 679.1,405.6 775.9,409.9" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="97.8" cy="446" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="194.7" cy="422.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="291.6" cy="407.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="299.6" y="427.6" font-size="12" fill="#D83931" font-weight="bold">7,396QPS</text>
+<circle cx="388.4" cy="401.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="396.4" y="421.7" font-size="12" fill="#D83931" font-weight="bold">8,388QPS</text>
+<circle cx="485.3" cy="400.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="493.3" y="420.5" font-size="12" fill="#D83931" font-weight="bold">8,576QPS</text>
+<circle cx="582.2" cy="401.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="590.2" y="391.7" font-size="12" fill="#D83931" font-weight="bold">8,378QPS</text>
+<circle cx="679.1" cy="405.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="679.1" y="427.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">7,732QPS</text>
+<circle cx="775.9" cy="409.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="787.9" y="212.4" font-size="13" fill="#646A73" font-weight="bold">热点链路 N=6 线性外推（高估陷阱）</text>
+<text x="787.9" y="291.5" font-size="13" fill="#2EA121" font-weight="bold">无状态分片读（σ=0.010, κ=0.00015）</text>
+<text x="787.9" y="307.5" font-size="12" fill="#2EA121">26,918QPS</text>
+<text x="787.9" y="348.2" font-size="13" fill="#245BDB" font-weight="bold">单元化分段锁优化后（σ=0.018, κ=0.00040）</text>
+<text x="787.9" y="364.2" font-size="12" fill="#245BDB">17,470QPS</text>
+<text x="787.9" y="410.9" font-size="13" fill="#D83931" font-weight="bold">热点库存未优化（σ=0.035, κ=0.00180）</text>
+<text x="787.9" y="426.9" font-size="12" fill="#D83931">7,018QPS</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/31.py Model 2（示意；基于 Neil Gunther USL）</text>
+</svg>
