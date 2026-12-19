@@ -1,8 +1,8 @@
 # SRE-28｜索引｜可靠性算术速查：七组公式、适用条件与复算脚本
 
-> 本卷将散落在 28 篇正文里的可靠性算式归拢为七组速查公式，逐条写明变量、适用前提、失效边界、书中原算例与直接复算命令。
+> 本卷将散落在 30 篇正文里的可靠性算式归拢为七组速查公式，逐条写明变量、适用前提、失效边界、书中原算例与直接复算命令。
 >
-> 所有算例均可通过 `tools/arith.py` 复现；全书 28 篇正文（SRE-01 至 SRE-26、SRE-29 至 SRE-30）还配套了独立脚本 `calc/NN.py`，可直接运行无参报告、`--selftest` 断言与 `--json` 输出，或经 `tools/arith.py run <NN|all>` 统一调度。标「本文推算」的为同公式换参，标「示意」的为假设数字。
+> 所有算例均可通过 `tools/arith.py` 复现；全书 30 篇正文（SRE-01 至 SRE-26、SRE-29 至 SRE-32）还配套了独立脚本 `calc/NN.py`，可直接运行无参报告、`--selftest` 断言与 `--json` 输出，或经 `tools/arith.py run <NN|all>` 统一调度。标「本文推算」的为同公式换参，标「示意」的为假设数字。
 
 ## 核心结论
 
@@ -431,7 +431,9 @@ P(majority lost) = 0.000592
 | `canary`、`twosample`、`samplesize`、`zero`、`falsepos`、`precision` | 检验与判定 | 5.1–5.6 |
 | `sampling`、`mttr`、`avail` | 采样误差、MTTR 区间、时间口径可用率 | 6.1–6.4 |
 | `rpo`、`quorum`、`conflict` | 丢失写入、多数派、冲突概率 | 7.2–7.5 |
-| `run <NN>`、`run all` | 28 篇正文独立算例脚本（`calc/01.py`–`26.py`、`29.py`–`30.py`），纯标准库，支持无参报告、`--selftest` 与 `--json` | [SRE-01](./01-history.md)–[SRE-26](./26-next-decade.md)、[SRE-29](./29-agent-closed-loop-ops.md)、[SRE-30](./30-large-scale-sre-org.md) |
+| `run <NN>`、`run all` | 30 篇正文独立算例脚本（`calc/01.py`–`26.py`、`29.py`–`32.py`），纯标准库，支持无参报告、`--selftest` 与 `--json` | [SRE-01](./01-history.md)–[SRE-26](./26-next-decade.md)、[SRE-29](./29-agent-closed-loop-ops.md)–[SRE-32](./32-multi-agent-arbitration-autonomy.md) |
+
+扩展专题的进阶算术（含 [SRE-31](./31-peak-event-lrr-warroom.md) 的 USL 峰值拐点与开关腐化模型，以及 [SRE-32](./32-multi-agent-arbitration-autonomy.md) `calc/32.py` 的 Fleming/IEC 61508 $`\beta`$ 因子多 Agent 共模投票、香农只读探针互信息 $`I(H;E)`$、一致贝叶斯条件化不对称代价门槛 $`\Lambda^*(q)`$、自动化悖论与 Simplex 对数正态混合尾部风险）统一收在各自独立脚本中，可直接运行 `python3 tools/arith.py run 32` 或 `python3 calc/32.py --selftest` 复算核验。
 
 ## 第 9 章 · 反模式与边界
 
@@ -486,6 +488,7 @@ P(majority lost) = 0.000592
 - [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](./14-data-plane-ha.md)：多数派、读写仲裁和复制延迟
 - [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](./17-reliability-metrics.md)：MTTR 的统计问题和口径
 - [SRE-27｜索引｜Runbook 清单总表与公开事故案例库](./27-runbook-index.md)：全书清单和事故案例
+- [SRE-32｜AI 时代｜多 Agent 故障仲裁、拜占庭防欺骗与人机主权交接](./32-multi-agent-arbitration-autonomy.md)：$`\beta`$ 因子共模地板、只读探针互信息、不对称代价门槛 $`\Lambda^*`$ 与 Simplex 尾部风险算例（`calc/32.py`）
 
 ## 参考文献
 

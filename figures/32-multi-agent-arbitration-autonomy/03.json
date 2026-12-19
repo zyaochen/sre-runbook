@@ -1,0 +1,113 @@
+{
+  "type": "graph",
+  "title": "假设冲突时用只读探针证伪，无法收敛则自动退回安全止损",
+  "subtitle": "确定性仲裁状态机：严禁在证据不足时强行投票拍板，未过置信门槛一律转入根因无关止损与主动核验交接",
+  "source": "来源：本文 calc/32.py Model 2 状态机设计",
+  "stages": [
+    {
+      "name": "1. 假设汇总",
+      "nodes": [
+        {
+          "id": "conflict",
+          "title": "CONFLICTED",
+          "sub": "专家假设互斥（H1 vs H2）",
+          "tone": "contrast"
+        }
+      ]
+    },
+    {
+      "name": "2. 只读实验",
+      "nodes": [
+        {
+          "id": "probe",
+          "title": "PROBING",
+          "sub": "执行高 I(H;E) 只读探针",
+          "tone": "main",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "3. 后验裁决",
+      "nodes": [
+        {
+          "id": "resolved",
+          "title": "RESOLVED",
+          "sub": "后验 ≥ 95% 且过 Λ* 门",
+          "tone": "good"
+        },
+        {
+          "id": "unresolved",
+          "title": "UNRESOLVED",
+          "sub": "探针矛盾 / 指向未知 H0",
+          "tone": "risk"
+        }
+      ]
+    },
+    {
+      "name": "4. 受控收敛",
+      "nodes": [
+        {
+          "id": "remediate",
+          "title": "最小可逆修复",
+          "sub": "过 OPA + 租约 + 自动验收",
+          "tone": "good"
+        },
+        {
+          "id": "contain",
+          "title": "SAFE_CONTAINMENT",
+          "sub": "切流 / 限流 / 降级保核心",
+          "tone": "main"
+        }
+      ]
+    },
+    {
+      "name": "5. 主权交接",
+      "nodes": [
+        {
+          "id": "human",
+          "title": "主动核验交接",
+          "sub": "附少数派意见 + 独立指标",
+          "tone": "base"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "conflict",
+      "to": "probe"
+    },
+    {
+      "from": "probe",
+      "to": "resolved",
+      "tone": "good"
+    },
+    {
+      "from": "probe",
+      "to": "unresolved",
+      "tone": "risk"
+    },
+    {
+      "from": "resolved",
+      "to": "remediate",
+      "tone": "good"
+    },
+    {
+      "from": "unresolved",
+      "to": "contain",
+      "tone": "risk",
+      "weight": "heavy"
+    },
+    {
+      "from": "contain",
+      "to": "human"
+    },
+    {
+      "from": "remediate",
+      "to": "human",
+      "label": "回滚",
+      "dashed": true
+    }
+  ]
+}

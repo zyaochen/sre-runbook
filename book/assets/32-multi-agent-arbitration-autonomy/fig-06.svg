@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">静默自治逼近九成九时人类拦截崩塌，主动核验演练可拉回五倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">月均 1,000 条告警下，随静默自愈率爬升至 99.5%，被动审批真拦截率跌至 11.7%，主动核验加无 AI 演练拉回至 57.5%</text>
+<text x="40" y="140" font-size="12" fill="#646A73">人类对坏提案的真实拦截率（%）</text>
+<line x1="79.6" y1="452" x2="915.8" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="915.8" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="915.8" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="915.8" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="915.8" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="915.8" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">50%</text>
+<text x="246.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">80%</text>
+<text x="414.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">90%</text>
+<text x="581.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">95%</text>
+<text x="748.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">99%</text>
+<text x="915.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">99.5%</text>
+<text x="497.7" y="498" font-size="12" fill="#646A73" text-anchor="middle">Agent 静默自愈占比 r_auto</text>
+<polygon points="79.6,203.9 246.8,227.9 414.1,244.7 581.3,258.5 748.6,276.2 915.8,279.5 915.8,452 79.6,452" fill="#E4FAE1" fill-opacity="0.6"/>
+<polyline points="79.6,203.9 246.8,227.9 414.1,244.7 581.3,258.5 748.6,276.2 915.8,279.5" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="203.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="193.9" font-size="12" fill="#2EA121" font-weight="bold">82.7%</text>
+<circle cx="246.8" cy="227.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="246.8" y="215.9" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">74.7%</text>
+<circle cx="414.1" cy="244.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="414.1" y="232.7" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">69.1%</text>
+<circle cx="581.3" cy="258.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="581.3" y="246.5" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">64.5%</text>
+<circle cx="748.6" cy="276.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="748.6" y="264.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">58.6%</text>
+<circle cx="915.8" cy="279.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,246.8 246.8,308 414.1,344.3 581.3,372.8 748.6,410 915.8,416.9" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="246.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="236.8" font-size="12" fill="#D83931" font-weight="bold">68.4%</text>
+<circle cx="246.8" cy="308" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="246.8" y="330" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">48%</text>
+<circle cx="414.1" cy="344.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="414.1" y="332.3" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">35.9%</text>
+<circle cx="581.3" cy="372.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="581.3" y="360.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">26.4%</text>
+<circle cx="748.6" cy="410" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="748.6" y="398" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">14%</text>
+<circle cx="915.8" cy="416.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="927.8" y="280.5" font-size="13" fill="#2EA121" font-weight="bold">主动核验卡片 + 季度无 AI 演练</text>
+<text x="927.8" y="296.5" font-size="12" fill="#2EA121">57.5%</text>
+<text x="927.8" y="417.9" font-size="13" fill="#D83931" font-weight="bold">被动同意按钮（无离线演练）</text>
+<text x="927.8" y="433.9" font-size="12" fill="#D83931">11.7%</text>
+<text x="573.3" y="392.8" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">95% 自治跌至 26.4%</text>
+<text x="907.8" y="436.9" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">橡胶图章仅剩 11.7%</text>
+<text x="907.8" y="299.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">拉回至 57.5%（4.90x）</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/32.py Model 4（示意；基于 Bainbridge 自动化铁律建模）</text>
+</svg>

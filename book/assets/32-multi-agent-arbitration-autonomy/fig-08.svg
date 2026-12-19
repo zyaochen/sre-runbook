@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 546" width="1200" height="546">
+<rect x="0" y="0" width="1200" height="546" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Simplex 加零 LLM 接管将尾部灾难压低九成九，兼顾快速中位恢复</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">年均 200 起事故（含 8% 推理面同步故障）下三种架构的对数正态混合分布精确求解结果</text>
+<rect x="40" y="128" width="357.3" height="354" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">纯人工值班基线</text>
+<text x="90" y="191.6" font-size="13" fill="#646A73">无 LLM 依赖 / 稳健但中位慢</text>
+<line x1="60" y1="276" x2="377.3" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="306" font-size="14" fill="#646A73">常态 P50 MTTR</text>
+<text x="377.3" y="306" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">28.0 分钟</text>
+<line x1="60" y1="316" x2="377.3" y2="316" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="336" font-size="14" fill="#646A73">推理宕机 P50 MTTR</text>
+<text x="377.3" y="336" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">30.0 分钟</text>
+<line x1="60" y1="346" x2="377.3" y2="346" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="366" font-size="14" fill="#646A73">综合 P99 MTTR</text>
+<text x="377.3" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">68.6 分钟</text>
+<line x1="60" y1="376" x2="377.3" y2="376" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="396" font-size="14" fill="#646A73">推理宕机灾难概率</text>
+<text x="377.3" y="396" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">5.11%</text>
+<line x1="60" y1="406" x2="377.3" y2="406" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="426" font-size="14" fill="#646A73">综合尾部灾难概率</text>
+<text x="377.3" y="426" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.19%</text>
+<line x1="60" y1="436" x2="377.3" y2="436" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="456" font-size="14" fill="#646A73">年均等效停机</text>
+<text x="377.3" y="456" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">908.7 分钟</text>
+<rect x="421.3" y="128" width="357.3" height="354" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="452.3" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="452.3" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">②</text>
+<text x="471.3" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 无约束多 Agent</text>
+<rect x="471.3" y="181" width="134.1" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="538.4" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">尾部灾难放大 5.76x</text>
+<text x="471.3" y="223.6" font-size="13" fill="#646A73">多数投票 / 无 Simplex / 循环依赖</text>
+<line x1="441.3" y1="276" x2="758.7" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="306" font-size="14" fill="#646A73">常态 P50 MTTR</text>
+<text x="758.7" y="306" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">6.3 分钟（表象快）</text>
+<line x1="441.3" y1="316" x2="758.7" y2="316" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="336" font-size="14" fill="#646A73">推理宕机 P50 MTTR</text>
+<rect x="662" y="321" width="96.6" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="750.7" y="336" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">92.0 分钟</text>
+<line x1="441.3" y1="346" x2="758.7" y2="346" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="366" font-size="14" fill="#646A73">综合 P99 MTTR</text>
+<rect x="651.4" y="351" width="107.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="750.7" y="366" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">171.3 分钟</text>
+<line x1="441.3" y1="376" x2="758.7" y2="376" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="396" font-size="14" fill="#646A73">推理宕机灾难概率</text>
+<rect x="672.7" y="381" width="86" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="750.7" y="396" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">88.30%</text>
+<line x1="441.3" y1="406" x2="758.7" y2="406" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="426" font-size="14" fill="#646A73">综合尾部灾难概率</text>
+<rect x="672.7" y="411" width="86" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="750.7" y="426" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">18.40%</text>
+<line x1="441.3" y1="436" x2="758.7" y2="436" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="456" font-size="14" fill="#646A73">年均等效停机</text>
+<text x="758.7" y="456" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">662.9 分钟</text>
+<rect x="802.7" y="128" width="357.3" height="354" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="814.7" y="127" width="333.3" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<circle cx="833.7" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="833.7" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">③</text>
+<text x="852.7" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ Simplex + 零 LLM</text>
+<text x="852.7" y="199.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">接管</text>
+<rect x="852.7" y="212" width="126.5" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="915.9" y="228.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">尾部灾难降 98.7%</text>
+<text x="852.7" y="254.6" font-size="13" fill="#646A73">正交探针 + 安全包络 + 离线应急 CLI</text>
+<line x1="822.7" y1="276" x2="1140" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="306" font-size="14" fill="#646A73">常态 P50 MTTR</text>
+<text x="1140" y="306" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">8.0 分钟（快 3.5x）</text>
+<line x1="822.7" y1="316" x2="1140" y2="316" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="336" font-size="14" fill="#646A73">推理宕机 P50 MTTR</text>
+<text x="1140" y="336" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">23.0 分钟（15s 切回）</text>
+<line x1="822.7" y1="346" x2="1140" y2="346" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="366" font-size="14" fill="#646A73">综合 P99 MTTR</text>
+<text x="1140" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">34.1 分钟（-80.1%）</text>
+<line x1="822.7" y1="376" x2="1140" y2="376" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="396" font-size="14" fill="#646A73">推理宕机灾难概率</text>
+<text x="1140" y="396" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.64%</text>
+<line x1="822.7" y1="406" x2="1140" y2="406" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="426" font-size="14" fill="#646A73">综合尾部灾难概率</text>
+<text x="1140" y="426" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.24%（-98.7%）</text>
+<line x1="822.7" y1="436" x2="1140" y2="436" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="456" font-size="14" fill="#646A73">年均等效停机</text>
+<text x="1140" y="456" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">314.4 分钟（-65.4%）</text>
+<text x="40" y="522" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/32.py Model 5（示意；灾难线为 MTTR＞60m 或 ＞30% 误伤）</text>
+</svg>

@@ -1,0 +1,58 @@
+{
+  "type": "tree",
+  "title": "Simplex 裁决器守住安全包络，推理面失联十五秒切回零 LLM 接管",
+  "subtitle": "打破多 Agent 控制面与生产故障的循环依赖：复杂推理层永不掌控安全基线，超时即自动撤销租约交还主权",
+  "source": "来源：本文结合 Sha (2001) Simplex 架构与 AWS Static Stability 原则整理",
+  "root": {
+    "label": "Simplex 确定性裁决器",
+    "sub": "零 LLM 依赖 · 心跳与安全包络硬校验",
+    "tone": "main",
+    "children": [
+      {
+        "label": "高性能多 Agent 控制面",
+        "sub": "常态运行 · 异构专家 + 只读探针",
+        "tone": "base",
+        "children": [
+          {
+            "label": "短周期写入租约",
+            "sub": "15 秒心跳续期 · 超时自动失效"
+          },
+          {
+            "label": "OPA / Cedar 同步门",
+            "sub": "越界即降级，无权修改裁决器"
+          }
+        ]
+      },
+      {
+        "label": "确定性安全控制器",
+        "sub": "形式化验证 · 越界或失联瞬时接管",
+        "tone": "good",
+        "children": [
+          {
+            "label": "冻结所有自主写操作",
+            "sub": "撤销 Agent 凭证 + 排空在途任务"
+          },
+          {
+            "label": "静态安全止损预案",
+            "sub": "切流 / 降级 / 限流保 L0 核心"
+          }
+        ]
+      },
+      {
+        "label": "零 LLM 应急接管包",
+        "sub": "带外独立通道 · 离线同步静态工具",
+        "tone": "risk",
+        "children": [
+          {
+            "label": "静态 CLI / TUI 决策树",
+            "sub": "不依赖推理 API、向量库或编排器"
+          },
+          {
+            "label": "人工 ICS 战时指挥",
+            "sub": "季度无 AI 演练承接最终主权"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 454" width="1200" height="454">
+<rect x="0" y="0" width="1200" height="454" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">假设冲突时用只读探针证伪，无法收敛则自动退回安全止损</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">确定性仲裁状态机：严禁在证据不足时强行投票拍板，未过置信门槛一律转入根因无关止损与主动核验交接</text>
+<text x="113.6" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1. 假设汇总</text>
+<text x="356.8" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2. 只读实验</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">3. 后验裁决</text>
+<text x="843.2" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">4. 受控收敛</text>
+<text x="1086.4" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">5. 主权交接</text>
+<polyline points="191.2,274 269.2,274" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="269.2,268 279.2,274 269.2,280" fill="#8F959E"/>
+<polyline points="434.4,274 475.4,274 475.4,211 512.4,211" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="512.4,205 522.4,211 512.4,217" fill="#34C724"/>
+<polyline points="434.4,274 475.4,274 475.4,337 512.4,337" fill="none" stroke="#F54A45" stroke-width="2"/>
+<polygon points="512.4,331 522.4,337 512.4,343" fill="#F54A45"/>
+<polyline points="677.6,211 755.6,211" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="755.6,205 765.6,211 755.6,217" fill="#34C724"/>
+<polyline points="677.6,337 755.6,337" fill="none" stroke="#F54A45" stroke-width="3.5"/>
+<polygon points="755.6,331 765.6,337 755.6,343" fill="#F54A45"/>
+<polyline points="920.8,337 961.8,337 961.8,274 998.8,274" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="998.8,268 1008.8,274 998.8,280" fill="#8F959E"/>
+<polyline points="920.8,211 961.8,211 961.8,274 998.8,274" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="998.8,268 1008.8,274 998.8,280" fill="#8F959E"/>
+<rect x="40" y="221" width="147.2" height="106" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="113.6" y="259.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">CONFLICTED</text>
+<text x="113.6" y="279.7" font-size="12" fill="#646A73" text-anchor="middle">专家假设互斥（H1</text>
+<text x="113.6" y="298.7" font-size="12" fill="#646A73" text-anchor="middle">vs H2）</text>
+<rect x="283.2" y="221" width="147.2" height="106" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="356.8" y="259.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">PROBING</text>
+<text x="356.8" y="279.7" font-size="12" fill="#646A73" text-anchor="middle">执行高 I(H;E) 只读</text>
+<text x="356.8" y="298.7" font-size="12" fill="#646A73" text-anchor="middle">探针</text>
+<rect x="526.4" y="158" width="147.2" height="106" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="600" y="196.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">RESOLVED</text>
+<text x="600" y="216.7" font-size="12" fill="#646A73" text-anchor="middle">后验 ≥ 95% 且过</text>
+<text x="600" y="235.7" font-size="12" fill="#646A73" text-anchor="middle">Λ* 门</text>
+<rect x="526.4" y="284" width="147.2" height="106" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="600" y="311.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">UNRESOLVE</text>
+<text x="600" y="333.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">D</text>
+<text x="600" y="353.7" font-size="12" fill="#646A73" text-anchor="middle">探针矛盾 / 指向未</text>
+<text x="600" y="372.7" font-size="12" fill="#646A73" text-anchor="middle">知H0</text>
+<rect x="769.6" y="158" width="147.2" height="106" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="843.2" y="196.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">最小可逆修复</text>
+<text x="843.2" y="216.7" font-size="12" fill="#646A73" text-anchor="middle">过 OPA + 租约 + 自</text>
+<text x="843.2" y="235.7" font-size="12" fill="#646A73" text-anchor="middle">动验收</text>
+<rect x="769.6" y="284" width="147.2" height="106" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="843.2" y="311.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">SAFE_CONT</text>
+<text x="843.2" y="333.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">AINMENT</text>
+<text x="843.2" y="353.7" font-size="12" fill="#646A73" text-anchor="middle">切流 / 限流 / 降级保</text>
+<text x="843.2" y="372.7" font-size="12" fill="#646A73" text-anchor="middle">核心</text>
+<rect x="1012.8" y="221" width="147.2" height="106" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1086.4" y="259.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">主动核验交接</text>
+<text x="1086.4" y="279.7" font-size="12" fill="#646A73" text-anchor="middle">附少数派意见 + 独立</text>
+<text x="1086.4" y="298.7" font-size="12" fill="#646A73" text-anchor="middle">指标</text>
+<text x="969.8" y="246.5" font-size="12" fill="#646A73">回滚</text>
+<text x="40" y="430" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/32.py Model 2 状态机设计</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1300 446" width="1300" height="446">
+<rect x="0" y="0" width="1300" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">双阶段只读探针将误动作压至 0.34%，耗时反比三轮辩论快六成</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">三假设冲突场景（H1 45% / H2 45% / 未知根因 H0 10%，先验熵 1.369 bits）下五种仲裁策略的精确贝叶斯对比</text>
+<rect x="40" y="128" width="1220" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1218" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1218" height="12" fill="#F5F6F7"/>
+<rect x="41" y="340" width="1218" height="41" rx="11" fill="#F0FBEF"/>
+<rect x="41" y="340" width="11" height="11" fill="#F0FBEF"/>
+<rect x="1248" y="340" width="11" height="11" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1260" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1259" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1259" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1259" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1259" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1259" y2="340" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1220" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">仲裁策略</text>
+<text x="454.4" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">正确直修率</text>
+<text x="593.8" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">安全止损率</text>
+<text x="681.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">误动作率</text>
+<text x="895.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">仲裁耗时</text>
+<text x="1181.9" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">外部信息增益</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">单 Agent 直出（无仲裁）</text>
+<text x="454.4" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">61.20%</text>
+<text x="593.8" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.00%</text>
+<text x="681.5" y="197.9" font-size="14" fill="#D83931" font-weight="bold">38.80%</text>
+<text x="895.5" y="197.9" font-size="14" fill="#1F2329">12.0 秒</text>
+<text x="1181.9" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.000 bits</text>
+<text x="58" y="239.9" font-size="14" fill="#D83931" font-weight="bold">3 Agent 三轮语言辩论 + 投票</text>
+<text x="454.4" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">70.99%</text>
+<text x="593.8" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.00%</text>
+<text x="681.5" y="239.9" font-size="14" fill="#D83931" font-weight="bold">29.01%</text>
+<text x="895.5" y="239.9" font-size="14" fill="#D83931" font-weight="bold">54.0 秒</text>
+<text x="1181.9" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.000 bits</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">单次只读判别探针 + 强制二选一</text>
+<text x="454.4" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">81.90%</text>
+<text x="593.8" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.00%</text>
+<text x="681.5" y="281.9" font-size="14" fill="#D46B08" font-weight="bold">18.10%</text>
+<text x="895.5" y="281.9" font-size="14" fill="#1F2329">16.5 秒</text>
+<text x="1181.9" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.761 bits</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">单次探针 + UNRESOLVED 安全止损</text>
+<text x="454.4" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">77.40%</text>
+<text x="593.8" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">17.00%</text>
+<text x="681.5" y="323.9" font-size="14" fill="#245BDB" font-weight="bold">5.60%</text>
+<text x="895.5" y="323.9" font-size="14" fill="#1F2329">16.5 秒</text>
+<text x="1181.9" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.761 bits</text>
+<text x="58" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">双正交探针 + 95% 后验门 + 安全止损</text>
+<text x="454.4" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">66.56%</text>
+<text x="593.8" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">33.09%</text>
+<text x="681.5" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">0.34%（降 84.3x）</text>
+<text x="895.5" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">21.0 秒（快 61.1%）</text>
+<text x="1181.9" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.044 bits</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/32.py Model 2（示意；探针灵敏度 86%、串扰 4%）</text>
+</svg>

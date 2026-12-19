@@ -3,7 +3,7 @@
   "github_user": "zyaochen",
   "repo": "sre-runbook",
   "author": "陈子瑶",
-  "description": "SRE 的知识栈与演进：可靠性的目标怎么定、现状怎么量，云原生时代谁来执行闭环，AI 时代、大促峰值保障与大规模组织演进变了什么。29 篇正文 + 2 篇索引卷，每篇附可照做的 Runbook 清单。",
+  "description": "SRE 的知识栈与演进：可靠性的目标怎么定、现状怎么量，云原生时代谁来执行闭环，AI 时代、大促峰值保障与大规模组织演进变了什么。30 篇正文 + 2 篇索引卷，每篇附可照做的 Runbook 清单。",
   "prefix": "SRE",
   "stages": [
     "地基",
