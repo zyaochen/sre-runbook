@@ -6,7 +6,7 @@
 
 ## 核心结论
 
-- **护栏从库搬进进程外代理**：Envoy 是独立运行的 C++ 代理，跨语言通用[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，内置自动重试、熔断、全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，免改应用代码即可落地 SRE-15 护栏。
+- **保护机制从库搬进进程外代理**：Envoy 是独立运行的 C++ 代理，跨语言通用[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，内置自动重试、熔断、全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，免改应用代码即可落地 SRE-15 保护机制。
 - **入口由 Ingress 转向 Gateway API**：Ingress API 已冻结，Kubernetes 推荐迁移至 Gateway API（2023 年 10 月 v1.0 GA，标准通道保证向后兼容）[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)；ingress-nginx 于 2025 年 3 月修复 CVSS 9.8 漏洞（CVE-2025-1974）[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，并于同年 11 月宣布 2026 年 3 月后停止维护[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 - **各层重试相乘，必须按预算封顶**：应用与网格各重试 3 次，单请求最坏落到下游 16 次（本文推算）；Linkerd 默认按原始请求额外 20% 加每秒 10 次免费重试设预算，才能压住放大倍数[[7]](https://linkerd.io/2.15/tasks/configuring-retries/)。
 - **熔断、离群检测与恐慌阈值须协同配置**：离群主机驱逐时长按 `base_ejection_time × 连续驱逐次数` 递增[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)；健康主机低于恐慌阈值（默认 50%）时 Envoy 会忽略健康状态避免级联过载[[9]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)。
@@ -14,11 +14,11 @@
 
 本篇承接 SRE-18（工作负载控制循环），聚焦平台层流量治理与新引入的度量项。
 
-![护栏从库搬进代理：入口网关、服务间代理、控制面](assets/19-traffic-mesh-gateway/fig-01.svg)
+![保护机制从库搬进代理：入口网关、服务间代理、控制面](assets/19-traffic-mesh-gateway/fig-01.svg)
 
-## 第 1 章 · 护栏从库搬进代理
+## 第 1 章 · 保护机制从库搬进代理
 
-### 1.1 写在库里的护栏，每种语言要写一遍
+### 1.1 写在库里的保护机制，每种语言要写一遍
 
 将超时、重试、退避、熔断与舱壁写在客户端库时，Java、Go、Python 等多语言栈须各维护一套实现，升级节奏不一，难以确认全网规则一致。Envoy 采用进程外架构，作为自包含的 C++ 分布式代理与应用并排运行，与任意语言应用协作并充当微服务网格的通信总线[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。
 
@@ -26,7 +26,7 @@
 
 Envoy 核心是带可插拔过滤器链的 L3/L4 网络代理，并内置 HTTP L7 过滤器处理缓冲、限流与路由[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。负载均衡模块直接覆盖自动重试、熔断、外部全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)。安全侧支持 TLS 终结与发起、mTLS、SNI、JWT、RBAC 与外部授权，亦可通过 Wasm、Lua、Go、Rust 动态模块或进程外处理器扩展[[1]](https://www.envoyproxy.io/)。
 
-| SRE-15 的护栏 | 代理里的对应 | 在哪配 |
+| SRE-15 的保护机制 | 代理里的对应 | 在哪配 |
 |---|---|---|
 | 超时、单次尝试超时 | 路由的 timeout、per-try timeout | 路由层（第 6 章） |
 | 重试与重试预算 | 自动重试、重试预算 | 路由层、集群（第 6 章） |
@@ -88,7 +88,7 @@ Gateway API 原生支持 header 匹配与权重拆流[[12]](https://kubernetes.i
 
 Gateway API 按三类角色切分资源[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)：
 
-- **基础设施提供方（Ian）**：维护多租户共享集群底座[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，管理描述控制器类别的 GatewayClass（每个 Gateway 关联一个 GatewayClass）[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
+- **基础设施提供方（Ian）**：维护多租户共享集群基础设施[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，管理描述控制器类别的 GatewayClass（每个 Gateway 关联一个 GatewayClass）[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 - **集群运维（Chihiro）**：管理集群入口满足多业务需求[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，维护对应云负载均衡或集群代理实例的 Gateway（端口、监听器与证书）[[12]](https://kubernetes.io/docs/concepts/services-networking/gateway/)[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 - **应用开发者（Ana）**：创建与管理自身应用[[17]](https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/)，编写将流量映射到 Service 的协议 Route[[15]](https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/)。
 
@@ -230,7 +230,7 @@ SRE-15 算过：前端、后端、JavaScript 三层各重试 3 次，一次用�
 
 网格还能做故障注入：Istio 可以注入 HTTP 延迟和中止，用来测试应用的故障恢复能力[[28]](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/)。但有一个限制：故障注入的配置目前不能和重试或超时配置放在同一个 VirtualService 上[[24]](https://istio.io/latest/docs/concepts/traffic-management/)。
 
-这条限制对演练（SRE-16）有直接影响：想在网格里注入延迟，验证「超时 + 重试」能不能扛住，不能在同一个 VirtualService 上同时写故障和重试。一个做法（建议）是在调用方的路由上配重试和超时，在被调用方的路由上注入故障，让两者分别生效；演练前先确认注入真的生效了，避免故障根本未触发却误判护栏有效。
+这条限制对演练（SRE-16）有直接影响：想在网格里注入延迟，验证「超时 + 重试」能不能扛住，不能在同一个 VirtualService 上同时写故障和重试。一个做法（建议）是在调用方的路由上配重试和超时，在被调用方的路由上注入故障，让两者分别生效；演练前先确认注入真的生效了，避免故障根本未触发却误判保护机制有效。
 
 重试和超时管的是一次请求怎么失败；熔断和离群检测则管一个后端一直在失败时怎么办。
 
@@ -450,7 +450,7 @@ Slack 迁移 WebSocket 入口的经历说明了这件事的价值。它原来在
 
 ### 11.3 这张度量表和前几篇的度量表
 
-SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个依赖的护栏。这一张记的是护栏在平台上实际怎么配：同一条护栏，写在代码里和写在网格里，表上的值可能不一样，以实际生效的那一层为准。SRE-20 讲这些配置本身怎样用代码管理、怎样评审和推送，这张表的每一列，都可以从配置仓库里自动生成（建议）。
+SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个依赖的保护机制。这一张记的是保护机制在平台上实际怎么配：同一条保护机制，写在代码里和写在网格里，表上的值可能不一样，以实际生效的那一层为准。SRE-20 讲这些配置本身怎样用代码管理、怎样评审和推送，这张表的每一列，都可以从配置仓库里自动生成（建议）。
 
 ## 第 12 章 · 反模式与边界
 
@@ -526,13 +526,13 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 - [ ] **配置版本收敛有监控**：判定：代理拒收配置（NACK）或版本长时间不收敛时有告警。
 - [ ] **控制面不可用演练**：判定：最近一次演练有日期，记录了已有流量、扩容和证书在这期间的表现。
 
-清单跑完，流量层的每一项护栏都有了实际生效的值、最坏情况的倍数和负责改它的人。这些配置本身还要像代码一样被管理：写在哪个仓库、谁评审、怎么推送、推错了怎么回滚，这是 SRE-20 的内容。
+清单跑完，流量层的每一项保护机制都有了实际生效的值、最坏情况的倍数和负责改它的人。这些配置本身还要像代码一样被管理：写在哪个仓库、谁评审、怎么推送、推错了怎么回滚，这是 SRE-20 的内容。
 
 ## 延伸阅读
 
 - [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：灰度和分批推送
 - [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](./13-traffic-failover.md)：入口之前的切流
-- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：护栏本身的原理
+- [SRE-15｜韧性｜依赖治理：超时、重试预算、熔断、降级与亚稳态故障](./15-dependency-governance.md)：保护机制本身的原理
 - [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：控制面和节点代理的演练
 - [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：控制循环和工作负载生命周期
 - [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：网格和网关配置怎样用代码管理

@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">从主备到 cell：四步，每步都能单独验收</text>
 <rect x="40" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
-<text x="60" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">可用区内闭环</text>
+<text x="60" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">可用区内完整链路</text>
 <text x="60" y="233.9" font-size="14" fill="#646A73">无状态服务隔离</text>
 <rect x="334" y="164" width="238" height="96" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
 <text x="354" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">工具按 cell</text>

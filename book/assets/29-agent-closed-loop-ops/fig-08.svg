@@ -5,7 +5,7 @@
 <text x="144" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">风暴入口</text>
 <text x="448" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">去重隔离</text>
 <text x="752" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">互斥与限速</text>
-<text x="1056" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">执行与兜底</text>
+<text x="1056" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">执行与备用保障</text>
 <polyline points="252,190.5 330,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="330,184.5 340,190.5 330,196.5" fill="#8F959E"/>
 <polyline points="556,190.5 634,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>

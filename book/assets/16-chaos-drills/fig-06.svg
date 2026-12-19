@@ -9,24 +9,24 @@
 <line x1="41" y1="245.6" x2="1159" y2="245.6" stroke="#EFF0F1" stroke-width="1"/>
 <line x1="41" y1="287.6" x2="1159" y2="287.6" stroke="#EFF0F1" stroke-width="1"/>
 <text x="58" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">工具</text>
-<text x="337.7" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">影响范围</text>
-<text x="660.7" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">运行方式</text>
-<text x="967" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">频率</text>
+<text x="338.3" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">影响范围</text>
+<text x="661.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">运行方式</text>
+<text x="967.2" y="144.6" font-size="14" fill="#1F2329" font-weight="bold">频率</text>
 <text x="58" y="187.5" font-size="14" fill="#1F2329">Chaos Monkey</text>
-<text x="337.7" y="187.5" font-size="14" fill="#1F2329">单个实例</text>
-<text x="660.7" y="187.5" font-size="14" fill="#1F2329">工作日工作时间持续</text>
-<text x="967" y="187.5" font-size="14" fill="#1F2329">天级</text>
+<text x="338.3" y="187.5" font-size="14" fill="#1F2329">单个实例</text>
+<text x="661.2" y="187.5" font-size="14" fill="#1F2329">工作日工作时间持续</text>
+<text x="967.2" y="187.5" font-size="14" fill="#1F2329">天级</text>
 <text x="58" y="229.5" font-size="14" fill="#1F2329">FIT 与 ChAP</text>
-<text x="337.7" y="229.5" font-size="14" fill="#1F2329">服务间调用、1% 用户</text>
-<text x="660.7" y="229.5" font-size="14" fill="#1F2329">按实验触发</text>
-<text x="967" y="229.5" font-size="14" fill="#1F2329">按需</text>
+<text x="338.3" y="229.5" font-size="14" fill="#1F2329">服务间调用、1% 用户</text>
+<text x="661.2" y="229.5" font-size="14" fill="#1F2329">按实验触发</text>
+<text x="967.2" y="229.5" font-size="14" fill="#1F2329">按需</text>
 <text x="58" y="271.5" font-size="14" fill="#1F2329">Chaos Kong</text>
-<text x="337.7" y="271.5" font-size="14" fill="#1F2329">整个 EC2 区域</text>
-<text x="660.7" y="271.5" font-size="14" fill="#1F2329">每月计划演练</text>
-<text x="967" y="271.5" font-size="14" fill="#1F2329">月级</text>
-<text x="58" y="313.5" font-size="14" fill="#1F2329">CI/CD 门禁</text>
-<text x="337.7" y="313.5" font-size="14" fill="#1F2329">部署前、预发环境</text>
-<text x="660.7" y="313.5" font-size="14" fill="#1F2329">每次部署验证</text>
-<text x="967" y="313.5" font-size="14" fill="#1F2329">变更时</text>
+<text x="338.3" y="271.5" font-size="14" fill="#1F2329">整个 EC2 区域</text>
+<text x="661.2" y="271.5" font-size="14" fill="#1F2329">每月计划演练</text>
+<text x="967.2" y="271.5" font-size="14" fill="#1F2329">月级</text>
+<text x="58" y="313.5" font-size="14" fill="#1F2329">CI/CD 校验机制</text>
+<text x="338.3" y="313.5" font-size="14" fill="#1F2329">部署前、预发环境</text>
+<text x="661.2" y="313.5" font-size="14" fill="#1F2329">每次部署验证</text>
+<text x="967.2" y="313.5" font-size="14" fill="#1F2329">变更时</text>
 <text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Basiri et al. (2016, 2019)；Azure Chaos Studio 文档</text>
 </svg>

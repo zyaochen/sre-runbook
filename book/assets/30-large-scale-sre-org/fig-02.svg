@@ -35,7 +35,7 @@
 <text x="60" y="452.8" font-size="18" fill="#2EA121" font-weight="bold">平台与工具 SRE</text>
 <text x="60" y="474.2" font-size="12" fill="#646A73">亚线性杠杆</text>
 <rect x="249.5" y="428" width="232.8" height="56" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="layer-chip"/>
-<text x="365.9" y="451" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">黄金路径底座</text>
+<text x="365.9" y="451" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">黄金路径基础设施</text>
 <text x="365.9" y="471" font-size="12" fill="#646A73" text-anchor="middle">CI/CD·可观测·K8s</text>
 <rect x="494.3" y="428" width="232.8" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
 <text x="610.7" y="461" font-size="14" fill="#1F2329" text-anchor="middle">SLO/告警即代码</text>

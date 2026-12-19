@@ -22,7 +22,7 @@
 <text x="58" y="253.9" font-size="14" fill="#1F2329">副本与故障域</text>
 <text x="294" y="253.9" font-size="14" fill="#1F2329">混沌实验、故障域级注入</text>
 <text x="774" y="253.9" font-size="14" fill="#1F2329">故障下能否继续读写</text>
-<text x="58" y="295.9" font-size="14" fill="#1F2329">依赖护栏</text>
+<text x="58" y="295.9" font-size="14" fill="#1F2329">依赖保护机制</text>
 <text x="294" y="295.9" font-size="14" fill="#1F2329">服务间调用的失败与延迟注入</text>
 <text x="774" y="295.9" font-size="14" fill="#1F2329">超时、熔断、降级是否按设计起作用</text>
 <text x="58" y="337.9" font-size="14" fill="#1F2329">值班与流程</text>

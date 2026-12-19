@@ -1,4 +1,4 @@
-# SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环
+# SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据完整链路
 
 > 把 Runbook 从给人读的文档变成 Agent 可执行的知识，须守住六道工程边界：能写成代码的步骤走固定流程，知识库按需检索不整包塞进上下文，工具参数强约束防误操作，Agent 权限小于值班人员且默认拒绝，告警与日志一律视为不可信输入。
 >
@@ -28,9 +28,9 @@ Runbook 和 playbook 在这本书里是同一类东西：按告警或场景组�
 
 值班的时间是有限的。SRE 书估计，处理一次值班事故，包括根因分析、修复和写复盘、修 bug 这些后续工作，平均要 6 小时[[9]](https://sre.google/sre-book/being-on-call/)，所以一个 12 小时的班最多处理 2 次事故[[9]](https://sre.google/sre-book/being-on-call/)。Runbook 省下的是这 6 小时里想「下一步该做什么」的时间。
 
-### 1.2 Runbook 属于「闭环」这一项
+### 1.2 Runbook 属于「完整链路」这一项
 
-在目标、现状、差距、闭环四项里，Runbook 是「闭环」一项写下来的规则：哪个告警触发，先看什么、做什么、做到什么程度算恢复、什么时候升级（推论）。它把这四项里最后一步变成了可以照着做的步骤。
+在目标、现状、差距、完整链路四项里，Runbook 是「完整链路」一项写下来的规则：哪个告警触发，先看什么、做什么、做到什么程度算恢复、什么时候升级（推论）。它把这四项里最后一步变成了可以照着做的步骤。
 
 这也决定了评审一份 Runbook 的标准。它要回答四个问题（建议）：
 
@@ -39,9 +39,9 @@ Runbook 和 playbook 在这本书里是同一类东西：按告警或场景组�
 | 目标 | 覆盖哪些告警或场景；执行完以后，哪个指标回到什么范围算恢复 |
 | 现状 | 每次被执行的记录：谁执行、用了多久、走到了哪一步 |
 | 差距 | 哪几步经常失败、经常被跳过、经常需要升级 |
-| 闭环 | 谁负责根据执行记录改 Runbook，多久改一次 |
+| 完整链路 | 谁负责根据执行记录改 Runbook，多久改一次 |
 
-![Runbook 是闭环一项写下来的规则](assets/25-executable-runbooks/fig-01.svg)
+![Runbook 是完整链路一项写下来的规则](assets/25-executable-runbooks/fig-01.svg)
 
 ### 1.3 Runbook 最常见的问题是缺东西
 
@@ -198,7 +198,7 @@ OWASP 2025 年版的 LLM 应用十大风险里，开发者通过工具、技能�
 
 这四层里，只有第一层在模型里，后三层都在模型之外，由执行层强制（推论）。SRE-24 第 5 章说限速和范围检查要放在 Agent 之外，指的就是第 2、3 层。
 
-工具里也能看到这种分层。以 Claude Code 为例，它的权限规则叠加在每一种权限模式之上，拒绝规则在所有模式下都生效，包括跳过权限确认的模式[[17]](https://code.claude.com/docs/en/settings-reference)。这样一来，不管 Agent 被允许自主到什么程度，写进拒绝规则的动作都做不了。Anthropic 在《Building effective agents》里也建议，在沙箱环境里充分测试，并配上合适的护栏[[3]](https://www.anthropic.com/research/building-effective-agents)。
+工具里也能看到这种分层。以 Claude Code 为例，它的权限规则叠加在每一种权限模式之上，拒绝规则在所有模式下都生效，包括跳过权限确认的模式[[17]](https://code.claude.com/docs/en/settings-reference)。这样一来，不管 Agent 被允许自主到什么程度，写进拒绝规则的动作都做不了。Anthropic 在《Building effective agents》里也建议，在沙箱环境里充分测试，并配上合适的保护机制[[3]](https://www.anthropic.com/research/building-effective-agents)。
 
 ### 5.4 技能和 Runbook 是不可信代码，直到验证过
 
@@ -253,7 +253,7 @@ Runbook、告警、日志和工单里的文本都可能是攻击者写的程序�
 
 ### 7.1 各家都把人放在高影响动作之前
 
-把人放在高影响动作之前，是各家 Agent 框架和自动化平台的共同做法。MCP 的工具规范写道：出于信任、安全和安全防护的考虑，应当（SHOULD）始终有一个人在回路里，能够拒绝工具调用[[20]](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/draft/server/tools.mdx)；应用应当在工具被调用时给出清楚的视觉提示[[20]](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/draft/server/tools.mdx)。OpenAI 的 Agents 文档建议，用护栏做自动检查，用人工审核做批准决定[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)：工具护栏检查函数调用前后的参数或结果[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)，人工批准用在取消订单这类有副作用的动作之前暂停[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)。
+把人放在高影响动作之前，是各家 Agent 框架和自动化平台的共同做法。MCP 的工具规范写道：出于信任、安全和安全防护的考虑，应当（SHOULD）始终有一个人在回路里，能够拒绝工具调用[[20]](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/draft/server/tools.mdx)；应用应当在工具被调用时给出清楚的视觉提示[[20]](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/draft/server/tools.mdx)。OpenAI 的 Agents 文档建议，用保护机制做自动检查，用人工审核做批准决定[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)：工具保护机制检查函数调用前后的参数或结果[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)，人工批准用在取消订单这类有副作用的动作之前暂停[[21]](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)。
 
 传统的运维自动化也有同样的结构。AWS Systems Manager 的 `aws:approve` 步骤会暂停自动化，直到指定的人批准或拒绝[[22]](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-approve.html)；`MinRequiredApprovals` 参数指定恢复自动化所需的最少批准人数[[22]](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-approve.html)；这个步骤默认超时 7 天，最长 30 天[[22]](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-approve.html)。Google 的《Building Secure and Reliable Systems》把这类做法叫作多方授权：让另一个人参与，是保证访问决定正确的经典办法[[23]](https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html)；从安全的角度看，代码评审也是一种多方授权，没有人有权单独提交变更[[24]](https://google.github.io/building-secure-and-reliable-systems/raw/ch14.html)，再配上配置即代码和部署策略，代码评审就成了任意系统多方授权的基础[[24]](https://google.github.io/building-secure-and-reliable-systems/raw/ch14.html)。
 
@@ -350,7 +350,7 @@ Runbook 交给 Agent 以后，演练的对象多了两个：Agent 执行 Runbook
 
 ### 9.2 演练清单
 
-可以把前面八章的机制都放进演练（建议）。Anthropic 也建议在沙箱环境里充分测试 Agent，并配上合适的护栏[[3]](https://www.anthropic.com/research/building-effective-agents)。
+可以把前面八章的机制都放进演练（建议）。Anthropic 也建议在沙箱环境里充分测试 Agent，并配上合适的保护机制[[3]](https://www.anthropic.com/research/building-effective-agents)。
 
 | 演练什么 | 怎样做 | 判定 |
 |---|---|---|
@@ -375,7 +375,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 
 ### 10.1 每份 Runbook 一行
 
-前面九章的结论可以合成一份度量表：每份交给 Agent 的 Runbook 占一行，按目标、现状、差距、闭环记，再加上执行它需要的几项配置（建议）。
+前面九章的结论可以合成一份度量表：每份交给 Agent 的 Runbook 占一行，按目标、现状、差距、完整链路记，再加上执行它需要的几项配置（建议）。
 
 | 栏 | 记什么 | 出自 |
 |---|---|---|
@@ -386,7 +386,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 | 签字 | 哪些动作要签字；签字卡片由谁生成；每班签字次数 | 第 7 章 |
 | 现状 | 执行记录：执行次数、成功、停止、交给人、被拒绝的调用 | 第 8 章 |
 | 差距 | 经常失败或交给人的步骤；签字次数超出阈值的动作类型 | 第 8 章 |
-| 闭环 | 谁按执行记录改 Runbook；演练的周期和上次结果 | 第 9 章 |
+| 完整链路 | 谁按执行记录改 Runbook；演练的周期和上次结果 | 第 9 章 |
 
 ### 10.2 【示意】一张示意的度量表
 
@@ -401,7 +401,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 | 签字 | 回滚要签字，卡片由执行层生成；扩容在 2 倍以内不签 | 每班签字 2–3 次（第 7.3 节） |
 | 现状 | 上个月执行 40 次：31 次恢复，6 次交给人，3 次被停止条件中止 | 6 次交给人的都卡在「判断依赖故障」这一步 |
 | 差距 | 「判断依赖故障」这一步缺信息 | 正是 TSG 投诉里最常见的一类（第 1.3 节） |
-| 闭环 | 补上依赖的健康检查查询；下个月演练一次依赖故障 | 改完重新在沙箱回放（第 9.2 节） |
+| 完整链路 | 补上依赖的健康检查查询；下个月演练一次依赖故障 | 改完重新在沙箱回放（第 9.2 节） |
 
 ![一份可执行 Runbook 的度量表，每一栏都能度量](assets/25-executable-runbooks/fig-10.svg)
 
@@ -411,9 +411,9 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 
 这张度量表没有新的栏目。目标和停止条件是 SRE-02 的 SLO 和错误预算；执行记录和差距是 SRE-17 的现状和口径；固定流程、步骤检查和参数上限是 SRE-09 的灰度和 SRE-18 的控制循环；签字是 SRE-07 的事故指挥里「谁拍板」的那一步；演练是 SRE-16。
 
-变的是谁来执行闭环。在 SRE-01 的运维时代，执行闭环的是人，Runbook 是给人看的；在 SRE-18 的云原生时代，大部分固定的闭环交给了平台和控制器；到这一篇，需要判断的那部分闭环交给了 Agent，人签不可撤回的字、处理 Agent 停下来交出的部分、定期手工走一遍（推论）。目标、现状、差距、闭环这四项从 SRE-02 开始就没有变过。
+变的是谁来执行完整链路。在 SRE-01 的运维时代，执行完整链路的是人，Runbook 是给人看的；在 SRE-18 的云原生时代，大部分固定的完整链路交给了平台和控制器；到这一篇，需要判断的那部分完整链路交给了 Agent，人签不可撤回的字、处理 Agent 停下来交出的部分、定期手工走一遍（推论）。目标、现状、差距、完整链路这四项从 SRE-02 开始就没有变过。
 
-每份 Runbook 一行，目标、结构、知识、权限、签字、现状、差距、闭环八栏；执行闭环的从人变成平台和控制器，再变成 Agent 加人签字。
+每份 Runbook 一行，目标、结构、知识、权限、签字、现状、差距、完整链路八栏；执行完整链路的从人变成平台和控制器，再变成 Agent 加人签字。
 
 ## 第 11 章 · 反模式与边界
 
@@ -501,7 +501,7 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 - [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：能力的真实水平和人与自动化
 - [SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md)：执行者变了以后，人做什么
 - 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图、自主等级和参考架构
-- 系列外：[LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/)：Agent 基准和变更护栏
+- 系列外：[LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/)：Agent 基准和变更保护机制
 
 ## 已知局限与修订记录
 

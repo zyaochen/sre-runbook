@@ -1,6 +1,6 @@
 # SRE-07｜地基｜事故管理：指挥体系、沟通与先止损
 
-> 事故管理是可靠性闭环里最急的一段：目标已被突破、差距每分钟都在扩大，此时首要任务是协调而非各自埋头排查；基本顺序是早宣布、清分工、先止损后修复。
+> 事故管理是可靠性完整链路里最急的一段：目标已被突破、差距每分钟都在扩大，此时首要任务是协调而非各自埋头排查；基本顺序是早宣布、清分工、先止损后修复。
 >
 > 通报渠道不能依赖正在故障的系统，恢复本身是一次需控速与取舍的新变更，而事故时长呈偏态长尾分布，MTTR 只适合描述与分段剖析，不适合作为考核指标。文中公开数据核对于 2026 年 11 月。
 
@@ -444,7 +444,7 @@ MTTR（Mean Time To Repair，平均恢复时间）是事故管理里最常见的
 - **宣布及时性**：事故宣布是否在 1 小时内（占比）。
 - **角色到位速度**：指挥官、运维负责人、沟通负责人在多少分钟内到位（占比）。
 - **首次通报速度**：首次对外通报在多少分钟内发出（占比）。
-- **复盘行动项闭环率**：上次复盘提出的改进项是否在下次事故中实施（占比）。
+- **复盘行动项完整链路率**：上次复盘提出的改进项是否在下次事故中实施（占比）。
 - **交接明确性**：指挥官交接时是否明确说了"你现在是事故指挥官"并得到确认（占比）。
 
 这些指标都是 0% 或 100%，不会有 ±35% 的随机波动。一旦某个流程有问题（比如指挥官半小时后才到位），就会一次次地表现出来，改进后也会一次次地改善。这些指标也直接对应了 第 10、11、12 章讲的流程规范。
@@ -481,7 +481,7 @@ Google 的建议是：事故管理技能在不常用的情况下会快速退化 
 
 ### 10.3 PagerDuty 的持续完善
 
-PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应做法 [[3]](https://sre.google/workbook/incident-response/)：每次真实事故后复盘、找出流程漏洞、补强流程，再在下一季度演练新场景，形成闭环。
+PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应做法 [[3]](https://sre.google/workbook/incident-response/)：每次真实事故后复盘、找出流程漏洞、补强流程，再在下一季度演练新场景，形成完整链路。
 
 ### 10.4 推论：演练的节奏与角色轮换
 
@@ -501,7 +501,7 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 | 事故中途讨论或改变事故等级 | 讨论会消耗 IC 和团队的注意力；从 SEV-2 升级成 SEV-1 意味着流程要改变、可能会手忙脚乱 [[2]](https://response.pagerduty.com/training/incident_commander/) | 事故中按最高可能的等级处理，仅在复盘时调整；定级拿不准就往高定 [[7]](https://response.pagerduty.com/before/severity_levels/) |
 | 通报渠道依赖正在故障的系统 | 2017 年 S3 事故中 AWS 状态面板管理控制台依赖 S3，直到事故后两小时都无法更新各服务状态 [[5]](https://aws.amazon.com/message/41926/)；2021 年 Slack 事故中仪表盘和告警都不可用，多名工程师转而登进生产实例排查 [[12]](https://slack.engineering/slacks-outage-on-january-4th-2021/) | 用不依赖故障系统的通道（Twitter、横幅、邮件、短信）；确保事故工作间和实时文档的通道是可靠的 [[1]](https://sre.google/sre-book/managing-incidents/) |
 | 一次性把全部流量打开或一次性启动所有服务 | 积压的请求激增可能导致新一轮的资源耗尽或数据库过载，二次崩溃；2021 年 Meta 事故中他们意识到了这一点，所以分批打开 [[17]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) | 恢复本身也是一个变更，要分批、逐步恢复；每一步后要观察关键指标确认没有新问题 [[14]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
-| 用 MTTR 作为季度或年度考核目标 | 即使什么都没改，受测样本（如 Company A 一年体量）里也有 19% 的概率看到半小时以上的"改善" [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)；Google 2019 年全部重要事故年度窗口的 90% 置信区间为 −5.3% 到 +5.4%，改用中位数也无法解决波动问题 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) | 用过程指标：宣布是否及时、角色是否到位、通报是否按节奏、复盘行动项闭环；MTTR 只用来描述和分段分析，不考核 |
+| 用 MTTR 作为季度或年度考核目标 | 即使什么都没改，受测样本（如 Company A 一年体量）里也有 19% 的概率看到半小时以上的"改善" [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)；Google 2019 年全部重要事故年度窗口的 90% 置信区间为 −5.3% 到 +5.4%，改用中位数也无法解决波动问题 [[6]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) | 用过程指标：宣布是否及时、角色是否到位、通报是否按节奏、复盘行动项完整链路；MTTR 只用来描述和分段分析，不考核 |
 | 止损工具在事故中临时写 | 事故时间紧张，临时写脚本会引入新的 bug；演练时就能发现这个缺口，事先把工具建好 | 事先建好可在事故中触发的 kill switch、功能开关、排空脚本等；演练后从复盘里提取缺失的工具 [[3]](https://sre.google/workbook/incident-response/) |
 
 事故管理的边界条件同样重要。
@@ -560,7 +560,7 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 ## 延伸阅读
 
 - [SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md)：事故从哪条告警开始
-- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)：事故后怎么把差距真正闭回来
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项完整链路、怎么读公开事故](./08-postmortem.md)：事故后怎么把差距真正闭回来
 - [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](./09-change-management.md)：止损开关怎么事先建好
 - [SRE-04｜地基｜排障靠方法：USE/RED、性能分析与根因定位](./04-troubleshooting.md)：止损之后怎么找根因
 
@@ -620,4 +620,4 @@ PagerDuty 在成长为多个工程团队后，多年来不断完善事故响应�
 
 ---
 
-上一篇：[SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md) · [目录](./README.md) · 下一篇：[SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](./08-postmortem.md)
+上一篇：[SRE-06｜地基｜告警与值班：燃烧率告警、降噪与可持续 on-call](./06-alerting-oncall.md) · [目录](./README.md) · 下一篇：[SRE-08｜地基｜复盘与组织学习：无责复盘、行动项完整链路、怎么读公开事故](./08-postmortem.md)

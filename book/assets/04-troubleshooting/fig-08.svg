@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一次 1 秒卡顿，闭环压测看不见</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一次 1 秒卡顿，完整链路压测看不见</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">100 秒里每 10 ms 一个请求，服务中途卡住 1 秒</text>
 <rect x="40" y="135.6" width="548" height="209" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
 <rect x="469.7" y="155.6" width="98.3" height="24" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="pill"/>
 <text x="518.8" y="171.8" font-size="12" fill="#D83931" text-anchor="middle" data-role="pill">看不到高延迟</text>
-<text x="60" y="176.1" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">闭环工具</text>
+<text x="60" y="176.1" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">完整链路工具</text>
 <line x1="60" y1="204.6" x2="568" y2="204.6" stroke="#EFF0F1" stroke-width="1"/>
 <text x="60" y="238.6" font-size="14" fill="#646A73">样本数</text>
 <text x="568" y="238.6" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">9,901</text>

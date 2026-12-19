@@ -13,7 +13,7 @@
 - **平台不会自动带来稳定**。DORA 2024 的研究发现，使用内部开发者平台的团队，吞吐量比不用的低约 8%[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)，变更稳定性低 14%[[7]](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf)。
 - **例外路径和默认值是新的故障源**。Google Cloud 2024 年的说明里，运维人员用内部工具开通一个私有云时留空了一个参数[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)，系统给它赋了一个当时无人知晓的默认值：固定一年期限[[8]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)。一年后，这个私有云被删除。
 
-SRE-18 讲了控制器怎样替人执行闭环，那一篇的控制器读的期望状态，是有人写进 API 的。这一篇讲期望状态本身：它写在哪里、谁评审、怎样和实际比对。目标有了可以 diff 的形态；差距不再只是 SLI 的差，也包括配置的漂移。
+SRE-18 讲了控制器怎样替人执行完整链路，那一篇的控制器读的期望状态，是有人写进 API 的。这一篇讲期望状态本身：它写在哪里、谁评审、怎样和实际比对。目标有了可以 diff 的形态；差距不再只是 SLI 的差，也包括配置的漂移。
 
 ![一切即代码：期望状态进版本库，计划是差距，控制循环负责收敛](assets/20-everything-as-code/fig-01.svg)
 
@@ -272,7 +272,7 @@ CNCF 应用交付 TAG 的平台白皮书给了一个定义：云原生计算的�
 
 投资平台的理由，白皮书列的第一条是减轻产品团队的认知负荷[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。这句话和 SRE 有关（推论）：前七章讲的每一样东西，Terraform 的 state 和锁、GitOps 的同步开关、准入 webhook 的失败策略，都要有人懂、有人配对。让每个产品团队各自去懂一遍，配错的概率乘以团队数，就是全组织配错的期望次数。
 
-### 8.2 黄金路径：把护栏嵌进模板
+### 8.2 黄金路径：把保护机制嵌进模板
 
 平台团队负责平台能力的接口和体验，例如 Web 门户、自定义 API 和黄金路径模板[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。黄金路径模板是集成好的代码和能力的模板组合，用来快速开始一个项目[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。白皮书说，共享的平台模式还允许把治理和控制嵌进模板、模式和能力里[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)；概括地说，平台在底层能力的提供者和应用开发者之间架起一座桥，并在这个过程中落实安全、性能、成本治理和一致体验方面的期望做法[[33]](https://tag-app-delivery.cncf.io/whitepapers/platforms/)。
 
@@ -415,7 +415,7 @@ SRE-17 把差距定义为目标和现状的差，用错误预算表示。代码�
 
 所以漂移的处理节奏可以照搬 SRE-17 第 10 章的预算评审（建议）：每周按漂移数量和持续时间排序，前几项进入本周的工作；每季度复查例外路径和忽略规则，到期的收回。
 
-漂移记下来、有人按周排序处理，代码化才算闭环：期望状态写下来了，和实际差多少也一直有人在看。
+漂移记下来、有人按周排序处理，代码化才算完整链路：期望状态写下来了，和实际差多少也一直有人在看。
 
 ## 第 12 章 · 反模式与边界
 

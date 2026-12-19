@@ -22,7 +22,7 @@
 <rect x="1003.5" y="149.2" width="136.5" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
 <text x="1071.8" y="165.4" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">签字的人还能做判断</text>
 <text x="632" y="169.7" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 只签不可撤回的动作</text>
-<text x="632" y="192.8" font-size="13" fill="#646A73">有闭环的签字</text>
+<text x="632" y="192.8" font-size="13" fill="#646A73">有完整链路的签字</text>
 <line x1="632" y1="214.2" x2="1140" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
 <text x="632" y="248.2" font-size="14" fill="#646A73">次数</text>
 <text x="1140" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">有上限；可撤回的交给挡错机制</text>
