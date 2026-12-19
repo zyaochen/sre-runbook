@@ -88,7 +88,7 @@
 | IaC 状态切分与漂移、CI/CD 自依赖、GitOps 多集群、压测 FinOps 与区域级冷启动 | SRE-09、SRE-16、SRE-18、SRE-20 讲变更、演练与平台方法论，平台基础设施工程外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
 | 全球边缘接入、Anycast/DNS/多 CDN、多级缓存护源、边缘计算与移动端弱网/离线韧性 | SRE-03、SRE-11、SRE-16 讲可用性目标、容灾与切流方法论，全球边缘与端侧工程外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
 | 1978–2026 分布式共识、复制、事务与形式化验证算法的理论推演、企业源码魔改与 Python 仿真 | SRE-14、SRE-16 聚焦线上数据面高可用方法论、演练与值班 Runbook，算法理论边界与协议仿真外链姊妹卷 | [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/) |
-| 22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化验证仿真 | 本书聚焦线上排障、定量算术与值班 Runbook，跨层全栈事故、评审推演与可执行形式化仿真外链其余三卷编外体系 | [世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/) |
+| 22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化验证仿真 | 本书聚焦线上排障、定量算术与值班 Runbook，跨层全栈事故、评审推演与可执行形式化仿真外链其余四卷编外体系 | [世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)、[生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/) |
 | LLM 在运维场景的落地、AIOps Agent 基准 | SRE-24、SRE-25 写工作流、保护机制和组织面 | [LLM 系列](https://zyaochen.github.io/llm-atlas/) LLM-06、LLM-17 |
 | LLM 推理服务的稳定性 | SRE-23 只写和通用 SRE 不同的部分 | LLM 系列 LLM-07、[vLLM 系列](https://zyaochen.github.io/zero-to-vllm/) 第 18 篇 |
 | GPU 集群的可靠性 | SRE-23 | [GPU 系列](https://zyaochen.github.io/zero-to-gpu/) 第 19、20 篇 |
