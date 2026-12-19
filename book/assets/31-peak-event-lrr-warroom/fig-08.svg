@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 543" width="1200" height="543">
+<rect x="0" y="0" width="1200" height="543" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">完整大促保障体系多花三千美元预热，将事故损失压低九成九</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">6 小时 120,000 QPS 大促叠加单 AZ 受损与 2 倍热点冲刷下的端到端对比（含峰后 4 小时稳态泄洪窗口）</text>
+<rect x="40" y="128" width="548" height="351" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="495.1" y="148" width="72.9" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="531.6" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">连环雪崩</text>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 临时抱佛脚方案</text>
+<text x="90" y="191.6" font-size="13" fill="#646A73">无 LRR / 30% 线性外推 / 响应式扩容</text>
+<line x1="60" y1="213" x2="568" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="243" font-size="14" fill="#646A73">核心交易可用性</text>
+<rect x="337" y="228" width="231" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="243" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">86.39%（等效中断 49m）</text>
+<line x1="60" y1="253" x2="568" y2="253" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="273" font-size="14" fill="#646A73">零点冷启动表现</text>
+<rect x="334" y="258" width="234" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="273" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">300 秒缺口丢 3,000 万请求</text>
+<line x1="60" y1="283" x2="568" y2="283" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="303" font-size="14" fill="#646A73">热点锁瓶颈发现</text>
+<text x="568" y="303" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">线上才撞见 USL 拐点</text>
+<line x1="60" y1="313" x2="568" y2="313" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="333" font-size="14" fill="#646A73">降级开关有效率</text>
+<rect x="347.6" y="318" width="220.4" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="333" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">半年未演练仅 60.6% 可用</text>
+<line x1="60" y1="343" x2="568" y2="343" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="363" font-size="14" fill="#646A73">峰后缩容二次风暴</text>
+<rect x="380" y="348" width="188" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="363" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">DB 写压飙至 406.2%</text>
+<line x1="60" y1="373" x2="568" y2="373" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="393" font-size="14" fill="#646A73">战时故障 MTTR</text>
+<rect x="487.7" y="378" width="80.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="393" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">38 分钟</text>
+<line x1="60" y1="403" x2="568" y2="403" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="423" font-size="14" fill="#646A73">活动期云算力支出</text>
+<text x="568" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$2,333</text>
+<line x1="60" y1="433" x2="568" y2="433" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="453" font-size="14" fill="#646A73">估算业务直接损失</text>
+<rect x="467.3" y="438" width="100.7" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="453" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">$340,000</text>
+<rect x="612" y="128" width="548" height="351" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="624" y="127" width="524" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<rect x="1038.9" y="148" width="101.1" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="1089.5" y="164.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">风险降 98.7%</text>
+<circle cx="643" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="643" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">②</text>
+<text x="662" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 完整大促保障体系</text>
+<text x="662" y="191.6" font-size="13" fill="#646A73">LRR + 全链路压测 + 预热 + 分级降级 + ICS</text>
+<line x1="632" y1="213" x2="1140" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="243" font-size="14" fill="#646A73">核心交易可用性</text>
+<text x="1140" y="243" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">99.97%（累计抖动 6.5 秒）</text>
+<line x1="632" y1="253" x2="1140" y2="253" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="273" font-size="14" fill="#646A73">零点冷启动表现</text>
+<text x="1140" y="273" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">100% N+1 提前 1h 预热（0 秒缺口）</text>
+<line x1="632" y1="283" x2="1140" y2="283" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="303" font-size="14" fill="#646A73">热点锁瓶颈发现</text>
+<text x="1140" y="303" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">全链路压测前移分段锁（吞吐 1.91x）</text>
+<line x1="632" y1="313" x2="1140" y2="313" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="333" font-size="14" fill="#646A73">降级开关有效率</text>
+<text x="1140" y="333" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">T-7 天全量演练 97.9% 就绪</text>
+<line x1="632" y1="343" x2="1140" y2="343" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="363" font-size="14" fill="#646A73">峰后缩容二次风暴</text>
+<text x="1140" y="363" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">保容 4h 令牌桶泄洪（DB 稳在 84.4%）</text>
+<line x1="632" y1="373" x2="1140" y2="373" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="393" font-size="14" fill="#646A73">战时故障 MTTR</text>
+<text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">4 分钟（ICS 职能隔离）</text>
+<line x1="632" y1="403" x2="1140" y2="403" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="423" font-size="14" fill="#646A73">活动期云算力支出</text>
+<text x="1140" y="423" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$5,400（含峰后 4h 保容 $1,620）</text>
+<line x1="632" y1="433" x2="1140" y2="433" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="453" font-size="14" fill="#646A73">估算业务直接损失</text>
+<text x="1140" y="453" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$4,500（-98.7%）</text>
+<text x="40" y="519" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/31.py Model 5（示意）</text>
+</svg>

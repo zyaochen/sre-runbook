@@ -1,0 +1,58 @@
+{
+  "type": "tree",
+  "title": "大促战时指挥按职能隔离跨度，变更冻结与应急放行留双通道",
+  "subtitle": "面向大促与重大发布活动的战时 ICS 指挥树；总指挥与操作手、业务播报严格解耦，防群聊过载误操作",
+  "source": "来源：本文结合 Google SRE LCE/ICS 与 PagerDuty 实践整理",
+  "root": {
+    "label": "战时总指挥 War-Room IC",
+    "sub": "裁决降级/切流/破冰放行（不做手操）",
+    "tone": "main",
+    "children": [
+      {
+        "label": "操作总管 Ops Lead",
+        "sub": "唯一执行权 · 双人复核",
+        "tone": "good",
+        "children": [
+          {
+            "label": "降级开关执行",
+            "sub": "L3→L1 逐级触发"
+          },
+          {
+            "label": "流量调度与限流",
+            "sub": "切 AZ / 启排队室"
+          }
+        ]
+      },
+      {
+        "label": "核心域 SME 组长",
+        "sub": "独立排查频道",
+        "tone": "contrast",
+        "children": [
+          {
+            "label": "网关与边缘组",
+            "sub": "CDN / WAF / LB"
+          },
+          {
+            "label": "交易与数据组",
+            "sub": "订单 / 库存 / DB"
+          }
+        ]
+      },
+      {
+        "label": "变更与破冰官",
+        "sub": "冻结窗审计 · Break-Glass",
+        "tone": "risk"
+      },
+      {
+        "label": "沟通播报官 Comms",
+        "sub": "每 15 分钟同步业务/客服/高管",
+        "tone": "base"
+      },
+      {
+        "label": "记录与交接官 Scribe",
+        "sub": "决策时间线 · 4–6h 轮班计时",
+        "tone": "base"
+      }
+    ]
+  }
+}

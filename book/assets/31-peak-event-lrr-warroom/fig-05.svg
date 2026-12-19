@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 580" width="1200" height="580">
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">按业务关键度划分四级降级平面，超额流量下逐层保核心交易</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 1.0x 规划峰值（65% CPU / 65% DB）为基准；超额来袭时按 L3 → L2 → L1 顺序卸载，守住 85% 饱和红线</text>
+<rect x="40" y="128" width="921.3" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#646A73" font-weight="bold">L3 边缘分析层</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">1.5x 率先全切</text>
+<rect x="232.1" y="144" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="347" y="177" font-size="14" fill="#1F2329" text-anchor="middle">实时埋点与报表</text>
+<rect x="473.9" y="144" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="588.7" y="177" font-size="14" fill="#1F2329" text-anchor="middle">次要动态与徽章</text>
+<rect x="715.6" y="144" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="830.5" y="167" font-size="14" fill="#1F2329" text-anchor="middle">释放 18% CPU/DB</text>
+<text x="830.5" y="187" font-size="12" fill="#646A73" text-anchor="middle">零核心交易损伤</text>
+<rect x="40" y="228" width="921.3" height="88" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#D46B08" font-weight="bold">L2 个性化推荐</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">2.0x 切静态榜</text>
+<rect x="232.1" y="244" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="347" y="277" font-size="14" fill="#1F2329" text-anchor="middle">实时推荐与召回</text>
+<rect x="473.9" y="244" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="588.7" y="277" font-size="14" fill="#1F2329" text-anchor="middle">复杂领券试算</text>
+<rect x="715.6" y="244" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="830.5" y="267" font-size="14" fill="#1F2329" text-anchor="middle">释放 26% CPU / 20% DB</text>
+<text x="830.5" y="287" font-size="12" fill="#646A73" text-anchor="middle">退化为静态 Top-N</text>
+<rect x="40" y="328" width="921.3" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="368.8" font-size="18" fill="#245BDB" font-weight="bold">L1 核心读链路</text>
+<text x="60" y="390.2" font-size="12" fill="#646A73">2.5x 延长缓存</text>
+<rect x="232.1" y="344" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="347" y="377" font-size="14" fill="#1F2329" text-anchor="middle">商品详情与购物车</text>
+<rect x="473.9" y="344" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="588.7" y="377" font-size="14" fill="#1F2329" text-anchor="middle">库存弱一致查询</text>
+<rect x="715.6" y="344" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="830.5" y="367" font-size="14" fill="#1F2329" text-anchor="middle">省 50% CPU / 70% DB</text>
+<text x="830.5" y="387" font-size="12" fill="#646A73" text-anchor="middle">放宽 TTL 允许微旧</text>
+<rect x="40" y="428" width="921.3" height="88" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="468.8" font-size="18" fill="#2EA121" font-weight="bold">L0 核心交易面</text>
+<text x="60" y="490.2" font-size="12" fill="#646A73">永久优先保活</text>
+<rect x="232.1" y="444" width="229.7" height="56" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="layer-chip"/>
+<text x="347" y="467" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">下单·支付·鉴权</text>
+<text x="347" y="487" font-size="12" fill="#646A73" text-anchor="middle">20.8% CPU / 26.0% DB</text>
+<rect x="473.9" y="444" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="588.7" y="477" font-size="14" fill="#1F2329" text-anchor="middle">独立连接池隔离</text>
+<rect x="715.6" y="444" width="229.7" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="830.5" y="477" font-size="14" fill="#1F2329" text-anchor="middle">严格幂等与防重</text>
+<rect x="973.3" y="128" width="186.7" height="388" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="side"/>
+<text x="1066.7" y="162" font-size="18" fill="#D83931" font-weight="bold" text-anchor="middle">三道运行纪律</text>
+<rect x="989.3" y="184" width="154.7" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1066.7" y="211" font-size="14" fill="#1F2329" text-anchor="middle">资源红线 ≤ 85%</text>
+<rect x="989.3" y="238" width="154.7" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1066.7" y="265" font-size="14" fill="#1F2329" text-anchor="middle">3.0x 启边缘排队室</text>
+<rect x="989.3" y="292" width="154.7" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1066.7" y="319" font-size="14" fill="#1F2329" text-anchor="middle">T-7 天全量开关演练</text>
+<text x="40" y="556" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/31.py Model 4A 与 AWS Load Shedding 实践整理</text>
+</svg>
