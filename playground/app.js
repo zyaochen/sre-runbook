@@ -472,7 +472,7 @@
   };
 
   /* =========================================================================
-     TAB 5: Leveling 上的平稳昇瞄（book/05）
+     TAB 5: Leveling 削峰填谷（book/05）
      ========================================================================= */
 
   const tabLeveling = {
@@ -714,6 +714,224 @@
 
   /* -- Badges & boot ----------------------------------------------------------- */
 
+
+  /* =========================================================================
+     TAB 09: 前沿新章交互实验台（数字口径 100% 取自对应章节 calc/NN.py 实跑）
+     ========================================================================= */
+  const FRONTIER_SCENARIOS = [
+  {
+    "id": "sre31",
+    "chapter": "SRE-31",
+    "href": "../31-peak-event-lrr-warroom/",
+    "name": "大促峰值 M/M/c 排队拐点（calc/31.py）",
+    "xLabel": "单 Pod 利用率 ρ (%)",
+    "yLabel": "响应延迟 W (ms)",
+    "xMin": 50,
+    "xMax": 98,
+    "xStep": 2,
+    "xDefault": 88,
+    "critX": 80,
+    "critNote": "80% 稳态红线",
+    "riskName": "无削峰直扛延迟 (ms)",
+    "safeName": "80% 水位上限 (ms)",
+    "xs": [
+      50,
+      60,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      98
+    ],
+    "riskYs": [
+      20.3,
+      20.87,
+      22.26,
+      23.57,
+      25.72,
+      29.54,
+      37.54,
+      62.21,
+      137.01
+    ],
+    "safeYs": [
+      20.3,
+      20.87,
+      22.26,
+      23.57,
+      25.72,
+      25.72,
+      25.72,
+      25.72,
+      25.72
+    ],
+    "unit": "ms",
+    "blurb": "c=8, E[S]=20ms, max=400 QPS/pod：利用率跨过 80% 后延迟从 25.7ms 非线性飙至 98% 的 137.0ms（6.85 倍）。"
+  },
+  {
+    "id": "sre32",
+    "chapter": "SRE-32",
+    "href": "../32-multi-agent-arbitration-autonomy/",
+    "name": "多 Agent 共模误判 vs 异质仲裁（calc/32.py）",
+    "xLabel": "单 Agent 基础误判率 p (%)",
+    "yLabel": "仲裁委员会失效率 (%)",
+    "xMin": 5,
+    "xMax": 25,
+    "xStep": 5,
+    "xDefault": 15,
+    "critX": 15,
+    "critNote": "β=0.35 共模地板",
+    "riskName": "同质 N=7 (β=0.35) (%)",
+    "safeName": "异质 N=5 (β=0.05) (%)",
+    "xs": [
+      5,
+      10,
+      15,
+      25
+    ],
+    "riskYs": [
+      1.75,
+      3.55,
+      5.49,
+      10.22
+    ],
+    "safeYs": [
+      0.35,
+      1.24,
+      3.04,
+      10.21
+    ],
+    "unit": "%",
+    "blurb": "同质 7 个 Agent 受共模 β=0.35 制约（p=15% 仍 5.49%，是独立假设 4.53 倍）；异质 5 Agent 加判别探针压低 49%。"
+  }
+];
+
+  function interpSeries(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    for (let i = 0; i < xs.length - 1; i++) {
+      if (x >= xs[i] && x <= xs[i + 1]) {
+        const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
+        return ys[i] + t * (ys[i + 1] - ys[i]);
+      }
+    }
+    return ys[ys.length - 1];
+  }
+
+  const tabFrontier = {
+    scenIdx: 0,
+    x: FRONTIER_SCENARIOS[0].xDefault,
+    render() {
+      const s = FRONTIER_SCENARIOS[this.scenIdx % FRONTIER_SCENARIOS.length];
+      if (this.x < s.xMin || this.x > s.xMax) this.x = s.xDefault;
+      const W = 780, H = 430;
+      const x0 = 74, x1 = W - 46, y0 = 64, y1 = 286;
+      const allYs = [...s.riskYs, ...s.safeYs];
+      const minY = Math.min(0, ...allYs);
+      const maxY = Math.max(...allYs) * 1.12 || 1;
+      const px = (xv) => x0 + ((xv - s.xMin) / (s.xMax - s.xMin)) * (x1 - x0);
+      const py = (yv) => y1 - ((yv - minY) / (maxY - minY)) * (y1 - y0);
+
+      let svg = "";
+      svg += svgText(W / 2, 24, `${s.chapter} · ${s.name}`, { size: 13.5, weight: 800, fill: "var(--ink)" });
+      svg += sketchLine(x0, y1, x1, y1, { seed: `fr-ax-${s.id}`, stroke: "var(--ink)", width: 2, single: true });
+      svg += sketchLine(x0, y1, x0, y0, { seed: `fr-ay-${s.id}`, stroke: "var(--ink)", width: 2, single: true });
+      svg += svgText(x0 - 10, y0 - 6, s.yLabel, { size: 10, mono: true, fill: "var(--ink-muted)", anchor: "end" });
+      svg += svgText((x0 + x1) / 2, y1 + 24, s.xLabel, { size: 10.5, mono: true, fill: "var(--ink-muted)" });
+
+      // 临界参考虚线（不用 sketchZigzag，用标准虚线 + 圆点）
+      const cx = px(s.critX);
+      svg += sketchLine(cx, y1, cx, y0, { seed: `fr-cr-${s.id}`, stroke: "var(--amber-stroke)", width: 1.8, dashed: "6 4", single: true });
+      svg += svgText(Math.min(x1 - 54, Math.max(x0 + 54, cx)), y0 + 10, s.critNote, { size: 10, mono: true, weight: 700, fill: "var(--amber-text)" });
+
+      // 风险曲线（红）与稳态/治理曲线（绿）
+      for (let i = 0; i < s.xs.length - 1; i++) {
+        svg += sketchLine(px(s.xs[i]), py(s.riskYs[i]), px(s.xs[i + 1]), py(s.riskYs[i + 1]), { seed: `fr-r-${s.id}-${i}`, stroke: "var(--red-stroke)", width: 2.8 });
+        svg += sketchLine(px(s.xs[i]), py(s.safeYs[i]), px(s.xs[i + 1]), py(s.safeYs[i + 1]), { seed: `fr-g-${s.id}-${i}`, stroke: "var(--green-stroke)", width: 2.4, dashed: "6 4" });
+      }
+      const curRisk = interpSeries(s.xs, s.riskYs, this.x);
+      const curSafe = interpSeries(s.xs, s.safeYs, this.x);
+      const curPx = px(this.x);
+      svg += sketchLine(curPx, y1, curPx, y0, { seed: `fr-cur-${s.id}`, stroke: "var(--blue-stroke)", width: 2, dashed: "4 4", single: true });
+      svg += sketchCircle(curPx, py(curRisk), 7, { seed: `fr-pr-${s.id}`, fill: "var(--red-fill)", stroke: "var(--red-stroke)", width: 2.4, shadow: true });
+      svg += sketchCircle(curPx, py(curSafe), 6, { seed: `fr-pg-${s.id}`, fill: "var(--green-fill)", stroke: "var(--green-stroke)", width: 2.2 });
+
+      // 图例 + 底栏判词
+      svg += sketchLine(x0 + 10, y1 + 48, x0 + 38, y1 + 48, { seed: `fr-lr-${s.id}`, stroke: "var(--red-stroke)", width: 2.8, single: true });
+      svg += svgText(x0 + 46, y1 + 52, `${s.riskName}: ${curRisk.toFixed(2)}${s.unit}`, { size: 10.5, mono: true, fill: "var(--red-text)", anchor: "start" });
+      svg += sketchLine(W / 2 + 10, y1 + 48, W / 2 + 38, y1 + 48, { seed: `fr-lg-${s.id}`, stroke: "var(--green-stroke)", width: 2.4, dashed: "5 3", single: true });
+      svg += svgText(W / 2 + 46, y1 + 52, `${s.safeName}: ${curSafe.toFixed(2)}${s.unit}`, { size: 10.5, mono: true, fill: "var(--green-text)", anchor: "start" });
+
+      const crossed = this.x >= s.critX;
+      svg += sketchRect(x0, y1 + 72, x1 - x0, 44, {
+        seed: `fr-box-${s.id}`,
+        fill: crossed ? "var(--red-fill)" : "var(--green-fill)",
+        stroke: crossed ? "var(--red-stroke)" : "var(--green-stroke)",
+        width: 1.8, shadow: true, rx: 8,
+      });
+      svg += svgText((x0 + x1) / 2, y1 + 98, crossed ? `⚠ 参数 ${this.x} 已跨过临界区（${s.critNote}）· 对比红/绿曲线落差` : `✓ 参数 ${this.x} 尚处安全区 · 继续向右拖动可触发临界拐点`, {
+        size: 11.5, weight: 800, fill: crossed ? "var(--red-text)" : "var(--green-text)",
+      });
+
+      $("stage-host").innerHTML = wrapSvg(W, H, svg);
+      setCaption(s.blurb, crossed);
+      setPlaybackUI(0, 0, false);
+      $("stage-title").textContent = `${s.chapter} · ${s.name}`;
+      $("stage-subtitle").textContent = "前沿补篇可拖参数实验室 · 红线无治理 vs 绿线护栏口径（全部源自 calc/ 实算）";
+      $("stage-header-extra").innerHTML = `<span class="stamp-badge" style="color:${crossed ? "var(--red-stroke)" : "var(--green-stroke)"}">${s.chapter}</span>`;
+
+      $("invariant-panel").innerHTML = renderStatusCard(
+        crossed ? "violated" : "ok",
+        crossed ? "已跨临界拐点" : "处于稳态安全区",
+        `${s.chapter} · x=${this.x}`,
+        [
+          { label: s.riskName, val: `${curRisk.toFixed(2)}${s.unit}`, cls: "red" },
+          { label: s.safeName, val: `${curSafe.toFixed(2)}${s.unit}`, cls: "green" },
+          { label: "临界阈值", val: s.critNote, cls: "blue" },
+        ]
+      );
+      if (crossed) awardBadge("frontier_lab");
+
+      const scenButtons = FRONTIER_SCENARIOS.length > 1
+        ? `<div class="ctrl-group"><div class="ctrl-label"><span>切换前沿新章场景</span></div><div class="seg-control">${FRONTIER_SCENARIOS.map((sc, i) => `<button class="seg-btn ${i === this.scenIdx ? "active" : ""}" data-fr-sc="${i}" type="button">${esc(sc.chapter)}</button>`).join("")}</div></div>`
+        : "";
+      $("controls-panel").innerHTML = `
+        <div class="panel-heading"><span>前沿新章参数调节</span></div>
+        ${scenButtons}
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>${esc(s.xLabel)} = <strong>${this.x}</strong></span></div>
+          <input type="range" id="fr-slider" min="${s.xMin}" max="${s.xMax}" step="${s.xStep}" value="${this.x}" style="width:100%" />
+        </div>
+      `;
+      $("controls-panel").querySelectorAll("[data-fr-sc]").forEach((b) => {
+        b.onclick = () => {
+          this.scenIdx = Number(b.dataset.frSc);
+          this.x = FRONTIER_SCENARIOS[this.scenIdx].xDefault;
+          this.render();
+        };
+      });
+      const sl = $("fr-slider");
+      if (sl) sl.oninput = () => { this.x = Number(sl.value); this.render(); };
+
+      $("explainer-panel").innerHTML = renderExplainer(
+        `${s.chapter} 为什么必须用定量曲线卡红线？`,
+        `<p>${esc(s.blurb)}</p>`,
+        s.href,
+        `阅读 ${s.chapter} 完整正文章节`
+      );
+    },
+    next() { stopPlayback(); },
+    prev() { stopPlayback(); },
+    seek() {},
+    reset() {
+      const s = FRONTIER_SCENARIOS[this.scenIdx % FRONTIER_SCENARIOS.length];
+      this.x = s.xDefault;
+      this.render();
+    },
+  };
+
   const BADGES = {
     toil_over: { icon: "⏱", name: "Toil 危险", desc: "让 toil 占比超 70%看自食自甫" },
     slo_five9: { icon: "🏛", name: "三个 9", desc: "推到 99.999%看月预算只剩 26 min" },
@@ -723,9 +941,10 @@
     leveling_eq: { icon: "🌊", name: "削峰岸谷", desc: "看 Leveling 用低容量延时换高" },
     chaos_safe: { icon: "💥", name: "1% 实验", desc: "Chaos cohort 推到 1%以下看护栏" },
     runbook_map: { icon: "🗺", name: "RunBook 地图", desc: "打开 RunBook 时间剧场看全书结构" },
+    frontier_lab: { icon: "🛡", name: "前沿新章通关", desc: "在 SRE-31/32 前沿实验台拖过拐点阈值" },
   };
 
-  const TABS = [tabToil, tabSlo, tabDomain, tabCanary, tabMttr, tabLeveling, tabChaos, tabTheater];
+  const TABS = [tabToil, tabSlo, tabDomain, tabCanary, tabMttr, tabLeveling, tabChaos, tabTheater, tabFrontier];
 
   const TAB_STATE_FIELDS = {
     0: ["team", "ticketH", "oncallH"],
@@ -736,6 +955,7 @@
     5: ["qps"],
     6: ["cohort", "budgetPct", "watchMin"],
     7: ["sel"],
+    8: ["scenIdx", "x"],
   };
 
   PG.boot({
