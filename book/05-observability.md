@@ -544,7 +544,7 @@ Span 的状态有 Unset、Ok、Error 三种，大多数 Span 不设置状态，�
 
 $$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
 
-这就是 Horvitz-Thompson 估计量，成立的前提是采样决策本身无偏[[29]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。还原出的总数带有方差，样本越多方差越小，一分钟的样本不够时可以按小时合并[[29]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。按固定概率 p 独立采样、留下 k 条（k ≈ Np）时，估计值的相对标准误差是 $`\sqrt{(1-p)/(Np)} \approx 1/\sqrt{k}`$（本文推算）。上面的例子里 1% 采样留下 10 条错误链路，还原出的约 1,000 条误差约 ±32%；要把误差压到 ±10%，要留约 100 条。
+这就是 Horvitz-Thompson 估计量，成立的前提是采样决策本身无偏[[24]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。还原出的总数带有方差，样本越多方差越小，一分钟的样本不够时可以按小时合并[[24]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。按固定概率 p 独立采样、留下 k 条（k ≈ Np）时，估计值的相对标准误差是 $`\sqrt{(1-p)/(Np)} \approx 1/\sqrt{k}`$（本文推算）。上面的例子里 1% 采样留下 10 条错误链路，还原出的约 1,000 条误差约 ±32%；要把误差压到 ±10%，要留约 100 条。
 
 用链路统计错误率是危险的：错误全留、正常 1% 的组合下，直接数链路，错误率会被放大约 100 倍。错误率这类比例要从未采样的指标算（第 2 章的两个 Counter 相除），链路只用来看具体的请求。
 
@@ -564,7 +564,7 @@ $$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
 
 ### 8.1 火焰图怎么读
 
-火焰图由 Brendan Gregg 创建，用来可视化被剖析软件的栈追踪，让出现最频繁的代码路径能被快速、准确地识别出来[[24]](https://www.brendangregg.com/flamegraphs.html)。读法有三条：
+火焰图由 Brendan Gregg 创建，用来可视化被剖析软件的栈追踪，让出现最频繁的代码路径能被快速、准确地识别出来[[25]](https://www.brendangregg.com/flamegraphs.html)。读法有三条：
 
 - **纵向是调用栈**，下面是调用者，上面是被调用者；
 - **横向宽度是样本占比**，一个方块越宽，采样时它在栈上出现得越多；横轴的左右顺序没有时间含义；
@@ -576,7 +576,7 @@ $$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
 
 过去的剖析是现场操作：出了问题，登上机器，跑 30 秒 `perf record`，生成一张火焰图。问题已经过去的话，就什么也抓不到。
 
-Parca 这类持续剖析工具把剖析变成常驻的数据。它的文档说，Parca 专注于采样剖析，因为采样的开销很低，所以可以在生产环境一直开着[[25]](https://www.parca.dev/docs/overview)；项目主页也把低开销地持续采集、不需要事先知道什么时候会用到，列为它的出发点[[26]](https://www.parca.dev/)。
+Parca 这类持续剖析工具把剖析变成常驻的数据。它的文档说，Parca 专注于采样剖析，因为采样的开销很低，所以可以在生产环境一直开着[[26]](https://www.parca.dev/docs/overview)；项目主页也把低开销地持续采集、不需要事先知道什么时候会用到，列为它的出发点[[27]](https://www.parca.dev/)。
 
 采样剖析的原理是统计：每隔固定的间隔记一次当前的调用栈。示意：按 99 Hz 采 60 秒，单核上约 99 × 60 = 5,940 个样本；一个函数实际占 30% 的 CPU，大约出现在 1,782 个样本里。占比越高，估计越稳；占比 0.1% 的函数只有约 6 个样本，它在图上几乎看不见，但它对整体 CPU 的影响也只有 0.1%。
 
@@ -632,9 +632,9 @@ Prometheus 的存储文档给出的平均值是每样本 1–2 字节[[9]](https
 
 ### 9.3 Monarch：在写入路径上预聚合
 
-Google 的 Monarch 是一个全球规模的内存时间序列数据库。截至 2019 年 7 月，它存储了将近 9500 亿条时间序列，用高度优化的数据结构占用约 750 TB 内存[[27]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)；查询量保持指数增长，到 2019 年 7 月超过每秒 600 万次[[27]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。论文的图 11 给出了每秒写入的数据量随时间的变化[[27]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。
+Google 的 Monarch 是一个全球规模的内存时间序列数据库。截至 2019 年 7 月，它存储了将近 9500 亿条时间序列，用高度优化的数据结构占用约 750 TB 内存[[28]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)；查询量保持指数增长，到 2019 年 7 月超过每秒 600 万次[[28]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。论文的图 11 给出了每秒写入的数据量随时间的变化[[28]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。
 
-其中一个关键做法是收集时聚合（collection aggregation）：数据在写入的路上就按指定的维度合并。论文说，收集时聚合效率很高，单个 CPU 核就能聚合一百万条典型的时间序列[[27]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)；除了少存序列省下的内存，它的 CPU 用量大约是另一种做法的 25%，另一种做法是先把原始序列写进 Monarch、通过常驻查询聚合、再把结果写回去[[27]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。
+其中一个关键做法是收集时聚合（collection aggregation）：数据在写入的路上就按指定的维度合并。论文说，收集时聚合效率很高，单个 CPU 核就能聚合一百万条典型的时间序列[[28]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)；除了少存序列省下的内存，它的 CPU 用量大约是另一种做法的 25%，另一种做法是先把原始序列写进 Monarch、通过常驻查询聚合、再把结果写回去[[28]](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)。
 
 ![压缩和预聚合，让监控规模化](assets/05-observability/fig-08.svg)
 
@@ -686,7 +686,7 @@ Google 的 Monarch 是一个全球规模的内存时间序列数据库。截至 
 
 ### 10.3 for 是在抖动和延迟之间取舍
 
-`for` 存在的理由是抖动。Google SRE 书里写过，经验表明告警会抖动（状态来回切换），所以规则允许设一个最短持续时间，条件持续成立这么久才发出告警[[28]](https://sre.google/sre-book/practical-alerting/)。指标在阈值附近上下波动时，没有 `for` 的规则会反复触发、恢复、再触发，值班的人每次都被叫起来，看到的却是已经恢复的状态。
+`for` 存在的理由是抖动。Google SRE 书里写过，经验表明告警会抖动（状态来回切换），所以规则允许设一个最短持续时间，条件持续成立这么久才发出告警[[29]](https://sre.google/sre-book/practical-alerting/)。指标在阈值附近上下波动时，没有 `for` 的规则会反复触发、恢复、再触发，值班的人每次都被叫起来，看到的却是已经恢复的状态。
 
 `for` 的代价可以折成错误预算来算。99.9% 的 SLO、30 天窗口，整月预算是 43.2 分钟（SRE-02）。一次全量故障，从发生到告警至少 2.5 分钟，这段时间里错误照常在花预算：2.5 ÷ 43.2 ≈ 5.8%。也就是说，按上面那组 15 s 抓取 / 15 s 评估 / 2 min 持续的常见配置（注：Prometheus 内置默认值为抓取与评估间隔各 1 min、for 为 0 s），每次全量故障在有人知道之前就已经花掉近 6% 的月预算，再加上人赶到、定位、止损的时间。所以 `for` 不是越长越稳，它直接决定了“现状”这一栏的数据在差距出现后多久才变成一个动作。
 
@@ -856,17 +856,17 @@ Gorilla、Scuba、Monarch 的数字是各自论文报告的自家系统数据，
 
 [23] OpenTelemetry. Tail Sampling Processor. GitHub [https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md)
 
-[24] Gregg, Brendan. Flame Graphs [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
+[24] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
 
-[25] Parca. Overview [https://www.parca.dev/docs/overview](https://www.parca.dev/docs/overview)
+[25] Gregg, Brendan. Flame Graphs [https://www.brendangregg.com/flamegraphs.html](https://www.brendangregg.com/flamegraphs.html)
 
-[26] Parca. Open Source Infrastructure-wide Continuous Profiling [https://www.parca.dev/](https://www.parca.dev/)
+[26] Parca. Overview [https://www.parca.dev/docs/overview](https://www.parca.dev/docs/overview)
 
-[27] Adams et al. Monarch: Google's Planet-Scale In-Memory Time Series Database. VLDB 13 (2020) [https://www.vldb.org/pvldb/vol13/p3181-adams.pdf](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)
+[27] Parca. Open Source Infrastructure-wide Continuous Profiling [https://www.parca.dev/](https://www.parca.dev/)
 
-[28] Google. Site Reliability Engineering, Ch.10 Practical Alerting from Time-Series Data (2016) [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
+[28] Adams et al. Monarch: Google's Planet-Scale In-Memory Time Series Database. VLDB 13 (2020) [https://www.vldb.org/pvldb/vol13/p3181-adams.pdf](https://www.vldb.org/pvldb/vol13/p3181-adams.pdf)
 
-[29] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
+[29] Google. Site Reliability Engineering, Ch.10 Practical Alerting from Time-Series Data (2016) [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
 
 ---
 

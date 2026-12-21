@@ -7,7 +7,7 @@
 ## 核心结论
 
 - **保护机制从库搬进进程外代理**：Envoy 是独立运行的 C++ 代理，跨语言通用[[1]](https://www.envoyproxy.io/)[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，内置自动重试、熔断、全局限流、请求影子与离群检测[[2]](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)，免改应用代码即可落地 SRE-15 保护机制。
-- **入口由 Ingress 转向 Gateway API**：Ingress API 已冻结，Kubernetes 推荐迁移至 Gateway API（2023 年 10 月 v1.0 GA，标准通道保证向后兼容）[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)；ingress-nginx 于 2025 年 3 月修复 CVSS 9.8 漏洞（CVE-2025-1974）[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，并于同年 11 月宣布 2026 年 3 月后停止维护[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
+- **入口由 Ingress 转向 Gateway API**：Ingress API 已冻结，Kubernetes 推荐迁移至 Gateway API（2023 年 10 月 v1.0 GA，标准通道保证向后兼容）[[3]](https://kubernetes.io/docs/concepts/services-networking/ingress/)[[4]](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)；ingress-nginx 于 2025 年 3 月修复 CVSS 9.8 漏洞（CVE-2025-1974）[[5]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)，并于同年 11 月宣布 2026 年 3 月后停止维护[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 - **各层重试相乘，必须按预算封顶**：应用与网格各重试 3 次，单请求最坏落到下游 16 次（本文推算）；Linkerd 默认按原始请求额外 20% 加每秒 10 次免费重试设预算，才能压住放大倍数[[7]](https://linkerd.io/2.15/tasks/configuring-retries/)。
 - **熔断、离群检测与恐慌阈值须协同配置**：离群主机驱逐时长按 `base_ejection_time × 连续驱逐次数` 递增[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)；健康主机低于恐慌阈值（默认 50%）时 Envoy 会忽略健康状态避免级联过载[[9]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)。
 - **代理有资源开销，控制面是全局共享依赖**：Istio 1.24 基准下，每千 RPS 单个 sidecar 约耗 0.20 vCPU / 60 MB 内存，ztunnel 约耗 0.06 vCPU / 12 MB[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)；合法的语义错误配置会被控制面同步推至所有代理。
@@ -106,15 +106,15 @@ Ingress 把端口、证书与业务路径混写在同一对象，开发者改路
 
 ### 4.1 维护人力枯竭与技术债
 
-2025 年 11 月 11 日，Kubernetes SIG Network 与安全响应委员会宣布 ingress-nginx 退役[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。公告披露两大原因：其一是长期极度缺乏维护者，多年来仅靠一两人在业余时间维系；其二是历史灵活性累积为难以逾越的安全技术债，例如允许通过 snippets 注解注入任意 NGINX 指令[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
+2025 年 11 月 11 日，Kubernetes SIG Network 与安全响应委员会宣布 ingress-nginx 退役[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。公告披露两大原因：其一是长期极度缺乏维护者，多年来仅靠一两人在业余时间维系；其二是历史灵活性累积为难以逾越的安全技术债，例如允许通过 snippets 注解注入任意 NGINX 指令[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 
 ### 4.2 退役的具体含义
 
-公告给出清晰时间表[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)：尽力而为的维护持续至 2026 年 3 月，之后停止发版、不再修复 bug 与新安全漏洞，GitHub 仓库转为只读；既有部署与 Helm chart/镜像制品仍可继续运行与获取，官方建议迁移至 Gateway API[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。既有部署虽不会立即中断，但零补丁意味着安全风险随时间单调递增。
+公告给出清晰时间表[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)：尽力而为的维护持续至 2026 年 3 月，之后停止发版、不再修复 bug 与新安全漏洞，GitHub 仓库转为只读；既有部署与 Helm chart/镜像制品仍可继续运行与获取，官方建议迁移至 Gateway API[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。既有部署虽不会立即中断，但零补丁意味着安全风险随时间单调递增。
 
 ### 4.3 【厂商公告】退役公告前七个半月的那个漏洞
 
-退役前 232 天（2025 年 3 月 24 日），维护者针对五个高危漏洞发布补丁 v1.12.1 与 v1.11.5[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。其中 CVE-2025-1974（CVSS 9.8）允许 Pod 网络上的任意实体利用 Validating Admission Controller 的配置注入漏洞发起攻击；加之默认配置下 ingress-nginx 可读取全集群 Secret，攻击者无需凭据即可接管整个集群，无法立即升级时关闭 Validating Admission Controller 可明显压低风险[[6]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
+退役前 232 天（2025 年 3 月 24 日），维护者针对五个高危漏洞发布补丁 v1.12.1 与 v1.11.5[[5]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。其中 CVE-2025-1974（CVSS 9.8）允许 Pod 网络上的任意实体利用 Validating Admission Controller 的配置注入漏洞发起攻击；加之默认配置下 ingress-nginx 可读取全集群 Secret，攻击者无需凭据即可接管整个集群，无法立即升级时关闭 Validating Admission Controller 可明显压低风险[[5]](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)。
 
 ![入口控制器在度量表上的一行：维护状态、默认权限和停止支持的日期](assets/19-traffic-mesh-gateway/fig-04.svg)
 
@@ -478,7 +478,7 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 - **开销数字来自 Istio 1.24 的官方基准**[[10]](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)：每千 rps、1 KB 负载、2 个工作线程。真实开销取决于协议、负载大小、启用的过滤器和配置量；按请求路径加总、按请求率线性放大，是本文的推算，不是测量。上线前用自己的流量压测。
 - **重试倍数是最坏情况**：下游完全不可用、每一层都把重试用满。下游部分可用时，实际倍数更低。
 - **Linkerd、Istio、Envoy 的默认值会随版本变**。本文引用的默认值核对于 2026 年 11 月，配置前查对应版本的文档。
-- **ingress-nginx 的时间表以公告为准**：尽力而为的维护到 2026 年 3 月[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。之后的状态以项目方的最新说明为准。
+- **ingress-nginx 的时间表以公告为准**：尽力而为的维护到 2026 年 3 月[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。之后的状态以项目方的最新说明为准。
 - **控制面不可用时的行为是推论**：本文根据 xDS 的 NACK 和最终一致的描述推出「已有配置继续生效」，不同网格实现的细节不同，要用演练确认。
 - **本篇不比较各家网格的优劣**，只讲每类机制该记什么。选型时用 Gateway API 的一致性结果和自己的压测数据，nginx-devops 系列的 [cloud/08 生态篇](https://zyaochen.github.io/nginx-devops/cloud/08-landscape/) 有网关实现的横向梳理。
 
@@ -490,7 +490,7 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 
 ### 13.1 入口
 
-- [ ] **列出入口控制器**：用标签选择器查集群里是否在用 ingress-nginx，例如 kubectl get pods --all-namespaces --selector app.kubernetes.io/name=ingress-nginx（需要集群管理员权限）[[5]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。判定：度量表里每个入口控制器有一行，写明上游维护状态。
+- [ ] **列出入口控制器**：用标签选择器查集群里是否在用 ingress-nginx，例如 kubectl get pods --all-namespaces --selector app.kubernetes.io/name=ingress-nginx（需要集群管理员权限）[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。判定：度量表里每个入口控制器有一行，写明上游维护状态。
 - [ ] **停止维护的有迁移计划**：判定：有目标日期，早于上游停止支持的日期。
 - [ ] **入口控制器的权限**：判定：能说出它能读哪些命名空间的 Secret；不需要全集群读权限的，已经收紧。
 - [ ] **注解盘点**：判定：每个注解都有 Gateway API 的对应字段或实现扩展，对不上的已标出。
@@ -561,9 +561,9 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 
 [4] Kubernetes. Gateway API v1.0: GA Release (2023) [https://kubernetes.io/blog/2023/10/31/gateway-api-ga/](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)
 
-[5] Kubernetes. Ingress NGINX Retirement: What You Need to Know (2025) [https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+[5] Tabitha Sable (Kubernetes Security Response Committee). Ingress-nginx CVE-2025-1974: What You Need to Know. Kubernetes Blog (2025) [https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)
 
-[6] Tabitha Sable (Kubernetes Security Response Committee). Ingress-nginx CVE-2025-1974: What You Need to Know. Kubernetes Blog (2025) [https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/](https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/)
+[6] Kubernetes. Ingress NGINX Retirement: What You Need to Know (2025) [https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
 
 [7] Linkerd. Configuring Retries. linkerd.io (2024) [https://linkerd.io/2.15/tasks/configuring-retries/](https://linkerd.io/2.15/tasks/configuring-retries/)
 

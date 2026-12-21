@@ -10,7 +10,7 @@
 - **评判告警好坏看四个数：精确率、召回率、检测时间、重置时间**[[2]](https://sre.google/workbook/alerting-on-slos/)。精确率低让人麻木，召回率低会漏报故障，检测时间长导致预算提前烧完，重置时间长会让残留响声淹没下一次真事故。窗口与阈值让四者互相拉扯，方案选型本质是在这四个维度上做权衡。
 - **前三种传统方案都不可行，第六种多窗口多燃烧率最推荐**[[2]](https://sre.google/workbook/alerting-on-slos/)。推荐起点是 1 小时消耗 2% 预算、6 小时消耗 5% 预算作分页告警，3 天消耗 10% 作工单告警；短窗口取长窗口的 1/12，故障恢复后约 5 分钟停响[[2]](https://sre.google/workbook/alerting-on-slos/)。
 - **低流量与超高 SLO 不能照搬标准规则**：低流量服务一次失败就可能花掉 13.9% 的月度预算，须加合成流量、合并服务或调 SLO[[2]](https://sre.google/workbook/alerting-on-slos/)；99.999% 等超高 SLO 的月预算 26 秒即耗尽，可靠性必须做在架构里而非告警里[[2]](https://sre.google/workbook/alerting-on-slos/)。
-- **值班有硬上限**：单站点至少 8 人、双站点每站至少 6 人，每 12 小时班次最多 2 次事件[[3]](https://sre.google/sre-book/being-on-call/)；运维工作不超 50%，其中值班不超 25%。17 至 19 小时不睡眠后，部分测试表现相当于或差于血液酒精浓度 0.05%[[14]](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)，超限须靠补人力或降噪解决，不能靠加班硬扛。
+- **值班有硬上限**：单站点至少 8 人、双站点每站至少 6 人，每 12 小时班次最多 2 次事件[[3]](https://sre.google/sre-book/being-on-call/)；运维工作不超 50%，其中值班不超 25%。17 至 19 小时不睡眠后，部分测试表现相当于或差于血液酒精浓度 0.05%[[4]](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)，超限须靠补人力或降噪解决，不能靠加班硬扛。
 
 本篇承接 SRE-02 的燃烧率算术与 SRE-05 的信号产生，覆盖从规则检测到通知送达、再到可持续轮值的完整路径。
 
@@ -24,7 +24,7 @@
 
 告警系统做的决定是“现在该叫人吗”。这个决定的根据是错误预算有没有在以危险的速度烧掉，而不是某一项内部指标有没有越过某个阈值。白盒监控（监控系统内部状态）和黑盒监控（监控用户体验）的分工在这里很重要。
 
-从用户角度看，单台机器故障往往都看不见。在大规模系统里，单机故障造成的告警大到无法行动[[4]](https://sre.google/sre-book/practical-alerting/)。一个故障域内的一台机器故障，在数千台机器组成的集群中影响极小；但如果对每一个失败的副本都告警，值班人会收到成百上千的重复告警，完全无法从中找到问题的真相。纯白盒监控无法提供系统的完整视图；仅依赖白盒监控意味着看不到用户体验[[4]](https://sre.google/sre-book/practical-alerting/)。
+从用户角度看，单台机器故障往往都看不见。在大规模系统里，单机故障造成的告警大到无法行动[[5]](https://sre.google/sre-book/practical-alerting/)。一个故障域内的一台机器故障，在数千台机器组成的集群中影响极小；但如果对每一个失败的副本都告警，值班人会收到成百上千的重复告警，完全无法从中找到问题的真相。纯白盒监控无法提供系统的完整视图；仅依赖白盒监控意味着看不到用户体验[[5]](https://sre.google/sre-book/practical-alerting/)。
 
 告警的第一个问题是“用户受到影响了吗”，而不是“某个组件坏了吗”。一条告警如果对用户体验的影响察觉不出来，要放进看板而不是叫人。告警只在两种情况下叫人：一是问题的爆炸半径足够大，足以显著影响用户；二是即使影响暂时不显著，继续放任也会很快累积到显著的程度。
 
@@ -32,13 +32,13 @@
 
 ### 1.2 三种出口：叫人、工单、记录
 
-告警、工单和日志是三种不同的出口，对应三种不同的问题类型。叫人（page）是给立刻需要人来止损的问题[[5]](https://response.pagerduty.com/oncall/alerting_principles/)；工单（ticket）是问题不紧迫，可以等到上班时间或下一个规划周期处理；记录（log）是用来排障或审计，不需要立刻处理。
+告警、工单和日志是三种不同的出口，对应三种不同的问题类型。叫人（page）是给立刻需要人来止损的问题[[6]](https://response.pagerduty.com/oncall/alerting_principles/)；工单（ticket）是问题不紧迫，可以等到上班时间或下一个规划周期处理；记录（log）是用来排障或审计，不需要立刻处理。
 
 判据很简单：这个问题需不需要人在几分钟内动手？需要就是 page，能等就是工单。一条 page 告警写成“缓存命中率低于某值”，答不上“如果 30 分钟没人理，用户会怎样”，就要降级成工单或看板。缓存命中率低通常不会在 30 分钟内对用户造成严重影响，可以等到工作时间由对应团队排查，放进工单系统按周期规划修复。
 
 ### 1.3 Prometheus 的责任边界
 
-Prometheus 的告警规则擅长判断“现在什么坏了”，但不是完整的通知解决方案[[6]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。规则层做的是检测问题，通知层要做的是去重、分组、速率限制、静默和告警依赖，这些工作交给 Alertmanager。规则层和通知层分开的好处是每一层都能独立优化：规则层优化检测精度和速度，通知层优化频率和可靠性。
+Prometheus 的告警规则擅长判断“现在什么坏了”，但不是完整的通知解决方案[[7]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。规则层做的是检测问题，通知层要做的是去重、分组、速率限制、静默和告警依赖，这些工作交给 Alertmanager。规则层和通知层分开的好处是每一层都能独立优化：规则层优化检测精度和速度，通知层优化频率和可靠性。
 
 在实际部署中，一条告警规则在 Prometheus 里被评估，条件满足时产生原始告警事件并送到 Alertmanager，后者负责分组、去重、路由和通知。同一个问题在不同时间戳或不同标签下可能产生多条原始事件，Alertmanager 按分组规则把它们合并成一条值班人能看懂的通知。
 
@@ -46,7 +46,7 @@ Prometheus 的告警规则擅长判断“现在什么坏了”，但不是完整
 
 ### 1.4 写一条告警前的三问
 
-告警是需要人去做动作的信号[[5]](https://response.pagerduty.com/oncall/alerting_principles/)。写下规则前先回答三个问题：第一个是“这条告警对应哪个 SLO 的哪种症状”，没有对应 SLO 就没有对应 SLI，告警数据从何而来；第二个是“叫来的人第一步做什么”，答不上来说明告警信号还不够清晰；第三个是“如果 30 分钟没人理，用户会怎样”，能描述具体后果的问题值得叫人，描述不出来的问题应该降级。这三个问题的答案就是告警的注解，也是后面配 Playbook 的基础。
+告警是需要人去做动作的信号[[6]](https://response.pagerduty.com/oncall/alerting_principles/)。写下规则前先回答三个问题：第一个是“这条告警对应哪个 SLO 的哪种症状”，没有对应 SLO 就没有对应 SLI，告警数据从何而来；第二个是“叫来的人第一步做什么”，答不上来说明告警信号还不够清晰；第三个是“如果 30 分钟没人理，用户会怎样”，能描述具体后果的问题值得叫人，描述不出来的问题应该降级。这三个问题的答案就是告警的注解，也是后面配 Playbook 的基础。
 
 例如，一条“流量下降 50%”的告警，对应的 SLO 往往没有明确定义。流量下降可能是发生了大规模故障，也可能只是这个时段的流量本来就低。叫来的人第一步要查错误率、延迟还是上游状态，方向发散；如果只是低谷，对用户也没有实际影响。这样的规则不要分页，应放进工单系统或直接留在看板。
 
@@ -57,7 +57,7 @@ Prometheus 的告警规则擅长判断“现在什么坏了”，但不是完整
 - 第一步做什么：检查依赖服务的可用性、CPU 和内存及近期变更；若排除单机问题就升级给 DBA
 - 30 分钟后果：用户会感知明显卡顿，新用户转化率预期下降 5%
 
-相比之下，“内存使用率 > 80%”这类趋势指标若写不出 30 分钟内的用户后果，就应改为工单，由工程师在规划工作中主动查看，而不是等到越线才半夜叫人。任何在半夜把人叫醒的告警都必须是人能立即处理的[[5]](https://response.pagerduty.com/oncall/alerting_principles/)；反面例子如“证书一周后过期”，这类需要人处理但不必马上动手的问题，应归入低优先级的工单告警[[5]](https://response.pagerduty.com/oncall/alerting_principles/)。
+相比之下，“内存使用率 > 80%”这类趋势指标若写不出 30 分钟内的用户后果，就应改为工单，由工程师在规划工作中主动查看，而不是等到越线才半夜叫人。任何在半夜把人叫醒的告警都必须是人能立即处理的[[6]](https://response.pagerduty.com/oncall/alerting_principles/)；反面例子如“证书一周后过期”，这类需要人处理但不必马上动手的问题，应归入低优先级的工单告警[[6]](https://response.pagerduty.com/oncall/alerting_principles/)。
 
 叫人的两道门槛（预算有危险、需要人马上动手）确定后，就可以用四个数来评判告警本身的好坏。
 
@@ -108,7 +108,7 @@ Workbook 比较了六种告警方案，前三种不可行，后三种逐步改�
 
 方案 3 给短窗口加上 `for: 1h`，要求条件连续满足 1 小时才触发，用来过滤短期波动。但 `for: 1h` 固定不变，100% 全量故障也要硬等 1 小时[[2]](https://sre.google/workbook/alerting-on-slos/)，违背严重度越高响应越快的原则。
 
-Prometheus 中 `for` 与 `pending` 的语义如下：规则首次满足触发条件时进入 `pending` 状态，需连续满足到 `for` 时长才转为 `firing` 并发送通知[[6]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。`pending` 期间不会向外发任何通知，值班人无从得知故障已发生；防抖的代价是检测时间无法按严重度动态缩放。
+Prometheus 中 `for` 与 `pending` 的语义如下：规则首次满足触发条件时进入 `pending` 状态，需连续满足到 `for` 时长才转为 `firing` 并发送通知[[7]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。`pending` 期间不会向外发任何通知，值班人无从得知故障已发生；防抖的代价是检测时间无法按严重度动态缩放。
 
 ### 3.4 本章的推论
 
@@ -236,7 +236,7 @@ groups:
           summary: "{{ $labels.job }} SLO 3d burn rate ticket"
 ```
 
-要点：录制规则必须用 `sum by (job)` 聚合掉 `status` 等标签再相除，否则同标签序列相除恒为 1；同一档告警的长短窗口用 `and` 连接（不同档位之间才用 `or`），且不加 `for` 子句以免拖长检测时间；阈值为绝对错误率（0.0144 = 1.44%）。Sloth[[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) 和 Pyrra[[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md) 可从 SLO 自动生成这些规则，但阈值背后的算术仍须自己掌握。
+要点：录制规则必须用 `sum by (job)` 聚合掉 `status` 等标签再相除，否则同标签序列相除恒为 1；同一档告警的长短窗口用 `and` 连接（不同档位之间才用 `or`），且不加 `for` 子句以免拖长检测时间；阈值为绝对错误率（0.0144 = 1.44%）。Sloth[[8]](https://raw.githubusercontent.com/slok/sloth/main/README.md) 和 Pyrra[[9]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md) 可从 SLO 自动生成这些规则，但阈值背后的算术仍须自己掌握。
 
 ---
 
@@ -291,7 +291,7 @@ SLO 越高，可用的预算窗口越窄。99.999% 的服务在全量故障时 2
 
 ### 6.1 Alertmanager 负责去重、分组和路由
 
-Prometheus 的告警规则回答“现在什么坏了”，但不是完整的通知解决方案。从规则触发到人类收到通知之间，去重、分组、路由、抑制与静默全部由 Alertmanager 承担[[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)：
+Prometheus 的告警规则回答“现在什么坏了”，但不是完整的通知解决方案。从规则触发到人类收到通知之间，去重、分组、路由、抑制与静默全部由 Alertmanager 承担[[10]](https://prometheus.io/docs/alerting/latest/alertmanager/)：
 
 - **去重**：同一条告警从多个 Prometheus 副本重复发来时只通知一次。在三副本 Prometheus 集群里，Alertmanager 会将其识别为同一告警合并输出，不会给值班工程师带来三倍轰炸。
 - **分组**：把同一时间、同一服务的多条告警合并为单条通知。比如数据库故障同时触发“连接超时”“慢查询”“内存高”三条规则，分组会合成一条 `database: 3 alerts`，让值班人一眼看到全貌。分组粒度由 `group_by` 决定，常见是按 `alertname` 与 `service` 分组。
@@ -301,17 +301,17 @@ Prometheus 的告警规则回答“现在什么坏了”，但不是完整的通
 
 ### 6.2 三个时间参数的默认值和影响
 
-Alertmanager 配置里有三个关键的时间参数[[10]](https://prometheus.io/docs/alerting/latest/configuration/)：
+Alertmanager 配置里有三个关键的时间参数[[11]](https://prometheus.io/docs/alerting/latest/configuration/)：
 
-- **`group_wait`**（默认 30 秒[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：发出首个通知前的聚合等待时间，用于在短时间内收集同组多条告警合并发送。若设得太短，首条通知可能不完整，且抑制规则可能来不及生效导致从属告警意外发出[[10]](https://prometheus.io/docs/alerting/latest/configuration/)；若告警在 `group_wait` 内自行恢复，则完全不发通知[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
-- **`group_interval`**（默认 5 分钟[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：首个通知发出后，检查同一分组内是否有新增触发或已恢复告警并发送后续通知的间隔[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。若分组内没有任何变化、只是持续触发，Alertmanager 不会每 5 分钟重发，而是等到 `repeat_interval` 到期再重复提醒[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
-- **`repeat_interval`**（默认 4 小时[[10]](https://prometheus.io/docs/alerting/latest/configuration/)）：对持续存在的告警多久重复提醒一次，应设为 `group_interval` 的整数倍，否则会被向上取整[[10]](https://prometheus.io/docs/alerting/latest/configuration/)。
+- **`group_wait`**（默认 30 秒[[11]](https://prometheus.io/docs/alerting/latest/configuration/)）：发出首个通知前的聚合等待时间，用于在短时间内收集同组多条告警合并发送。若设得太短，首条通知可能不完整，且抑制规则可能来不及生效导致从属告警意外发出[[11]](https://prometheus.io/docs/alerting/latest/configuration/)；若告警在 `group_wait` 内自行恢复，则完全不发通知[[11]](https://prometheus.io/docs/alerting/latest/configuration/)。
+- **`group_interval`**（默认 5 分钟[[11]](https://prometheus.io/docs/alerting/latest/configuration/)）：首个通知发出后，检查同一分组内是否有新增触发或已恢复告警并发送后续通知的间隔[[11]](https://prometheus.io/docs/alerting/latest/configuration/)。若分组内没有任何变化、只是持续触发，Alertmanager 不会每 5 分钟重发，而是等到 `repeat_interval` 到期再重复提醒[[11]](https://prometheus.io/docs/alerting/latest/configuration/)。
+- **`repeat_interval`**（默认 4 小时[[11]](https://prometheus.io/docs/alerting/latest/configuration/)）：对持续存在的告警多久重复提醒一次，应设为 `group_interval` 的整数倍，否则会被向上取整[[11]](https://prometheus.io/docs/alerting/latest/configuration/)。
 
 ### 6.3 规则层的防抖：for、pending、keep_firing_for
 
-Prometheus 告警规则的 `for` 子句在首次满足条件与正式触发之间留出等待期，例如 `for: 10m` 会等满 10 分钟才触发[[6]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。等待期间告警处于 `pending` 状态，不向外发通知，借此过滤短毛刺[[6]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。
+Prometheus 告警规则的 `for` 子句在首次满足条件与正式触发之间留出等待期，例如 `for: 10m` 会等满 10 分钟才触发[[7]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。等待期间告警处于 `pending` 状态，不向外发通知，借此过滤短毛刺[[7]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。
 
-`keep_firing_for` 则让告警在条件不再满足后继续保持触发指定时长，防止指标在阈值上下反复抖动时频繁切换状态；未配 `keep_firing_for` 时，条件首次不满足的评估周期即解除告警[[6]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。
+`keep_firing_for` 则让告警在条件不再满足后继续保持触发指定时长，防止指标在阈值上下反复抖动时频繁切换状态；未配 `keep_firing_for` 时，条件首次不满足的评估周期即解除告警[[7]](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)。
 
 ### 6.4 Alertmanager 配置示例
 
@@ -376,7 +376,7 @@ receivers:
 
 ## 第 7 章 · 值班是有上限的：人数、占比和每班事件数
 
-值班意味着在轮值期间随时可以被联系到，去调查和修复自己负责系统出现的问题[[11]](https://response.pagerduty.com/oncall/being_oncall/)。
+值班意味着在轮值期间随时可以被联系到，去调查和修复自己负责系统出现的问题[[12]](https://response.pagerduty.com/oncall/being_oncall/)。
 
 ### 7.1 运维工作不超过 50%，其中值班只占 25%
 
@@ -384,7 +384,7 @@ receivers:
 
 这个比例不是凭直觉定出来的。如果工程师在值班上花太多时间，就没有精力做改进工作；没有改进，系统就越来越脆弱，值班事件越来越多，形成恶性循环。反过来，限制值班占比就是为了强制团队去做根本的设计与自动化改进。
 
-Google SRE 团队的标准政策是把时间在项目工作和响应式运维之间均分；连续几个月偏向运维，服务的可靠性和扩展性都会受影响[[12]](https://sre.google/sre-book/operational-overload/)。在实践中，50% 和 25% 这两个数字也是跨团队的分界线。如果技术负责人发现团队运维工作超过 50%，第一时间应问“这反映了什么系统问题”，而不是“要不要多招人”。常见根源包括架构不清晰导致小问题需多团队介入、监控告警太多导致疲于奔命、新人培养不足导致少数人扛起核心系统，这些都很难靠单纯招人根治。
+Google SRE 团队的标准政策是把时间在项目工作和响应式运维之间均分；连续几个月偏向运维，服务的可靠性和扩展性都会受影响[[13]](https://sre.google/sre-book/operational-overload/)。在实践中，50% 和 25% 这两个数字也是跨团队的分界线。如果技术负责人发现团队运维工作超过 50%，第一时间应问“这反映了什么系统问题”，而不是“要不要多招人”。常见根源包括架构不清晰导致小问题需多团队介入、监控告警太多导致疲于奔命、新人培养不足导致少数人扛起核心系统，这些都很难靠单纯招人根治。
 
 ### 7.2 每班最多 2 次事件，这样一次事故平均需要 6 小时才能处理完
 
@@ -392,7 +392,7 @@ Google SRE 团队的标准政策是把时间在项目工作和响应式运维之
 
 ### 7.3 单点团队至少 8 人，双点团队每点至少 6 人
 
-若任意时刻都有主备两人同时在班（主值班负责处置，备值班作为二线支援[[11]](https://response.pagerduty.com/oncall/being_oncall/)），以每人值班时间不超过 25% 为目标，直接按公式算最少就需要 2 ÷ 0.25 = 8 人（如果只有单人值班，理论下限才是 1 ÷ 0.25 = 4 人）。实践中还要留出余量应对三类现实波动：
+若任意时刻都有主备两人同时在班（主值班负责处置，备值班作为二线支援[[12]](https://response.pagerduty.com/oncall/being_oncall/)），以每人值班时间不超过 25% 为目标，直接按公式算最少就需要 2 ÷ 0.25 = 8 人（如果只有单人值班，理论下限才是 1 ÷ 0.25 = 4 人）。实践中还要留出余量应对三类现实波动：
 - 假期与病假带来的排班缺口；
 - 知识分布不均，某些关键模块仍需要特定人员备用保障；
 - 新人培养与知识转移所需的时间开销。
@@ -435,13 +435,13 @@ Google 的经验是单点团队至少 8 人[[3]](https://sre.google/sre-book/bei
 
 ### 8.1 夜班对健康有害，跨站点轮值可以完全避开夜班
 
-值班轮值制度最常见有两种：单站点全天候值班（包含夜班），或者双站点跨时区 follow-the-sun 轮值（两个站点各自覆盖当地白天时段）。Google SRE 的实践观察明确指出，夜班对身体健康有不利影响，多站点 follow-the-sun 模式的重要收益之一就是避开夜班[[3]](https://sre.google/sre-book/being-on-call/)，尽量把班次分散到各团队本地白天时段[[13]](https://sre.google/workbook/on-call/)。
+值班轮值制度最常见有两种：单站点全天候值班（包含夜班），或者双站点跨时区 follow-the-sun 轮值（两个站点各自覆盖当地白天时段）。Google SRE 的实践观察明确指出，夜班对身体健康有不利影响，多站点 follow-the-sun 模式的重要收益之一就是避开夜班[[3]](https://sre.google/sre-book/being-on-call/)，尽量把班次分散到各团队本地白天时段[[14]](https://sre.google/workbook/on-call/)。
 
 这不只是舒适度问题。夜班不仅损害健康，更会直接拉低夜间事故处置时的判断力与响应质量。因此只要团队规模和地理分布允许，建立跨时区的 follow-the-sun 轮值是值班可持续性的关键投入，既保护工程师健康，也间接提升系统可靠性。
 
 ### 8.2 睡眠剥夺导致判断力和反应速度下降
 
-Williamson & Feyer（2000）的研究测量了睡眠不足对认知与运动能力的影响：连续 17–19 小时不睡眠后，受试者在部分测试中的表现相当于或低于血液酒精浓度（BAC）0.05%，响应速度在部分测试中最多下降 50%，准确性亦显著下滑[[14]](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)。连夜处置事故时，决策质量会明显下滑，这也解释了为什么跨时区白班轮值比硬扛夜班更可靠。
+Williamson & Feyer（2000）的研究测量了睡眠不足对认知与运动能力的影响：连续 17–19 小时不睡眠后，受试者在部分测试中的表现相当于或低于血液酒精浓度（BAC）0.05%，响应速度在部分测试中最多下降 50%，准确性亦显著下滑[[4]](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)。连夜处置事故时，决策质量会明显下滑，这也解释了为什么跨时区白班轮值比硬扛夜班更可靠。
 
 ### 8.3 打断会严重损伤工作效率
 
@@ -528,7 +528,7 @@ SRE 团队应保证每人每季度至少值班 1–2 次[[3]](https://sre.google
 | 近期变更 | 过去 24 小时有没有代码/配置发布，有问题迹象吗 |
 | 待跟进工单 | 未解决的工单与对应的处置状态 |
 
-把进行中的事件升级为正式事故的判据有三条：(1) 修复需要多个团队参与；(2) 出现用户可见的中断；(3) 集中分析 1 小时仍未解决。早期宣布事故优于延迟启动事故管理框架[[19]](https://sre.google/sre-book/managing-incidents/)；在合理时间内查不出原因，或遇到没处理过的服务与告警时不要犹豫，果断升级，PagerDuty 建议把升级超时设为 5 分钟[[11]](https://response.pagerduty.com/oncall/being_oncall/)（细节见 SRE-07）。
+把进行中的事件升级为正式事故的判据有三条：(1) 修复需要多个团队参与；(2) 出现用户可见的中断；(3) 集中分析 1 小时仍未解决。早期宣布事故优于延迟启动事故管理框架[[19]](https://sre.google/sre-book/managing-incidents/)；在合理时间内查不出原因，或遇到没处理过的服务与告警时不要犹豫，果断升级，PagerDuty 建议把升级超时设为 5 分钟[[12]](https://response.pagerduty.com/oncall/being_oncall/)（细节见 SRE-07）。
 
 交接的关键是及时性与完整性。漏记静默告警或进行中工单会让下一班措手不及，班次更替两小时后才补记录则会错失突发响应窗口。建议在换班准点由双方同时在场口头回顾一遍（外地出差或远程办公至少通话 5 分钟），随即由下班工程师把记录写进共享系统（告警系统交接栏、值班专用频道或交接工单）。一份示意交接记录如下：
 
@@ -597,12 +597,12 @@ annotations:
 
 | 现象 | 为什么错 | 改法 |
 |---|---|---|
-| 告警是"CPU 高"或"磁盘 83%"，工程师收到后要去查日志才能找到原因 | 原因监控会膨胀：一个高 CPU 可能有十种原因，每种都加一条规则就是十倍告警。症状优先于原因，原因只在明确且紧迫时才告警 [[1]](https://sre.google/sre-book/monitoring-distributed-systems/)。在大规模系统里单机故障告警太吵 [[4]](https://sre.google/sre-book/practical-alerting/)。 | 改成症状监控：错误率、延迟、可用性。如果一定要告警原因，检查"这个原因发生时用户一定会受影响吗"。 |
+| 告警是"CPU 高"或"磁盘 83%"，工程师收到后要去查日志才能找到原因 | 原因监控会膨胀：一个高 CPU 可能有十种原因，每种都加一条规则就是十倍告警。症状优先于原因，原因只在明确且紧迫时才告警 [[1]](https://sre.google/sre-book/monitoring-distributed-systems/)。在大规模系统里单机故障告警太吵 [[5]](https://sre.google/sre-book/practical-alerting/)。 | 改成症状监控：错误率、延迟、可用性。如果一定要告警原因，检查"这个原因发生时用户一定会受影响吗"。 |
 | 用固定阈值配长 for，如"错误率 ≥ 0.1% for: 1h" | 100% 故障和 0.2% 故障的检测时间都是 1 小时，无法按故障严重程度调整 [[2]](https://sre.google/workbook/alerting-on-slos/)。结果是大事故来不及响应，小故障等太久才警。 | 改成多窗口多燃烧率，让严重程度和检测时间挂钩。 |
 | 只用一个长窗口告警，如 36 小时窗口消耗 5% 预算 | 恢复后还会再响约 36 小时，把下一次真事故淹掉 [[2]](https://sre.google/workbook/alerting-on-slos/)。这时值班工程师已经在处理下一个问题，或者已经睡着，第二个告警会再次吵醒。 | 改用多窗口多燃烧率：短窗口取长窗口的 1/12（例如 1 小时窗口配 5 分钟短窗口、重置时间降到约 5 分钟；若是 36 小时窗口，1/12 短窗口为 3 小时）[[2]](https://sre.google/workbook/alerting-on-slos/)。 |
 | 低流量服务直接用燃烧率告警，比如 10 个请求/小时的服务 | 一次失败就可能造成 100 倍燃烧率、花掉 13.9% 月预算 [[2]](https://sre.google/workbook/alerting-on-slos/)，每个工程师都要来处理，但这个损失并不反映真实用户体验的影响。这样做的结果是低流量服务频繁叫人，但大多数时候没有什么实际的问题。 | 用合成流量补充样本，或把多个相关的低流量服务合并到一个高层组里 [[2]](https://sre.google/workbook/alerting-on-slos/)；若合成流量会掩盖真实问题 [[2]](https://sre.google/workbook/alerting-on-slos/)，要两者并行。 |
-| repeat_interval 太短，比如 15 分钟 | 一条持久的告警会一直重复，刷屏，工程师麻木。第 8 章讲过，打断本身就要损失有效工作时间；频繁重复的通知就是持续的打断。 | repeat_interval 应至少是 group_interval 的倍数，建议 4 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)；每班 2 个事件的前提包括工程师能听完告警通知而不是被重复刷屏打断 |
-| group_wait 太短，比如 5 秒 | 第一条通知可能不完整，抑制告警来不及生效，出现一个大问题产生几十条独立通知的局面 [[10]](https://prometheus.io/docs/alerting/latest/configuration/) | group_wait 默认 30 秒，对多数情况足够；太短的 group_wait 还会导致告警在恢复前发出，然后立刻发恢复通知 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)。 |
+| repeat_interval 太短，比如 15 分钟 | 一条持久的告警会一直重复，刷屏，工程师麻木。第 8 章讲过，打断本身就要损失有效工作时间；频繁重复的通知就是持续的打断。 | repeat_interval 应至少是 group_interval 的倍数，建议 4 小时 [[11]](https://prometheus.io/docs/alerting/latest/configuration/)；每班 2 个事件的前提包括工程师能听完告警通知而不是被重复刷屏打断 |
+| group_wait 太短，比如 5 秒 | 第一条通知可能不完整，抑制告警来不及生效，出现一个大问题产生几十条独立通知的局面 [[11]](https://prometheus.io/docs/alerting/latest/configuration/) | group_wait 默认 30 秒，对多数情况足够；太短的 group_wait 还会导致告警在恢复前发出，然后立刻发恢复通知 [[11]](https://prometheus.io/docs/alerting/latest/configuration/)。 |
 | 值班人数少于 8 人还采用 24 小时主备轮值 | 每人值班占比超过 25%，不仅不可持续，而且按"每班 2 个事件"的上限，人数不足时更容易过载。6 人维持 24 小时主备两人同时在班时，每人占比高达 33.3%（折合每周约 2.33 天，即每 3 周轮值 1 周），根本压不到 25%（7 天的 25% 是 1.75 天）。 | 对于单点团队，最少 8 人 [[3]](https://sre.google/sre-book/being-on-call/)；对双站点 follow-the-sun 每站至少 6 人 [[3]](https://sre.google/sre-book/being-on-call/)；主值班期间主要工作是响应告警，副值班处理非紧急的改进和审查 |
 | 告警没有链接到 playbook | 工程师每次都要找到 playbook、读懂里面的诊断步骤，第一次响应可能花一倍的时间。在紧张的时刻，一个诊断失误可能导致用户体验进一步恶化。 | 在告警的注解里放 playbook 链接；一份做过的 playbook 相比即兴应对能改进 MTTR 约 3 倍 [[18]](https://sre.google/sre-book/introduction/)。 |
 | 值班轮值只有一个时区，团队成员长期轮值夜班 | 夜班对身体健康有害 [[3]](https://sre.google/sre-book/being-on-call/)；且每人每季度必须值班 1–2 次来保持能力，夜班强度过高无法做到。长期夜班工程师的判断力会下降（见第 8 章），处置事故的质量会受影响。 | 双站点 follow-the-sun 避免夜班，每个时区的团队都有完整的编制和能力 |
@@ -615,17 +615,17 @@ annotations:
 
 **规则与录制**
 
-- [ ] 已生成 SLI 录制规则 `job:slo_errors_per_request:ratio_rate5m/1h/30m/6h`，或用 Sloth / Pyrra 自动生成 [[7]](https://raw.githubusercontent.com/slok/sloth/main/README.md) [[8]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)（Prometheus 或 eBPF 采集的 SLI 均须做窗口聚合）；判定：`promtool check rules` 通过且能查出四组窗口序列
+- [ ] 已生成 SLI 录制规则 `job:slo_errors_per_request:ratio_rate5m/1h/30m/6h`，或用 Sloth / Pyrra 自动生成 [[8]](https://raw.githubusercontent.com/slok/sloth/main/README.md) [[9]](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)（Prometheus 或 eBPF 采集的 SLI 均须做窗口聚合）；判定：`promtool check rules` 通过且能查出四组窗口序列
 - [ ] 配置了两条分页告警规则：1 小时窗口 + 5 分钟短窗口（燃烧率 14.4，2% 预算）；6 小时窗口 + 30 分钟短窗口（燃烧率 6，5% 预算）；判定：两条规则在线生效并绑定分页通道
 - [ ] 配置了一条工单告警规则：3 天窗口 + 6 小时短窗口、燃烧率 1，对应 10% 预算消耗 [[2]](https://sre.google/workbook/alerting-on-slos/)，留待工作时段处理；判定：触发后自动建单且不发夜间寻呼
 - [ ] 对于低流量服务（< 100 请求/小时），已落实合成流量、服务合并或调整 SLO 措施 [[2]](https://sre.google/workbook/alerting-on-slos/)，避免单次失败触发误报；判定：单次请求失败不会直接触发分页告警
 
 **通知与聚合**
 
-- [ ] 告警已按 `alertname, service` 等业务维度分组，`group_wait` 设为 30 秒或以上 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)；判定：同批次多实例故障合并为单条通知送达
-- [ ] 已配置抑制规则，如“区域不可用”抑制同区域的服务级告警 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)，防止单次上游故障引发下游风暴；判定：`amtool` 或演练验证上游告警触发时下游被抑制
-- [ ] 维护窗口配置带自动到期时间的静默规则，不靠手工记得删除 [[9]](https://prometheus.io/docs/alerting/latest/alertmanager/)；判定：当前活跃静默项均有到期时间与创建原因
-- [ ] `repeat_interval` 设为 `group_interval` 的整数倍且不短于 1 小时，默认 4 小时 [[10]](https://prometheus.io/docs/alerting/latest/configuration/)；例如 `group_interval` 为 5 分钟时可取 1、2 或 4 小时；判定：配置文件核验两参数满足整数倍且不短于 1 小时
+- [ ] 告警已按 `alertname, service` 等业务维度分组，`group_wait` 设为 30 秒或以上 [[11]](https://prometheus.io/docs/alerting/latest/configuration/)；判定：同批次多实例故障合并为单条通知送达
+- [ ] 已配置抑制规则，如“区域不可用”抑制同区域的服务级告警 [[10]](https://prometheus.io/docs/alerting/latest/alertmanager/)，防止单次上游故障引发下游风暴；判定：`amtool` 或演练验证上游告警触发时下游被抑制
+- [ ] 维护窗口配置带自动到期时间的静默规则，不靠手工记得删除 [[10]](https://prometheus.io/docs/alerting/latest/alertmanager/)；判定：当前活跃静默项均有到期时间与创建原因
+- [ ] `repeat_interval` 设为 `group_interval` 的整数倍且不短于 1 小时，默认 4 小时 [[11]](https://prometheus.io/docs/alerting/latest/configuration/)；例如 `group_interval` 为 5 分钟时可取 1、2 或 4 小时；判定：配置文件核验两参数满足整数倍且不短于 1 小时
 
 **值班与响应**
 
@@ -677,27 +677,27 @@ annotations:
 
 [3] Google. Being On-Call. Site Reliability Engineering, Ch.11 (2016) [https://sre.google/sre-book/being-on-call/](https://sre.google/sre-book/being-on-call/)
 
-[4] Google. Practical Alerting. Site Reliability Engineering, Ch.10 (2016) [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
+[4] Williamson AM, Feyer AM. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine, 2000 Oct;57(10):649-655 [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)
 
-[5] PagerDuty Incident Response Docs: Alerting Principles [https://response.pagerduty.com/oncall/alerting_principles/](https://response.pagerduty.com/oncall/alerting_principles/)
+[5] Google. Practical Alerting. Site Reliability Engineering, Ch.10 (2016) [https://sre.google/sre-book/practical-alerting/](https://sre.google/sre-book/practical-alerting/)
 
-[6] Prometheus. Alerting rules. prometheus.io/docs (2016-2026) [https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)
+[6] PagerDuty Incident Response Docs: Alerting Principles [https://response.pagerduty.com/oncall/alerting_principles/](https://response.pagerduty.com/oncall/alerting_principles/)
 
-[7] slok/sloth. sloth.dev - Prometheus SLO generator. GitHub (2024-2026) [https://raw.githubusercontent.com/slok/sloth/main/README.md](https://raw.githubusercontent.com/slok/sloth/main/README.md)
+[7] Prometheus. Alerting rules. prometheus.io/docs (2016-2026) [https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)
 
-[8] pyrra-dev/pyrra. Making SLOs with Prometheus manageable. GitHub (2024-2026) [https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)
+[8] slok/sloth. sloth.dev - Prometheus SLO generator. GitHub (2024-2026) [https://raw.githubusercontent.com/slok/sloth/main/README.md](https://raw.githubusercontent.com/slok/sloth/main/README.md)
 
-[9] Prometheus. Alertmanager (prometheus.io) [https://prometheus.io/docs/alerting/latest/alertmanager/](https://prometheus.io/docs/alerting/latest/alertmanager/)
+[9] pyrra-dev/pyrra. Making SLOs with Prometheus manageable. GitHub (2024-2026) [https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md](https://raw.githubusercontent.com/pyrra-dev/pyrra/main/README.md)
 
-[10] Prometheus. Alerting Configuration. prometheus.io/docs (2016-2026) [https://prometheus.io/docs/alerting/latest/configuration/](https://prometheus.io/docs/alerting/latest/configuration/)
+[10] Prometheus. Alertmanager (prometheus.io) [https://prometheus.io/docs/alerting/latest/alertmanager/](https://prometheus.io/docs/alerting/latest/alertmanager/)
 
-[11] PagerDuty Incident Response Docs: Being On-Call [https://response.pagerduty.com/oncall/being_oncall/](https://response.pagerduty.com/oncall/being_oncall/)
+[11] Prometheus. Alerting Configuration. prometheus.io/docs (2016-2026) [https://prometheus.io/docs/alerting/latest/configuration/](https://prometheus.io/docs/alerting/latest/configuration/)
 
-[12] Google. Site Reliability Engineering, Ch. 30 Embedding an SRE to Recover from Operational Overload (2016) [https://sre.google/sre-book/operational-overload/](https://sre.google/sre-book/operational-overload/)
+[12] PagerDuty Incident Response Docs: Being On-Call [https://response.pagerduty.com/oncall/being_oncall/](https://response.pagerduty.com/oncall/being_oncall/)
 
-[13] Google. SRE Workbook, Ch. 8 On-Call (2018) [https://sre.google/workbook/on-call/](https://sre.google/workbook/on-call/)
+[13] Google. Site Reliability Engineering, Ch. 30 Embedding an SRE to Recover from Operational Overload (2016) [https://sre.google/sre-book/operational-overload/](https://sre.google/sre-book/operational-overload/)
 
-[14] Williamson AM, Feyer AM. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine, 2000 Oct;57(10):649-655 [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/)
+[14] Google. SRE Workbook, Ch. 8 On-Call (2018) [https://sre.google/workbook/on-call/](https://sre.google/workbook/on-call/)
 
 [15] Google. Site Reliability Engineering, Ch. 29 Dealing with Interrupts (2016) [https://sre.google/sre-book/dealing-with-interrupts/](https://sre.google/sre-book/dealing-with-interrupts/)
 

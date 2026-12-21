@@ -170,13 +170,13 @@ Workbook 的例子是 5% 人群跑 30 分钟 [[6]](https://sre.google/workbook/c
 
 ### 3.6 换成对照组比较，再按检验功效定时长
 
-3.5 把基线 0.1% 当作已知常数，实际评估比较的是同期对照组，因为降级也可能同时发生在对照组上 [[6]](https://sre.google/workbook/canarying-releases/)。两组错误率比较使用合并比例的 z 检验 [[24]](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)：
+3.5 把基线 0.1% 当作已知常数，实际评估比较的是同期对照组，因为降级也可能同时发生在对照组上 [[6]](https://sre.google/workbook/canarying-releases/)。两组错误率比较使用合并比例的 z 检验 [[15]](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)：
 
 $$z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}, \quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}$$
 
 $`\hat{p}_1`$、$`\hat{p}_2`$ 是金丝雀和对照组的错误率，$`n_1`$、$`n_2`$ 是两组请求数，$`x_1`$、$`x_2`$ 是两组错误数。代入场景 B（本文推算）：对照组承接其余 99%（每分钟 594,000 请求），1 分钟 z 为 2.43，与泊松近似 2.45 几乎一致，因为对照组极大、自身波动可忽略。若对照组只与金丝雀等大（每分钟 6,000 请求），两组波动叠加，1、10、30 分钟的 z 降至 1.42、4.48、7.75，达到相同 z 需要约 3 倍时长（z 随时长平方根增长，$`(2.45/1.42)^2 \approx 3.0`$）。
 
-其次，表中的 z 是期望值，单次观测会在其附近波动约 1。按 z > 3 判定（单侧 p ≈ 0.00135），期望 z 为 2.45 时，单次 1 分钟观察越过阈值的概率仅约 29%（本文推算）。设定时长要问的是：回归真实发生时有多大把握检出，即检验功效（power）。检验比例偏离基线的最小样本量公式来自 NIST [[25]](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)：
+其次，表中的 z 是期望值，单次观测会在其附近波动约 1。按 z > 3 判定（单侧 p ≈ 0.00135），期望 z 为 2.45 时，单次 1 分钟观察越过阈值的概率仅约 29%（本文推算）。设定时长要问的是：回归真实发生时有多大把握检出，即检验功效（power）。检验比例偏离基线的最小样本量公式来自 NIST [[16]](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)：
 
 $$N \ge \left(\frac{z_{1-\alpha}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{\delta}\right)^2$$
 
@@ -215,9 +215,9 @@ $`p_0`$ 是基线错误率，$`p_1`$ 是目标检出错误率，$`\delta = p_1 -
 
 分阶段部署的目标是限制每一步变更的爆炸半径，使得故障发生时影响范围尽可能小、发现时间尽可能快。这个原则来自简单的数学事实：如果某个新版本有 bug 使错误率升至基线的 100 倍，部署到 1% 的流量上，整体错误率约为基线的 2 倍（0.01 × 100 + 0.99 × 1 = 1.99 倍，即增加约 1 倍）；部署到 100% 的流量上，整体错误率升至基线的 100 倍。预算和用户体验都能承受前者，不能承受后者。Amazon 的部署策略充分体现了这一原则。
 
-Amazon 的单盒部署阶段里，单盒最多承载区域或可用区整体流量的 10% [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。单盒指最小部署单元（如单台虚拟机、单个容器或小比例无服务器函数调用）；按不超过 10% 的上限，若一个可用区有 100 台机器，单盒只部署在其中 1 台（1% 流量），其余 99 台继续运行旧代码，两者并行运行 30 分钟或 1 小时 [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。这个阶段称为 bake 时间，系统继续处理真实流量进行主动验证，因此新版本若存在严重性能问题或崩溃，会立即暴露出来。进入滚动部署阶段，每批次最多替换 33% 的机器，保持至少 66% 容量健康 [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。即使新版本导致这 33% 的机器性能下降 50%，整体容量只下降 16.5%（0.33 × 0.5），系统仍能以 83.5% 的容量继续服务。
+Amazon 的单盒部署阶段里，单盒最多承载区域或可用区整体流量的 10% [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。单盒指最小部署单元（如单台虚拟机、单个容器或小比例无服务器函数调用）；按不超过 10% 的上限，若一个可用区有 100 台机器，单盒只部署在其中 1 台（1% 流量），其余 99 台继续运行旧代码，两者并行运行 30 分钟或 1 小时 [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。这个阶段称为 bake 时间，系统继续处理真实流量进行主动验证，因此新版本若存在严重性能问题或崩溃，会立即暴露出来。进入滚动部署阶段，每批次最多替换 33% 的机器，保持至少 66% 容量健康 [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。即使新版本导致这 33% 的机器性能下降 50%，整体容量只下降 16.5%（0.33 × 0.5），系统仍能以 83.5% 的容量继续服务。
 
-这些限制背后的核心原则是防止多个区域、多个可用区同时受负面影响 [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)，也就是按故障域分步，确保没有一步同时跨越多个故障域边界。
+这些限制背后的核心原则是防止多个区域、多个可用区同时受负面影响 [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)，也就是按故障域分步，确保没有一步同时跨越多个故障域边界。
 
 具体来说，一次分阶段部署通常按故障域层级从最小单元向外扩张。第一波只更新 1 台或 1 个容器（单盒），观察 30～60 分钟；第二波扩展到 1 个可用区；第三波扩展到 1 个地域（Region）；最后一波才是其余所有地域。每波之间要留出观察时间，运行合成测试（至少每分钟一次）对比预期健康指标 [[13]](https://aws.amazon.com/builders-library/going-faster-with-continuous-delivery/)，观察错误率、延迟和关键业务指标是否超出对照范围。只有当本波观察指标正常且积累足够样本（例如 Amazon 文中举例等待 3,000 个正面数据点且无负面数据点）才继续下一波 [[13]](https://aws.amazon.com/builders-library/going-faster-with-continuous-delivery/)。这里的"正面数据点"指成功的请求或完整合成测试，"负面数据点"指错误或异常；等 3,000 个成功请求通过，意味着新版本已在真实负载下验证了基本可靠性。
 
@@ -234,13 +234,13 @@ Google 的做法是根据服务的风险等级调整波次粒度和推进速度 
 | 第 3 波（可用区 2） | 60 台 | 约 67% | 1 小时 | 同上 | 同上 |
 | 第 4 波（可用区 3） | 90 台 | 100% | 1 小时 | 同上 | 观察期内无告警 |
 
-示意：单盒的流量占比远低于 Amazon 给单盒定的上限（最多承载区域或可用区总流量的 10%） [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)；后面每一波正好对齐一个可用区，坏版本最多拖垮一个可用区，剩下两个仍在旧版本上。代价是仅四波观察等待就要 3.5 小时（加上每波部署操作耗时往往超过 4 小时），这是用时间换爆炸半径。
+示意：单盒的流量占比远低于 Amazon 给单盒定的上限（最多承载区域或可用区总流量的 10%） [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)；后面每一波正好对齐一个可用区，坏版本最多拖垮一个可用区，剩下两个仍在旧版本上。代价是仅四波观察等待就要 3.5 小时（加上每波部署操作耗时往往超过 4 小时），这是用时间换爆炸半径。
 
 ![分阶段放量：一次只让一个故障域冒险](assets/09-change-management/fig-05.svg)
 
 这个流程体现了"每波之间留 bake 时间、合成测试每分钟一次、对照指标、满足继续条件才推下一波"的原则。成熟团队会把这些阈值写进配置文件，由部署系统自动判定，人工仅在异常时介入。
 
-如何设定波次大小是实践中的常见难点：波次太小会把发布周期拉得过长（如每波 0.1% 需 100 波），太大又会扩大影响面。公开资料有两个锚点：Amazon 单盒最多承载 10% 流量，单盒与旧代码并行运行 30 分钟或 1 小时再继续 [[15]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。在这两个锚点间可按服务关键度与级联风险调整：直接面向用户或作为公共基础库的服务用更小首波、更长 bake；独立后台任务可用更大波次。缺乏历史数据时，先用保守策略跑一次，记录每波实际耗时和问题发现率再逐步优化。
+如何设定波次大小是实践中的常见难点：波次太小会把发布周期拉得过长（如每波 0.1% 需 100 波），太大又会扩大影响面。公开资料有两个锚点：Amazon 单盒最多承载 10% 流量，单盒与旧代码并行运行 30 分钟或 1 小时再继续 [[17]](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)。在这两个锚点间可按服务关键度与级联风险调整：直接面向用户或作为公共基础库的服务用更小首波、更长 bake；独立后台任务可用更大波次。缺乏历史数据时，先用保守策略跑一次，记录每波实际耗时和问题发现率再逐步优化。
 
 每一波都卡在一个故障域边界上，坏版本最多拖垮一个故障域。波次一多，每一波的"继续还是回滚"就不能全靠人盯，要交给机器判断。
 
@@ -252,11 +252,11 @@ Google 的做法是根据服务的风险等级调整波次粒度和推进速度 
 
 Facebook 的配置发布流水线体现了这种递进自动化。配置每天变更数千次，16% 的事故与配置管理有关；为防止配置错误，他们建了五道防线：配置校验器检查不变性、配置程序和生成 JSON 代码的审查、手工测试、自动集成测试，以及最后的自动金丝雀 [[11]](https://sigops.org/s/conferences/sosp/2015/current/2015-Monterey/printable/008-tang.pdf)。自动金丝雀分阶段把配置推向生产，实时监控系统健康并在出问题时自动回滚 [[11]](https://sigops.org/s/conferences/sosp/2015/current/2015-Monterey/printable/008-tang.pdf)。前面防线快速拦截大部分低级错误，最后一道防线兜住漏网之鱼。
 
-Microsoft 的 Gandalf 系统专门用来拦截有问题的发布，能在坏发布造成大范围中断前将其拦住 [[16]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。公开数据显示，Gandalf 在数据面发布上达到 92.4% 精确率和 100% 召回率，早期拦下 155 次严重故障；在控制面发布上达到 94.9% 精确率和 99.8% 召回率 [[16]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。精确率衡量判定坏发布的准确性（1 − 误报率），召回率衡量捕获坏发布的全面性（1 − 漏报率）。数据面 100% 召回意味着没有漏掉严重故障，7.6% 的误判停止经人工审查后通常可继续放行；这种取舍帮助 Azure 接近 99.999% 的可用性目标 [[16]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。
+Microsoft 的 Gandalf 系统专门用来拦截有问题的发布，能在坏发布造成大范围中断前将其拦住 [[18]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。公开数据显示，Gandalf 在数据面发布上达到 92.4% 精确率和 100% 召回率，早期拦下 155 次严重故障；在控制面发布上达到 94.9% 精确率和 99.8% 召回率 [[18]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。精确率衡量判定坏发布的准确性（1 − 误报率），召回率衡量捕获坏发布的全面性（1 − 漏报率）。数据面 100% 召回意味着没有漏掉严重故障，7.6% 的误判停止经人工审查后通常可继续放行；这种取舍帮助 Azure 接近 99.999% 的可用性目标 [[18]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。
 
 ![自动判定能拦住大多数坏发布：Gandalf 的公开数字](assets/09-change-management/fig-06.svg)
 
-Kubernetes 的 Deployment 资源把分阶段发布封装在控制器里。用户声明期望状态（如新镜像与副本数），控制器按受控速率推进迁移 [[17]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。速率由两个参数控制：maxSurge 限制最多超配多少 Pod（允许临时超配加速部署），maxUnavailable 限制最多多少 Pod 可不可用（保底最小容量） [[17]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。默认配置最多允许 25% 不可用，保证至少 75% 期望 Pod 可用，与 Amazon 的 33% 滚动批次给出不同权衡 [[17]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。progressDeadlineSeconds 默认 600 秒（10 分钟），超时未进展时控制器写入 Progressing=False、reason=ProgressDeadlineExceeded，防止新镜像因内存溢出反复重启导致部署卡死 [[17]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。更新途中可随时暂停、恢复，或在必要时回滚到上一个稳定 ReplicaSet [[17]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。
+Kubernetes 的 Deployment 资源把分阶段发布封装在控制器里。用户声明期望状态（如新镜像与副本数），控制器按受控速率推进迁移 [[19]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。速率由两个参数控制：maxSurge 限制最多超配多少 Pod（允许临时超配加速部署），maxUnavailable 限制最多多少 Pod 可不可用（保底最小容量） [[19]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。默认配置最多允许 25% 不可用，保证至少 75% 期望 Pod 可用，与 Amazon 的 33% 滚动批次给出不同权衡 [[19]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。progressDeadlineSeconds 默认 600 秒（10 分钟），超时未进展时控制器写入 Progressing=False、reason=ProgressDeadlineExceeded，防止新镜像因内存溢出反复重启导致部署卡死 [[19]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。更新途中可随时暂停、恢复，或在必要时回滚到上一个稳定 ReplicaSet [[19]](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。
 
 ```yaml
 apiVersion: apps/v1
@@ -289,7 +289,7 @@ spec:
 
 字段以官方文档为准。示意中 maxSurge=2 允许临时扩到 12 个 Pod，以便在旧 Pod 继续服务时先拉起新 Pod 加速灰度；maxUnavailable=1 保证全程至少 9 个 Pod 可用。progressDeadlineSeconds=600 给出 10 分钟推进窗口，超时后 Kubernetes 会写入失败状态条件，但 Deployment 控制器本身不会停止重试，暂停或回滚需由上层编排器或人工决定。revisionHistoryLimit=3 保留最近 3 个 ReplicaSet，回滚时直接切回旧模板而无需重拉镜像；设得太小历史丢失快，太大则会增加 etcd 存储负担。
 
-渐进式交付工具进一步把指标判定纳入自动化。Argo Rollouts 是声明式渐进式交付控制器，支持金丝雀与蓝绿部署，先把新版本暴露给部分用户，验证通过后再逐步替代旧版本 [[18]](https://argoproj.github.io/argo-rollouts/concepts/)；Flagger 则通过逐步切流、测量指标和运行一致性测试来自动化 Kubernetes 发布 [[19]](https://docs.flagger.app/)。
+渐进式交付工具进一步把指标判定纳入自动化。Argo Rollouts 是声明式渐进式交付控制器，支持金丝雀与蓝绿部署，先把新版本暴露给部分用户，验证通过后再逐步替代旧版本 [[20]](https://argoproj.github.io/argo-rollouts/concepts/)；Flagger 则通过逐步切流、测量指标和运行一致性测试来自动化 Kubernetes 发布 [[21]](https://docs.flagger.app/)。
 
 以 Argo Rollouts 为例，每个 step 可定义流量权重、观察时长和分析模板，系统自动按步推进：
 
@@ -333,7 +333,7 @@ spec:
 
 自动判定的输入来自 SRE-02 的 SLI 和 SRE-06 的燃烧率规则。金丝雀分析与线上告警必须复用同一套录制规则（同一套 PromQL 和聚合口径），避免金丝雀按请求数算正常、线上告警按时间窗立刻触发的口径冲突。
 
-自动判定同样存在局限。Gandalf 数据面 92.4% 精确率意味着 7.6% 停止判定属于误判、需人工复核放行；控制面 99.8% 召回率对应 1,200 余次区域部署中有 2 起真实问题漏报（论文注明原因为日志不完整，以及故障组件抛出泛化超时异常而非具体错误） [[16]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。此外，不在常规指标上显露的逻辑缺陷也可能逃过检查。再加上从新 Pod 启动、收集足够样本到触发回滚的响应延迟（示意几分钟到十几分钟），自动判定只是真实流量下的额外防线，不能替代上线前测试，且必须配套快速回滚链路才能收窄受损窗口。
+自动判定同样存在局限。Gandalf 数据面 92.4% 精确率意味着 7.6% 停止判定属于误判、需人工复核放行；控制面 99.8% 召回率对应 1,200 余次区域部署中有 2 起真实问题漏报（论文注明原因为日志不完整，以及故障组件抛出泛化超时异常而非具体错误） [[18]](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)。此外，不在常规指标上显露的逻辑缺陷也可能逃过检查。再加上从新 Pod 启动、收集足够样本到触发回滚的响应延迟（示意几分钟到十几分钟），自动判定只是真实流量下的额外防线，不能替代上线前测试，且必须配套快速回滚链路才能收窄受损窗口。
 
 ## 第 6 章 · 回滚要在写代码时就保证
 
@@ -368,17 +368,17 @@ spec:
 
 ## 第 7 章 · 功能开关：把"部署"和"发布"分开
 
-功能开关是一组让团队快速且安全交付新功能的模式 [[20]](https://martinfowler.com/articles/feature-toggles.html)，核心在于将二进制部署（代码上线）与发布（用户可见）解耦，使已上线代码可以暂时对用户隐藏。没有开关时，尚未完成的功能要么阻塞同批已完成的改动上线，要么滞留在长期分支里不断积累合并冲突。
+功能开关是一组让团队快速且安全交付新功能的模式 [[22]](https://martinfowler.com/articles/feature-toggles.html)，核心在于将二进制部署（代码上线）与发布（用户可见）解耦，使已上线代码可以暂时对用户隐藏。没有开关时，尚未完成的功能要么阻塞同批已完成的改动上线，要么滞留在长期分支里不断积累合并冲突。
 
-最常见的是发布开关（Release Toggle），它把未完成且未充分测试的代码路径作为隐藏代码随干线部署到生产，待功能就绪后再逐步或一次性开启 [[20]](https://martinfowler.com/articles/feature-toggles.html)。发布开关属于临时机制，通常不应保留超过一两周，而产品级开关（如高级功能切换）可能需要保留更长时间 [[20]](https://martinfowler.com/articles/feature-toggles.html)。
+最常见的是发布开关（Release Toggle），它把未完成且未充分测试的代码路径作为隐藏代码随干线部署到生产，待功能就绪后再逐步或一次性开启 [[22]](https://martinfowler.com/articles/feature-toggles.html)。发布开关属于临时机制，通常不应保留超过一两周，而产品级开关（如高级功能切换）可能需要保留更长时间 [[22]](https://martinfowler.com/articles/feature-toggles.html)。
 
 从发布到运维，常见开关还有三类：实验开关用于 A/B 测试，让一部分用户走新路径、另一部分走旧路径，按指标决定是否全量推出；运维开关用于线上快速止损，如关闭高耗能子功能释放容量或临时绕过缺陷路径；权限开关面向内部员工、VIP 客户或测试账户定向开放新功能。它们都改变代码执行路径，但生命周期与治理要求各不相同。
 
 ![功能开关的四种用途，寿命不同](assets/09-change-management/fig-08.svg)
 
-寿命越长的开关越要有负责人和到期日，否则会变成没人敢删的历史分支。每增加一个开关，理论状态组合就翻倍（2^n），代码条件分支与测试覆盖成本随之上升；因此要限制开关数量、借助配置管理工具约束复杂度，并定期（如按月或按季）清理已完成上线或回滚的开关 [[20]](https://martinfowler.com/articles/feature-toggles.html)，避免残留开关在后续故障中增加排查干扰。
+寿命越长的开关越要有负责人和到期日，否则会变成没人敢删的历史分支。每增加一个开关，理论状态组合就翻倍（2^n），代码条件分支与测试覆盖成本随之上升；因此要限制开关数量、借助配置管理工具约束复杂度，并定期（如按月或按季）清理已完成上线或回滚的开关 [[22]](https://martinfowler.com/articles/feature-toggles.html)，避免残留开关在后续故障中增加排查干扰。
 
-金丝雀发布与权限开关用途不同：金丝雀把新特性随机暴露给小比例样本，依赖时间维度与对照组统计评估风险；权限开关面向特定人群提供定向功能，不承担对照组评估职责 [[20]](https://martinfowler.com/articles/feature-toggles.html)。
+金丝雀发布与权限开关用途不同：金丝雀把新特性随机暴露给小比例样本，依赖时间维度与对照组统计评估风险；权限开关面向特定人群提供定向功能，不承担对照组评估职责 [[22]](https://martinfowler.com/articles/feature-toggles.html)。
 
 Google Cloud 2025 年 6 月 12 日的全球事故直观体现了开关保护的价值。约 10:45 PDT，一条策略变更写入 Service Control 使用的 Spanner 表，引发全球多产品故障：新代码路径遇到策略空白字段触发空指针异常，导致 Service Control 二进制在全球范围内崩溃 [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。根因有两点：变更缺少空值检查（null check），且没有功能开关保护，导致缺陷路径直接生效 [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。
 
@@ -398,7 +398,7 @@ Google Cloud 2025 年 6 月 12 日的全球事故直观体现了开关保护的�
 
 - **Cloudflare 2019-07-02**：13:37 UTC 测试通过，13:42 UTC TeamCity 自动开始部署一项跨站脚本（XSS）检测 WAF 规则小改动 [[8]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。其中一条正则表达式触发严重回溯（excessive backtracking），使全球节点 CPU 飙升至接近 100% [[8]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。该规则通过 Quicksilver 分布式 KV 存储全球同步下发，未经分阶段推送，几秒内即传遍全网 [[8]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 - **Cloudflare 2025-11-18**：11:20 UTC 起，Cloudflare 网络大面积无法投递核心流量 [[9]](https://blog.cloudflare.com/18-november-2025-outage/)。根因是数据库权限变更导致 Bot Management 特征文件输出重复条目、体积翻倍、超出读取方上限并传播到全网所有机器 [[9]](https://blog.cloudflare.com/18-november-2025-outage/)。文件由 ClickHouse 集群每 5 分钟生成一次，灰度升级权限期间部分节点已应用新权限、部分仍在旧权限，新旧节点交替产出好坏文件，导致系统反复恢复又失败，起初被误判为超大规模 DDoS 攻击 [[9]](https://blog.cloudflare.com/18-november-2025-outage/)。14:30 核心流量基本恢复，17:06 全部恢复，历时 5 小时 46 分钟；后续改进包括像对待外部用户输入一样加固内部生成配置的摄入校验，并增加更多全局关停开关 [[9]](https://blog.cloudflare.com/18-november-2025-outage/)。
-- **CrowdStrike 2024-07-19**：04:09 UTC 推送 Windows 传感器内容配置更新，用于采集新型威胁遥测数据；内容校验器缺陷让两个模板实例之一携带问题数据通过校验 [[21]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。根据 PIR，团队基于 2024-03-05 模板测试、对校验器的信任及过往成功记录，将实例未经分阶段直接推送生产；更新于 05:27 UTC 回滚，从推送算起 78 分钟 [[21]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。事后改进包括快速响应内容改为先金丝雀再分阶段发布，并允许客户细粒度选择部署时机与范围 [[21]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。
+- **CrowdStrike 2024-07-19**：04:09 UTC 推送 Windows 传感器内容配置更新，用于采集新型威胁遥测数据；内容校验器缺陷让两个模板实例之一携带问题数据通过校验 [[23]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。根据 PIR，团队基于 2024-03-05 模板测试、对校验器的信任及过往成功记录，将实例未经分阶段直接推送生产；更新于 05:27 UTC 回滚，从推送算起 78 分钟 [[23]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。事后改进包括快速响应内容改为先金丝雀再分阶段发布，并允许客户细粒度选择部署时机与范围 [[23]](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)。
 - **Google Cloud 2025-06-12**：配额管理依赖全球配额元数据，这类数据因全局性在数秒内复制到全球 [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)，一条策略变更迅速触发全网 Service Control 崩溃；若采用分阶段推送，问题可能在少数地域即被拦截，而非全球同步受影响。
 
 这四起事故涉及 WAF 规则、特征文件、内容配置与配额元数据，共同脆弱点在于凡是被大量机器读取的内部配置都被当作"可靠输入"直接广播全网，绕过了读取方校验、分阶段下发与一键回退。
@@ -416,9 +416,9 @@ Cloudflare 每 5 分钟生成并同步全网、Google Cloud 数秒复制到全�
 
 ## 第 9 章 · 冻结和审批：只是减速
 
-当错误预算耗尽时，常见做法是暂停新版本发布以稳定系统并重建预算 [[22]](https://sre.google/sre-book/embracing-risk/)。若服务在前 4 周内耗尽错误预算，停止所有非 P0 问题或安全修复以外的变更和发布，直到服务回到 SLO 内 [[23]](https://sre.google/workbook/error-budget-policy/)。这种有条件的冻结在 SRE-02 第 8 章已详述，这里只讲它作为错误预算反馈刹车的角色。
+当错误预算耗尽时，常见做法是暂停新版本发布以稳定系统并重建预算 [[24]](https://sre.google/sre-book/embracing-risk/)。若服务在前 4 周内耗尽错误预算，停止所有非 P0 问题或安全修复以外的变更和发布，直到服务回到 SLO 内 [[25]](https://sre.google/workbook/error-budget-policy/)。这种有条件的冻结在 SRE-02 第 8 章已详述，这里只讲它作为错误预算反馈刹车的角色。
 
-冻结的逻辑很直接：可靠性达不到承诺，就减少变更数量降低故障机率，直到恢复 [[22]](https://sre.google/sre-book/embracing-risk/)。但冻结也有副作用：解除时积压变更一股脑发出来，这个时间窗口的批量变大，单次发布的风险也随之放大。
+冻结的逻辑很直接：可靠性达不到承诺，就减少变更数量降低故障机率，直到恢复 [[24]](https://sre.google/sre-book/embracing-risk/)。但冻结也有副作用：解除时积压变更一股脑发出来，这个时间窗口的批量变大，单次发布的风险也随之放大。
 
 节假日或大促期间冻结同样常见，逻辑是这些时期系统负载高、故障影响大，不适合做变更。但公开对照数据很少，本书在查阅过程中没找到有说服力的一手统计（如"实施冻结的企业事故率比不冻结的低多少"），因此这里只讲机制而不编数字。从机制看，冻结确实减少了窗口内的变更次数，降低了这段时间的故障率；但把变更延迟到解冻后一起发，会导致那一波的批量变大，按第 2 章 DORA 的结论，大批量会拉长前置时间并增加每次发布的失败率。划不划算取决于系统的流量波形、变更频率和故障恢复时间。
 
@@ -472,7 +472,7 @@ DORA 提出了三个变更度量指标：变更失败率（部署后需立即干
 | 分阶段放量的波次跨故障域边界 | 失去了"一次只让一个故障域冒险"的隔离效果，一波失败会影响多个故障域 | 波次边界要对齐故障域：单盒 → 单可用区 → 单区域 → 其余（见第 4 章） |
 | 改协议而不分两阶段部署 | 旧版本无法解析新协议的数据，直接导致回滚失败 [[7]](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/) | 两阶段部署：先准备（能读新格式），再激活（开始写新格式），中间 bake [[7]](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/) |
 | 配置和数据直接全量推送无分阶段 | 推送速度比二进制快，坏配置能在分钟级扩散全网，单个错误的爆炸半径等于全网 | 配置和数据推送也要走分阶段流程，每一步配套监控、自动判定、能秒级回滚 |
-| 功能开关永不清理 | 开关积累会导致代码复杂度爆炸，测试覆盖率下降，新人难理解执行路径 [[20]](https://martinfowler.com/articles/feature-toggles.html) | 发布开关一两周内必须清理，不再需要的权限开关也要归档和删除 |
+| 功能开关永不清理 | 开关积累会导致代码复杂度爆炸，测试覆盖率下降，新人难理解执行路径 [[22]](https://martinfowler.com/articles/feature-toggles.html) | 发布开关一两周内必须清理，不再需要的权限开关也要归档和删除 |
 | 依赖集中 CAB（变更审批委员会）拦错 | CAB 本身不能保证质量，倒会制造流程瓶颈、拉长前置时间、增大批量 [[5]](https://dora.dev/capabilities/streamlining-change-approval/) | 用同行评审 + 自动化检测（单测、集成测试、SAST）代替 CAB，CAB 转为跨团队协调角色 [[5]](https://dora.dev/capabilities/streamlining-change-approval/) |
 
 这些做法也有适用边界：
@@ -575,27 +575,27 @@ DORA 提出了三个变更度量指标：变更失败率（部署后需立即干
 
 [14] Liguori. Automating Safe, Hands-Off Deployments. AWS Builders' Library (2020) [https://d1.awsstatic.com/builderslibrary/pdfs/automating-safe-hands-off-deployments-clareliguori.pdf](https://d1.awsstatic.com/builderslibrary/pdfs/automating-safe-hands-off-deployments-clareliguori.pdf)
 
-[15] Clare Liguori. Automating safe, hands-off deployments. AWS Builders' Library (2020) [https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)
+[15] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
 
-[16] Ze Li et al. Gandalf: An Intelligent, End-To-End Analytics Service for Safe Deployment in Large-Scale Cloud Infrastructure. NSDI (2020) [https://www.usenix.org/system/files/nsdi20-paper-li.pdf](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)
+[16] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.2.4.2: Sample sizes required [https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)
 
-[17] Kubernetes. Deployments Documentation (official) [https://kubernetes.io/docs/concepts/workloads/controllers/deployment/](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+[17] Clare Liguori. Automating safe, hands-off deployments. AWS Builders' Library (2020) [https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/](https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/)
 
-[18] Argo Rollouts. Concepts Documentation (official) [https://argoproj.github.io/argo-rollouts/concepts/](https://argoproj.github.io/argo-rollouts/concepts/)
+[18] Ze Li et al. Gandalf: An Intelligent, End-To-End Analytics Service for Safe Deployment in Large-Scale Cloud Infrastructure. NSDI (2020) [https://www.usenix.org/system/files/nsdi20-paper-li.pdf](https://www.usenix.org/system/files/nsdi20-paper-li.pdf)
 
-[19] Flagger. Flagger Documentation (official) [https://docs.flagger.app/](https://docs.flagger.app/)
+[19] Kubernetes. Deployments Documentation (official) [https://kubernetes.io/docs/concepts/workloads/controllers/deployment/](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
-[20] Pete Hodgson. Feature Toggles (aka Feature Flags). Martin Fowler's Website (2017) [https://martinfowler.com/articles/feature-toggles.html](https://martinfowler.com/articles/feature-toggles.html)
+[20] Argo Rollouts. Concepts Documentation (official) [https://argoproj.github.io/argo-rollouts/concepts/](https://argoproj.github.io/argo-rollouts/concepts/)
 
-[21] CrowdStrike. Preliminary Post Incident Review (PIR): Content Configuration Update Impacting the Falcon Sensor and the Windows Operating System (BSOD) (2024-07-24) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+[21] Flagger. Flagger Documentation (official) [https://docs.flagger.app/](https://docs.flagger.app/)
 
-[22] Google. Embracing Risk. sre.google, 2017 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
+[22] Pete Hodgson. Feature Toggles (aka Feature Flags). Martin Fowler's Website (2017) [https://martinfowler.com/articles/feature-toggles.html](https://martinfowler.com/articles/feature-toggles.html)
 
-[23] Google. Example Error Budget Policy. sre.google (2018) [https://sre.google/workbook/error-budget-policy/](https://sre.google/workbook/error-budget-policy/)
+[23] CrowdStrike. Preliminary Post Incident Review (PIR): Content Configuration Update Impacting the Falcon Sensor and the Windows Operating System (BSOD) (2024-07-24) [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
 
-[24] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+[24] Google. Embracing Risk. sre.google, 2017 [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
-[25] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.2.4.2: Sample sizes required [https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)
+[25] Google. Example Error Budget Policy. sre.google (2018) [https://sre.google/workbook/error-budget-policy/](https://sre.google/workbook/error-budget-policy/)
 
 ---
 

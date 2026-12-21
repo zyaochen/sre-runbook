@@ -9,8 +9,8 @@
 - **同构多 Agent 投票存在不可逾越的共模地板，异构冗余远胜堆砌同类副本**：依据 Knight 与 Leveson 的多版本共因失效实证[[1]](https://doi.org/10.1109/TSE.1986.6312924)及 IEC 61508 / Fleming $`\beta`$ 因子模型[[2]](https://doi.org/10.1016/0951-8320%2891%2990104-F)，单路诊断错误率 $`p = 15.0\%`$ 时（示意），同构模型叠加共享遥测与知识库（$`\beta = 0.35`$）把群体误差锁死在 5.25% 地板之上——扩至 7 路多数决仍高达 5.49%，达到朴素独立假设（1.21%）的 4.53 倍；改用跨模型家族、确定性规则与独立遥测视角的异构组合（$`\beta = 0.05`$），仅 5 路即压至 3.04%，直接胜过 7 路同构（`calc/32.py` Model 1）。
 - **用只读证伪探针替代多轮语言辩论，耗时降六成且误动作压低八十余倍**：面对两互斥假设与 10% 未知根因（先验熵 1.369 bits，示意），3 路同构 Agent 三轮辩论耗时 54.0 秒、新增外部信息 0.000 bits，误动作率高达 29.01%；改由确定性仲裁器调度正交只读探针，单次探针在 16.5 秒注入 0.761 bits 并配合 `UNRESOLVED -> SAFE_CONTAINMENT` 将误动作压至 5.60%；双阶段正交探针加 95% 后验门耗时 21.0 秒（快 61.1%）、信息增益 1.044 bits，误动作骤降至 0.34%——较三轮辩论低 84.3 倍、较单 Agent 低 112.8 倍（`calc/32.py` Model 2）。
 - **投毒概率越过 2% 即反转，破坏性修复的期望损失远超根因无关安全止损**：即便诚实精准率高达 96%（$`e_0 = 4.0\%`$，示意），重启主库或放宽防火墙等 B 类破坏性写入在误判与投毒下造成 90 至 240 分钟等效停机，而切流、限流、降级等 A 类止损始终将损失锁在 12.0 至 13.8 分钟，两条曲线在 $`q^* = 2.01\%`$ 处反转。在同一带外证据 $`D`$ 上做一致贝叶斯条件化后，当 $`q = 10\%`$ 时破坏性修复损失达 30.70 分钟（2.44 倍），需独立带外证据似然比 $`\Lambda^* \ge 3.62`$ 方可解锁；$`q = 30\%`$ 时达 77.21 分钟（5.59 倍），门槛升至 $`\Lambda^* \ge 12.79`$（`calc/32.py` Model 3）。
-- **静默自治逼近 99.5% 会系统性瓦解人类审批防线，须以主动核验与无 AI 演练对冲**：印证 Bainbridge 自动化铁律[[15]](https://doi.org/10.1016/0005-1098%2883%2990046-8)，月均 1,000 条告警下（示意），静默自愈从 50% 升至 99.5% 使人类月接触量跌至 5 条，被动审批真拦截率从 68.39% 崩至 11.74%，Sev0 接管耗时从 21.5 分钟拉至 50.0 分钟。引入展示反对派意见、确定性爆炸半径与 1 项独立指标核对的主动核验卡片，叠加季度无 AI 手工演练，可将真拦截率拉回至 57.49%（4.90 倍），Sev0 接管稳在 27.4 分钟（`calc/32.py` Model 4）。
-- **以 Simplex 安全包络与零 LLM 应急接管切断控制面循环依赖**：借鉴 Lui Sha 的 Simplex 架构[[18]](https://doi.org/10.1109/MS.2001.936213)，多 Agent 仅持 15 秒写租约，一旦越界或推理面失联，确定性安全控制器 15 秒内撤销写凭证并切入静态止损，由零 LLM 依赖离线 CLI 移交人工 ICS。在年均 200 起事故（含 8% 推理面同步故障，示意）测算中，无约束多 Agent 虽有 6.3 分钟常态中位假象，综合 P99 飙至 171.3 分钟、尾部灾难概率 18.40%（纯人工的 5.76 倍）；Simplex 加零 LLM 接管实现综合 P50 8.4 分钟（较纯人工快 3.36 倍）、P99 34.1 分钟（降 80.1%）、尾部灾难概率 0.24%（降 98.7%），年均等效停机缩减 65.4%（`calc/32.py` Model 5）。
+- **静默自治逼近 99.5% 会系统性瓦解人类审批防线，须以主动核验与无 AI 演练对冲**：印证 Bainbridge 自动化铁律[[3]](https://doi.org/10.1016/0005-1098%2883%2990046-8)，月均 1,000 条告警下（示意），静默自愈从 50% 升至 99.5% 使人类月接触量跌至 5 条，被动审批真拦截率从 68.39% 崩至 11.74%，Sev0 接管耗时从 21.5 分钟拉至 50.0 分钟。引入展示反对派意见、确定性爆炸半径与 1 项独立指标核对的主动核验卡片，叠加季度无 AI 手工演练，可将真拦截率拉回至 57.49%（4.90 倍），Sev0 接管稳在 27.4 分钟（`calc/32.py` Model 4）。
+- **以 Simplex 安全包络与零 LLM 应急接管切断控制面循环依赖**：借鉴 Lui Sha 的 Simplex 架构[[4]](https://doi.org/10.1109/MS.2001.936213)，多 Agent 仅持 15 秒写租约，一旦越界或推理面失联，确定性安全控制器 15 秒内撤销写凭证并切入静态止损，由零 LLM 依赖离线 CLI 移交人工 ICS。在年均 200 起事故（含 8% 推理面同步故障，示意）测算中，无约束多 Agent 虽有 6.3 分钟常态中位假象，综合 P99 飙至 171.3 分钟、尾部灾难概率 18.40%（纯人工的 5.76 倍）；Simplex 加零 LLM 接管实现综合 P50 8.4 分钟（较纯人工快 3.36 倍）、P99 34.1 分钟（降 80.1%）、尾部灾难概率 0.24%（降 98.7%），年均等效停机缩减 65.4%（`calc/32.py` Model 5）。
 
 ---
 
@@ -22,7 +22,7 @@
 
 现实中，大型分布式故障极少落在单一组件边界内。一次核心交易超时往往同时触发网关 502、跨区丢包、主库行锁堆积、Pod 重启与 WAF 告警。为避免单体上下文窗口过载，工程实践普遍演化出多 Agent 专家舰队（网络、数据库、K8s、变更、安全专家加仲裁编排器）。
 
-Cemri 等人（2025）分析 7 个主流多 Agent 框架上的 1,600 余条轨迹，构建多 Agent 失效分类法 MAST（150 条专家标注轨迹，$`\kappa = 0.88`$），归纳出 14 种失效模式并聚为三类：系统设计缺陷、Agent 间失配与任务验收失效[[3]](https://arxiv.org/abs/2503.13657)。在 SRE 战时排障里，这会集中引爆四类单 Agent 时代未见的新风险：
+Cemri 等人（2025）分析 7 个主流多 Agent 框架上的 1,600 余条轨迹，构建多 Agent 失效分类法 MAST（150 条专家标注轨迹，$`\kappa = 0.88`$），归纳出 14 种失效模式并聚为三类：系统设计缺陷、Agent 间失配与任务验收失效[[5]](https://arxiv.org/abs/2503.13657)。在 SRE 战时排障里，这会集中引爆四类单 Agent 时代未见的新风险：
 
 1. **互斥处置冲突**：数据库 Agent 提议强切主库，网络 Agent 提议摘除可用区流量；两者若各自通过单点策略门同时落地，会在切换交错期制造脑裂。
 2. **虚假共识与共模盲区**：多个同底座模型读取同一套延迟监控大盘与过期 Runbook，会在同一类盲区同步犯错，投票反而赋予错判「全票通过」的权威外衣。
@@ -33,7 +33,7 @@ Cemri 等人（2025）分析 7 个主流多 Agent 框架上的 1,600 余条轨�
 
 安全关键软件工程在四十年前就证伪过「同类冗余等于独立容错」。1986 年，Knight 与 Leveson 让 27 名独立程序员按同一规格编写防空检测程序并以 100 万用例交叉实测，以极高显著性否决了独立假设——多个独立版本在同一批边界输入上反复同步出错[[1]](https://doi.org/10.1109/TSE.1986.6312924)。
 
-多 LLM Agent 舰队的共因耦合比独立手写代码更强（推论，呼应 [SRE-03](./03-failure-domains.md) 相关故障域分析），因为它们叠加了五层共享源：同源预训练与对齐权重在罕见内核/协议故障上激活一致错觉；共享 Prometheus/Trace 采集延迟与基数截断盲区；共享过时 CMDB 与检索知识库；RLHF 带来的对话迎合级联——Sharma 等人在五款主流助手上证实，模型面对自信的既有观点会牺牲事实性去迎合，且偏好模型也常偏爱流畅迎合回答[[4]](https://arxiv.org/abs/2310.13548)；以及共享同一推理网关与鉴权基础设施。
+多 LLM Agent 舰队的共因耦合比独立手写代码更强（推论，呼应 [SRE-03](./03-failure-domains.md) 相关故障域分析），因为它们叠加了五层共享源：同源预训练与对齐权重在罕见内核/协议故障上激活一致错觉；共享 Prometheus/Trace 采集延迟与基数截断盲区；共享过时 CMDB 与检索知识库；RLHF 带来的对话迎合级联——Sharma 等人在五款主流助手上证实，模型面对自信的既有观点会牺牲事实性去迎合，且偏好模型也常偏爱流畅迎合回答[[6]](https://arxiv.org/abs/2310.13548)；以及共享同一推理网关与鉴权基础设施。
 
 ### 1.3 定量建模：IEC 61508 $`\beta`$ 因子下的同构地板 vs 异构突破
 
@@ -75,17 +75,17 @@ $$
 
 ### 2.1 多轮语言辩论的信息论天花板
 
-Smit 等人对主流多 Agent 辩论（MAD）协议做过系统对比，指出默认辩论策略在准确率上并不稳定优于简单集成或自洽采样，却显著抬高延迟与算力成本且对一致度参数极度敏感[[5]](https://arxiv.org/abs/2311.17371)。放到生产应急窗口，纯语言辩论存在三项硬伤：
+Smit 等人对主流多 Agent 辩论（MAD）协议做过系统对比，指出默认辩论策略在准确率上并不稳定优于简单集成或自洽采样，却显著抬高延迟与算力成本且对一致度参数极度敏感[[7]](https://arxiv.org/abs/2311.17371)。放到生产应急窗口，纯语言辩论存在三项硬伤：
 
-- **零新外部信息**：依据香农信息论中的数据处理不等式[[6]](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)，未向生产环境发起新观测的多轮互驳，永远无法把对话记录对真实根因 $`H`$ 的互信息推高过初始快照所含信息量。
-- **修辞与迎合压倒证据**：先发言且因果故事最圆润的 Agent 容易触发其余节点迎合倒戈[[4]](https://arxiv.org/abs/2310.13548)，哪怕其立论基于延迟 90 秒的过期聚合指标。
-- **封闭世界盲区**：ITBench 在 94 个真实 IT/SRE 场景上显示前沿模型解决率仍远未达到高信任线[[8]](https://arxiv.org/abs/2502.05352)。当真因落在预设之外的未知类别 $`H_0`$（如云商底层静默丢包、内核缺陷或隐藏证书过期）时，语言辩论几乎从不集体弃权，而是在两个错误假设中硬挑一个「听起来最合理」的替罪羊。
+- **零新外部信息**：依据香农信息论中的数据处理不等式[[8]](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)，未向生产环境发起新观测的多轮互驳，永远无法把对话记录对真实根因 $`H`$ 的互信息推高过初始快照所含信息量。
+- **修辞与迎合压倒证据**：先发言且因果故事最圆润的 Agent 容易触发其余节点迎合倒戈[[6]](https://arxiv.org/abs/2310.13548)，哪怕其立论基于延迟 90 秒的过期聚合指标。
+- **封闭世界盲区**：ITBench 在 94 个真实 IT/SRE 场景上显示前沿模型解决率仍远未达到高信任线[[9]](https://arxiv.org/abs/2502.05352)。当真因落在预设之外的未知类别 $`H_0`$（如云商底层静默丢包、内核缺陷或隐藏证书过期）时，语言辩论几乎从不集体弃权，而是在两个错误假设中硬挑一个「听起来最合理」的替罪羊。
 
 因此仲裁第一纪律是：**假设互斥时立即中止语言互驳，改由确定性仲裁器向生产系统发出一记只读证伪实验（Discriminating Probe）。**
 
 ### 2.2 按香农互信息 $`I(H; E)`$ 选择最优只读探针
 
-设竞争假设空间显式包含未知根因 $`\mathcal{H} = \{H_1, H_2, \dots, H_m, H_0\}`$，仲裁器维护一套经预审的**确定性只读探针库** $`\mathcal{E}`$（只读零副作用、确定性代码执行、硬超时 ≤ 5 秒、额外 CPU/DB 开销 < 1%）。遵循 Lindley（1956）贝叶斯最优实验设计[[7]](https://doi.org/10.1214/aoms/1177728069)，仲裁器在延迟预算内挑选单位耗时信息增益最大的探针 $`E^*`$：
+设竞争假设空间显式包含未知根因 $`\mathcal{H} = \{H_1, H_2, \dots, H_m, H_0\}`$，仲裁器维护一套经预审的**确定性只读探针库** $`\mathcal{E}`$（只读零副作用、确定性代码执行、硬超时 ≤ 5 秒、额外 CPU/DB 开销 < 1%）。遵循 Lindley（1956）贝叶斯最优实验设计[[10]](https://doi.org/10.1214/aoms/1177728069)，仲裁器在延迟预算内挑选单位耗时信息增益最大的探针 $`E^*`$：
 
 $$
 E^* = \arg\max_{E \in \mathcal{E}} \frac{I(H; E)}{T(E)}, \qquad I(H; E) = H(H) - H(H \mid E) = \sum_{e} P(e) \sum_{h \in \mathcal{H}} P(h \mid e) \log_2 \frac{P(h \mid e)}{P(h)}
@@ -173,13 +173,13 @@ def arbitrate(
 
 ### 3.1 为什么生产多 Agent 舰队必须按拜占庭模型设防
 
-Lamport、Shostak 与 Pease（1982）提出的拜占庭将军问题[[9]](https://lamport.azurewebsites.net/pubs/byz.pdf)及 Castro 与 Liskov（2002）的 PBFT 协议[[10]](https://doi.org/10.1145/571637.571640)指出，容忍 $`f`$ 个可任意说谎与伪造消息的恶意节点至少需要 $`N \ge 3f + 1`$ 副本。
+Lamport、Shostak 与 Pease（1982）提出的拜占庭将军问题[[11]](https://lamport.azurewebsites.net/pubs/byz.pdf)及 Castro 与 Liskov（2002）的 PBFT 协议[[12]](https://doi.org/10.1145/571637.571640)指出，容忍 $`f`$ 个可任意说谎与伪造消息的恶意节点至少需要 $`N \ge 3f + 1`$ 副本。
 
 在运维多 Agent 场景里，构造一个「拜占庭 Agent」根本无需攻破代码仓（系统化安全威胁建模与零信任隔离详见姐妹书 `SEC-20` 与 `SEC-24`，[《SRE-Security》](https://zyaochen.github.io/sre-security/)）：
 
-- **间接提示注入**：Greshake 等人证明，嵌入外部报错日志、HTTP 请求头或工单正文的隐藏指令可在 LLM 检索上下文时劫持控制流[[11]](https://arxiv.org/abs/2302.12173)，诱导日志 Agent 提议放宽 WAF 或重启核心实例。
-- **MCP 工具元数据投毒**：Wang 等人在 MCPTox 对 45 个真实 MCP 服务器、353 个工具、1,348 个用例实测显示，针对工具描述等工具元数据的投毒攻击（工具元数据投毒）成功率最高达 72.8%，现有安全对齐拒答率低于 3%[[12]](https://arxiv.org/abs/2508.14925)。
-- **跨 Agent 信任链放大**：OWASP 2025 版 LLM Top 10（LLM01 提示注入、LLM06 过度代理）[[13]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)与《Agentic AI – Threats and Mitigations》指出，缺少身份与污点隔离的多 Agent 总线会把单个被投毒节点的输出当作可信内部专家意见继续放大[[14]](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)。
+- **间接提示注入**：Greshake 等人证明，嵌入外部报错日志、HTTP 请求头或工单正文的隐藏指令可在 LLM 检索上下文时劫持控制流[[13]](https://arxiv.org/abs/2302.12173)，诱导日志 Agent 提议放宽 WAF 或重启核心实例。
+- **MCP 工具元数据投毒**：Wang 等人在 MCPTox 对 45 个真实 MCP 服务器、353 个工具、1,348 个用例实测显示，针对工具描述等工具元数据的投毒攻击（工具元数据投毒）成功率最高达 72.8%，现有安全对齐拒答率低于 3%[[14]](https://arxiv.org/abs/2508.14925)。
+- **跨 Agent 信任链放大**：OWASP 2025 版 LLM Top 10（LLM01 提示注入、LLM06 过度代理）[[15]](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)与《Agentic AI – Threats and Mitigations》指出，缺少身份与污点隔离的多 Agent 总线会把单个被投毒节点的输出当作可信内部专家意见继续放大[[16]](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)。
 
 然而简单套用 $`3f + 1`$ 投票在 SRE 生产里并不足够：其一，含噪遥测下诚实专家本就存在分歧，1 个拜占庭节点极易与 1 个良性误判节点合流成局部多数；其二，运维写动作存在悬殊的代价不对称性。
 
@@ -192,7 +192,7 @@ Lamport、Shostak 与 Pease（1982）提出的拜占庭将军问题[[9]](https:/
 | 典型动作 | 摘除受损可用区/实例流量、开 L2/L3 降级开关、令牌桶限流、切只读、启边缘排队室 | 重启或强切有状态主库、清空路由或配置状态、放宽防火墙/WAF/IAM 策略、批量回滚含 Schema 变更 |
 | 对根因精度的依赖 | 极低——无论锁竞争、丢包还是未知根因，减载或隔离受损域均可先止血 | 极高——判错根因或遭投毒会诱发脑裂、数据丢失或安全洞开 |
 | 可逆性与损失上限 | 秒级至分钟级幂等撤销，误触发损失严格封顶 | 难以秒级撤回，自伤或安全破坏代价极高 |
-| 仲裁解锁条件 | 允许 `UNRESOLVED` 下自动触发（须过 OPA/Cedar 半径与租约门[[24]](https://www.openpolicyagent.org/docs/policy-language/)） | 严禁由 Agent 投票直通；须独立带外证据 $`\Lambda \ge \Lambda^*`$ + 污点清零 + 主动核验签字 |
+| 仲裁解锁条件 | 允许 `UNRESOLVED` 下自动触发（须过 OPA/Cedar 半径与租约门[[17]](https://www.openpolicyagent.org/docs/policy-language/)） | 严禁由 Agent 投票直通；须独立带外证据 $`\Lambda \ge \Lambda^*`$ + 污点清零 + 主动核验签字 |
 
 ### 3.3 不对称代价矩阵与解锁证据门槛 $`\Lambda^*(q)`$ 推导
 
@@ -239,7 +239,7 @@ $$
 1. **证据指纹回源签名（Provenance Binding）**：专家提案只传原始指标/探针快照的哈希指纹与时间戳签名，仲裁器按指纹回源读原始值，忽略 Agent 改写或复述的数字。
 2. **输入污点追踪（Taint Tracking）**：凡接触过外部不可信文本（用户请求体、工单正文、未钉死哈希的 MCP 工具定义与返回）的会话自动标记 `tainted = true`，策略层永久阻断其触发任何 B 类写操作。
 3. **异常分歧拜占庭隔离**：仲裁总线跟踪各专家被独立探针证伪的频次，若某节点反复提出被证伪的高危破坏性提案，自动剥夺其投票权重并告警安全团队排查供应链或注入。
-4. **OPA/Cedar 同步双通道校验**：在工具网关层以声明式策略硬核验动作分级、污点状态、带外签名与似然比门槛[[24]](https://www.openpolicyagent.org/docs/policy-language/)。所有安全阈值必须读取自受版本控制的服务端策略库 `data.policy[input.service]`（严禁取自调用方可伪造的 `input.*`），并将「租约失效或爆炸半径超限」的硬冻结交接（`FREEZE_AND_HANDOVER`）与「B 类证据不足时的安全止损降级」（`SAFE_CONTAINMENT`）严格分离：
+4. **OPA/Cedar 同步双通道校验**：在工具网关层以声明式策略硬核验动作分级、污点状态、带外签名与似然比门槛[[17]](https://www.openpolicyagent.org/docs/policy-language/)。所有安全阈值必须读取自受版本控制的服务端策略库 `data.policy[input.service]`（严禁取自调用方可伪造的 `input.*`），并将「租约失效或爆炸半径超限」的硬冻结交接（`FREEZE_AND_HANDOVER`）与「B 类证据不足时的安全止损降级」（`SAFE_CONTAINMENT`）严格分离：
 
 ```rego
 package sre.multiagent.arbitration
@@ -299,9 +299,9 @@ decision := {"allow": false, "fallback": "SAFE_CONTAINMENT"} if {
 
 ### 4.1 Bainbridge 自动化铁律在 SRE 现场的复现
 
-许多团队寄希望于「99% 常规告警静默自愈，剩下 1% 高危动作弹卡片请值班 SRE 点同意把关」。1983 年，Lisanne Bainbridge 在《Ironies of Automation》中指出这条设计必然遭遇双重反噬[[15]](https://doi.org/10.1016/0005-1098%2883%2990046-8)：其一，常规操作全部由自动化接管后，人类失去日常练习机会，拓扑直觉与手工排障肌肉记忆迅速退化，等到自动化搞不定的极端 Sev0 爆发时，顶尖专家已退化成生手；其二，人类极不擅长做长期被动的异常监控者。
+许多团队寄希望于「99% 常规告警静默自愈，剩下 1% 高危动作弹卡片请值班 SRE 点同意把关」。1983 年，Lisanne Bainbridge 在《Ironies of Automation》中指出这条设计必然遭遇双重反噬[[3]](https://doi.org/10.1016/0005-1098%2883%2990046-8)：其一，常规操作全部由自动化接管后，人类失去日常练习机会，拓扑直觉与手工排障肌肉记忆迅速退化，等到自动化搞不定的极端 Sev0 爆发时，顶尖专家已退化成生手；其二，人类极不擅长做长期被动的异常监控者。
 
-Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应（Complacency）[[16]](https://doi.org/10.1518/001872097778543886)：当自动化 99% 的时间都表现出色，操作员面对偶尔弹出的审批卡片会跳过独立复核、顺手点 Approve，退化为「橡胶图章（Rubber-Stamping）」。叠加 Endsley 的三层态势感知模型（感知要素、理解现状、预测演化）[[17]](https://doi.org/10.1518/001872095779049543)——当多 Agent 在后台静默做完一连串动作后突然把故障甩给人类，值班员既不清楚刚才被改过什么，也来不及重建心智模型，极易在 4 秒钟内放行一个措辞完美的误判或投毒高危变更。
+Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应（Complacency）[[18]](https://doi.org/10.1518/001872097778543886)：当自动化 99% 的时间都表现出色，操作员面对偶尔弹出的审批卡片会跳过独立复核、顺手点 Approve，退化为「橡胶图章（Rubber-Stamping）」。叠加 Endsley 的三层态势感知模型（感知要素、理解现状、预测演化）[[19]](https://doi.org/10.1518/001872095779049543)——当多 Agent 在后台静默做完一连串动作后突然把故障甩给人类，值班员既不清楚刚才被改过什么，也来不及重建心智模型，极易在 4 秒钟内放行一个措辞完美的误判或投毒高危变更。
 
 ### 4.2 定量建模：自治率爬升至 99.5% 时的防线塌陷与修复
 
@@ -324,7 +324,7 @@ Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应�
 
 ![静默自治逼近九成九时人类拦截崩塌，主动核验演练可拉回五倍](assets/32-multi-agent-arbitration-autonomy/fig-06.svg)
 
-图 6 标出了自动化悖论的峭壁：静默自愈率跨过 95% 后，被动审批真拦截率已滑落至 26.41%；到 99.5% 时跌穿至 11.74%（十次坏提案近九次被人类亲手签字放行），Sev0 接管耗时膨胀至 50.0 分钟（2.33 倍）。接入主动核验卡片与季度无 AI 演练后，99.5% 自治下拦截率拉回至 57.49%（4.90 倍），Sev0 接管稳在 27.4 分钟。这直接满足了 NIST AI RMF 1.0 对高风险系统「有效人类监督（Meaningful Human Oversight）」的要求——名义上的审批按钮若无人因摩擦与技能保鲜，只制造合规幻觉[[19]](https://www.nist.gov/itl/ai-risk-management-framework)。
+图 6 标出了自动化悖论的峭壁：静默自愈率跨过 95% 后，被动审批真拦截率已滑落至 26.41%；到 99.5% 时跌穿至 11.74%（十次坏提案近九次被人类亲手签字放行），Sev0 接管耗时膨胀至 50.0 分钟（2.33 倍）。接入主动核验卡片与季度无 AI 演练后，99.5% 自治下拦截率拉回至 57.49%（4.90 倍），Sev0 接管稳在 27.4 分钟。这直接满足了 NIST AI RMF 1.0 对高风险系统「有效人类监督（Meaningful Human Oversight）」的要求——名义上的审批按钮若无人因摩擦与技能保鲜，只制造合规幻觉[[20]](https://www.nist.gov/itl/ai-risk-management-framework)。
 
 ### 4.3 主动核验交接协议四件套与季度无 AI 手工演练
 
@@ -335,7 +335,7 @@ Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应�
 3. **单题独立带外核对挑战**：对 B 类动作隐藏一键签字，要求值班员在原生监控/CLI 中核对 1 项原始状态并手填（如主库当前复制延迟毫秒数或目标可用区节点精确数量）。15 至 25 秒的轻量摩擦即可强行拉回 Level 2 态势感知，消灭反射点击。
 4. **先冻结后交接的防模式混淆快照**：移交人类 ICS（衔接 [SRE-07](./07-incident-management.md) 与 [SRE-30](./30-large-scale-sre-org.md)）前先撤销本故障域所有自动写租约，并定式输出三段事实：过去 10 分钟 Agent 已执行的变更及回滚命令、当前安全止损档位、两条探针的原始矛盾输出。
 
-在组织制度上，凡 L2 静默自愈率 ≥ 85% 的生产服务，必须将**季度无 AI 手工演练（Manual-Only GameDays）**纳入可靠性考核（衔接 [SRE-16](./16-chaos-drills.md) 与实操题库 [SRE Debugging Labs](https://zyaochen.github.io/sre-debugging-labs/)）：每季度在演练单元注入跨层复合故障并物理切断全部 LLM 助手与 RAG 机器人，值班员纯靠原生监控、只读 CLI 与离线手册完成止血；纯手工 MTTR 超过基线 1.5 倍者暂停续期自主证书[[23]](https://arxiv.org/abs/2506.12469)；人类专家在演练中敲出的高区分度只读命令，赛后直接沉淀为仲裁器的新增确定性正交探针。
+在组织制度上，凡 L2 静默自愈率 ≥ 85% 的生产服务，必须将**季度无 AI 手工演练（Manual-Only GameDays）**纳入可靠性考核（衔接 [SRE-16](./16-chaos-drills.md) 与实操题库 [SRE Debugging Labs](https://zyaochen.github.io/sre-debugging-labs/)）：每季度在演练单元注入跨层复合故障并物理切断全部 LLM 助手与 RAG 机器人，值班员纯靠原生监控、只读 CLI 与离线手册完成止血；纯手工 MTTR 超过基线 1.5 倍者暂停续期自主证书[[21]](https://arxiv.org/abs/2506.12469)；人类专家在演练中敲出的高区分度只读命令，赛后直接沉淀为仲裁器的新增确定性正交探针。
 
 ---
 
@@ -345,11 +345,11 @@ Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应�
 
 在真实云原生大故障里，「业务出事时多 Agent 控制面仍健康在线」恰恰是最脆弱的假设（呼应 [SRE-15](./15-dependency-governance.md) 与 [SRE-22](./22-cloud-also-fails.md)）：区域骨干网抖动、核心 DNS 超时或统一 IAM 过载会同时打垮线上交易与 LLM 推理网关/向量库；全站告警风暴也会在 60 秒内打满内部 GPU 推理 KV Cache 或触发外部模型 429 限流。
 
-AWS Builders' Library 在《Static Stability Using Availability Zones》中指出，灾难恢复路径绝不能依赖已经过载或受损的复杂控制面[[20]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；《Avoiding Fallback in Distributed Systems》则警示，平时从不演练的冷备份降级路径战时必然同步失灵[[21]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)。若团队把 Runbook 全拆成 Prompt 塞进向量库却废掉了离线可执行命令手册，推理网关一挂，整支团队瞬间失能。
+AWS Builders' Library 在《Static Stability Using Availability Zones》中指出，灾难恢复路径绝不能依赖已经过载或受损的复杂控制面[[22]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)；《Avoiding Fallback in Distributed Systems》则警示，平时从不演练的冷备份降级路径战时必然同步失灵[[23]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)。若团队把 Runbook 全拆成 Prompt 塞进向量库却废掉了离线可执行命令手册，推理网关一挂，整支团队瞬间失能。
 
 ### 5.2 Simplex 安全包络与零 LLM 应急接管包
 
-1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[18]](https://doi.org/10.1109/MS.2001.936213)（闭环控制论证明见姐妹书 `CTL-23` [《SRE-Control》](https://zyaochen.github.io/sre-control/)）：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
+1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[4]](https://doi.org/10.1109/MS.2001.936213)（闭环控制论证明见姐妹书 `CTL-23` [《SRE-Control》](https://zyaochen.github.io/sre-control/)）：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
 
 - **高性能多 Agent 控制面**：负责常态精细诊断，仅持 15 秒短周期写租约，永远被视作可能随时发疯或失联的不可信组件。
 - **确定性安全控制器**：极简纯确定性代码（零 LLM 依赖，可经 TLA+/TLC 验证），不追求查清深层根因，只保证将系统拉回静态安全稳定态（冻结写操作、维持静态路由、执行 A 类切流或限流）。
@@ -360,7 +360,7 @@ AWS Builders' Library 在《Static Stability Using Availability Zones》中指�
 Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Glass Kit）**承接人类 ICS 主权交接（衔接 [SRE-31](./31-peak-event-lrr-warroom.md)）：
 
 1. **零 AI 依赖静态分发**：单一静态编译 CLI/TUI 加离线 HTML 决策树，定期同步至带外跳板机，运行期零调用 LLM API、向量库或编排器。
-2. **与仲裁探针同源构建**：仲裁器常态调用的只读探针与安全止损脚本，和零 LLM CLI 供人类手工执行的命令编译自同一 Git 目录，以常态高频调用消灭降级路径腐化[[21]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)。
+2. **与仲裁探针同源构建**：仲裁器常态调用的只读探针与安全止损脚本，和零 LLM CLI 供人类手工执行的命令编译自同一 Git 目录，以常态高频调用消灭降级路径腐化[[23]](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)。
 3. **带外独立凭据与单屏态势重构**：采用独立硬件密钥（FIDO2 / 独立 Vault 副本）30 秒内下发全局 Kill Switch；执行 `sre-bg status --domain <svc>` 在 5 秒内直连只读端点输出最近 Agent 变更、一键回滚命令、冻结态与核心四指标。
 4. **月度断连演练**：每月模拟推理网关 503 与 15 秒心跳超时，真测 Simplex 自动冻结与离线 CLI 接管。
 
@@ -391,7 +391,7 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 
 ![Simplex 加零 LLM 接管将尾部灾难压低九成九，兼顾快速中位恢复](assets/32-multi-agent-arbitration-autonomy/fig-08.svg)
 
-图 8 印证了 Google SRE 对无约束自动化的经典判断——把频繁小延迟换成了毁灭性大事故[[22]](https://sre.google/sre-book/automation-at-google/)。无约束多 Agent 虽凭 6.3 分钟常态 P50 制造亮眼表象，却在常态共模/投毒写入与 8% 推理面宕机（灾难率 88.30%）的双重夹击下把综合 P99 推上 171.3 分钟、综合尾部灾难概率放大至 18.40%（纯人工的 5.76 倍）。Simplex 加零 LLM 接管只在常态中位多付出 1.7 分钟探针与校验开销，便将综合 P99 压至 34.1 分钟（-80.1%）、尾部灾难压至 0.24%（-98.7%），同时拿下快速中位恢复与可证明的尾部封顶。
+图 8 印证了 Google SRE 对无约束自动化的经典判断——把频繁小延迟换成了毁灭性大事故[[24]](https://sre.google/sre-book/automation-at-google/)。无约束多 Agent 虽凭 6.3 分钟常态 P50 制造亮眼表象，却在常态共模/投毒写入与 8% 推理面宕机（灾难率 88.30%）的双重夹击下把综合 P99 推上 171.3 分钟、综合尾部灾难概率放大至 18.40%（纯人工的 5.76 倍）。Simplex 加零 LLM 接管只在常态中位多付出 1.7 分钟探针与校验开销，便将综合 P99 压至 34.1 分钟（-80.1%）、尾部灾难压至 0.24%（-98.7%），同时拿下快速中位恢复与可证明的尾部封顶。
 
 ---
 
@@ -484,49 +484,49 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 
 [2] Ali Mosleh. Common Cause Failures: An Analysis Methodology and Examples. Reliability Engineering & System Safety, 34(3):249–292, 1991 [https://doi.org/10.1016/0951-8320%2891%2990104-F](https://doi.org/10.1016/0951-8320%2891%2990104-F)
 
-[3] Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal et al. Why Do Multi-Agent LLM Systems Fail? arXiv:2503.13657, 2025 [https://arxiv.org/abs/2503.13657](https://arxiv.org/abs/2503.13657)
+[3] Lisanne Bainbridge. Ironies of Automation. Automatica, 19(6):775–779, 1983 [https://doi.org/10.1016/0005-1098%2883%2990046-8](https://doi.org/10.1016/0005-1098%2883%2990046-8)
 
-[4] Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud et al. Towards Understanding Sycophancy in Language Models. arXiv:2310.13548, 2023 [https://arxiv.org/abs/2310.13548](https://arxiv.org/abs/2310.13548)
+[4] Lui Sha. Using Simplicity to Control Complexity. IEEE Software, 18(4):20–28, 2001 [https://doi.org/10.1109/MS.2001.936213](https://doi.org/10.1109/MS.2001.936213)
 
-[5] Andries Smit, Paul Duckworth, Nathan Grinsztajn, Thomas D. Barrett, Arnu Pretorius. Should We Be Going MAD? A Look at Multi-Agent Debate Strategies for LLMs. arXiv:2311.17371, 2023 [https://arxiv.org/abs/2311.17371](https://arxiv.org/abs/2311.17371)
+[5] Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal et al. Why Do Multi-Agent LLM Systems Fail? arXiv:2503.13657, 2025 [https://arxiv.org/abs/2503.13657](https://arxiv.org/abs/2503.13657)
 
-[6] Claude E. Shannon. A Mathematical Theory of Communication. Bell System Technical Journal, 27(3):379–423, 1948 [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)
+[6] Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud et al. Towards Understanding Sycophancy in Language Models. arXiv:2310.13548, 2023 [https://arxiv.org/abs/2310.13548](https://arxiv.org/abs/2310.13548)
 
-[7] Dennis V. Lindley. On a Measure of the Information Provided by an Experiment. The Annals of Mathematical Statistics, 27(4):986–1005, 1956 [https://doi.org/10.1214/aoms/1177728069](https://doi.org/10.1214/aoms/1177728069)
+[7] Andries Smit, Paul Duckworth, Nathan Grinsztajn, Thomas D. Barrett, Arnu Pretorius. Should We Be Going MAD? A Look at Multi-Agent Debate Strategies for LLMs. arXiv:2311.17371, 2023 [https://arxiv.org/abs/2311.17371](https://arxiv.org/abs/2311.17371)
 
-[8] Saurabh Jha, Rohan Arora, Yuji Watanabe, Takumi Yanagawa et al. ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks. arXiv:2502.05352, 2025 [https://arxiv.org/abs/2502.05352](https://arxiv.org/abs/2502.05352)
+[8] Claude E. Shannon. A Mathematical Theory of Communication. Bell System Technical Journal, 27(3):379–423, 1948 [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)
 
-[9] Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems, 4(3):382–401, 1982 [https://lamport.azurewebsites.net/pubs/byz.pdf](https://lamport.azurewebsites.net/pubs/byz.pdf)
+[9] Saurabh Jha, Rohan Arora, Yuji Watanabe, Takumi Yanagawa et al. ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks. arXiv:2502.05352, 2025 [https://arxiv.org/abs/2502.05352](https://arxiv.org/abs/2502.05352)
 
-[10] Miguel Castro, Barbara Liskov. Practical Byzantine Fault Tolerance and Proactive Recovery. ACM Transactions on Computer Systems, 20(4):398–461, 2002 [https://doi.org/10.1145/571637.571640](https://doi.org/10.1145/571637.571640)
+[10] Dennis V. Lindley. On a Measure of the Information Provided by an Experiment. The Annals of Mathematical Statistics, 27(4):986–1005, 1956 [https://doi.org/10.1214/aoms/1177728069](https://doi.org/10.1214/aoms/1177728069)
 
-[11] Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173, 2023 [https://arxiv.org/abs/2302.12173](https://arxiv.org/abs/2302.12173)
+[11] Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems, 4(3):382–401, 1982 [https://lamport.azurewebsites.net/pubs/byz.pdf](https://lamport.azurewebsites.net/pubs/byz.pdf)
 
-[12] Zhiqiang Wang, Yichao Gao, Yanting Wang, Suyuan Liu et al. MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers. arXiv:2508.14925, 2025 [https://arxiv.org/abs/2508.14925](https://arxiv.org/abs/2508.14925)
+[12] Miguel Castro, Barbara Liskov. Practical Byzantine Fault Tolerance and Proactive Recovery. ACM Transactions on Computer Systems, 20(4):398–461, 2002 [https://doi.org/10.1145/571637.571640](https://doi.org/10.1145/571637.571640)
 
-[13] OWASP. OWASP Top 10 for Large Language Model Applications v2025. 2025 [https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)
+[13] Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173, 2023 [https://arxiv.org/abs/2302.12173](https://arxiv.org/abs/2302.12173)
 
-[14] OWASP GenAI Security Project. Agentic AI – Threats and Mitigations. 2025 [https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)
+[14] Zhiqiang Wang, Yichao Gao, Yanting Wang, Suyuan Liu et al. MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers. arXiv:2508.14925, 2025 [https://arxiv.org/abs/2508.14925](https://arxiv.org/abs/2508.14925)
 
-[15] Lisanne Bainbridge. Ironies of Automation. Automatica, 19(6):775–779, 1983 [https://doi.org/10.1016/0005-1098%2883%2990046-8](https://doi.org/10.1016/0005-1098%2883%2990046-8)
+[15] OWASP. OWASP Top 10 for Large Language Model Applications v2025. 2025 [https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf)
 
-[16] Raja Parasuraman, Victor Riley. Humans and Automation: Use, Misuse, Disuse, Abuse. Human Factors, 39(2):230–253, 1997 [https://doi.org/10.1518/001872097778543886](https://doi.org/10.1518/001872097778543886)
+[16] OWASP GenAI Security Project. Agentic AI – Threats and Mitigations. 2025 [https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)
 
-[17] Mica R. Endsley. Toward a Theory of Situation Awareness in Dynamic Systems. Human Factors, 37(1):32–64, 1995 [https://doi.org/10.1518/001872095779049543](https://doi.org/10.1518/001872095779049543)
+[17] Open Policy Agent. Policy Language Documentation [https://www.openpolicyagent.org/docs/policy-language/](https://www.openpolicyagent.org/docs/policy-language/)
 
-[18] Lui Sha. Using Simplicity to Control Complexity. IEEE Software, 18(4):20–28, 2001 [https://doi.org/10.1109/MS.2001.936213](https://doi.org/10.1109/MS.2001.936213)
+[18] Raja Parasuraman, Victor Riley. Humans and Automation: Use, Misuse, Disuse, Abuse. Human Factors, 39(2):230–253, 1997 [https://doi.org/10.1518/001872097778543886](https://doi.org/10.1518/001872097778543886)
 
-[19] National Institute of Standards and Technology (NIST). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1, 2023 [https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)
+[19] Mica R. Endsley. Toward a Theory of Situation Awareness in Dynamic Systems. Human Factors, 37(1):32–64, 1995 [https://doi.org/10.1518/001872095779049543](https://doi.org/10.1518/001872095779049543)
 
-[20] Becky Weiss, Mike Furr. Static Stability Using Availability Zones. Amazon Builders' Library [https://aws.amazon.com/builders-library/static-stability-using-availability-zones/](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
+[20] National Institute of Standards and Technology (NIST). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1, 2023 [https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
-[21] Jacob Gabrielson. Avoiding Fallback in Distributed Systems. Amazon Builders' Library [https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)
+[21] K. J. Kevin Feng, David W. McDonald, Amy X. Zhang. Levels of Autonomy for AI Agents. arXiv:2506.12469, 2025 [https://arxiv.org/abs/2506.12469](https://arxiv.org/abs/2506.12469)
 
-[22] Niall Richard Murphy, John Looney, Michael Kacirek. The Evolution of Automation at Google. In Betsy Beyer et al. (eds.), Site Reliability Engineering, Ch.7, 2016 [https://sre.google/sre-book/automation-at-google/](https://sre.google/sre-book/automation-at-google/)
+[22] Becky Weiss, Mike Furr. Static Stability Using Availability Zones. Amazon Builders' Library [https://aws.amazon.com/builders-library/static-stability-using-availability-zones/](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
 
-[23] K. J. Kevin Feng, David W. McDonald, Amy X. Zhang. Levels of Autonomy for AI Agents. arXiv:2506.12469, 2025 [https://arxiv.org/abs/2506.12469](https://arxiv.org/abs/2506.12469)
+[23] Jacob Gabrielson. Avoiding Fallback in Distributed Systems. Amazon Builders' Library [https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)
 
-[24] Open Policy Agent. Policy Language Documentation [https://www.openpolicyagent.org/docs/policy-language/](https://www.openpolicyagent.org/docs/policy-language/)
+[24] Niall Richard Murphy, John Looney, Michael Kacirek. The Evolution of Automation at Google. In Betsy Beyer et al. (eds.), Site Reliability Engineering, Ch.7, 2016 [https://sre.google/sre-book/automation-at-google/](https://sre.google/sre-book/automation-at-google/)
 
 ---
 
