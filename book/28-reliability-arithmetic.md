@@ -6,12 +6,12 @@
 
 ## 核心结论
 
-- **几个 9 先换成分钟再讨论**。30 天的窗口是 43,200 分钟，99.9% 的预算是 43.2 分钟，每加一个 9 再除以 10[[2]](https://sre.google/sre-book/availability-table/)；燃烧率 14.4 的含义是 1 小时花掉 2% 的月预算，50 小时花完[[3]](https://sre.google/workbook/alerting-on-slos/)。
-- **串联相乘，并联相减，前提都是独立**。10 个 99.9% 的硬依赖串起来只剩约 99.0%[[4]](https://research.google/pubs/the-calculus-of-service-availability/)；两个 99% 的副本独立时并联是 99.99%，只要有 0.5% 的时间一起坏，就掉到 99.50%，再加副本也压不下去（SRE-03 算例）。
-- **扇出把小概率放大**。每台 1% 慢，扇出 100 台时 63.4% 的请求至少碰上一台慢的[[7]](https://www.barroso.org/publications/TheTailAtScale.pdf)；分位数不能取平均，两个 p99 的均值 510 毫秒，合并后的真实 p99 是 1,000 毫秒（SRE-05 算例）。
-- **利用率接近 1 时等待发散**。M/M/1 模型下响应时间是 $`S/(1-\rho)`$[[11]](https://www.win.tue.nl/~iadan/queueing.pdf)，10 毫秒的服务在 90% 利用率时平均 100 毫秒，99% 时 1,000 毫秒；三层各重试 3 次，下游最多收到 64 倍的尝试[[13]](https://sre.google/sre-book/addressing-cascading-failures/)。
-- **判定靠统计，样本量先算**。1% 金丝雀、基线错误率 0.1%，要检出升到 0.2%，按 90% 功效算要 23,127 个请求（SRE-09 算例）；零失败的 n 次试验只能说明失败率的 95% 上限约为 3/n[[21]](https://pubmed.ncbi.nlm.nih.gov/6827763/)。
-- **估计值带误差**。1% 采样下只剩 10 条的链路，计数的相对误差约 ±32%（SRE-05 算例）；两组共 1,000 起事故（每组 500 起），MTTR 缩短 10% 仍然落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)（按正态近似复算，每组 1,000 起时同样分辨不出，见 6.3 节）。
+- **几个 9 先换成分钟再讨论**。30 天的窗口是 43,200 分钟，99.9% 的预算是 43.2 分钟，每加一个 9 再除以 10[[1]](https://sre.google/sre-book/availability-table/)；燃烧率 14.4 的含义是 1 小时花掉 2% 的月预算，50 小时花完[[2]](https://sre.google/workbook/alerting-on-slos/)。
+- **串联相乘，并联相减，前提都是独立**。10 个 99.9% 的硬依赖串起来只剩约 99.0%[[3]](https://research.google/pubs/the-calculus-of-service-availability/)；两个 99% 的副本独立时并联是 99.99%，只要有 0.5% 的时间一起坏，就掉到 99.50%，再加副本也压不下去（SRE-03 算例）。
+- **扇出把小概率放大**。每台 1% 慢，扇出 100 台时 63.4% 的请求至少碰上一台慢的[[4]](https://www.barroso.org/publications/TheTailAtScale.pdf)；分位数不能取平均，两个 p99 的均值 510 毫秒，合并后的真实 p99 是 1,000 毫秒（SRE-05 算例）。
+- **利用率接近 1 时等待发散**。M/M/1 模型下响应时间是 $`S/(1-\rho)`$[[5]](https://www.win.tue.nl/~iadan/queueing.pdf)，10 毫秒的服务在 90% 利用率时平均 100 毫秒，99% 时 1,000 毫秒；三层各重试 3 次，下游最多收到 64 倍的尝试[[6]](https://sre.google/sre-book/addressing-cascading-failures/)。
+- **判定靠统计，样本量先算**。1% 金丝雀、基线错误率 0.1%，要检出升到 0.2%，按 90% 功效算要 23,127 个请求（SRE-09 算例）；零失败的 n 次试验只能说明失败率的 95% 上限约为 3/n[[7]](https://pubmed.ncbi.nlm.nih.gov/6827763/)。
+- **估计值带误差**。1% 采样下只剩 10 条的链路，计数的相对误差约 ±32%（SRE-05 算例）；两组共 1,000 起事故（每组 500 起），MTTR 缩短 10% 仍然落在 90% 置信区间里[[8]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)（按正态近似复算，每组 1,000 起时同样分辨不出，见 6.3 节）。
 - **容灾目标是加法和二项分布**。RTO 是检测、通知、决策、恢复四段之和；单成员 1% 不可用时，4 个成员丢多数派的概率是 3 个成员的约 2 倍，5 个成员低约 30 倍（SRE-14 算例）。
 
 ![可靠性算术分七组，每组一个最常见的误用](assets/28-reliability-arithmetic/fig-01.svg)
@@ -32,7 +32,7 @@
 
 $$\text{错误预算} = (1 - \text{SLO}) \times \text{窗口内的总事件数}$$
 
-事件可以是请求，也可以是分钟[[1]](https://sre.google/workbook/implementing-slos/)。按时间算时，30 天是 30 × 24 × 60 = 43,200 分钟，一年按 365 天是 525,600 分钟[[2]](https://sre.google/sre-book/availability-table/)。几个常用档位如下（本文推算，按 30 天）：
+事件可以是请求，也可以是分钟[[9]](https://sre.google/workbook/implementing-slos/)。按时间算时，30 天是 30 × 24 × 60 = 43,200 分钟，一年按 365 天是 525,600 分钟[[1]](https://sre.google/sre-book/availability-table/)。几个常用档位如下（本文推算，按 30 天）：
 
 | SLO | 每月可坏时间 | 每天可坏时间 |
 |---|---|---|
@@ -53,9 +53,9 @@ $$\text{错误预算} = (1 - \text{SLO}) \times \text{窗口内的总事件数}$
 
 $$\text{BR} = \frac{\text{实际错误率}}{1 - \text{SLO}}$$
 
-燃烧率 1 表示窗口结束时恰好花完预算[[3]](https://sre.google/workbook/alerting-on-slos/)。30 天窗口有 720 小时，所以燃烧率 BR 下 1 小时花掉 BR ÷ 720 的预算，花完要 720 ÷ BR 小时。SRE-02 的算例：SLO 99.9%、错误率 1.44% 时，燃烧率 1.44% ÷ 0.1% = 14.4，1 小时消耗 14.4 ÷ 720 = 2%，50 小时花完。
+燃烧率 1 表示窗口结束时恰好花完预算[[2]](https://sre.google/workbook/alerting-on-slos/)。30 天窗口有 720 小时，所以燃烧率 BR 下 1 小时花掉 BR ÷ 720 的预算，花完要 720 ÷ BR 小时。SRE-02 的算例：SLO 99.9%、错误率 1.44% 时，燃烧率 1.44% ÷ 0.1% = 14.4，1 小时消耗 14.4 ÷ 720 = 2%，50 小时花完。
 
-多窗口告警的三档起点都从这个式子来[[3]](https://sre.google/workbook/alerting-on-slos/)：1 小时消耗 2% 对应燃烧率 14.4，6 小时消耗 5% 对应 6，3 天消耗 10% 对应 1；前两档分页，第三档开工单，短窗口取长窗口的 1/12。
+多窗口告警的三档起点都从这个式子来[[2]](https://sre.google/workbook/alerting-on-slos/)：1 小时消耗 2% 对应燃烧率 14.4，6 小时消耗 5% 对应 6，3 天消耗 10% 对应 1；前两档分页，第三档开工单，短窗口取长窗口的 1/12。
 
 检测时间要单独算。SRE-06 给出的近似是：
 
@@ -71,7 +71,7 @@ $$\text{触发时间} \approx \text{窗口长度} \times \frac{\text{阈值错�
 
 $$A_{\text{系统}} = \prod_{i=1}^{n} A_i$$
 
-一个请求要经过的每个硬依赖都可用，请求才成功，所以可用率相乘[[4]](https://research.google/pubs/the-calculus-of-service-availability/)。SRE-02 和 SRE-03 的算例：$`0.999^{10} \approx 0.99004`$，10 个 99.9% 的硬依赖串起来剩约 99.0%，每月不可用时间从 43.2 分钟变成约 7.2 小时；10 个 99.99% 的依赖乘下来是 $`0.9999^{10} \approx 0.99900`$，正好用完一个 99.9% 服务自己的目标。
+一个请求要经过的每个硬依赖都可用，请求才成功，所以可用率相乘[[3]](https://research.google/pubs/the-calculus-of-service-availability/)。SRE-02 和 SRE-03 的算例：$`0.999^{10} \approx 0.99004`$，10 个 99.9% 的硬依赖串起来剩约 99.0%，每月不可用时间从 43.2 分钟变成约 7.2 小时；10 个 99.99% 的依赖乘下来是 $`0.9999^{10} \approx 0.99900`$，正好用完一个 99.9% 服务自己的目标。
 
 反推每个依赖的下限：
 
@@ -107,13 +107,13 @@ SRE-03 的算例：两个副本各 1% 不可用，其中 0.5% 是一起坏（同
 
 ![加副本压不下共因故障：不可用率停在 0.5%](assets/28-reliability-arithmetic/fig-03.svg)
 
-实测数据支持这个结论。Google 对分布式存储的研究里，三副本条带考虑相关故障时的 MTTF 是 6.82 × 10⁶ 天（约 1.9 万年），不计相关故障时是 1.35 × 10⁹ 天（约 370 万年），差约 198 倍[[5]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。所以副本要放在不同的故障域里：不同机架、不同可用区、不同的发布批次。
+实测数据支持这个结论。Google 对分布式存储的研究里，三副本条带考虑相关故障时的 MTTF 是 6.82 × 10⁶ 天（约 1.9 万年），不计相关故障时是 1.35 × 10⁹ 天（约 370 万年），差约 198 倍[[10]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。所以副本要放在不同的故障域里：不同机架、不同可用区、不同的发布批次。
 
 复算：`python3 tools/arith.py common 2 1 0.5`。
 
 ### 2.4 全部都要在线：切片可用率
 
-同步训练作业是串联的极端：作业占用的每台主机都要在线。TPU v4 的一台 4096 芯片超算约有 1000 台主机，论文说没有光交换时主机可用率要到 99.9% 才能让大切片有像样的 goodput[[6]](https://arxiv.org/pdf/2304.01433)。SRE-23 按独立假设算了切片能跑起来的概率 $`A^{\text{主机数}}`$：
+同步训练作业是串联的极端：作业占用的每台主机都要在线。TPU v4 的一台 4096 芯片超算约有 1000 台主机，论文说没有光交换时主机可用率要到 99.9% 才能让大切片有像样的 goodput[[11]](https://arxiv.org/pdf/2304.01433)。SRE-23 按独立假设算了切片能跑起来的概率 $`A^{\text{主机数}}`$：
 
 | 切片芯片数 | 主机数 | 主机可用率 99.0% | 99.5% | 99.9% |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ SRE-03 的算例：两个副本各 1% 不可用，其中 0.5% 是一起坏（同
 | 1024 | 256 | 7.63% | 27.71% | 77.40% |
 | 4096 | 1024 | 约 0 | 0.59% | 35.90% |
 
-主机数到 1000 量级时，单机可用率的第三个 9 决定作业能不能起来。有了光交换，99.0% 和 99.5% 对大多数切片规模也能接受[[6]](https://arxiv.org/pdf/2304.01433)：调度器可以绕开坏主机重新拼出切片，作业不再要求同一批主机全部在线，这个乘积就不再成立（推论）。
+主机数到 1000 量级时，单机可用率的第三个 9 决定作业能不能起来。有了光交换，99.0% 和 99.5% 对大多数切片规模也能接受[[11]](https://arxiv.org/pdf/2304.01433)：调度器可以绕开坏主机重新拼出切片，作业不再要求同一批主机全部在线，这个乘积就不再成立（推论）。
 
 复算：`python3 tools/arith.py slice 99.9 1024`。
 
@@ -131,7 +131,7 @@ SRE-03 的算例：两个副本各 1% 不可用，其中 0.5% 是一起坏（同
 
 $$P(\text{至少碰上一个慢节点}) = 1 - (1 - p)^{N}$$
 
-一个请求并行查 N 个后端，每个后端有 p 的概率慢。Tail at Scale 的例子：每台 1% 的请求超过 1 秒，扇出 100 台时，$`0.99^{100} \approx 0.366`$，63.4% 的用户请求至少碰上一台慢的；2,000 台、每台万分之一慢时是 $`1 - (1 - 10^{-4})^{2000} \approx 18.1\%`$[[7]](https://www.barroso.org/publications/TheTailAtScale.pdf)。SRE-04 的示意：扇出 50、每个后端 1% 超过 100 毫秒，用户请求里 39.5% 碰上慢的。
+一个请求并行查 N 个后端，每个后端有 p 的概率慢。Tail at Scale 的例子：每台 1% 的请求超过 1 秒，扇出 100 台时，$`0.99^{100} \approx 0.366`$，63.4% 的用户请求至少碰上一台慢的；2,000 台、每台万分之一慢时是 $`1 - (1 - 10^{-4})^{2000} \approx 18.1\%`$[[4]](https://www.barroso.org/publications/TheTailAtScale.pdf)。SRE-04 的示意：扇出 50、每个后端 1% 超过 100 毫秒，用户请求里 39.5% 碰上慢的。
 
 ![扇出 100 时，1% 的慢节点拖慢 63% 的请求](assets/28-reliability-arithmetic/fig-04.svg)
 
@@ -141,11 +141,11 @@ $$P(\text{至少碰上一个慢节点}) = 1 - (1 - p)^{N}$$
 
 ### 3.2 分位数不能取平均
 
-SRE-05 的示意：实例 A 有 1,000 个请求，其中 15 个用时 1,000 毫秒，p99 是 1,000 毫秒；实例 B 有 100 个请求，全部 20 毫秒，p99 是 20 毫秒。两个 p99 的平均是 (1,000 + 20) ÷ 2 = 510 毫秒；合并 1,100 个请求，最慢的 1% 是 11 个，都在 1,000 毫秒，真实 p99 是 1,000 毫秒。分位数不满足加法，跨实例、跨时间窗口都不能平均。可合并的是直方图的桶计数：先把各实例的桶加起来，再从合并后的分布里算分位数[[8]](https://prometheus.io/docs/practices/histograms/)。Summary 在客户端算好的分位数无法再聚合[[8]](https://prometheus.io/docs/practices/histograms/)，跨实例看尾延迟时要用直方图。同样的道理适用于「各区域可用率取平均」：流量不同的区域要按请求数加权，或者分区域分别看。
+SRE-05 的示意：实例 A 有 1,000 个请求，其中 15 个用时 1,000 毫秒，p99 是 1,000 毫秒；实例 B 有 100 个请求，全部 20 毫秒，p99 是 20 毫秒。两个 p99 的平均是 (1,000 + 20) ÷ 2 = 510 毫秒；合并 1,100 个请求，最慢的 1% 是 11 个，都在 1,000 毫秒，真实 p99 是 1,000 毫秒。分位数不满足加法，跨实例、跨时间窗口都不能平均。可合并的是直方图的桶计数：先把各实例的桶加起来，再从合并后的分布里算分位数[[12]](https://prometheus.io/docs/practices/histograms/)。Summary 在客户端算好的分位数无法再聚合[[12]](https://prometheus.io/docs/practices/histograms/)，跨实例看尾延迟时要用直方图。同样的道理适用于「各区域可用率取平均」：流量不同的区域要按请求数加权，或者分区域分别看。
 
 ### 3.3 测量方式改变分位数
 
-完整链路压测工具在服务卡顿时会停下来等响应，卡顿期间本该发出的请求没有被记录，这个问题叫协调遗漏（coordinated omission），wrk2 的做法是按理想发送时刻计算每个请求的延迟[[9]](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)。SRE-04 的示意：压测 100 秒，每 10 毫秒发一个请求，服务在第 50 秒卡住 1 秒。完整链路工具只记下 9,901 个样本，p99.9 是 10 毫秒，超过 100 毫秒的只占 0.01%；按理想发送时刻校正后是 10,000 个样本，p99.9 是 910 毫秒，超过 100 毫秒的占 0.90%。公式没错，样本先错了。压测和合成监控要按固定速率发请求，再谈分位数。
+完整链路压测工具在服务卡顿时会停下来等响应，卡顿期间本该发出的请求没有被记录，这个问题叫协调遗漏（coordinated omission），wrk2 的做法是按理想发送时刻计算每个请求的延迟[[13]](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)。SRE-04 的示意：压测 100 秒，每 10 毫秒发一个请求，服务在第 50 秒卡住 1 秒。完整链路工具只记下 9,901 个样本，p99.9 是 10 毫秒，超过 100 毫秒的只占 0.01%；按理想发送时刻校正后是 10,000 个样本，p99.9 是 910 毫秒，超过 100 毫秒的占 0.90%。公式没错，样本先错了。压测和合成监控要按固定速率发请求，再谈分位数。
 
 ## 第 4 章 · 利用率接近 1 时等待发散，重试把负载乘上去
 
@@ -153,7 +153,7 @@ SRE-05 的示意：实例 A 有 1,000 个请求，其中 15 个用时 1,000 毫�
 
 $$L = \lambda \times W$$
 
-系统里平均的在途请求数 L，等于到达率 λ 乘以每个请求的平均停留时间 W[[10]](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)。它只要求系统稳定（长期看进出相等），对到达分布和服务分布没有要求，所以是这一组里适用面最广的一条。SRE-15 的示意：每秒 1,000 个请求要调一个依赖，依赖延迟是 10 毫秒、100 毫秒、1,000 毫秒时，在途请求分别是 10、100、1,000 个。依赖变慢 100 倍，占着的线程、连接和内存也多 100 倍，这是慢依赖拖垮调用方的算术。
+系统里平均的在途请求数 L，等于到达率 λ 乘以每个请求的平均停留时间 W[[14]](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)。它只要求系统稳定（长期看进出相等），对到达分布和服务分布没有要求，所以是这一组里适用面最广的一条。SRE-15 的示意：每秒 1,000 个请求要调一个依赖，依赖延迟是 10 毫秒、100 毫秒、1,000 毫秒时，在途请求分别是 10、100、1,000 个。依赖变慢 100 倍，占着的线程、连接和内存也多 100 倍，这是慢依赖拖垮调用方的算术。
 
 复算：`python3 tools/arith.py little 1000 0.1`。
 
@@ -161,7 +161,7 @@ $$L = \lambda \times W$$
 
 $$R = \frac{S}{1 - \rho}$$
 
-S 是服务时间，ρ 是利用率[[11]](https://www.win.tue.nl/~iadan/queueing.pdf)。SRE-10 按 S = 10 毫秒算：
+S 是服务时间，ρ 是利用率[[5]](https://www.win.tue.nl/~iadan/queueing.pdf)。SRE-10 按 S = 10 毫秒算：
 
 | 利用率 ρ | 平均响应时间 |
 |---|---|
@@ -182,7 +182,7 @@ S 是服务时间，ρ 是利用率[[11]](https://www.win.tue.nl/~iadan/queueing
 
 $$\text{平时利用率上限} = \frac{r - 1}{r}$$
 
-r 是对等的故障域个数。丢一个故障域时，剩下 r − 1 个要接住全部流量，平时每个只能用到 (r − 1)/r。两个可用区是 50%，三个是 66.7%，四个是 75%（SRE-12 算例）。AWS 的静态稳定性做法是三个可用区时超配 50%，每个可用区只跑到压测能力的约 66%，丢一个可用区不用临时扩容[[12]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。SRE-10 的验算：三个区各 66.7%，丢一个后 66.7% × 3 ÷ 2 = 100%，剩下两个区刚好满载，4.2 节的排队曲线在这里已经陡到不可用，所以 66.7% 是上限，不是目标。希望丢一个区后剩余区域不超过 90%，平时只能跑到 90% × 2 ÷ 3 = 60%（SRE-10 示意）。
+r 是对等的故障域个数。丢一个故障域时，剩下 r − 1 个要接住全部流量，平时每个只能用到 (r − 1)/r。两个可用区是 50%，三个是 66.7%，四个是 75%（SRE-12 算例）。AWS 的静态稳定性做法是三个可用区时超配 50%，每个可用区只跑到压测能力的约 66%，丢一个可用区不用临时扩容[[15]](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)。SRE-10 的验算：三个区各 66.7%，丢一个后 66.7% × 3 ÷ 2 = 100%，剩下两个区刚好满载，4.2 节的排队曲线在这里已经陡到不可用，所以 66.7% 是上限，不是目标。希望丢一个区后剩余区域不超过 90%，平时只能跑到 90% × 2 ÷ 3 = 60%（SRE-10 示意）。
 
 前提是故障域对等、流量能均匀转移。故障域大小不一时，按最大的那个算；切换期间的重试、缓存冷启动要再加一层余量。
 
@@ -192,11 +192,11 @@ r 是对等的故障域个数。丢一个故障域时，剩下 r − 1 个要接
 
 $$\text{最底层的尝试次数} = (1 + r)^{d}$$
 
-r 是每层的重试次数，d 是层数。数据库过载时，后端、前端和浏览器脚本三层各重试 3 次（每层 4 次尝试），两层叠起来是 $`4^2 = 16`$ 次，三层时一次用户操作在数据库上最多产生 $`4^3 = 64`$ 次尝试[[13]](https://sre.google/sre-book/addressing-cascading-failures/)。只在一层重试也有放大：Marc Brooker 的模拟里，下游 100% 失败时，每次调用最多重试 N 次的系统做的功是平时的 1 + N 倍[[14]](https://brooker.co.za/blog/2022/02/28/retries.html)。
+r 是每层的重试次数，d 是层数。数据库过载时，后端、前端和浏览器脚本三层各重试 3 次（每层 4 次尝试），两层叠起来是 $`4^2 = 16`$ 次，三层时一次用户操作在数据库上最多产生 $`4^3 = 64`$ 次尝试[[6]](https://sre.google/sre-book/addressing-cascading-failures/)。只在一层重试也有放大：Marc Brooker 的模拟里，下游 100% 失败时，每次调用最多重试 N 次的系统做的功是平时的 1 + N 倍[[16]](https://brooker.co.za/blog/2022/02/28/retries.html)。
 
 ![每层重试 3 次，三层叠起来是 64 倍](assets/28-reliability-arithmetic/fig-06.svg)
 
-令牌桶式的重试预算把放大限制在一个比例上。gRPC 的重试节流是每个失败减 1 个令牌、每个成功加 tokenRatio 个[[15]](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)；SRE-15 按示例配置 tokenRatio 0.1 推出，失败率为 p 时令牌平均变化 (1 − p) × 0.1 − p，令其为零得 p = 0.1 / 1.1 ≈ 9.09%：失败率高于这个值，重试会被暂停。
+令牌桶式的重试预算把放大限制在一个比例上。gRPC 的重试节流是每个失败减 1 个令牌、每个成功加 tokenRatio 个[[17]](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)；SRE-15 按示例配置 tokenRatio 0.1 推出，失败率为 p 时令牌平均变化 (1 − p) × 0.1 − p，令其为零得 p = 0.1 / 1.1 ≈ 9.09%：失败率高于这个值，重试会被暂停。
 
 复算：`python3 tools/arith.py retry 3 3`。
 
@@ -204,13 +204,13 @@ r 是每层的重试次数，d 是层数。数据库过载时，后端、前端�
 
 $$P_{\text{拒绝}} = \max\left(0, \frac{\text{requests} - K \times \text{accepts}}{\text{requests} + 1}\right)$$
 
-客户端记录自己发出的请求数和后端接受的请求数，K 是倍数，书里的例子取 2[[16]](https://sre.google/sre-book/handling-overload/)。后端正常时 accepts 接近 requests，拒绝概率为 0；后端开始拒绝时，客户端在本地先丢掉一部分，不再把注定被拒的请求发出去。SRE-10 的验算：requests = 1,000、accepts = 400 时，拒绝概率 (1,000 − 800) ÷ 1,001 ≈ 20%。K 调大，节流更宽松，更多注定被拒的请求会到达后端；K 调小，节流更激进[[16]](https://sre.google/sre-book/handling-overload/)。
+客户端记录自己发出的请求数和后端接受的请求数，K 是倍数，书里的例子取 2[[18]](https://sre.google/sre-book/handling-overload/)。后端正常时 accepts 接近 requests，拒绝概率为 0；后端开始拒绝时，客户端在本地先丢掉一部分，不再把注定被拒的请求发出去。SRE-10 的验算：requests = 1,000、accepts = 400 时，拒绝概率 (1,000 − 800) ÷ 1,001 ≈ 20%。K 调大，节流更宽松，更多注定被拒的请求会到达后端；K 调小，节流更激进[[18]](https://sre.google/sre-book/handling-overload/)。
 
 复算：`python3 tools/arith.py throttle 1000 400 2`。
 
 ### 4.6 检查悖论：轮询的平均等待
 
-轮询间隔不固定时，一个随机时刻到达的事件平均要等 $`E[T^2]/(2E[T])`$，比平均间隔的一半长，因为长间隔更容易「接住」到达的事件。Argo CD 默认每 120 秒加最多 60 秒的随机抖动轮询一次 Git[[17]](https://argo-cd.readthedocs.io/en/stable/faq/)，SRE-20 按 120 到 180 秒均匀分布算出平均等待 76 秒，比 75 秒略长，最坏 180 秒。这一条在 GitOps 同步、指标抓取、健康检查等所有「隔一段时间看一次」的机制上都适用：检测时间的上限是间隔，平均值要按这个式子算。
+轮询间隔不固定时，一个随机时刻到达的事件平均要等 $`E[T^2]/(2E[T])`$，比平均间隔的一半长，因为长间隔更容易「接住」到达的事件。Argo CD 默认每 120 秒加最多 60 秒的随机抖动轮询一次 Git[[19]](https://argo-cd.readthedocs.io/en/stable/faq/)，SRE-20 按 120 到 180 秒均匀分布算出平均等待 76 秒，比 75 秒略长，最坏 180 秒。这一条在 GitOps 同步、指标抓取、健康检查等所有「隔一段时间看一次」的机制上都适用：检测时间的上限是间隔，平均值要按这个式子算。
 
 复算：`python3 tools/arith.py wait 120 180`。
 
@@ -230,7 +230,7 @@ $$z = \frac{\text{观测错误数} - \text{期望错误数}}{\sqrt{\text{期望�
 
 $$z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$$
 
-$`\hat{p}`$ 是两组合并后的错误率[[19]](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)。SRE-09 §3.6 的算例：金丝雀 1 分钟 6,000 个请求、12 个错误，对照组是其余 99% 的流量（594,000 个请求、594 个错误），z ≈ 2.43，和泊松近似的 2.45 几乎相同，因为对照组大到可以当常数。对照组和金丝雀一样大时（各 1%），1、10、30 分钟的 z 只有 1.42、4.48、7.75，要多花约 3 倍时间才能达到同样的 z，$`(2.45/1.42)^2 \approx 3.0`$。要和同一时段的对照组比，是因为时间本身是指标变化的最大来源之一，降级也可能同时发生在对照组上[[18]](https://sre.google/workbook/canarying-releases/)。
+$`\hat{p}`$ 是两组合并后的错误率[[20]](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)。SRE-09 §3.6 的算例：金丝雀 1 分钟 6,000 个请求、12 个错误，对照组是其余 99% 的流量（594,000 个请求、594 个错误），z ≈ 2.43，和泊松近似的 2.45 几乎相同，因为对照组大到可以当常数。对照组和金丝雀一样大时（各 1%），1、10、30 分钟的 z 只有 1.42、4.48、7.75，要多花约 3 倍时间才能达到同样的 z，$`(2.45/1.42)^2 \approx 3.0`$。要和同一时段的对照组比，是因为时间本身是指标变化的最大来源之一，降级也可能同时发生在对照组上[[21]](https://sre.google/workbook/canarying-releases/)。
 
 复算：`python3 tools/arith.py twosample 12 6000 594 594000`。
 
@@ -238,7 +238,7 @@ $`\hat{p}`$ 是两组合并后的错误率[[19]](https://www.itl.nist.gov/div898
 
 $$N \ge \left(\frac{z_{1-\alpha}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{\delta}\right)^2$$
 
-$`p_0`$ 是基线错误率，$`p_1`$ 是要检出的错误率，$`\delta = p_1 - p_0`$[[20]](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)。SRE-09 取单侧 $`z_{1-\alpha} = 3`$、功效 90%（$`z_{1-\beta} \approx 1.28`$），基线 0.1%：
+$`p_0`$ 是基线错误率，$`p_1`$ 是要检出的错误率，$`\delta = p_1 - p_0`$[[22]](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)。SRE-09 取单侧 $`z_{1-\alpha} = 3`$、功效 90%（$`z_{1-\beta} \approx 1.28`$），基线 0.1%：
 
 | 要检出的错误率 | 所需请求数 | 100 QPS 的金丝雀 | 500 QPS 的金丝雀 |
 |---|---|---|---|
@@ -258,7 +258,7 @@ n 次独立试验没有一次失败，失败率的单侧 95% 置信上限是：
 
 $$p_{\text{上限}} = 1 - 0.05^{1/n} \approx \frac{3}{n}$$
 
-近似式就是「三法则」，n 较大时误差很小[[21]](https://pubmed.ncbi.nlm.nih.gov/6827763/)。示意：一套切换流程连续 20 次演练都成功，只能说失败率的 95% 上限约 13.9%（三法则给 15%）；300 次都成功，上限约 1.0%。10 次成功的上限是 25.9%（本文推算）。演练报告写「零失败」时，要同时写演练次数，读者才知道这句话有多少分量。前提是每次试验独立、条件相同；同一套环境、同一个脚本跑 20 遍，相当于远少于 20 次独立试验。
+近似式就是「三法则」，n 较大时误差很小[[7]](https://pubmed.ncbi.nlm.nih.gov/6827763/)。示意：一套切换流程连续 20 次演练都成功，只能说失败率的 95% 上限约 13.9%（三法则给 15%）；300 次都成功，上限约 1.0%。10 次成功的上限是 25.9%（本文推算）。演练报告写「零失败」时，要同时写演练次数，读者才知道这句话有多少分量。前提是每次试验独立、条件相同；同一套环境、同一个脚本跑 20 遍，相当于远少于 20 次独立试验。
 
 复算：`python3 tools/arith.py zero 20`。
 
@@ -288,7 +288,7 @@ SRE-24 的算例：1,000 条时间序列每分钟检查一次，每天 1,440,000
 
 $$\hat{N} = \sum_{i \in \text{样本}} \frac{1}{p_i}$$
 
-每条被保留的数据代表 $`1/p_i`$ 条原始数据，$`p_i`$ 是它被采中的概率。这是 Horvitz-Thompson 估计，OpenTelemetry 的概率采样规范把 $`1/p`$ 叫作调整计数（adjusted count），要求采样决定和数据内容无关，估计才无偏[[22]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。
+每条被保留的数据代表 $`1/p_i`$ 条原始数据，$`p_i`$ 是它被采中的概率。这是 Horvitz-Thompson 估计，OpenTelemetry 的概率采样规范把 $`1/p`$ 叫作调整计数（adjusted count），要求采样决定和数据内容无关，估计才无偏[[23]](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)。
 
 无偏不等于准。独立按概率 p 采样时，估计的相对标准误是：
 
@@ -308,7 +308,7 @@ SRE-07 的算例：10 起事故的恢复时间是 5、8、12、15、20、30、45
 
 $$h = 1.645 \times \sigma \sqrt{\frac{2}{N}}$$
 
-Davidovič 的报告从同一批事故里反复随机抽两组、算 MTTR 之差，结论是即使两组共有一千起事故（每组 500 起），10% 的缩短仍落在 90% 置信区间里[[23]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。SRE-17 用报告里的一组数据做正态近似复算：均值 146 分钟、标准差 316 分钟，要分辨的 10% 是 14.6 分钟：
+Davidovič 的报告从同一批事故里反复随机抽两组、算 MTTR 之差，结论是即使两组共有一千起事故（每组 500 起），10% 的缩短仍落在 90% 置信区间里[[8]](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)。SRE-17 用报告里的一组数据做正态近似复算：均值 146 分钟、标准差 316 分钟，要分辨的 10% 是 14.6 分钟：
 
 | 每组事故数 N | 差的标准差 | 90% 区间半宽 |
 |---|---|---|
@@ -492,51 +492,51 @@ P(majority lost) = 0.000592
 
 ## 参考文献
 
-[1] Google. The Site Reliability Workbook, Ch.2 Implementing SLOs (2018) [https://sre.google/workbook/implementing-slos/](https://sre.google/workbook/implementing-slos/)
+[1] Google. Site Reliability Engineering, Availability Table (2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
 
-[2] Google. Site Reliability Engineering, Availability Table (2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
+[2] Google. The Site Reliability Workbook, Ch.5 Alerting on SLOs (2018) [https://sre.google/workbook/alerting-on-slos/](https://sre.google/workbook/alerting-on-slos/)
 
-[3] Google. The Site Reliability Workbook, Ch.5 Alerting on SLOs (2018) [https://sre.google/workbook/alerting-on-slos/](https://sre.google/workbook/alerting-on-slos/)
+[3] Treynor, Ben; Dahlin, Mike; Rau, Vivek; Beyer, Betsy. The Calculus of Service Availability. ACM Queue 15(2) (2017) [https://research.google/pubs/the-calculus-of-service-availability/](https://research.google/pubs/the-calculus-of-service-availability/)
 
-[4] Treynor, Ben; Dahlin, Mike; Rau, Vivek; Beyer, Betsy. The Calculus of Service Availability. ACM Queue 15(2) (2017) [https://research.google/pubs/the-calculus-of-service-availability/](https://research.google/pubs/the-calculus-of-service-availability/)
+[4] Dean & Barroso. The Tail at Scale. CACM 56(2) (2013) [https://www.barroso.org/publications/TheTailAtScale.pdf](https://www.barroso.org/publications/TheTailAtScale.pdf)
 
-[5] Ford, Daniel et al. Availability in Globally Distributed Storage Systems. OSDI 2010 (2010) [https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)
+[5] Ivo Adan, Jacques Resing. Queueing Systems (lecture notes). Eindhoven University of Technology (2015) [https://www.win.tue.nl/~iadan/queueing.pdf](https://www.win.tue.nl/~iadan/queueing.pdf)
 
-[6] Jouppi et al. TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings. ISCA (2023) [https://arxiv.org/pdf/2304.01433](https://arxiv.org/pdf/2304.01433)
+[6] Google. Addressing Cascading Failures. SRE Book (2016) [https://sre.google/sre-book/addressing-cascading-failures/](https://sre.google/sre-book/addressing-cascading-failures/)
 
-[7] Dean & Barroso. The Tail at Scale. CACM 56(2) (2013) [https://www.barroso.org/publications/TheTailAtScale.pdf](https://www.barroso.org/publications/TheTailAtScale.pdf)
+[7] James A. Hanley, Abby Lippman-Hand. If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators. JAMA 249(13) (1983) [https://pubmed.ncbi.nlm.nih.gov/6827763/](https://pubmed.ncbi.nlm.nih.gov/6827763/)
 
-[8] Prometheus. Histograms and Summaries [https://prometheus.io/docs/practices/histograms/](https://prometheus.io/docs/practices/histograms/)
+[8] Štěpán Davidovič. Incident Metrics in SRE: Critically Evaluating MTTR and Friends (2021) [https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)
 
-[9] Gil Tene. wrk2: a HTTP benchmarking tool. GitHub [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
+[9] Google. The Site Reliability Workbook, Ch.2 Implementing SLOs (2018) [https://sre.google/workbook/implementing-slos/](https://sre.google/workbook/implementing-slos/)
 
-[10] John D. C. Little. Little's Law as Viewed on Its 50th Anniversary. Operations Research 59(3) (2011) [https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)
+[10] Ford, Daniel et al. Availability in Globally Distributed Storage Systems. OSDI 2010 (2010) [https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)
 
-[11] Ivo Adan, Jacques Resing. Queueing Systems (lecture notes). Eindhoven University of Technology (2015) [https://www.win.tue.nl/~iadan/queueing.pdf](https://www.win.tue.nl/~iadan/queueing.pdf)
+[11] Jouppi et al. TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings. ISCA (2023) [https://arxiv.org/pdf/2304.01433](https://arxiv.org/pdf/2304.01433)
 
-[12] Mike Furr. Static stability using Availability Zones. AWS Builders' Library (2019) [https://aws.amazon.com/builders-library/static-stability-using-availability-zones/](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
+[12] Prometheus. Histograms and Summaries [https://prometheus.io/docs/practices/histograms/](https://prometheus.io/docs/practices/histograms/)
 
-[13] Google. Addressing Cascading Failures. SRE Book (2016) [https://sre.google/sre-book/addressing-cascading-failures/](https://sre.google/sre-book/addressing-cascading-failures/)
+[13] Gil Tene. wrk2: a HTTP benchmarking tool. GitHub [https://raw.githubusercontent.com/giltene/wrk2/master/README.md](https://raw.githubusercontent.com/giltene/wrk2/master/README.md)
 
-[14] Marc Brooker. Fixing retries with token buckets and circuit breakers (2022) [https://brooker.co.za/blog/2022/02/28/retries.html](https://brooker.co.za/blog/2022/02/28/retries.html)
+[14] John D. C. Little. Little's Law as Viewed on Its 50th Anniversary. Operations Research 59(3) (2011) [https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)
 
-[15] gRPC project. gRFC A6: Client Retries (gRPC Retry Design). GitHub (2017) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
+[15] Mike Furr. Static stability using Availability Zones. AWS Builders' Library (2019) [https://aws.amazon.com/builders-library/static-stability-using-availability-zones/](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/)
 
-[16] Google. Site Reliability Engineering, Ch.21 Handling Overload (2016) [https://sre.google/sre-book/handling-overload/](https://sre.google/sre-book/handling-overload/)
+[16] Marc Brooker. Fixing retries with token buckets and circuit breakers (2022) [https://brooker.co.za/blog/2022/02/28/retries.html](https://brooker.co.za/blog/2022/02/28/retries.html)
 
-[17] Argo CD 文档 FAQ [https://argo-cd.readthedocs.io/en/stable/faq/](https://argo-cd.readthedocs.io/en/stable/faq/)
+[17] gRPC project. gRFC A6: Client Retries (gRPC Retry Design). GitHub (2017) [https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md](https://raw.githubusercontent.com/grpc/proposal/master/A6-client-retries.md)
 
-[18] Alec Warner, Štěpán Davidovič, et al. Canarying Releases. The Site Reliability Workbook, Ch.16, Google (2018) [https://sre.google/workbook/canarying-releases/](https://sre.google/workbook/canarying-releases/)
+[18] Google. Site Reliability Engineering, Ch.21 Handling Overload (2016) [https://sre.google/sre-book/handling-overload/](https://sre.google/sre-book/handling-overload/)
 
-[19] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+[19] Argo CD 文档 FAQ [https://argo-cd.readthedocs.io/en/stable/faq/](https://argo-cd.readthedocs.io/en/stable/faq/)
 
-[20] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.2.4.2: Sample sizes required [https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)
+[20] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.3.3: How can we determine whether two processes produce the same proportion of defectives? [https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
 
-[21] James A. Hanley, Abby Lippman-Hand. If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators. JAMA 249(13) (1983) [https://pubmed.ncbi.nlm.nih.gov/6827763/](https://pubmed.ncbi.nlm.nih.gov/6827763/)
+[21] Alec Warner, Štěpán Davidovič, et al. Canarying Releases. The Site Reliability Workbook, Ch.16, Google (2018) [https://sre.google/workbook/canarying-releases/](https://sre.google/workbook/canarying-releases/)
 
-[22] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
+[22] NIST/SEMATECH. e-Handbook of Statistical Methods, 7.2.4.2: Sample sizes required [https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm](https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm)
 
-[23] Štěpán Davidovič. Incident Metrics in SRE: Critically Evaluating MTTR and Friends (2021) [https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf)
+[23] OpenTelemetry. OTEP 0170: Probability sampling of telemetry events [https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/trace/0170-sampling-probability.md)
 
 [24] AWS. Disaster Recovery of Workloads on AWS: Recovery in the Cloud. AWS Whitepapers (2022) [https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.pdf)
 

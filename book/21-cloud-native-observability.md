@@ -60,7 +60,7 @@ W3C Trace Context 的 traceparent 头有四个字段：version、trace-id、pare
 
 ### 2.1 管道的结构
 
-OpenTelemetry Collector 提供一个厂商中立的实现，用来接收、处理和导出遥测数据，免去运行、运维多套代理或采集器[[4]](https://opentelemetry.io/docs/collector/)。它由几类组件组成：接收器从一个或多个来源收集数据，处理器修改或转换数据（包括过滤、丢弃、重命名等），导出器把数据发到一个或多个后端[[15]](https://opentelemetry.io/docs/collector/configuration/)。一条管道里的接收器、处理器和导出器必须支持同一种数据类型，否则加载配置时报错[[14]](https://opentelemetry.io/docs/collector/architecture/)；多个接收器可以共享同一组处理器和导出器[[14]](https://opentelemetry.io/docs/collector/architecture/)。
+OpenTelemetry Collector 提供一个厂商中立的实现，用来接收、处理和导出遥测数据，免去运行、运维多套代理或采集器[[4]](https://opentelemetry.io/docs/collector/)。它由几类组件组成：接收器从一个或多个来源收集数据，处理器修改或转换数据（包括过滤、丢弃、重命名等），导出器把数据发到一个或多个后端[[14]](https://opentelemetry.io/docs/collector/configuration/)。一条管道里的接收器、处理器和导出器必须支持同一种数据类型，否则加载配置时报错[[15]](https://opentelemetry.io/docs/collector/architecture/)；多个接收器可以共享同一组处理器和导出器[[15]](https://opentelemetry.io/docs/collector/architecture/)。
 
 接入很容易：各语言默认的 OTLP 导出器假定本地有一个 Collector 端点，启动一个 Collector 就会自动开始接收数据[[4]](https://opentelemetry.io/docs/collector/)。OTLP 协议的默认端口是 gRPC 4317、HTTP 4318[[11]](https://opentelemetry.io/docs/specs/otlp/)。批处理器支持按大小和按时间两种批处理，但官方已于 2026 年 11 月 24 日将其对链路、指标、日志标记为废弃，多数管道推荐改用导出器级批处理（sending_queue.batch）或 queue_batch 处理器[[16]](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/main/processor/batchprocessor/README.md)。
 
@@ -532,9 +532,9 @@ SRE-17 第 11 章把度量本身列成过一张表：口径、粒度、在哪里
 
 [13] OpenTelemetry. Semantic conventions. opentelemetry.io, 2026 [https://opentelemetry.io/docs/specs/semconv/](https://opentelemetry.io/docs/specs/semconv/)
 
-[14] OpenTelemetry. Collector Architecture. opentelemetry.io (2026) [https://opentelemetry.io/docs/collector/architecture/](https://opentelemetry.io/docs/collector/architecture/)
+[14] OpenTelemetry. Collector Configuration. opentelemetry.io (2026) [https://opentelemetry.io/docs/collector/configuration/](https://opentelemetry.io/docs/collector/configuration/)
 
-[15] OpenTelemetry. Collector Configuration. opentelemetry.io (2026) [https://opentelemetry.io/docs/collector/configuration/](https://opentelemetry.io/docs/collector/configuration/)
+[15] OpenTelemetry. Collector Architecture. opentelemetry.io (2026) [https://opentelemetry.io/docs/collector/architecture/](https://opentelemetry.io/docs/collector/architecture/)
 
 [16] OpenTelemetry. Batch Processor README. github.com/open-telemetry/opentelemetry-collector (2026) [https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/main/processor/batchprocessor/README.md](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/main/processor/batchprocessor/README.md)
 
