@@ -97,7 +97,7 @@ $$
 
 ![假设冲突时用只读探针证伪，无法收敛则自动退回安全止损](assets/32-multi-agent-arbitration-autonomy/fig-03.svg)
 
-图 3 状态机（形式化 TLA+/TLC 验证见姐妹书 `VER-18` [《可靠性形式化验证》](https://zyaochen.github.io/reliability-verification/)）锁定五条硬规矩：
+图 3 状态机（形式化 TLA+/TLC 验证见姐妹书 `VER-18` 《可靠性形式化验证》）锁定五条硬规矩：
 
 1. **冲突锁入 `PROBING`**：异构盲答出现互斥假设或置信度分歧，即锁入 `CONFLICTED -> PROBING`，禁止直接下发任何写操作。
 2. **探针预算封顶与异常保守计入**：最多执行 2 轮正交只读探针（总预算 ≤ 10 秒）；超时或权限错误统一按 `e_ambig` 计入，绝不误当作阴性证据。
@@ -175,7 +175,7 @@ def arbitrate(
 
 Lamport、Shostak 与 Pease（1982）提出的拜占庭将军问题[[11]](https://lamport.azurewebsites.net/pubs/byz.pdf)及 Castro 与 Liskov（2002）的 PBFT 协议[[12]](https://doi.org/10.1145/571637.571640)指出，容忍 $`f`$ 个可任意说谎与伪造消息的恶意节点至少需要 $`N \ge 3f + 1`$ 副本。
 
-在运维多 Agent 场景里，构造一个「拜占庭 Agent」根本无需攻破代码仓（系统化安全威胁建模与零信任隔离详见姐妹书 `SEC-20` 与 `SEC-24`，[《SRE-Security》](https://zyaochen.github.io/sre-security/)）：
+在运维多 Agent 场景里，构造一个「拜占庭 Agent」根本无需攻破代码仓（系统化安全威胁建模与零信任隔离详见姐妹书 `SEC-20` 与 `SEC-24`，《SRE-Security》）：
 
 - **间接提示注入**：Greshake 等人证明，嵌入外部报错日志、HTTP 请求头或工单正文的隐藏指令可在 LLM 检索上下文时劫持控制流[[13]](https://arxiv.org/abs/2302.12173)，诱导日志 Agent 提议放宽 WAF 或重启核心实例。
 - **MCP 工具元数据投毒**：Wang 等人在 MCPTox 对 45 个真实 MCP 服务器、353 个工具、1,348 个用例实测显示，针对工具描述等工具元数据的投毒攻击（工具元数据投毒）成功率最高达 72.8%，现有安全对齐拒答率低于 3%[[14]](https://arxiv.org/abs/2508.14925)。
@@ -335,7 +335,7 @@ Parasuraman 与 Riley（1997）进一步界定了自动化偏置与自满效应�
 3. **单题独立带外核对挑战**：对 B 类动作隐藏一键签字，要求值班员在原生监控/CLI 中核对 1 项原始状态并手填（如主库当前复制延迟毫秒数或目标可用区节点精确数量）。15 至 25 秒的轻量摩擦即可强行拉回 Level 2 态势感知，消灭反射点击。
 4. **先冻结后交接的防模式混淆快照**：移交人类 ICS（衔接 [SRE-07](./07-incident-management.md) 与 [SRE-30](./30-large-scale-sre-org.md)）前先撤销本故障域所有自动写租约，并定式输出三段事实：过去 10 分钟 Agent 已执行的变更及回滚命令、当前安全止损档位、两条探针的原始矛盾输出。
 
-在组织制度上，凡 L2 静默自愈率 ≥ 85% 的生产服务，必须将**季度无 AI 手工演练（Manual-Only GameDays）**纳入可靠性考核（衔接 [SRE-16](./16-chaos-drills.md) 与实操题库 [SRE Debugging Labs](https://zyaochen.github.io/sre-debugging-labs/)）：每季度在演练单元注入跨层复合故障并物理切断全部 LLM 助手与 RAG 机器人，值班员纯靠原生监控、只读 CLI 与离线手册完成止血；纯手工 MTTR 超过基线 1.5 倍者暂停续期自主证书[[21]](https://arxiv.org/abs/2506.12469)；人类专家在演练中敲出的高区分度只读命令，赛后直接沉淀为仲裁器的新增确定性正交探针。
+在组织制度上，凡 L2 静默自愈率 ≥ 85% 的生产服务，必须将**季度无 AI 手工演练（Manual-Only GameDays）**纳入可靠性考核（衔接 [SRE-16](./16-chaos-drills.md) 与实操题库 SRE Debugging Labs）：每季度在演练单元注入跨层复合故障并物理切断全部 LLM 助手与 RAG 机器人，值班员纯靠原生监控、只读 CLI 与离线手册完成止血；纯手工 MTTR 超过基线 1.5 倍者暂停续期自主证书[[21]](https://arxiv.org/abs/2506.12469)；人类专家在演练中敲出的高区分度只读命令，赛后直接沉淀为仲裁器的新增确定性正交探针。
 
 ---
 
@@ -349,7 +349,7 @@ AWS Builders' Library 在《Static Stability Using Availability Zones》中指�
 
 ### 5.2 Simplex 安全包络与零 LLM 应急接管包
 
-1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[4]](https://doi.org/10.1109/MS.2001.936213)（闭环控制论证明见姐妹书 `CTL-23` [《SRE-Control》](https://zyaochen.github.io/sre-control/)）：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
+1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[4]](https://doi.org/10.1109/MS.2001.936213)（闭环控制论证明见姐妹书 `CTL-23` 《SRE-Control》）：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
 
 - **高性能多 Agent 控制面**：负责常态精细诊断，仅持 15 秒短周期写租约，永远被视作可能随时发疯或失联的不可信组件。
 - **确定性安全控制器**：极简纯确定性代码（零 LLM 依赖，可经 TLA+/TLC 验证），不追求查清深层根因，只保证将系统拉回静态安全稳定态（冻结写操作、维持静态路由、执行 A 类切流或限流）。
@@ -411,7 +411,7 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 - **参数须以本组织数据重新标定**：`calc/32.py` 所用 $`p=15\%`$、$`\beta=0.35/0.05`$、探针灵敏度 86%、停机代价矩阵与 8% 推理同步故障率均为工程示意，上线前应代入真实历史复盘、探针实测 ROC 与 SLO 口径复算 $`\Lambda^*`$ 与 $`\tau`$。
 - **单域清晰故障无需多 Agent 仲裁**：边界明确的例行单域告警沿用 [SRE-29](./29-agent-closed-loop-ops.md) 的单 Agent + OPA + 可逆四元组即可，避免过度编排。
 - **中小团队实施顺序**：按「零 LLM 静态 CLI 应急包 + A 类安全止损 → 10–20 条高频只读证伪探针 → 主动核验卡片与季度无 AI 演练 → 核心跨层域异构多 Agent 仲裁」四步递进。
-- **专题纵深分工**：零信任 Agent 注入防御见 [SRE-Security](https://zyaochen.github.io/sre-security/)（`SEC-20`/`SEC-24`），Simplex 控制论稳定性证明见 [SRE-Control](https://zyaochen.github.io/sre-control/)（`CTL-23`），拜占庭仲裁 TLA+/TLC 模型检验见 [可靠性形式化验证](https://zyaochen.github.io/reliability-verification/)（`VER-18`）。
+- **专题纵深分工**：零信任 Agent 注入防御见 SRE-Security（`SEC-20`/`SEC-24`），Simplex 控制论稳定性证明见 SRE-Control（`CTL-23`），拜占庭仲裁 TLA+/TLC 模型检验见 可靠性形式化验证（`VER-18`）。
 
 ---
 
@@ -458,11 +458,6 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 - [SRE-29｜AI 时代｜Agent 运维流程工程：分级权限保护机制、可逆回滚、离线评测与防共振熔断](./29-agent-closed-loop-ops.md)：单 Agent L0–L4、OPA 拦截、四元组可逆执行与 SPRT 漂移校验
 - [SRE-30｜地基｜大规模 SRE 组织演进：On-call 经济学、错误预算治理与跨区域事故指挥](./30-large-scale-sre-org.md)：跨区域大型战时指挥与疲劳模型
 - [SRE-31｜韧性｜大促与重大活动峰值保障：就绪评审（LRR）、全链路压测与战时指挥](./31-peak-event-lrr-warroom.md)：静态稳定冗余与分级降级工程
-- [SRE-Security（含 SEC-20 / SEC-24 Agent 安全与零信任防欺骗）](https://zyaochen.github.io/sre-security/)：多 Agent 提示注入、工具投毒与零信任隔离专题
-- [SRE-Control（含 CTL-23 Simplex 控制环与多智能体防共振）](https://zyaochen.github.io/sre-control/)：Simplex 安全包络的控制论推导与稳定性边界
-- [可靠性形式化验证（含 VER-18 拜占庭多 Agent 仲裁 TLA+ 模型）](https://zyaochen.github.io/reliability-verification/)：确定性仲裁状态机的 TLA+/TLC 机器验证
-- [SRE Debugging Labs（无 AI 手工排障实操演练题库）](https://zyaochen.github.io/sre-debugging-labs/)：季度 Manual-Only GameDays 跨层实操场景
-
 ---
 
 ## 已知局限与修订记录

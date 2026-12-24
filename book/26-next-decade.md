@@ -530,8 +530,6 @@ Agent 让系统更容易变复杂（推论）：写代码和配置的成本下�
 - [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：平台工程和黄金路径
 - [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：能力的真实水平和人与自动化
 - [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据完整链路](./25-executable-runbooks.md)：Agent 执行层的设计
-- 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图和自主等级
-- 系列外：[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)：AI 基础设施本身的故障模式
 
 ## 已知局限与修订记录
 

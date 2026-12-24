@@ -406,8 +406,6 @@ Google 通过《Site Reliability Engineering》与《The Site Reliability Workbo
 - [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：平台基础设施与策略即代码
 - [SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md)：AI 时代的 SRE 技能演进
 - [SRE-29｜AI 时代｜Agent 运维流程工程：分级权限保护机制、可逆回滚、离线评测与防共振熔断](./29-agent-closed-loop-ops.md)：Agent 完整链路权限与防共振保护机制
-- 系列外：[SRE-Platform](https://zyaochen.github.io/sre-platform/)：内部开发者平台、黄金路径与区域级冷启动
-
 ---
 
 ## 已知局限与修订记录

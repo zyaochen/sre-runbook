@@ -26,13 +26,13 @@ SRE-02 的错误预算按请求算：成功的请求占全部请求的比例，�
 
 Meta 的研究集群用的是另一种口径。论文在少数场合用 goodput 描述损失，但把有效训练时间比（ETTR）当作衡量作业产出的主要指标[[1]](https://arxiv.org/pdf/2410.21680)。Llama 3 的论文给了这个量的白话定义：有效训练时间是花在有用训练上的时间占总耗时的比例，Llama 3 预训练期间它超过 90%[[2]](https://arxiv.org/pdf/2407.21783)。
 
-ETTR 的推导、它和 checkpoint 间隔的关系，GPU 系列第 20 篇（[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)）已经讲清楚。本篇只用它的结论：训练这一栏的「目标」写 ETTR，「现状」按作业记每次中断丢掉的时间，「差距」用 GPU 小时表示。
+ETTR 的推导、它和 checkpoint 间隔的关系，GPU 系列第 20 篇（GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint）已经讲清楚。本篇只用它的结论：训练这一栏的「目标」写 ETTR，「现状」按作业记每次中断丢掉的时间，「差距」用 GPU 小时表示。
 
 ### 1.2 推理的目标是达标的请求率
 
 推理服务有请求，但「成功返回」不够。DistServe 把 goodput 定义为：在守住 SLO 达成率目标的前提下，每张 GPU 能服务的最大请求率，它直接对应每个请求的成本[[3]](https://arxiv.org/pdf/2401.09670)。论文举的例子里，一个 13B 模型在一张 80GB A100 上，按 90% 达标算，goodput 约 1.6 请求/秒，由 TTFT 和 TPOT 两个约束里更严的那个决定[[3]](https://arxiv.org/pdf/2401.09670)。
 
-这个口径把可用性和容量放进了同一个数。请求返回得再多，超过延迟目标的部分不计入；同一张卡能多扛多少流量，也按达标的请求算。第 6 章讲它怎样用于容量规划。TTFT、TPOT 的口径和直方图怎样配，vLLM 系列第 18 篇（[VLLM-18｜生产｜可观测与 profiling：指标口径、torch profiler 与 nsys](https://zyaochen.github.io/zero-to-vllm/18-observability/)）讲过，这里不重复。
+这个口径把可用性和容量放进了同一个数。请求返回得再多，超过延迟目标的部分不计入；同一张卡能多扛多少流量，也按达标的请求算。第 6 章讲它怎样用于容量规划。TTFT、TPOT 的口径和直方图怎样配，vLLM 系列第 18 篇（VLLM-18｜生产｜可观测与 profiling：指标口径、torch profiler 与 nsys）讲过，这里不重复。
 
 ### 1.3 GPU 是满载的，空转就是损失
 
@@ -215,7 +215,7 @@ Meta 研究集群的论文把设计原则写得很清楚。ML 作业是成组调
 
 完整链路里有四个环节。
 
-- **检测**。除了作业开始前和结束后由 Slurm 跑的检查，每个节点还有每 5 分钟跑一次的周期健康检查，返回成功、失败或警告，检查范围从 GPU 错误（例如 XID）到文件系统挂载和服务状态[[1]](https://arxiv.org/pdf/2410.21680)。XID 是 NVIDIA 驱动报告 GPU 错误的编码[[12]](https://docs.nvidia.com/deploy/xid-errors/)，DCGM 是 NVIDIA 给数据中心 GPU 做健康监控和诊断的工具[[13]](https://docs.nvidia.com/datacenter/dcgm/latest/)，两者怎样用见 GPU 系列的 [GPU-16｜单机｜单机验收与调优](https://zyaochen.github.io/zero-to-gpu/16-node-burnin/)。
+- **检测**。除了作业开始前和结束后由 Slurm 跑的检查，每个节点还有每 5 分钟跑一次的周期健康检查，返回成功、失败或警告，检查范围从 GPU 错误（例如 XID）到文件系统挂载和服务状态[[1]](https://arxiv.org/pdf/2410.21680)。XID 是 NVIDIA 驱动报告 GPU 错误的编码[[12]](https://docs.nvidia.com/deploy/xid-errors/)，DCGM 是 NVIDIA 给数据中心 GPU 做健康监控和诊断的工具[[13]](https://docs.nvidia.com/datacenter/dcgm/latest/)，两者怎样用见 GPU 系列的 GPU-16｜单机｜单机验收与调优。
 - **隔离**。检查分严重级别：GPU 不可访问、NVLink 错误、不可纠正的 ECC、行重映射失败、PCI 或 IB 链路错误、块设备错误、挂载点缺失属于高严重级，立即摘掉节点并重新调度其上的全部作业；低严重级等当前作业结束后再摘下修复；节点在所有检查通过之前不可调度[[1]](https://arxiv.org/pdf/2410.21680)。
 - **不让坏节点害第二次**。论文的核心原则是：坏节点不该再导致第二次作业失败，失败过的节点是差的调度候选[[1]](https://arxiv.org/pdf/2410.21680)。健康检查对发现随机的节点故障尤其有效[[1]](https://arxiv.org/pdf/2410.21680)。
 - **重排队**。作业从最近的 checkpoint 在别的节点上恢复，重排队是自动的[[1]](https://arxiv.org/pdf/2410.21680)。
@@ -274,7 +274,7 @@ goodput 可以直接用来算容量。下面是一个示意：假设某服务高
 
 ### 6.4 和使用方的分工
 
-以上是平台一侧：自己运行推理服务的人怎样定目标、算卡数。调用外部模型服务的使用方关心的是另一组问题：网关、按 token 限流、超时和重试、多供应商容灾，LLM 系列的 [LLM-07｜系统｜LLM 服务稳定性工程：SRE 上线手册](https://zyaochen.github.io/llm-atlas/07-serving-reliability/) 讲的就是这些。两边的 SLO 要对得上：平台承诺的 goodput 和延迟目标，就是使用方超时和重试设置的依据（推论）。
+以上是平台一侧：自己运行推理服务的人怎样定目标、算卡数。调用外部模型服务的使用方关心的是另一组问题：网关、按 token 限流、超时和重试、多供应商容灾，LLM 系列的 LLM-07｜系统｜LLM 服务稳定性工程：SRE 上线手册 讲的就是这些。两边的 SLO 要对得上：平台承诺的 goodput 和延迟目标，就是使用方超时和重试设置的依据（推论）。
 
 推理的目标是守住 TTFT 和 TPOT 的请求率，同一张卡的 goodput 随两阶段是否混跑、负载形状和调度而变，容量要按 goodput 和负载形状一起算。
 
@@ -612,10 +612,6 @@ GPU 的容量是按天预留、到期收回的，预留长度按 ETTR 的悲观�
 - [SRE-21｜云原生｜云原生可观测：OpenTelemetry、eBPF 与可观测的成本](./21-cloud-native-observability.md)：可观测管道的容量
 - [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](./22-cloud-also-fails.md)：Spot 和云的成本
 - [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：算法和 Agent 在运维里能做到哪一步
-- 系列外：[GPU-20｜集群｜可靠性与可观测：故障、静默错误与 checkpoint](https://zyaochen.github.io/zero-to-gpu/20-reliability/)：ETTR 推导、checkpoint 间隔、慢节点和静默数据错误
-- 系列外：[GPU-19｜集群｜Kubernetes 上的 GPU：设备插件与拓扑感知调度](https://zyaochen.github.io/zero-to-gpu/19-k8s/)：调度层怎样隔离坏卡
-- 系列外：[VLLM-18｜生产｜可观测与 profiling：指标口径、torch profiler 与 nsys](https://zyaochen.github.io/zero-to-vllm/18-observability/)：TTFT、TPOT 的口径
-- 系列外：[LLM-07｜系统｜LLM 服务稳定性工程：SRE 上线手册](https://zyaochen.github.io/llm-atlas/07-serving-reliability/)：模型服务使用方的网关、限流和容灾
 
 ## 已知局限与修订记录
 
