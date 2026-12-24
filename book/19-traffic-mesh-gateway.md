@@ -317,7 +317,7 @@ Envoy 还有一层更外的保护：恐慌阈值，默认 50%[[9]](https://www.e
 - **授权策略写错**。一条 deny 规则写宽了，等于删掉一条路由。Istio 支持授权策略的试运行（dry-run），不实际执行就能验证效果[[37]](https://istio.io/latest/docs/tasks/security/authorization/)。新策略先 dry-run，看它会拒掉哪些请求，再生效（建议）。
 - **证书轮换依赖控制面**。证书 24 小时过期[[34]](https://linkerd.io/2/features/automatic-mtls/)，轮换要靠控制面的 CA。控制面长时间不可用，证书会在过期时间点上一起失效（推论）。这条把第 10 章的「控制面是共享依赖」变得很具体：控制面坏了以后，数据面能撑多久，上限之一就是证书的有效期。
 
-证书在网关层的配置和轮换，nginx-devops 系列的 [cloud/05 证书篇](https://zyaochen.github.io/nginx-devops/cloud/05-certificates/) 讲得更细。网格接手了这么多事，代价是每个请求都要多经过代理。
+证书在网关层的配置和轮换，nginx-devops 系列的 cloud/05 证书篇 讲得更细。网格接手了这么多事，代价是每个请求都要多经过代理。
 
 ## 第 9 章 · sidecar 还是 ambient：开销和故障域
 
@@ -480,7 +480,7 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 - **Linkerd、Istio、Envoy 的默认值会随版本变**。本文引用的默认值核对于 2026 年 11 月，配置前查对应版本的文档。
 - **ingress-nginx 的时间表以公告为准**：尽力而为的维护到 2026 年 3 月[[6]](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。之后的状态以项目方的最新说明为准。
 - **控制面不可用时的行为是推论**：本文根据 xDS 的 NACK 和最终一致的描述推出「已有配置继续生效」，不同网格实现的细节不同，要用演练确认。
-- **本篇不比较各家网格的优劣**，只讲每类机制该记什么。选型时用 Gateway API 的一致性结果和自己的压测数据，nginx-devops 系列的 [cloud/08 生态篇](https://zyaochen.github.io/nginx-devops/cloud/08-landscape/) 有网关实现的横向梳理。
+- **本篇不比较各家网格的优劣**，只讲每类机制该记什么。选型时用 Gateway API 的一致性结果和自己的压测数据，nginx-devops 系列的 cloud/08 生态篇 有网关实现的横向梳理。
 
 这些边界之内，前面各章的做法可以排成一张逐项打勾的清单。
 
@@ -536,8 +536,6 @@ SRE-02 的度量表记的是目标和现状，SRE-15 的度量表记的是每个
 - [SRE-16｜韧性｜演练与混沌工程：从 game day 到持续验证](./16-chaos-drills.md)：控制面和节点代理的演练
 - [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：控制循环和工作负载生命周期
 - [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：网格和网关配置怎样用代码管理
-- [nginx-devops cloud/03：Gateway API](https://zyaochen.github.io/nginx-devops/cloud/03-gateway-api/)：Gateway API 在 NGINX 上的实现细节
-- [nginx-devops cloud/05：证书](https://zyaochen.github.io/nginx-devops/cloud/05-certificates/)：网关层的证书配置和轮换
 
 ## 已知局限与修订记录
 

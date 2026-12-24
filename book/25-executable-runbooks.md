@@ -500,8 +500,6 @@ Agent 执行 Runbook 的每一层都要演练：Runbook 本身、检索、停止
 - [SRE-20｜云原生｜一切即代码：IaC、GitOps、策略即代码与平台工程](./20-everything-as-code.md)：策略即代码和变更评审
 - [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：能力的真实水平和人与自动化
 - [SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md)：执行者变了以后，人做什么
-- 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图、自主等级和参考架构
-- 系列外：[LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/)：Agent 基准和变更保护机制
 
 ## 已知局限与修订记录
 

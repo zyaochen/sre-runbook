@@ -74,28 +74,6 @@
 | 只想要清单 | SRE-27 第 1–3 章 | 各篇最后一章 |
 | 评审里要核对一个数（几个 9、水位线、金丝雀时长、成员数） | SRE-28 对应章节 | 出处篇目，`tools/arith.py` 复算 |
 
-## 与我其他系列的分工
-
-| 主题 | 在这里 | 在别处 |
-|---|---|---|
-| 协议栈、Clos 机房、骨干多活、云原生 eBPF 与万卡 RDMA 网络 | SRE-12、SRE-13、SRE-19 讲单元化、切流顺序与网格治理策略 | [SRE-Network](https://zyaochen.github.io/sre-network/) |
-| Linux 内核、NUMA/KVM 虚拟化、容器运行时、K8s 混部与 AI 节点系统 | SRE-04、SRE-18、SRE-23 讲单机定界方法、工作负载生命周期与集群可靠性 | [SRE-System](https://zyaochen.github.io/sre-system/) |
-| B+Tree/LSM 引擎、Raft/etcd 共识、数据库多活、缓存/流存储与 AI 数据基础设施 | SRE-11、SRE-14 讲 RTO/RPO 目标与数据面副本、仲裁、一致性取舍 | [SRE-Data](https://zyaochen.github.io/sre-data/) |
-| PKI/mTLS 证书防雪崩、零信任与 KMS/Vault、内核 eBPF 安全、供应链与 GPU 机密计算 | SRE-09、SRE-19、SRE-20、SRE-25 讲变更保护机制、网格 mTLS、策略即代码与 Agent 权限边界 | [SRE-Security](https://zyaochen.github.io/sre-security/) |
-| 直方图与 OTel 采集背压、TSDB 高基数治理、列式日志/尾部采样、持续剖析与 FinOps | SRE-05、SRE-06、SRE-17、SRE-21 讲四类信号选型、燃烧率告警、度量口径与管道成本 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) |
-| 限流、弃载、重试、熔断、自动扩缩、配置推送、渐进发布、功率封顶与全局切流的运行时控制 | SRE-09、SRE-10、SRE-13 讲变更、过载与切流的方法和指挥 | [SRE-Control](https://zyaochen.github.io/sre-control/) |
-| 供电链、UPS 与柴发、制冷与热余量、物理故障域、硬件故障率与维修完整链路 | SRE-03、SRE-11、SRE-22 讲冗余算术、容灾目标与云厂商自身故障 | [SRE-Facility](https://zyaochen.github.io/sre-facility/) |
-| GPU 算力池化、万卡训练容错与检查点、在线推理显存与 PD 分离、模型网关与 Agent 防失控 | SRE-23 只写 AI 系统相对通用 SRE 的差异，全栈 AI 平台运维外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
-| JVM/Go/Python/Node.js 内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | SRE-04、SRE-10 讲排障方法与通用过载，语言运行时内部机制外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
-| IaC 状态切分与漂移、CI/CD 自依赖、GitOps 多集群、压测 FinOps 与区域级冷启动 | SRE-09、SRE-16、SRE-18、SRE-20 讲变更、演练与平台方法论，平台基础设施工程外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
-| 全球边缘接入、Anycast/DNS/多 CDN、多级缓存护源、边缘计算与移动端弱网/离线韧性 | SRE-03、SRE-11、SRE-16 讲可用性目标、容灾与切流方法论，全球边缘与端侧工程外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
-| 1978–2026 分布式共识、复制、事务与形式化验证算法的理论推演、企业源码魔改与 Python 仿真 | SRE-14、SRE-16 聚焦线上数据面高可用方法论、演练与值班 Runbook，算法理论边界与协议仿真外链姊妹卷 | [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/) |
-| 22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化验证仿真 | 本书聚焦线上排障、定量算术与值班 Runbook，跨层全栈事故、评审推演与可执行形式化仿真外链其余四卷编外体系 | [世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)、[生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/) |
-| LLM 在运维场景的落地、AIOps Agent 基准 | SRE-24、SRE-25 写工作流、保护机制和组织面 | [LLM 系列](https://zyaochen.github.io/llm-atlas/) LLM-06、LLM-17 |
-| LLM 推理服务的稳定性 | SRE-23 只写和通用 SRE 不同的部分 | LLM 系列 LLM-07、[vLLM 系列](https://zyaochen.github.io/zero-to-vllm/) 第 18 篇 |
-| GPU 集群的可靠性 | SRE-23 | [GPU 系列](https://zyaochen.github.io/zero-to-gpu/) 第 19、20 篇 |
-| nginx 的日志、排障与云原生网关 | SRE-04、SRE-19 讲方法和取舍 | [nginx 系列](https://zyaochen.github.io/nginx-devops/) |
-
 ## 限制
 
 - 事实只来自公开资料：Google SRE 的三本书、论文、官方文档和各家公开的事故报告；每个数字在正文里都带引用，可以点开原文核对。

@@ -188,7 +188,7 @@ RCAEval 是一个微服务根因定位的公开基准，包含从三个微服务
 
 第三个约束是数据量。另一篇 2026 年的论文从 OpenRCA 的真实微服务故障出发，指出根因定位需要推理的遥测数据远大于模型的上下文：把 30 分钟故障窗口的数据从每个遥测文件里抽出来，约 2 GB，远超当前模型的上下文，所以系统不能直接把这个窗口塞进提示词，只能先从窗口里抽取候选证据，再在抽取结果上推理[[22]](https://arxiv.org/pdf/2607.13548)。
 
-这把根因定位分成了两步：抽证据和推理。抽证据那一步决定了推理的上限，抽漏了，推理再强也找不到（推论）。LLM 系列的 [LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/) 讲过 OpenRCA、ITBench 这些 Agent 基准的得分和数据接入的做法，这里不重复；本篇只取它对评审有用的部分：评审一个根因定位能力，要分开问抽证据的召回和推理的准确率（建议）。
+这把根因定位分成了两步：抽证据和推理。抽证据那一步决定了推理的上限，抽漏了，推理再强也找不到（推论）。LLM 系列的 LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式 讲过 OpenRCA、ITBench 这些 Agent 基准的得分和数据接入的做法，这里不重复；本篇只取它对评审有用的部分：评审一个根因定位能力，要分开问抽证据的召回和推理的准确率（建议）。
 
 ### 4.5 定位的结果是一个要检验的假设
 
@@ -533,8 +533,6 @@ DORA 2024 年的 AI 预览报告给了另一侧的数字：只有 24% 的受访�
 - [SRE-18｜云原生｜Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期](./18-kubernetes-sre.md)：幂等的控制循环
 - [SRE-23｜AI 时代｜AI 基础设施的可靠性：GPU 集群、训练作业、推理服务](./23-ai-infra-reliability.md)：机群自动化处理训练中断
 - [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据完整链路](./25-executable-runbooks.md)：Agent 怎样执行 Runbook，签字怎样设计
-- 系列外：[LLM-06｜场景｜LLM 在运维与容灾中的落地：SRE 实战地图](https://zyaochen.github.io/llm-atlas/06-llm-for-sre/)：运维 Agent 的场景地图、自主等级和保护机制
-- 系列外：[LLM-17｜场景｜AIOps Agent 落地：基准、生产实践与工程模式](https://zyaochen.github.io/llm-atlas/17-aiops-agent/)：OpenRCA、ITBench 等 Agent 基准和数据接入
 
 ## 已知局限与修订记录
 

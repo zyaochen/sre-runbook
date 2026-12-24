@@ -466,9 +466,6 @@ AWS 事后给出三项核心整改：全球停用 DNS 自动化直至修复竞�
 - [SRE-24｜AI 时代｜从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平](./24-aiops-to-agents.md)：基准偏差与自动化悖论
 - [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据完整链路](./25-executable-runbooks.md)：可执行 Runbook 与效果绑定签字
 - [SRE-26｜AI 时代｜SRE 的下一个十年：角色、技能与组织](./26-next-decade.md)：完整链路时代工程师技能保持与分工
-- 系列外：[SRE-Control](https://zyaochen.github.io/sre-control/)：限流、重试、熔断、渐进发布与自动扩缩的运行时控制工程
-- 系列外：[SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/)：模型网关、推理集群与 Agent 防失控基础设施
-
 ---
 
 ## 已知局限与修订记录

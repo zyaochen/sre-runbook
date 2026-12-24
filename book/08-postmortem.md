@@ -385,7 +385,6 @@ Google SRE 定义复盘必备的内容：影响、缓解和解决动作、根因
 
 ![一份复盘的八个栏目](assets/08-postmortem/fig-06.svg)
 
-
 ## 第 7 章 · 行动项决定这份复盘有没有用
 
 行动项的质量决定了复盘究竟只是一份事后反思的记录，还是系统改进的触发器。Ben Treynor Sloss 说得很直白："对用户来说，没有后续行动的复盘和没写复盘没有区别。"[[2]](https://sre.google/workbook/postmortem-culture/)
@@ -547,7 +546,6 @@ Yuan 等人的论文基于 5 个开源分布式系统（Cassandra、HBase、HDFS
 关于根因分布，40% 的事故根因是代码或配置 bug，多数（60%）由基础设施、部署和服务依赖等非代码问题引起[[9]](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf)。按数字算，152 起事故中大约 61 起是代码或配置问题。这说明代码 bug 很关键，但如果监控、告警、部署、基础设施出了问题，代码写得再好也没用。
 
 缓解手段的分布更有用。近 80% 的事故在没有代码或配置修复的情况下就被缓解了[[9]](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf)；按类别看，回滚占 22.4%、基础设施变更 21.1%、外部修复 15.8%、配置修复 13.2%、临时修复 11.8%、代码修复 7.9%、自行恢复 7.9%[[9]](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf)。
-
 
 下图把这七类排在一起。
 
