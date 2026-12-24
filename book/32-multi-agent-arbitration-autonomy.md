@@ -97,7 +97,7 @@ $$
 
 ![假设冲突时用只读探针证伪，无法收敛则自动退回安全止损](assets/32-multi-agent-arbitration-autonomy/fig-03.svg)
 
-图 3 状态机（形式化 TLA+/TLC 验证见姐妹书 `VER-18` 《可靠性形式化验证》）锁定五条硬规矩：
+图 3 状态机锁定五条硬规矩：
 
 1. **冲突锁入 `PROBING`**：异构盲答出现互斥假设或置信度分歧，即锁入 `CONFLICTED -> PROBING`，禁止直接下发任何写操作。
 2. **探针预算封顶与异常保守计入**：最多执行 2 轮正交只读探针（总预算 ≤ 10 秒）；超时或权限错误统一按 `e_ambig` 计入，绝不误当作阴性证据。
@@ -175,7 +175,7 @@ def arbitrate(
 
 Lamport、Shostak 与 Pease（1982）提出的拜占庭将军问题[[11]](https://lamport.azurewebsites.net/pubs/byz.pdf)及 Castro 与 Liskov（2002）的 PBFT 协议[[12]](https://doi.org/10.1145/571637.571640)指出，容忍 $`f`$ 个可任意说谎与伪造消息的恶意节点至少需要 $`N \ge 3f + 1`$ 副本。
 
-在运维多 Agent 场景里，构造一个「拜占庭 Agent」根本无需攻破代码仓（系统化安全威胁建模与零信任隔离详见姐妹书 `SEC-20` 与 `SEC-24`，《SRE-Security》）：
+在运维多 Agent 场景里，构造一个「拜占庭 Agent」根本无需攻破代码仓：
 
 - **间接提示注入**：Greshake 等人证明，嵌入外部报错日志、HTTP 请求头或工单正文的隐藏指令可在 LLM 检索上下文时劫持控制流[[13]](https://arxiv.org/abs/2302.12173)，诱导日志 Agent 提议放宽 WAF 或重启核心实例。
 - **MCP 工具元数据投毒**：Wang 等人在 MCPTox 对 45 个真实 MCP 服务器、353 个工具、1,348 个用例实测显示，针对工具描述等工具元数据的投毒攻击（工具元数据投毒）成功率最高达 72.8%，现有安全对齐拒答率低于 3%[[14]](https://arxiv.org/abs/2508.14925)。
@@ -349,7 +349,7 @@ AWS Builders' Library 在《Static Stability Using Availability Zones》中指�
 
 ### 5.2 Simplex 安全包络与零 LLM 应急接管包
 
-1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[4]](https://doi.org/10.1109/MS.2001.936213)（闭环控制论证明见姐妹书 `CTL-23` 《SRE-Control》）：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
+1998 至 2001 年，Lui Sha 等人在航电与实时控制领域提出 **Simplex 架构（Using Simplicity to Control Complexity）**[[4]](https://doi.org/10.1109/MS.2001.936213)：不去奢求完全验证复杂高性能控制器（多 Agent 舰队），而是用三层职责分离将其严密包裹：
 
 - **高性能多 Agent 控制面**：负责常态精细诊断，仅持 15 秒短周期写租约，永远被视作可能随时发疯或失联的不可信组件。
 - **确定性安全控制器**：极简纯确定性代码（零 LLM 依赖，可经 TLA+/TLC 验证），不追求查清深层根因，只保证将系统拉回静态安全稳定态（冻结写操作、维持静态路由、执行 A 类切流或限流）。
@@ -411,7 +411,6 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 - **参数须以本组织数据重新标定**：`calc/32.py` 所用 $`p=15\%`$、$`\beta=0.35/0.05`$、探针灵敏度 86%、停机代价矩阵与 8% 推理同步故障率均为工程示意，上线前应代入真实历史复盘、探针实测 ROC 与 SLO 口径复算 $`\Lambda^*`$ 与 $`\tau`$。
 - **单域清晰故障无需多 Agent 仲裁**：边界明确的例行单域告警沿用 [SRE-29](./29-agent-closed-loop-ops.md) 的单 Agent + OPA + 可逆四元组即可，避免过度编排。
 - **中小团队实施顺序**：按「零 LLM 静态 CLI 应急包 + A 类安全止损 → 10–20 条高频只读证伪探针 → 主动核验卡片与季度无 AI 演练 → 核心跨层域异构多 Agent 仲裁」四步递进。
-- **专题纵深分工**：零信任 Agent 注入防御见 SRE-Security（`SEC-20`/`SEC-24`），Simplex 控制论稳定性证明见 SRE-Control（`CTL-23`），拜占庭仲裁 TLA+/TLC 模型检验见 可靠性形式化验证（`VER-18`）。
 
 ---
 
