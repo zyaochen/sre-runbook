@@ -435,6 +435,10 @@ P(majority lost) = 0.000592
 
 扩展专题的进阶算术（含 [SRE-31](./31-peak-event-lrr-warroom.md) 的 USL 峰值拐点与开关腐化模型，以及 [SRE-32](./32-multi-agent-arbitration-autonomy.md) `calc/32.py` 的 Fleming/IEC 61508 $`\beta`$ 因子多 Agent 共模投票、香农只读探针互信息 $`I(H;E)`$、一致贝叶斯条件化不对称代价门槛 $`\Lambda^*(q)`$、自动化悖论与 Simplex 对数正态混合尾部风险）统一收在各自独立脚本中，可直接运行 `python3 tools/arith.py run 32` 或 `python3 calc/32.py --selftest` 复算核验。
 
+### 8.1 增补篇算术入口：`SRE-30` 大规模组织演进模型
+
+[SRE-30](./30-large-scale-sre-org.md) 补充了组织规模扩展（50 至 5,000 研发规模下嵌入式、集中式与混合式 SRE 编制与人工琐事占比）和 Follow-the-Sun 跨时区值班盈亏平衡算术，可通过 `python3 calc/30.py` 或 `python3 tools/arith.py run 30` 一键复算：例如在 5,000 研发 / 2,000 服务规模下，混合模型总编制 226 人（4.5% 配比，平台 44 / 嵌入式 132 / 专项 50），人工琐事压至 27.3%，低于集中式的 60.0%。
+
 ## 第 9 章 · 反模式与边界
 
 | 反模式 | 错在哪里 | 改成 |
