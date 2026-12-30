@@ -6,7 +6,9 @@
 
 在线阅读：<https://zyaochen.github.io/sre-runbook/>，带侧边目录、全文搜索和公式渲染。它由 `mkdocs.yml` 从 `book/` 生成，推送到 main 后自动发布；本地预览：`pip install -r docs-site/requirements.txt && mkdocs serve`。
 
-交互游乐场：<https://zyaochen.github.io/sre-runbook/playground/>，纯浏览器绘制的手绘风格交互演示，把 Toil 50% 上限防自食、可用性级别与预算兑换、失败域 k-of-n vs 串行、Canary 泊松统计检验、MTTR 右偏与中位数、Leveling 削峰岸谷、Chaos 实验爆炸半径、大促峰值排队与多 Agent 拜占庭仲裁（SRE-31/32）等八个 SRE 原则做成可拖参数、可回放的实验，另有时间剧场当全书结构总览；附通关徽章与单幅图导出。入口与电子书一致：免装依赖、深浅色初始化、分享链接直达具体实验。
+交互游乐场：<https://zyaochen.github.io/sre-runbook/playground/>，纯浏览器绘制的手绘风格交互演示，共 9 个交互模块：把 Toil 50% 上限防自食、可用性级别与预算兑换、失败域 k-of-n vs 串行、Canary 泊松统计检验、MTTR 右偏与中位数、Leveling 削峰岸谷、Chaos 实验爆炸半径、大促峰值排队与多 Agent 拜占庭仲裁（SRE-31/32）做成 8 个可拖参数、可回放的实验，外加 1 个时间剧场当全书结构总览；附通关徽章与单幅图导出。入口与电子书一致：免装依赖、深浅色初始化、分享链接直达具体实验。
+
+工程模板包：[`templates/`](templates/README.md)，整理了 5 份可直接复制落地的 SRE 流程模板（PRR 生产就绪评审表、SLO 与错误预算政策协议、无责复盘模板、事故战情室记录与值班交接单、Game Day 混沌演练剧本）以及 4 份最小可运行配置与代码样板（Prometheus 多窗口燃烧率告警 YAML、OTel Collector 防 OOM 背压配置、K8s 优雅启停 Deployment/PDB、Go 重试预算与优雅排空参考实现）。
 
 ## 目录结构
 
@@ -21,6 +23,7 @@
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 检查 SVG 是否过期 |
 | `tools/arith.py` | 复算书里的公式（错误预算、串并联、排队、样本量、多数派等），只用标准库；`--help` 列出子命令，`test_arith.py` 把书里的算例写成断言，`run <NN\|all>` 调度逐章脚本 |
 | `calc/NN.py` | 30 篇正文独立算例脚本（`calc/01.py`–`26.py`、`29.py`–`32.py`），纯标准库；支持无参报告、`--selftest` 断言、`--json` 输出，也可经 `tools/arith.py run <NN\|all>` 运行 |
+| `templates/` | 开箱即用的 SRE 工程模板与最小配置样板（PRR、SLO 政策、无责复盘、战情室/交接单、Game Day + Prometheus/OTel/K8s/Go 护栏实现） |
 | `mkdocs.yml`、`docs-site/` | 在线阅读版的配置、构建钩子和锁定的依赖，与我的其他系列仓库共用 |
 
 ## 怎么检查

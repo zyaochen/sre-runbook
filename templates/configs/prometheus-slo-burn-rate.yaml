@@ -1,0 +1,125 @@
+# Multi-window, Multi-burn-rate SLO Alerting Rules (Prometheus)
+# Baseline: 30-day rolling window, 99.9% availability SLO (error budget = 0.001)
+# Reference: SRE-02 / SRE-06 & Google SRE Workbook Ch. 5
+#
+# Replace `job="checkout-api"` and metric `http_requests_total` with your real SLI series.
+
+groups:
+  - name: slo_error_ratio_recording
+    interval: 30s
+    rules:
+      - record: job:slo_errors_per_request:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[5m]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[5m])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate30m
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[30m]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[30m])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate1h
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[1h]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[1h])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate2h
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[2h]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[2h])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate6h
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[6h]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[6h])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate1d
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[1d]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[1d])), 1e-9)
+
+      - record: job:slo_errors_per_request:ratio_rate3d
+        expr: |
+          sum by (job) (rate(http_requests_total{job="checkout-api",status=~"5.."}[3d]))
+          /
+          clamp_min(sum by (job) (rate(http_requests_total{job="checkout-api"}[3d])), 1e-9)
+
+  - name: slo_burn_rate_alerts
+    rules:
+      # Tier 1 Page: 14.4x burn rate -> 2% of 30d budget exhausted in 1h (detection ~2 min)
+      - alert: CheckoutSLOFastBurnPage
+        expr: |
+          (
+            job:slo_errors_per_request:ratio_rate1h{job="checkout-api"} > (14.4 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate5m{job="checkout-api"} > (14.4 * 0.001)
+          )
+          and
+          sum by (job) (rate(http_requests_total{job="checkout-api"}[5m])) > 1
+        labels:
+          severity: page
+          burn_rate: "14.4x"
+          slo: "99.9"
+        annotations:
+          summary: "Fast error budget burn on {{ $labels.job }} (14.4x, 5m/1h)"
+          description: "5m and 1h error ratio both exceed 1.44% (2% of 30d budget consumed per hour)."
+          runbook_url: "https://zyaochen.github.io/sre-runbook/06-alerting-oncall/"
+
+      # Tier 2 Page: 6x burn rate -> 5% of 30d budget exhausted in 6h
+      - alert: CheckoutSLOMediumBurnPage
+        expr: |
+          (
+            job:slo_errors_per_request:ratio_rate6h{job="checkout-api"} > (6 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate30m{job="checkout-api"} > (6 * 0.001)
+          )
+          and
+          sum by (job) (rate(http_requests_total{job="checkout-api"}[30m])) > 1
+        labels:
+          severity: page
+          burn_rate: "6x"
+          slo: "99.9"
+        annotations:
+          summary: "Sustained error budget burn on {{ $labels.job }} (6x, 30m/6h)"
+          description: "30m and 6h error ratio both exceed 0.60% (5% of 30d budget consumed in 6h)."
+          runbook_url: "https://zyaochen.github.io/sre-runbook/06-alerting-oncall/"
+
+      # Tier 3 Ticket: 3x burn rate -> 10% of 30d budget exhausted in 1d (work-hours investigation)
+      - alert: CheckoutSLOSlowBurnTicket
+        expr: |
+          (
+            job:slo_errors_per_request:ratio_rate1d{job="checkout-api"} > (3 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate2h{job="checkout-api"} > (3 * 0.001)
+          )
+        labels:
+          severity: ticket
+          burn_rate: "3x"
+          slo: "99.9"
+        annotations:
+          summary: "Slow error budget burn on {{ $labels.job }} (3x, 2h/1d)"
+          description: "2h and 1d error ratio both exceed 0.30% (10% of 30d budget consumed per day)."
+          runbook_url: "https://zyaochen.github.io/sre-runbook/02-slo-math/"
+
+      # Tier 4 Ticket: 1x chronic burn -> 10% of 30d budget exhausted in 3d
+      - alert: CheckoutSLOChronicBurnTicket
+        expr: |
+          (
+            job:slo_errors_per_request:ratio_rate3d{job="checkout-api"} > (1 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate6h{job="checkout-api"} > (1 * 0.001)
+          )
+        labels:
+          severity: ticket
+          burn_rate: "1x"
+          slo: "99.9"
+        annotations:
+          summary: "Chronic error budget burn on {{ $labels.job }} (1x, 6h/3d)"
+          description: "6h and 3d error ratio both exceed 0.10%; budget will run out inside 30d."
+          runbook_url: "https://zyaochen.github.io/sre-runbook/02-slo-math/"
