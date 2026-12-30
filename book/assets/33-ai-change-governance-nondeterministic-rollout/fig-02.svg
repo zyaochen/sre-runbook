@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 756" width="1200" height="756">
+<rect x="0" y="0" width="1200" height="756" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">高变更流速下的四层防线：把人类评审从全量把关重配到高风险核心路径</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">AI 编程把代码生产成本压近于零后，可靠性防线必须前移为机器可校验契约、风险分级路由与自动化通用止损</text>
+<rect x="40" y="128" width="877.9" height="124" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="186.8" font-size="18" fill="#646A73" font-weight="bold">准入契约层</text>
+<text x="60" y="208.2" font-size="12" fill="#646A73">PR 准入</text>
+<rect x="196" y="144" width="347" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="369.5" y="169" font-size="14" fill="#1F2329" text-anchor="middle">单 PR 行数硬上限（≤ 200 行）</text>
+<rect x="555" y="144" width="347" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="728.4" y="169" font-size="14" fill="#1F2329" text-anchor="middle">机器生成单测 + 契约与类型检查</text>
+<rect x="196" y="196" width="705.9" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="549" y="221" font-size="14" fill="#1F2329" text-anchor="middle">禁止绕过 IaC Plan 与安全扫描</text>
+<rect x="40" y="264" width="877.9" height="140" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="330.8" font-size="18" fill="#245BDB" font-weight="bold">风险分级层</text>
+<text x="60" y="352.2" font-size="12" fill="#646A73">动态路由</text>
+<rect x="196" y="280" width="347" height="56" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="layer-chip"/>
+<text x="369.5" y="303" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">Tier-0 核心变更（~25%）</text>
+<text x="369.5" y="323" font-size="12" fill="#646A73" text-anchor="middle">Schema/权限/路由强制资深双审</text>
+<rect x="555" y="280" width="347" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="728.4" y="313" font-size="14" fill="#1F2329" text-anchor="middle">低风险路径走自动门禁免排队</text>
+<rect x="196" y="348" width="705.9" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="549" y="373" font-size="14" fill="#1F2329" text-anchor="middle">基于历史故障热力图自动升档</text>
+<rect x="40" y="416" width="877.9" height="124" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="474.8" font-size="18" fill="#D46B08" font-weight="bold">渐进验证层</text>
+<text x="60" y="496.2" font-size="12" fill="#646A73">波次推进</text>
+<rect x="196" y="432" width="347" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="369.5" y="457" font-size="14" fill="#1F2329" text-anchor="middle">1% → 5% → 25% → 100% 自动分批</text>
+<rect x="555" y="432" width="347" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="728.4" y="457" font-size="14" fill="#1F2329" text-anchor="middle">序贯统计检验（mSPRT）防偷看</text>
+<rect x="196" y="484" width="705.9" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="549" y="509" font-size="14" fill="#1F2329" text-anchor="middle">SLO 燃烧率超线即自动回滚</text>
+<rect x="40" y="552" width="877.9" height="140" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="618.8" font-size="18" fill="#2EA121" font-weight="bold">通用止损层</text>
+<text x="60" y="640.2" font-size="12" fill="#646A73">秒级兜底</text>
+<rect x="196" y="568" width="347" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="369.5" y="591" font-size="14" fill="#1F2329" text-anchor="middle">根因无关 Generic Mitigations</text>
+<text x="369.5" y="611" font-size="12" fill="#646A73" text-anchor="middle">一键回滚 / 特征开关 / 流量切换</text>
+<rect x="555" y="568" width="347" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="728.4" y="601" font-size="14" fill="#1F2329" text-anchor="middle">Last Known Good 不可变制品</text>
+<rect x="196" y="636" width="705.9" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="549" y="661" font-size="14" fill="#1F2329" text-anchor="middle">脱离 CI 依赖的 Break-Glass 通道</text>
+<rect x="929.9" y="128" width="230.1" height="564" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="side"/>
+<text x="1045" y="162" font-size="18" fill="#D83931" font-weight="bold" text-anchor="middle">反馈闭环</text>
+<rect x="945.9" y="184" width="198.1" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1045" y="211" font-size="14" fill="#1F2329" text-anchor="middle">变更失败率与回滚耗时指标</text>
+<rect x="945.9" y="238" width="198.1" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1045" y="265" font-size="14" fill="#1F2329" text-anchor="middle">错误预算耗尽自动冻结发布</text>
+<rect x="945.9" y="292" width="198.1" height="44" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="1045" y="319" font-size="14" fill="#1F2329" text-anchor="middle">复盘缺陷自动转成新门禁</text>
+<text x="40" y="732" font-size="12" fill="#646A73" data-role="source">来源：本文结合 DORA 2025 与 Google SREcon26 变更治理实践整理</text>
+</svg>

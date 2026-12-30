@@ -1,0 +1,62 @@
+{
+  "type": "layers",
+  "title": "AI 业务的四层语义可观测栈：把 200 OK 背后的静默劣化暴露到统一回滚总线",
+  "subtitle": "缺任何一层都会造成“底层指标全绿但用户已流失”或“质量下跌却无法定位是模型、检索还是硬件故障”",
+  "source": "来源：本文结合 OpenTelemetry GenAI 语义约定与 SREcon26 四层 LLM 观测框架整理",
+  "layers": [
+    {
+      "name": "L4 用户体验层",
+      "note": "业务真相",
+      "tone": "good",
+      "items": [
+        "重试 / 重写 / 中断生成率",
+        "点踩率与任务完成转化率",
+        "端到端 TTFT 与流式卡顿率"
+      ]
+    },
+    {
+      "name": "L3 语义质量层",
+      "note": "核心新增",
+      "tone": "main",
+      "items": [
+        {
+          "label": "结构化合规与 Grounding 校验",
+          "sub": "JSON Schema / 引用忠实度 / 拒答漂移",
+          "tone": "main",
+          "emph": true
+        },
+        "定向异步 LLM-as-a-Judge 打分",
+        "Token 成本与输出长度分布偏移"
+      ]
+    },
+    {
+      "name": "L2 检索与工具层",
+      "note": "上下文链路",
+      "tone": "contrast",
+      "items": [
+        "RAG 召回空率与索引新鲜度",
+        "MCP / 工具调用失败率与循环步数",
+        "Prompt 模板与模型版本号强打标"
+      ]
+    },
+    {
+      "name": "L1 推理与算力层",
+      "note": "物理底座",
+      "tone": "base",
+      "items": [
+        "KV Cache 占用与抢占（Preemption）",
+        "TPOT / 队列等待 / 批大小变化",
+        "GPU Xid / ECC 与编译器版本指纹"
+      ]
+    }
+  ],
+  "side": {
+    "title": "自动回滚联动",
+    "items": [
+      "版本号贯穿四层 Trace",
+      "四层任一硬红线触发熔断",
+      "独立旁路不拖慢主链路"
+    ],
+    "tone": "risk"
+  }
+}
