@@ -1,0 +1,88 @@
+{
+  "type": "graph",
+  "title": "非确定性 AI 发布用四级概率评测替代二元健康检查，任一关口退化即自动回滚",
+  "subtitle": "Prompt、RAG 索引或模型权重更新可做到 HTTP 200 全绿但语义退化，须按离线黄金集→影子流量→灰度聚合→全量推进",
+  "source": "来源：本文结合 Brendan Burns (SREcon25) 与 ING AISRE (SREcon26) 实践整理",
+  "stages": [
+    {
+      "name": "1. 离线门禁",
+      "nodes": [
+        {
+          "id": "golden",
+          "title": "黄金评测集 + 红队",
+          "sub": "拦截 >5pp 显性退化与越狱",
+          "tone": "base"
+        }
+      ]
+    },
+    {
+      "name": "2. 影子对照",
+      "nodes": [
+        {
+          "id": "shadow",
+          "title": "Shadow Eval 镜像",
+          "sub": "真实输入零用户影响对比",
+          "tone": "main"
+        }
+      ]
+    },
+    {
+      "name": "3. 灰度分桶",
+      "nodes": [
+        {
+          "id": "canary",
+          "title": "1%→5%→25% 聚合评测",
+          "sub": "按用户会话分桶 + mSPRT 判定",
+          "tone": "main",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "4. 自动裁决",
+      "nodes": [
+        {
+          "id": "promote",
+          "title": "放量至 100%",
+          "sub": "质量 / 延迟 / 成本全达标",
+          "tone": "good"
+        },
+        {
+          "id": "rollback",
+          "title": "自动切回旧路由",
+          "sub": "语义退化 / 格式破损 / 成本越界",
+          "tone": "risk"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "golden",
+      "to": "shadow"
+    },
+    {
+      "from": "shadow",
+      "to": "canary",
+      "tone": "main"
+    },
+    {
+      "from": "canary",
+      "to": "promote",
+      "tone": "good"
+    },
+    {
+      "from": "canary",
+      "to": "rollback",
+      "tone": "risk",
+      "weight": "heavy"
+    },
+    {
+      "from": "shadow",
+      "to": "rollback",
+      "label": "拦截",
+      "dashed": true,
+      "tone": "risk"
+    }
+  ]
+}

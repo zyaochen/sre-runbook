@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 455" width="1200" height="455">
+<rect x="0" y="0" width="1200" height="455" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="27" fill="#1F2329" font-weight="bold" data-role="title">自动渐进波次叠加通用止损开关，把月度等效停机从 360 分钟压到 1.56 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">月发 200 次、坏发布占比 4%（8 次/月）下三种发布控制策略对 99.9% 错误预算（43.2 分钟）的消耗对比</text>
+<rect x="40" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 全量一次推 + 现场排障</text>
+<rect x="90" y="181" width="111" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="145.5" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">预算超支 8.3 倍</text>
+<text x="90" y="223.6" font-size="13" fill="#646A73">100% 流量直推 / 45m 发现修复</text>
+<line x1="60" y1="245" x2="377.3" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="275" font-size="14" fill="#646A73">平均爆炸半径</text>
+<rect x="291.4" y="260" width="86" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="369.3" y="275" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">100.0%</text>
+<line x1="60" y1="285" x2="377.3" y2="285" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="305" font-size="14" fill="#646A73">单次坏发布等效停机</text>
+<rect x="270" y="290" width="107.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="369.3" y="305" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">45.00 分钟</text>
+<line x1="60" y1="315" x2="377.3" y2="315" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="335" font-size="14" fill="#646A73">月度等效停机</text>
+<rect x="259.4" y="320" width="118" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="369.3" y="335" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">360.00 分钟</text>
+<line x1="60" y1="345" x2="377.3" y2="345" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="365" font-size="14" fill="#646A73">占 99.9% 预算比例</text>
+<rect x="291.4" y="350" width="86" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="369.3" y="365" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">833.3%</text>
+<rect x="421.3" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="452.3" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="452.3" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">②</text>
+<text x="471.3" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">手动灰度 + 人工回滚</text>
+<text x="471.3" y="191.6" font-size="13" fill="#646A73">5%/25%/100% · 18m 人工处置</text>
+<line x1="441.3" y1="245" x2="758.7" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="275" font-size="14" fill="#646A73">平均爆炸半径</text>
+<text x="758.7" y="275" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">19.50%</text>
+<line x1="441.3" y1="285" x2="758.7" y2="285" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="305" font-size="14" fill="#646A73">单次坏发布等效停机</text>
+<text x="758.7" y="305" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.51 分钟</text>
+<line x1="441.3" y1="315" x2="758.7" y2="315" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="335" font-size="14" fill="#646A73">月度等效停机</text>
+<text x="758.7" y="335" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">28.08 分钟</text>
+<line x1="441.3" y1="345" x2="758.7" y2="345" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="365" font-size="14" fill="#646A73">占 99.9% 预算比例</text>
+<text x="758.7" y="365" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">65.0%（脆弱）</text>
+<rect x="802.7" y="128" width="357.3" height="263" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="814.7" y="127" width="333.3" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<circle cx="833.7" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="833.7" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">③</text>
+<text x="852.7" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 自动渐进 + 通用止损</text>
+<rect x="852.7" y="181" width="112.7" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="909" y="197.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">停机降 230.8 倍</text>
+<text x="852.7" y="223.6" font-size="13" fill="#646A73">1%/5%/25%/100% · 45s 切回</text>
+<line x1="822.7" y1="245" x2="1140" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="275" font-size="14" fill="#646A73">平均爆炸半径</text>
+<rect x="1064.7" y="260" width="75.3" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="275" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">6.50%</text>
+<line x1="822.7" y1="285" x2="1140" y2="285" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="305" font-size="14" fill="#646A73">单次坏发布等效停机</text>
+<rect x="1032.7" y="290" width="107.3" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="305" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">0.195 分钟</text>
+<line x1="822.7" y1="315" x2="1140" y2="315" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="335" font-size="14" fill="#646A73">月度等效停机</text>
+<rect x="1043.4" y="320" width="96.6" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="335" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">1.56 分钟</text>
+<line x1="822.7" y1="345" x2="1140" y2="345" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="365" font-size="14" fill="#646A73">占 99.9% 预算比例</text>
+<rect x="1008.2" y="350" width="131.8" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="365" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">3.6%（宽裕）</text>
+<text x="40" y="431" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/33.py Model 2（示意；按加权流量面 × 发现止损耗时核算）</text>
+</svg>

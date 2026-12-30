@@ -524,4 +524,4 @@ Simplex 完成自动止血后，由**零 LLM 应急接管包（Zero-LLM Break-Gl
 
 ---
 
-上一篇：[SRE-31｜韧性｜大促与重大活动峰值保障：就绪评审（LRR）、全链路压测与战时指挥](./31-peak-event-lrr-warroom.md) · [目录](./README.md) · 下一篇：[SRE-27｜索引｜Runbook 清单总表与公开事故案例库](./27-runbook-index.md)
+上一篇：[SRE-31｜韧性｜大促与重大活动峰值保障：就绪评审（LRR）、全链路压测与战时指挥](./31-peak-event-lrr-warroom.md) · [目录](./README.md) · 下一篇：[SRE-33｜AI 时代｜AI 编程时代的变更治理与非确定性 AI 发布](./33-ai-change-governance-nondeterministic-rollout.md)
