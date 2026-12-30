@@ -1,0 +1,77 @@
+# OpenTelemetry Collector Backpressure & Anti-OOM Pipeline Baseline
+# Reference: SRE-05 / SRE-21 / OBS-03
+#
+# Key invariants:
+# 1. memory_limiter MUST be the first processor in every pipeline.
+# 2. sending_queue is bounded and backed by file_storage to survive brief backend brownouts
+#    without blowing up Collector RSS or blocking application pods.
+# 3. Retry backoff is capped so failed exports shed cleanly instead of wedging workers.
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  file_storage/spool:
+    directory: /var/lib/otelcol/spool
+    timeout: 5s
+    compaction:
+      on_rebound: true
+      directory: /var/lib/otelcol/spool
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+        max_recv_msg_size_mib: 8
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Always first: sheds new batches before hitting container cgroup memory limit.
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 75
+    spike_limit_percentage: 20
+
+  batch:
+    send_batch_size: 2048
+    send_batch_max_size: 4096
+    timeout: 2s
+
+exporters:
+  otlp/upstream:
+    endpoint: telemetry-gateway.monitoring.svc.cluster.local:4317
+    compression: zstd
+    timeout: 10s
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 30s
+      max_elapsed_time: 120s
+    sending_queue:
+      enabled: true
+      num_consumers: 8
+      queue_size: 2000
+      storage: file_storage/spool
+
+service:
+  extensions:
+    - health_check
+    - file_storage/spool
+  telemetry:
+    metrics:
+      level: detailed
+      address: 0.0.0.0:8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/upstream]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/upstream]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/upstream]
